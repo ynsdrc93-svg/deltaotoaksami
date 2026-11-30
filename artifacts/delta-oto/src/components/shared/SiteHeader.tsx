@@ -1,3 +1,6 @@
+import { useVisuals } from "@/lib/site-settings";
+import { useSiteCopy } from "@/lib/site-content";
+import { useCompany, navigationDefaults, } from "@/lib/site-settings";
 import { ContactMenuLink } from "@/components/shared/ContactMenuLink";
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "wouter";
@@ -10,14 +13,6 @@ import { LanguageSwitcher } from "./LanguageSwitcher";
 // "İş Ortaklarımız" (nav'da kısaca "Partners"/"İş Ortaklarımız") oldu — route
 // (/tedarikciler) bilinçli olarak DEĞİŞMEDİ, mevcut linkler kırılmasın diye
 // (bkz. lib/i18n.ts routeFor). İç veri adı hâlâ "partners" (RouteKey).
-const NAV: { key: "about" | "partners" | "operations" | "careers" | "news" | "contact"; label: Record<Lang, string> }[] = [
-  { key: "about", label: { tr: "Hakkımızda", en: "About Us" } },
-  { key: "partners", label: { tr: "İş Ortaklarımız", en: "Partners" } },
-  { key: "operations", label: { tr: "Operasyon ve Lojistik", en: "Operations & Logistics" } },
-  { key: "careers", label: { tr: "Kariyer", en: "Careers" } },
-  { key: "news", label: { tr: "Medya", en: "News" } },
-  { key: "contact", label: { tr: "İletişim", en: "Contact" } },
-];
 
 const B2B_LABEL: Record<Lang, string> = { tr: "Parçabul", en: "Parçabul" };
 const MENU_OPEN_LABEL: Record<Lang, string> = { tr: "Menüyü aç", en: "Open menu" };
@@ -31,6 +26,9 @@ export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [location] = useLocation();
   const lang = useLang();
+  const visuals = useVisuals();
+  const company = useCompany();
+  const navigation = useSiteCopy("navigation", navigationDefaults);
 
   useEffect(() => { setMobileOpen(false); }, [location]);
   useEscapeKey(() => setMobileOpen(false), mobileOpen);
@@ -69,14 +67,14 @@ export function SiteHeader() {
               içerideki iki <img> mutlak konumlu, object-contain ile bu kutuyu
               hizasını bozmadan dolduruyor ve opacity ile çapraz geçiş yapıyor.
               Sonuç: pürüzsüz crossfade, sıçrama/jitter/nav kayması yok. */}
-          <Link href={routeFor("home", lang)} className="flex items-center shrink-0" aria-label="Delta Oto Aksamı 50. Yıl">
+          <Link href={routeFor("home", lang)} className="flex items-center shrink-0" aria-label={company.companyName}>
             <span
               className={`relative inline-block shrink-0 transition-[height,width] duration-300 -mt-0.5 sm:mt-0 ${
                 scrolled ? "h-9 sm:h-12 w-[133px] sm:w-[177px]" : "h-[58px] sm:h-20 w-[213px] sm:w-[294px]"
               }`}
             >
               <img
-                src="/images/delta-oto-header-logo.webp"
+                src={visuals.headerLogo}
                 alt=""
                 aria-hidden="true"
                 width={883}
@@ -84,7 +82,7 @@ export function SiteHeader() {
                 className={`absolute inset-0 h-full w-full object-contain object-left transition-opacity duration-300 ${scrolled ? "opacity-0" : "opacity-100"}`}
               />
               <img
-                src="/images/delta-oto-logo-classic.webp"
+                src={company.logoUrl}
                 alt=""
                 aria-hidden="true"
                 width={918}
@@ -100,7 +98,7 @@ export function SiteHeader() {
               "yığılmış" bir sağ küme. */}
           <div className="flex items-center gap-4 xl:gap-6 shrink-0">
             <nav className="hidden xl:flex items-center gap-4 2xl:gap-6 text-[13.5px] font-medium tracking-tight text-slate-600">
-              {NAV.map(({ key, label }) => {
+              {navigation.map(({ key, label }) => {
                 const href = routeFor(key, lang);
                 const isActive = location === href;
                 return (
@@ -137,7 +135,7 @@ export function SiteHeader() {
                 küçük ikinci öğesi olmadan eski 26px yükseklik fazla
                 mütevazı/kayıp kalıyordu. */}
             <a
-              href="https://b2b.parcabul.com.tr/login.aspx"
+              href={company.portalUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="hidden xl:flex items-center justify-center gap-1.5 px-5 h-9 rounded-[4px] bg-[#1B3A8F] hover:bg-[#2547B5] text-white text-[11px] font-bold tracking-[0.03em] transition-colors group whitespace-nowrap shrink-0"
@@ -164,7 +162,7 @@ export function SiteHeader() {
         <div id="do-site-mobile-nav" className={`do-mobile-panel xl:hidden border-slate-200 ${mobileOpen ? "do-open border-t" : ""}`}>
           <div>
             <nav className="w-full px-6 py-3 flex flex-col">
-              {NAV.map(({ key, label }) => {
+              {navigation.map(({ key, label }) => {
                 const href = routeFor(key, lang);
                 const isActive = location === href;
                 return (
@@ -185,7 +183,7 @@ export function SiteHeader() {
                 <LanguageSwitcher variant="mobile" />
               </div>
               <a
-                href="https://b2b.parcabul.com.tr/login.aspx"
+                href={company.portalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="do-tap-target mt-3 bg-[#1B3A8F] hover:bg-[#2547B5] active:scale-[0.98] text-white text-[13.5px] font-semibold px-6 py-2.5 rounded-md transition-all duration-200 flex items-center justify-center gap-1.5"

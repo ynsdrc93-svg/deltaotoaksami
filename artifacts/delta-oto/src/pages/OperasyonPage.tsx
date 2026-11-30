@@ -1,3 +1,6 @@
+import { useVisuals } from "@/lib/site-settings";
+import { useCompany, } from "@/lib/site-settings";
+import { useSiteCopy } from "@/lib/site-content";
 import React, { useEffect, useRef, useState } from "react";
 import { Truck, Zap, ChevronRight, ChevronDown, Calendar, ArrowRight } from "lucide-react";
 import { SiteHeader } from "@/components/shared/SiteHeader";
@@ -22,7 +25,7 @@ function CountUp({ target, duration = 1600, className = "" }: { target: number; 
 // Teslimat kartı ikonları — sıra content.tr/en.delivery.cards ile birebir eşleşir.
 const DELIVERY_ICONS = [Zap, Truck, Calendar];
 
-const content = {
+export const content = {
   tr: {
     meta: {
       title: "Operasyon ve Lojistik — İstanbul ve İzmir’den 81 İle | Delta Oto Aksamı",
@@ -173,7 +176,9 @@ const content = {
 export function OperasyonPage() {
   const ref = useReveal();
   const lang = useLang();
-  const t = content[lang];
+  const visuals = useVisuals();
+  const company = useCompany();
+  const t = useSiteCopy("operations", content)[lang];
   useDocumentMeta(t.meta.title, t.meta.description);
 
   // Dört adımlık süreç scroll'a bağlı gerçek bir ilerleme izler.
@@ -246,7 +251,7 @@ export function OperasyonPage() {
       <section className="relative min-h-[560px] flex items-center text-white overflow-hidden bg-[#0e1016]">
         <div className="absolute inset-0">
           <img
-            src="/images/delta-oto-hero-facility.webp"
+            src={visuals.operationsHero}
             alt=""
             width={1920}
             height={1081}
@@ -575,7 +580,7 @@ export function OperasyonPage() {
                   {t.process.cta.body}
                 </p>
               </div>
-              <a href="https://b2b.parcabul.com.tr/login.aspx" target="_blank" rel="noopener noreferrer" className="do-tap-target shrink-0 bg-white text-[#1B3A8F] font-bold px-6 py-2.5 rounded-md hover:bg-gray-100 active:scale-[0.98] transition-colors text-[13.5px] flex items-center gap-2 group">
+              <a href={company.portalUrl} target="_blank" rel="noopener noreferrer" className="do-tap-target shrink-0 bg-white text-[#1B3A8F] font-bold px-6 py-2.5 rounded-md hover:bg-gray-100 active:scale-[0.98] transition-colors text-[13.5px] flex items-center gap-2 group">
                 {t.process.cta.button}
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
               </a>

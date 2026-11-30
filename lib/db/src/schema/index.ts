@@ -19,3 +19,4 @@
 export * from "./contact-submissions";
 export * from "./rate-limit-hits";
 export * from "./media";
+export * from "./site-content";

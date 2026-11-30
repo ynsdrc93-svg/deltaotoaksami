@@ -4,12 +4,13 @@ export interface Representative {
   channel: string;
   provinces: number[];
   phone: string;
+  photoUrl?: string;
   email: string;
   side?: "Avrupa" | "Anadolu";
   general?: boolean;
 }
 
-const representatives: Representative[] = [
+export const representatives: Representative[] = [
   {
     "id": "ahmet-batuhan-cindil",
     "name": "Ahmet Batuhan Cındıl",
@@ -419,11 +420,9 @@ const representatives: Representative[] = [
   }
 ];
 
-const generalSales = representatives.filter((rep) => rep.general);
-
-export function representativesForProvince(plate: number): Representative[] {
-  const matches = representatives.filter((rep) => rep.provinces.includes(plate));
-  return matches.length > 0 ? matches : generalSales;
+export function representativesForProvince(plate: number, roster = representatives): Representative[] {
+  const matches = roster.filter((rep) => rep.provinces.includes(plate));
+  return matches.length > 0 ? matches : roster.filter(rep => rep.general);
 }
 
 export const GENERAL_CONTACT = {

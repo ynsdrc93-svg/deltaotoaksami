@@ -111,9 +111,9 @@ export function BrandLogo({
   // taşmaması için.
   const scaleStyle = brand.logoScale && brand.logoScale !== 1 ? { transform: `scale(${brand.logoScale})` } : undefined;
 
-  const content = brand.hasVerifiedLogo ? (
+  const content = (brand.logoUrl || brand.hasVerifiedLogo) ? (
     <img
-      src={`/images/brands/${brand.slug}.${brand.logoFormat ?? "png"}`}
+      src={brand.logoUrl || `/images/brands/${brand.slug}.${brand.logoFormat ?? "png"}`}
       alt={brand.name}
       className={style.img}
       style={scaleStyle}

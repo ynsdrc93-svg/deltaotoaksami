@@ -1,3 +1,5 @@
+import { useVisuals } from "@/lib/site-settings";
+import { useSiteCopy } from "@/lib/site-content";
 import React from "react";
 import {
   ExternalLink,
@@ -60,7 +62,7 @@ const BENEFIT_META: {
 
 type BenefitCopy = { label: string; sub: string; alt: string };
 
-const content = {
+export const content = {
   tr: {
     meta: {
       title: "Kariyer Fırsatları — İnsan Kaynakları | Delta Oto Aksamı",
@@ -606,7 +608,8 @@ function BenefitsRail({
 
 export function KariyerPage() {
   const lang = useLang();
-  const t = content[lang];
+  const visuals = useVisuals();
+  const t = useSiteCopy("careers", content)[lang];
   useDocumentMeta(t.meta.title, t.meta.description);
   const reveal = useReveal();
   // Yan Haklar: yapısal kayıtlar (BENEFIT_META) + dile göre metin/alt `id` ile birleşir.
@@ -635,7 +638,7 @@ export function KariyerPage() {
       <section className="relative min-h-[560px] flex items-center text-white overflow-hidden bg-[#0e1016]">
         <div className="absolute inset-0">
           <img
-            src="/images/kariyer-hero-team.webp"
+            src={visuals.careersHero}
             alt=""
             className="w-full h-full object-cover object-[center_50%] sm:object-[center_52%]"
           />

@@ -1,9 +1,14 @@
-# Medya yönetimi ve sunucu kurulumu
+# Site yönetimi ve sunucu kurulumu
 
-- Medya yönetimi `/yonetim/medya` adresindedir. İlk sürüm tek yönetici parolasıyla çalışır. Kurumsal kullanıma açmadan önce üretimde HTTPS ve aynı origin üzerindeki API yönlendirmesi sağlanır.
+- Site yönetimi `/yonetim` adresindedir. Aynı oturumla `/yonetim/medya` haber ve dosya yönetimi açılır.
+- Ana Sayfa, Hakkımızda, İş Ortaklarımız, Operasyon, Kariyer, İletişim, Medya, SPART ve politika sayfalarının düzenlenebilir alanları panelde yer alır. Menü, alt bilgi, ortak şirket iletişimi, satış temsilcileri, markalar, ürün grupları ve tarihli duyuru ayrı bölümlerdir.
+- Bir bölümün taslağı genel sitede görünmez. Yayımlandığında değişiklikler siteyi yeniden derlemeden görünür. Sıradaki ziyaret veya sayfa yenilemesi yeni içeriği alır.
+- Bölümlerde düzenlenen mevcut alanlar sayfa şablonlarıyla çalışır. Serbest sayfa düzeni, yeni URL rotası ve ürün grubu ailelerinin yeniden yapılandırılması kaynak kodunda yönetilir.
+- Temsilci ve marka ekleme desteklenir. Yayımlanacak yeni bir temsilciye iletişim bilgileri, fotoğraf ve il ataması veya genel satış seçimi gerekir.
+- Genel site görselleri, medya haberlerinin fotoğrafları ve video dosyaları PostgreSQL yedeğinde yer alır. İlk sürüm tek yönetici parolasıyla çalışır. Kurumsal kullanıma açmadan önce üretimde HTTPS ve aynı origin üzerindeki API yönlendirmesi sağlanır.
 - Türkçe ve İngilizce başlık, özet ve metin ile taslak oluşturulur. Taslağa fotoğraf ve video yüklenebilir. İçerik yayımlandığında ilgili dilin Medya sayfasında görünür. Yayımdan kaldırılan içerik ve dosyalar ziyaretçilere kapatılır.
 - Dosya sınırları fotoğraf başına 8 MB, video başına 40 MB ve haber başına 12 dosyadır. İstek sınırı varsa ters vekilde en az 40 MiB olmalıdır.
-- Yeni haberler ve medya dosyaları PostgreSQL'de tutulur. Eski iki haber ve sitedeki mevcut tasarım varlıkları kaynak kod deposunun parçasıdır. Admin parolası sunucu ortamında tutulur.
+- Yeni haberler, yayımlanan site alanları ve panelden yüklenen dosyalar PostgreSQL'de tutulur. Eski iki haber ve sitedeki mevcut tasarım varlıkları kaynak kod deposunun parçasıdır. Admin parolası sunucu ortamında tutulur.
 
 ## Derleme ve çalıştırma
 
@@ -15,14 +20,15 @@ PORT=5173 BASE_PATH=/ pnpm --filter @workspace/delta-oto build
 pnpm --filter @workspace/api-server build
 ```
 
-Boş veritabanı için mevcut Drizzle komutu tüm proje tablolarını oluşturur. Mevcut, daha önce kurulmuş veritabanına yalnızca medya tablolarını eklemek için sürümlü SQL dosyasını kullanın.
+Boş veritabanı için mevcut Drizzle komutu tüm proje tablolarını oluşturur. Mevcut, daha önce kurulmuş veritabanına yalnızca yönetim tablolarını eklemek için sürümlü SQL dosyasını kullanın.
 
 ```bash
 # Yalnızca boş veritabanı için
 pnpm --filter @workspace/db push
 
-# Mevcut veritabanına medya şemasını eklemek için
+# Mevcut veritabanına yönetim şemasını eklemek için
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f lib/db/migrations/0001_media.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f lib/db/migrations/0002_site_content.sql
 ```
 
 API sürecine aşağıdaki ortam değişkenlerini sunucu üzerinden verin:

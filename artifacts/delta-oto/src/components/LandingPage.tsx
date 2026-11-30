@@ -1,3 +1,7 @@
+import { useVisuals } from "@/lib/site-settings";
+import { useSiteBrands } from "@/lib/site-catalog";
+import { useCompany, navigationDefaults, } from "@/lib/site-settings";
+import { useSiteCopy } from "@/lib/site-content";
 import { ContactMenuLink } from "@/components/shared/ContactMenuLink";
 import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
@@ -7,9 +11,9 @@ import { useDocumentMeta } from "../hooks/use-document-meta";
 import { SiteFooter } from "./shared/SiteFooter";
 import { BrandLogo } from "./shared/BrandLogo";
 import { LanguageSwitcher } from "./shared/LanguageSwitcher";
-import { CLASSIFIED_BRANDS, type Brand } from "../lib/brands";
-import { latestAgendaItems } from "../lib/agenda";
-import { useLang, routeFor, gundemDetailRoute, type Lang, type RouteKey } from "../lib/i18n";
+import { type Brand } from "../lib/brands";
+import { useAgenda } from "@/lib/media";
+import { useLang, routeFor, gundemDetailRoute, type Lang } from "../lib/i18n";
 
 // turkey-map-react, LandingPage'in JS entry chunk'ının en büyük tek
 // katkısıydı (bkz. LogisticsMap.tsx üst notu) — bu yüzden ayrı bir dosyaya
@@ -28,13 +32,6 @@ const LogisticsMap = lazy(() => import("./LogisticsMap").then((m) => ({ default:
 // sayısı FARKLI kasıtlı şeyler — biri kamuya açık portföy iddiası, diğeri
 // şerit/duvarda gösterilen doğrulanmış logo veri kümesi (bkz. Content/UX
 // Pass 01 görev tanımı §5).
-const STRIP_BRANDS = CLASSIFIED_BRANDS;
-const STRIP_ROWS = 3;
-const STRIP_CHUNK = Math.ceil(STRIP_BRANDS.length / STRIP_ROWS);
-const BRAND_STRIPS = Array.from({ length: STRIP_ROWS }, (_, i) =>
-  STRIP_BRANDS.slice(i * STRIP_CHUNK, (i + 1) * STRIP_CHUNK),
-).filter((strip) => strip.length > 0);
-
 function CountUp({ target, suffix = "", duration = 1600, className = "" }: { target: number; suffix?: string; duration?: number; className?: string }) {
   const [started, setStarted] = useState(false);
   const ref = useRef<HTMLSpanElement>(null);
@@ -47,19 +44,11 @@ function CountUp({ target, suffix = "", duration = 1600, className = "" }: { tar
   return <span ref={ref} className={className}>{started ? count : 0}{suffix}</span>;
 }
 
-const NAV_LINKS: { key: RouteKey; label: Record<Lang, string> }[] = [
-  { key: "about", label: { tr: "Hakkımızda", en: "About Us" } },
-  { key: "partners", label: { tr: "İş Ortaklarımız", en: "Partners" } },
-  { key: "operations", label: { tr: "Operasyon ve Lojistik", en: "Operations & Logistics" } },
-  { key: "careers", label: { tr: "Kariyer", en: "Careers" } },
-  { key: "news", label: { tr: "Medya", en: "News" } },
-  { key: "contact", label: { tr: "İletişim", en: "Contact" } },
-];
 
 // Tüm sayfa metni — TR kök/varsayılan dil, EN /en altında. Sayfa bileşenleri
 // tekrarlanmıyor (bkz. görev talimatı §2); bunun yerine tek JSX ağacı bu
 // objeden dile göre okuyor (const t = content[lang]).
-const content = {
+export const content = {
   tr: {
     meta: {
       title: "Delta Oto Aksamı — Otomotiv Yedek Parça Distribütörü | Kuruluş 1976",
@@ -221,13 +210,23 @@ const content = {
 
 export function LandingPage() {
   const lang = useLang();
-  const t = content[lang];
+  const visuals = useVisuals();
+  const company = useCompany();
+  const STRIP_BRANDS = useSiteBrands();
+  const STRIP_ROWS = 3;
+  const STRIP_CHUNK = Math.ceil(STRIP_BRANDS.length / STRIP_ROWS);
+  const BRAND_STRIPS = Array.from({ length: STRIP_ROWS }, (_, i) =>
+    STRIP_BRANDS.slice(i * STRIP_CHUNK, (i + 1) * STRIP_CHUNK),
+  ).filter((strip) => strip.length > 0);
+
+  const navigation = useSiteCopy("navigation", navigationDefaults);
+  const t = useSiteCopy("home", content)[lang];
   useDocumentMeta(t.meta.title, t.meta.description);
   const ref = useReveal();
   // Anasayfa önizlemesi: en yeni 2 gündem öğesi, Hakkımızda'daki tam Gündem
   // bölümüyle AYNI kaynaktan (agenda.ts) — kopya içerik yok (bkz. görev
   // talimatı §6).
-  const agendaPreview = latestAgendaItems(2);
+  const agendaPreview = useAgenda().slice(0, 2);
   // Çift eşik (90 gir / 20 çık): header'ın kendi yükseklik geçişi scroll
   // pozisyonunu hafifçe kaydırabildiği (scroll anchoring) için tek eşik,
   // sınırda ileri-geri salınıma (jitter) yol açıyordu — bkz. useScrolled.
@@ -346,14 +345,14 @@ export function LandingPage() {
               Düzeltme Turu §1: scrolled durumda motto'suz delta-oto-logo-
               classic.webp'e crossfade — bkz. SiteHeader.tsx'teki birebir
               aynı gerekçe/genişlik hesabı yorumu. */}
-          <Link href={routeFor("home", lang)} className="flex items-center shrink-0" aria-label="Delta Oto Aksamı 50. Yıl">
+          <Link href={routeFor("home", lang)} className="flex items-center shrink-0" aria-label={company.companyName}>
             <span
               className={`relative inline-block shrink-0 transition-[height,width] duration-300 -mt-0.5 sm:mt-0 ${
                 scrolled ? "h-9 sm:h-12 w-[133px] sm:w-[177px]" : "h-[58px] sm:h-20 w-[213px] sm:w-[294px]"
               }`}
             >
               <img
-                src="/images/delta-oto-header-logo.webp"
+                src={visuals.headerLogo}
                 alt=""
                 aria-hidden="true"
                 width={883}
@@ -361,7 +360,7 @@ export function LandingPage() {
                 className={`absolute inset-0 h-full w-full object-contain object-left transition-opacity duration-300 ${scrolled ? "opacity-0" : "opacity-100"}`}
               />
               <img
-                src="/images/delta-oto-logo-classic.webp"
+                src={company.logoUrl}
                 alt=""
                 aria-hidden="true"
                 width={918}
@@ -376,7 +375,7 @@ export function LandingPage() {
               gap-4/gap-5. */}
           <div className="flex items-center gap-4 xl:gap-6 shrink-0">
             <nav className="hidden xl:flex items-center gap-4 2xl:gap-6 text-[13.5px] font-medium tracking-tight text-slate-600">
-              {NAV_LINKS.map(({ key, label }) => (
+              {navigation.map(({ key, label }) => (
                 <div key={key} className="group/contact relative">
 <Link  href={routeFor(key, lang)} className="do-nav-link whitespace-nowrap hover:text-[#1B3A8F] transition-colors duration-200">{label[lang]}</Link>
 {key === "contact" && <ContactMenuLink lang={lang} desktop />}
@@ -395,7 +394,7 @@ export function LandingPage() {
                 kaldırıldı, B2B artık tek başına duran kompakt bir buton
                 (px-4 h-9, text-[11px]) — eski dikey SPART/B2B stack'i
                 gitti. */}
-            <a href="https://b2b.parcabul.com.tr/login.aspx" target="_blank" rel="noopener noreferrer" className="hidden xl:flex items-center justify-center gap-1.5 px-5 h-9 rounded-[4px] bg-[#1B3A8F] hover:bg-[#2547B5] text-white text-[11px] font-bold tracking-[0.03em] transition-colors group whitespace-nowrap shrink-0">
+            <a href={company.portalUrl} target="_blank" rel="noopener noreferrer" className="hidden xl:flex items-center justify-center gap-1.5 px-5 h-9 rounded-[4px] bg-[#1B3A8F] hover:bg-[#2547B5] text-white text-[11px] font-bold tracking-[0.03em] transition-colors group whitespace-nowrap shrink-0">
               {t.hero.ctaB2B.toUpperCase()}
               <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
             </a>
@@ -417,7 +416,7 @@ export function LandingPage() {
         <div id="do-landing-mobile-nav" className={`do-mobile-panel xl:hidden border-slate-200 ${mobileOpen ? "do-open border-t" : ""}`}>
           <div>
             <nav className="w-full px-6 py-3 flex flex-col">
-              {NAV_LINKS.map(({ key, label }) => (
+              {navigation.map(({ key, label }) => (
                 <div key={key} className="flex flex-col">
 <Link
 
@@ -435,7 +434,7 @@ export function LandingPage() {
                 <LanguageSwitcher variant="mobile" />
               </div>
               <a
-                href="https://b2b.parcabul.com.tr/login.aspx"
+                href={company.portalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileOpen(false)}
@@ -472,7 +471,7 @@ export function LandingPage() {
         <div className="absolute inset-0">
           <img
             ref={heroParallax}
-            src="/images/delta-oto-hero-facility.webp"
+            src={visuals.homeHero}
             alt=""
             width={1920}
             height={1081}
@@ -525,7 +524,7 @@ export function LandingPage() {
                   <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </button>
               </Link>
-              <a href="https://b2b.parcabul.com.tr/login.aspx" target="_blank" rel="noopener noreferrer" className="do-tap-target text-gray-200 hover:text-white active:scale-[0.98] text-[13.5px] font-medium flex items-center gap-2 border border-white/15 hover:border-white/30 px-6 py-2.5 rounded-md transition-all duration-200">
+              <a href={company.portalUrl} target="_blank" rel="noopener noreferrer" className="do-tap-target text-gray-200 hover:text-white active:scale-[0.98] text-[13.5px] font-medium flex items-center gap-2 border border-white/15 hover:border-white/30 px-6 py-2.5 rounded-md transition-all duration-200">
                 {t.hero.ctaB2B}
               </a>
             </div>
@@ -775,7 +774,7 @@ export function LandingPage() {
                   </Tag>
                   {isOpar && (
                     <Link href={routeFor("operations", lang) + "#depolar"} className="mt-4 flex items-center gap-4 rounded-xl border border-white/15 p-2 text-sm font-semibold text-white hover:bg-white/10">
-                      <img src="/images/operations-izmir-interior.webp" alt="" loading="lazy" className="h-16 w-28 rounded-lg object-cover" />
+                      <img src={visuals.homeIzmir} alt="" loading="lazy" className="h-16 w-28 rounded-lg object-cover" />
                       {lang === "tr" ? "İzmir Ana Depo" : "İzmir Main Warehouse"}
                       <ArrowRight className="ml-auto mr-2 h-4 w-4" aria-hidden="true" />
                     </Link>
@@ -924,8 +923,8 @@ export function LandingPage() {
             </p>
           </div>
           <div ref={ref} className="do-reveal do-d2 flex gap-4 shrink-0">
-            <a href="https://b2b.parcabul.com.tr/login.aspx" target="_blank" rel="noopener noreferrer" className="do-tap-target bg-white text-[#1B3A8F] font-bold px-6 py-2.5 rounded-md hover:bg-gray-100 active:scale-[0.98] transition-colors text-[13.5px] flex items-center gap-2 group">
-              <img src="/images/parcabul-logo.png" alt="" width={400} height={100} className="h-5 w-auto" />
+            <a href={company.portalUrl} target="_blank" rel="noopener noreferrer" className="do-tap-target bg-white text-[#1B3A8F] font-bold px-6 py-2.5 rounded-md hover:bg-gray-100 active:scale-[0.98] transition-colors text-[13.5px] flex items-center gap-2 group">
+              <img src={visuals.portalLogo} alt="" width={400} height={100} className="h-5 w-auto" />
               {t.hero.ctaB2B}
               <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </a>

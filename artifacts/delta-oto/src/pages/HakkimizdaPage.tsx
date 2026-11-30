@@ -1,3 +1,6 @@
+import { useVisuals } from "@/lib/site-settings";
+import { useCompany, } from "@/lib/site-settings";
+import { useSiteCopy } from "@/lib/site-content";
 import React from "react";
 import { Link } from "wouter";
 import {
@@ -19,7 +22,7 @@ import { SiteFooter } from "@/components/shared/SiteFooter";
 import { useCounter, useReveal } from "../hooks/use-motion";
 import { useDocumentMeta } from "@/hooks/use-document-meta";
 import { useLang, routeFor, gundemAnchor, gundemDetailRoute, type Lang } from "@/lib/i18n";
-import { AGENDA_ITEMS } from "@/lib/agenda";
+import { useAgenda } from "@/lib/media";
 import { joinById } from "@/lib/join-by-id";
 
 // do-d1..do-d4: index.css'te tanımlı sabit stagger gecikmeleri (80/160/240/320ms).
@@ -92,7 +95,7 @@ const ESG_ICONS = [Route, Recycle, Laptop];
 //    "Rakamlarla Delta Oto" içindeki kopyaları — 118 ülke / 29 üye kartları —
 //    kullanıcı kararıyla kaldırıldı; GROUPAUTO anlatısının kendisi, bu
 //    bölüm dahil, değişmedi.)
-const content = {
+export const content = {
   tr: {
     meta: {
       title: "Hakkımızda — Otomotiv Aftermarket'in 50+ Yıllık Kurumsal Birikimi | Delta Oto Aksamı",
@@ -527,7 +530,9 @@ function MilestoneTimeline({ t }: { t: (typeof content)["tr"]["timeline"] }) {
 
 export function HakkimizdaPage() {
   const lang = useLang();
-  const t = content[lang];
+  const visuals = useVisuals();
+  const company = useCompany();
+  const t = useSiteCopy("about", content)[lang];
   useDocumentMeta(t.meta.title, t.meta.description);
 
   // Değerler ve Sürdürülebilirlik panelleri aynı gözlemciyi paylaşır (StatCard'ın
@@ -552,7 +557,7 @@ export function HakkimizdaPage() {
   // Gündem: dizi zaten en-yeniden-en-eskiye sıralı (bkz. agenda.ts) — ilk öğe
   // "lead" (büyük), geri kalanı kompakt editoryal liste. Bugün 2 öğe var ama
   // düzen kaç öğe eklenirse eklensin aynı şekilde büyür (görev talimatı §8).
-  const [gundemLead, ...gundemRest] = AGENDA_ITEMS;
+  const [gundemLead, ...gundemRest] = useAgenda();
 
   return (
     <div className="do-site bg-white min-h-screen">
@@ -562,7 +567,7 @@ export function HakkimizdaPage() {
       <section className="relative min-h-[560px] flex items-center text-white overflow-hidden bg-[#0e1016]">
         <div className="absolute inset-0">
           <img
-            src="/images/delta-oto-hero.png"
+            src={visuals.aboutHero}
             alt=""
             className="w-full h-full object-cover opacity-25"
             style={{ objectPosition: "center 40%" }}
@@ -908,7 +913,7 @@ export function HakkimizdaPage() {
             {/* Gerçek tesis görseli: konuya uydurma stok görsel yerine Delta Oto Aksamı’nın kendi deposu */}
             <div ref={reveal} className="do-reveal-left relative lg:col-span-2 aspect-video lg:aspect-auto min-h-[260px]">
               <img
-                src="/images/delta-oto-depot.jpg"
+                src={visuals.aboutDepot}
                 alt={t.esg.imageAlt}
                 className="absolute inset-0 w-full h-full object-cover"
               />
@@ -947,7 +952,7 @@ export function HakkimizdaPage() {
             <p className="text-white/75 text-sm mt-2 max-w-lg">{t.cta.body}</p>
           </div>
           <div ref={reveal} className="do-reveal-right flex gap-4 shrink-0">
-            <a href="https://b2b.parcabul.com.tr/login.aspx" target="_blank" rel="noopener noreferrer" className="do-tap-target bg-white text-[#1B3A8F] font-bold px-6 py-2.5 rounded-md hover:bg-gray-100 transition-colors text-[13.5px] inline-flex items-center gap-2 group">
+            <a href={company.portalUrl} target="_blank" rel="noopener noreferrer" className="do-tap-target bg-white text-[#1B3A8F] font-bold px-6 py-2.5 rounded-md hover:bg-gray-100 transition-colors text-[13.5px] inline-flex items-center gap-2 group">
               {t.cta.b2b}
               <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </a>

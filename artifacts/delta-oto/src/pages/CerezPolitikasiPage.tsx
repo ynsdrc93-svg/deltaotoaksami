@@ -1,8 +1,9 @@
+import { useSiteCopy } from "@/lib/site-content";
 import { LegalPageLayout } from "@/components/shared/LegalPageLayout";
 import { useDocumentMeta } from "@/hooks/use-document-meta";
 import { routeFor, useLang } from "@/lib/i18n";
 
-const content = {
+export const content = {
   "tr": {
     "title": "Çerez Politikası",
     "sections": [
@@ -37,7 +38,7 @@ const content = {
 
 export function CerezPolitikasiPage() {
   const lang = useLang();
-  const { title, sections } = content[lang];
+  const { title, sections } = useSiteCopy("cookies", content)[lang];
   const tr = lang === "tr";
   useDocumentMeta(`${title} | Delta Oto Aksamı`, sections[0].paragraph, "noindex, follow");
 

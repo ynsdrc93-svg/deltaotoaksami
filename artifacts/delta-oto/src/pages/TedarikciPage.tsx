@@ -1,10 +1,14 @@
+import { useVisuals } from "@/lib/site-settings";
+import { useSiteBrands, useSiteProductGroups } from "@/lib/site-catalog";
+import { useCompany, } from "@/lib/site-settings";
+import { useSiteCopy } from "@/lib/site-content";
 import React, { useEffect, useState } from "react";
 import { ChevronRight, ChevronLeft, ChevronDown, ArrowRight, Check, Search, X, Pause, Play } from "lucide-react";
 import { SiteHeader } from "@/components/shared/SiteHeader";
 import { SiteFooter } from "@/components/shared/SiteFooter";
 import { BrandLogo } from "@/components/shared/BrandLogo";
-import { CLASSIFIED_BRANDS, GLOBAL_BRANDS, YERLI_BRANDS, type Brand } from "@/lib/brands";
-import { PRODUCT_CATEGORIES, MACRO_FAMILIES, type ProductCategory } from "@/lib/categories";
+import { type Brand } from "@/lib/brands";
+import { MACRO_FAMILIES, type ProductCategory } from "@/lib/categories";
 import { useEscapeKey, useReveal, usePrefersReducedMotion } from "@/hooks/use-motion";
 import { useMeasuredMarquee } from "@/hooks/use-measured-marquee";
 import { joinById } from "@/lib/join-by-id";
@@ -50,7 +54,7 @@ const REASON_META: { id: string; order: number; published: boolean; image: strin
 
 type ReasonCopy = { title: string; desc: string; alt: string };
 
-const content = {
+export const content = {
   tr: {
     meta: {
       title: "İş Ortaklarımız — 100+ Marka, Tek Çatı | Delta Oto Aksamı",
@@ -255,6 +259,7 @@ function CategoryBrandRefs({ category, brands }: { category: ProductCategory; br
 // bu da bir TIKLAMA sonucudur, hover değil. Hover yalnızca ince bir önizleme
 // ipucu (metin/zemin rengi, ince kenarlık) verir — ölçek/sıçrama/parıltı yok.
 function CategoryExplorer({ categories, brands, lang, t }: { categories: ProductCategory[]; brands: Brand[]; lang: Lang; t: (typeof content)["tr"]["categories"] }) {
+  const company = useCompany();
   const [activeIdx, setActiveIdx] = useState(0);
   // Mobilde aile seçimi yalnızca alttaki kategori listesini FİLTRELER —
   // hangi kategorinin "seçili/kilitli" olduğuyla (activeIdx) ilgisi yoktur.
@@ -281,13 +286,13 @@ function CategoryExplorer({ categories, brands, lang, t }: { categories: Product
   // order". categories.ts'teki PRODUCT_CATEGORIES'in kendi (Excel) satır
   // sırasına DOKUNULMADI — yalnızca bu bileşen, MACRO_FAMILIES sırasına göre
   // düzleştirilmiş bir sunum listesi (orderedCategories) türetiyor.
-  const categoryByName = new Map(categories.map((c) => [c.name, c]));
+  const categoryByName = new Map(categories.map((c) => [c.key ?? c.name, c]));
   const orderedCategories = MACRO_FAMILIES.flatMap((f) =>
     f.categoryNames
       .map((name) => categoryByName.get(name))
       .filter((c): c is ProductCategory => c !== undefined),
   );
-  const orderedIndexByName = new Map(orderedCategories.map((c, i) => [c.name, i]));
+  const orderedIndexByName = new Map(orderedCategories.map((c, i) => [c.key ?? c.name, i]));
   const active = orderedCategories[activeIdx];
 
   const families = MACRO_FAMILIES.map((f) => ({
@@ -454,7 +459,7 @@ function CategoryExplorer({ categories, brands, lang, t }: { categories: Product
               <span className="text-[11px] font-bold text-slate-400">{t.brandsSuffix(active.brandSlugs.length)}</span>
             </div>
             <a
-              href="https://b2b.parcabul.com.tr/login.aspx"
+              href={company.portalUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#1B3A8F] hover:text-[#2547B5] transition-colors shrink-0 group"
@@ -631,7 +636,7 @@ function CategoryExplorer({ categories, brands, lang, t }: { categories: Product
                 <span className="text-[10px] font-bold text-slate-400">{t.brandsSuffix(active.brandSlugs.length)}</span>
               </div>
               <a
-                href="https://b2b.parcabul.com.tr/login.aspx"
+                href={company.portalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[#1B3A8F] hover:text-[#2547B5] transition-colors shrink-0 group"
@@ -871,12 +876,16 @@ function ReasonsRail({
 
 export function TedarikciPage() {
   const lang = useLang();
-  const t = content[lang];
+  const visuals = useVisuals();
+  const company = useCompany();
+  const t = useSiteCopy("partners", content)[lang];
   useDocumentMeta(t.meta.title, t.meta.description);
   const [brandSearch, setBrandSearch] = useState("");
   const query = brandSearch.trim().toLowerCase();
-  const filteredGlobal = GLOBAL_BRANDS.filter((b) => b.name.toLowerCase().includes(query));
-  const filteredYerli = YERLI_BRANDS.filter((b) => b.name.toLowerCase().includes(query));
+  const catalog = useSiteBrands();
+  const productGroups = useSiteProductGroups();
+  const filteredGlobal = catalog.filter(brand => brand.origin === "global").filter((b) => b.name.toLowerCase().includes(query));
+  const filteredYerli = catalog.filter(brand => brand.origin === "yerli").filter((b) => b.name.toLowerCase().includes(query));
   const noBrandResults = filteredGlobal.length === 0 && filteredYerli.length === 0;
   const reveal = useReveal();
   // REASON_META (yapısal: id/order/published/image/focalPoint) + content.*.
@@ -921,7 +930,7 @@ export function TedarikciPage() {
           </p>
           <a
             ref={reveal}
-            href="https://b2b.parcabul.com.tr/login.aspx"
+            href={company.portalUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="do-reveal do-d3 do-tap-target inline-flex items-center gap-2.5 bg-[#1B3A8F] hover:bg-[#2547B5] text-white font-semibold px-6 py-2.5 text-[13.5px] rounded-md transition-colors shadow-[0_0_32px_rgba(27,58,143,0.3)] group"
@@ -940,7 +949,7 @@ export function TedarikciPage() {
           <div ref={reveal} className="do-reveal mb-8 lg:mb-14 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
             <div>
               <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#7d9bea]">{t.brandWall.eyebrow}</span>
-              <h2 className="text-3xl md:text-4xl font-black text-white tracking-tight mt-2">{t.brandWall.heading(CLASSIFIED_BRANDS.length)}</h2>
+              <h2 className="text-3xl md:text-4xl font-black text-white tracking-tight mt-2">{t.brandWall.heading(catalog.length)}</h2>
               <p className="text-white/45 text-[14px] max-w-xl mt-3 leading-relaxed">{t.brandWall.desc}</p>
             </div>
             <div className="relative w-full lg:w-72 shrink-0">
@@ -976,12 +985,12 @@ export function TedarikciPage() {
               <h2 className="text-2xl md:text-3xl font-black text-slate-900 mt-1 tracking-tight">{t.categories.heading}</h2>
             </div>
             <div className="flex items-baseline gap-2.5">
-              <span className="text-[13px] font-bold text-slate-500">{t.categories.countCategories(PRODUCT_CATEGORIES.length)}</span>
+              <span className="text-[13px] font-bold text-slate-500">{t.categories.countCategories(productGroups.length)}</span>
               <span className="w-1 h-1 rounded-full bg-slate-300" aria-hidden="true" />
               <span className="text-[13px] font-bold text-slate-500">{t.categories.countFamilies(MACRO_FAMILIES.length)}</span>
             </div>
           </div>
-          <CategoryExplorer categories={PRODUCT_CATEGORIES} brands={CLASSIFIED_BRANDS} lang={lang} t={t.categories} />
+          <CategoryExplorer categories={productGroups} brands={catalog} lang={lang} t={t.categories} />
         </div>
       </section>
 
@@ -1026,12 +1035,12 @@ export function TedarikciPage() {
           <h2 className="text-3xl md:text-4xl font-black tracking-tight mb-4">{t.cta.heading}</h2>
           <p className="text-gray-300 mb-8 max-w-xl mx-auto text-[16px] font-light">{t.cta.body}</p>
           <a
-            href="https://b2b.parcabul.com.tr/login.aspx"
+            href={company.portalUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="do-tap-target bg-white text-[#1B3A8F] hover:bg-gray-100 active:scale-[0.98] font-bold px-6 py-2.5 text-[13.5px] rounded-md transition-all inline-flex items-center gap-2 shadow-lg group"
           >
-            <img src="/images/parcabul-logo.png" alt="Parçabul" width={400} height={100} className="h-6 w-auto" />
+            <img src={visuals.portalLogo} alt="Parçabul" width={400} height={100} className="h-6 w-auto" />
             {t.cta.button} <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </a>
         </div>

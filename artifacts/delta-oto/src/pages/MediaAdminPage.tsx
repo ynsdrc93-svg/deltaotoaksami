@@ -1,28 +1,13 @@
+import { Link } from "wouter";
+import { MediaRequestError, request, json } from "@/lib/admin-api";
 import { useEffect, useState, type FormEvent } from "react";
-import { mediaApi, type MediaAsset, type MediaPost } from "@/lib/media";
+import { type MediaAsset, type MediaPost } from "@/lib/media";
 import { gundemDetailRoute } from "@/lib/i18n";
 
 const field = "block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-slate-900";
 const action = "rounded-md bg-[#1B3A8F] px-4 py-2 font-semibold text-white disabled:opacity-50";
 const secondary = "rounded-md border border-slate-300 px-4 py-2 font-semibold disabled:opacity-50";
 const languages = ["tr", "en"] as const;
-
-class MediaRequestError extends Error {
-  constructor(message: string, readonly status: number) { super(message); }
-}
-
-async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`${mediaApi}/admin${path}`, { ...init, credentials: "same-origin" });
-  if (!response.ok) {
-    const data = await response.json().catch(() => null);
-    throw new MediaRequestError(data?.error ?? "İşlem tamamlanamadı.", response.status);
-  }
-  return response.status === 204 ? undefined as T : response.json();
-}
-
-function json(method: string, body: unknown): RequestInit {
-  return { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) };
-}
 
 export default function MediaAdminPage() {
   const [posts, setPosts] = useState<MediaPost[] | null>(null);
@@ -128,7 +113,7 @@ export default function MediaAdminPage() {
     <main className="min-h-screen bg-slate-50 px-5 py-10 text-slate-900">
       <div className="mx-auto max-w-5xl">
         <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
-          <h1 className="text-3xl font-bold">Medya yönetimi</h1>
+          <div><Link href="/yonetim" className="mb-2 inline-block text-sm text-[#1B3A8F] underline">Yönetim paneli</Link><h1 className="text-3xl font-bold">Medya yönetimi</h1></div>
           {posts && <button className={secondary} disabled={busy} onClick={() => perform(async () => {
             await request("/logout", { method: "POST" });
             setPosts(null);

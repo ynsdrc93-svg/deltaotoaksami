@@ -1,3 +1,4 @@
+import { SiteContentProvider } from "@/lib/site-content";
 import { lazy, Suspense, useEffect } from "react";
 import { Switch, Route, Redirect } from "wouter";
 import { LandingPage } from "@/components/LandingPage";
@@ -22,6 +23,7 @@ const GizlilikPolitikasiPage = lazy(() => import("@/pages/GizlilikPolitikasiPage
 const CerezPolitikasiPage = lazy(() => import("@/pages/CerezPolitikasiPage").then((m) => ({ default: m.CerezPolitikasiPage })));
 const KvkkAydinlatmaMetniPage = lazy(() => import("@/pages/KvkkAydinlatmaMetniPage").then((m) => ({ default: m.KvkkAydinlatmaMetniPage })));
 const MedyaPage = lazy(() => import("@/pages/MedyaPage").then((m) => ({ default: m.MedyaPage })));
+const SiteAdminPage = lazy(() => import("@/pages/SiteAdminPage"));
 const MediaAdminPage = lazy(() => import("@/pages/MediaAdminPage"));
 const NotFound = lazy(() => import("@/pages/not-found"));
 
@@ -42,7 +44,7 @@ function App() {
   }, [lang]);
 
   return (
-    <>
+    <SiteContentProvider>
       <ScrollToTop />
       <Suspense fallback={<RouteFallback />}>
         <Switch>
@@ -52,6 +54,7 @@ function App() {
           <Route path="/en/about" component={HakkimizdaPage} />
           <Route path="/hakkimizda/gundem/:slug" component={GundemDetailPage} />
           <Route path="/en/about/agenda/:slug" component={GundemDetailPage} />
+          <Route path="/yonetim" component={SiteAdminPage} />
           <Route path="/yonetim/medya" component={MediaAdminPage} />
           <Route path="/medya" component={MedyaPage} />
           <Route path="/en/news" component={MedyaPage} />
@@ -78,7 +81,7 @@ function App() {
       </Suspense>
       <SiteAnnouncement lang={lang} />
       <ScrollToTopButton />
-    </>
+    </SiteContentProvider>
   );
 }
 

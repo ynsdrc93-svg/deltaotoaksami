@@ -1,3 +1,4 @@
+import { useSiteCopy } from "@/lib/site-content";
 import { useEffect, useState } from "react";
 import { mediaApi, toAgenda, type MediaPost } from "@/lib/media";
 import React from "react";
@@ -8,7 +9,7 @@ import { SiteFooter } from "@/components/shared/SiteFooter";
 import { useReveal } from "@/hooks/use-motion";
 import { useDocumentMeta } from "@/hooks/use-document-meta";
 import { useLang, routeFor, type Lang } from "@/lib/i18n";
-import { agendaItemBySlug } from "@/lib/agenda";
+import { AGENDA_ITEMS } from "@/lib/agenda";
 
 // Gündem'in detay katmanı (görev talimatı §9): Anasayfa önizlemesi →
 // Hakkımızda Gündem → tek bir öğenin kendi sayfası. Mevcut iki gerçek
@@ -29,7 +30,7 @@ const T = {
 export function GundemDetailPage() {
   const lang = useLang();
   const { slug = "" } = useParams<{ slug: string }>();
-  const legacy = agendaItemBySlug(slug);
+  const legacy = useSiteCopy("newsArchive", AGENDA_ITEMS).find(item => item.slug === slug);
   const [lookup, setLookup] = useState<{ slug: string; post?: MediaPost }>();
   const remote = lookup?.slug === slug ? lookup.post : undefined;
   const item = legacy ?? (remote ? toAgenda(remote) : undefined);

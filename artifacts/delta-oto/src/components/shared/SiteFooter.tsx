@@ -1,20 +1,13 @@
+import { useVisuals } from "@/lib/site-settings";
+import { useSiteCopy } from "@/lib/site-content";
+import { useCompany, navigationDefaults, phoneUrl } from "@/lib/site-settings";
 import { Link } from "wouter";
 import { ArrowUpRight, Instagram, Linkedin, Mail, MapPin, Phone, Printer } from "lucide-react";
 import { useLang, routeFor, type Lang, type RouteKey } from "@/lib/i18n";
 
-const HQ_ADDRESS = "Barbaros Caddesi Beyit Sokak No:17, Yukarı Dudullu, Ümraniye, İstanbul";
-const HQ_DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(HQ_ADDRESS)}`;
 const SOCIAL_LINKS = [
   { label: "LinkedIn", href: "https://www.linkedin.com/company/delta-oto-aksam%C4%B1-san-ve-tic-a-%C5%9F/?viewAsMember=true", Icon: Linkedin },
   { label: "Instagram", href: "https://www.instagram.com/delta_oto/", Icon: Instagram },
-];
-const QUICK_LINKS: { key: RouteKey; label: Record<Lang, string> }[] = [
-  { key: "about", label: { tr: "Hakkımızda", en: "About Us" } },
-  { key: "partners", label: { tr: "İş Ortaklarımız", en: "Partners" } },
-  { key: "operations", label: { tr: "Operasyon ve Lojistik", en: "Operations & Logistics" } },
-  { key: "careers", label: { tr: "Kariyer", en: "Careers" } },
-  { key: "news", label: { tr: "Medya", en: "News" } },
-  { key: "contact", label: { tr: "İletişim", en: "Contact" } },
 ];
 const LEGAL_LINKS: { key: RouteKey; label: Record<Lang, string>; shortLabel: Record<Lang, string> }[] = [
   { key: "privacy", label: { tr: "Gizlilik Politikası", en: "Privacy Policy" }, shortLabel: { tr: "Gizlilik", en: "Privacy" } },
@@ -22,7 +15,7 @@ const LEGAL_LINKS: { key: RouteKey; label: Record<Lang, string>; shortLabel: Rec
   { key: "kvkk", label: { tr: "İletişim Verileri Hakkında Bilgilendirme", en: "Contact Data Notice" }, shortLabel: { tr: "KVKK", en: "KVKK" } },
 ];
 
-const T = {
+const footerText = {
   quickLinks: { tr: "Hızlı Bağlantılar", en: "Quick Links" },
   membershipsHeading: { tr: "Üyelikler ve Bayilikler", en: "Memberships and Dealerships" },
   rights: { tr: "© 2026 Delta Oto Aksamı. Tüm hakları saklıdır.", en: "© 2026 Delta Oto Aksamı. All rights reserved." },
@@ -37,8 +30,15 @@ const heading = "mb-3 text-xs font-bold uppercase tracking-[0.15em] text-white";
 const link = "rounded-sm transition-colors hover:text-white hover:underline hover:underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9db7ff]";
 const membershipRow = "grid min-h-12 grid-cols-[4.5rem_minmax(0,1fr)] items-center gap-3 py-2.5";
 
+export const footerDefaults = { text: footerText, social: SOCIAL_LINKS, legal: LEGAL_LINKS };
+
 export function SiteFooter() {
   const lang = useLang();
+  const visuals = useVisuals();
+  const company = useCompany();
+  const { text: T, social, legal } = useSiteCopy("footer", footerDefaults);
+  const navigation = useSiteCopy("navigation", navigationDefaults);
+  const hqDirections = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(company.address)}`;
 
   return (
     <footer className="border-t border-white/10 bg-[#0a0c11] text-slate-300">
@@ -46,8 +46,8 @@ export function SiteFooter() {
         <div className="grid gap-x-10 gap-y-8 py-9 sm:grid-cols-2 md:grid-cols-[1.2fr_0.85fr_1.05fr] md:py-11 lg:gap-x-16">
           <div>
             <img
-              src="/images/delta-oto-logo-classic.webp"
-              alt="Delta Oto Aksamı"
+              src={company.logoUrl}
+              alt={company.companyName}
               width={918}
               height={222}
               className="do-logo-invert mb-4 block h-auto w-56 max-w-full lg:w-64"
@@ -56,30 +56,30 @@ export function SiteFooter() {
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
                 <a
-                  href={HQ_DIRECTIONS_URL}
+                  href={hqDirections}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`${T.directions[lang]}: ${HQ_ADDRESS}`}
+                  aria-label={`${T.directions[lang]}: ${company.address}`}
                   className={link}
                 >
-                  Barbaros Cd. Beyit Sk. No:17,<br />Yukarı Dudullu – Ümraniye / İstanbul
+                  {company.address}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
-                <a href="mailto:info@deltaoto.com" className={link}>info@deltaoto.com</a>
+                <a href={`mailto:${company.email}`} className={link}>{company.email}</a>
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
-                <a href="tel:+902165266464" className={link}>0216 526 64 64</a>
+                <a href={phoneUrl(company.phone)} className={link}>{company.phone}</a>
               </li>
               <li className="flex items-center gap-2.5">
                 <Printer className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
-                <span><span className="sr-only">{T.fax[lang]}: </span>0216 526 33 44</span>
+                <span><span className="sr-only">{T.fax[lang]}: </span>{company.fax}</span>
               </li>
             </ul>
             <div className="mt-4 flex gap-2">
-              {SOCIAL_LINKS.map(({ href, label, Icon }) => (
+              {social.map(({ href, label, Icon }) => (
                 <a
                   key={label}
                   href={href}
@@ -97,14 +97,14 @@ export function SiteFooter() {
           <nav aria-label={T.quickLinks[lang]}>
             <h4 className={heading}>{T.quickLinks[lang]}</h4>
             <ul className="space-y-2.5 text-sm">
-              {QUICK_LINKS.map(({ key, label }) => (
+              {navigation.map(({ key, label }) => (
                 <li key={key}>
                   <Link href={routeFor(key, lang)} className={link}>{label[lang]}</Link>
                 </li>
               ))}
               <li className="pt-1">
                 <Link href={routeFor("spart", lang)} className={`${link} inline-flex`}>
-                  <img src="/images/spart/logo.webp" alt="SPART Original Replacement" className="h-8 w-auto rounded-sm" />
+                  <img src={visuals.spartLogo} alt="SPART Original Replacement" className="h-8 w-auto rounded-sm" />
                 </Link>
               </li>
             </ul>
@@ -136,7 +136,7 @@ export function SiteFooter() {
         <div className="flex flex-col gap-3 border-t border-white/10 py-4 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
           <span>{T.rights[lang]}</span>
           <ul className="flex flex-wrap gap-x-4 gap-y-2">
-            {LEGAL_LINKS.map(({ key, label, shortLabel }) => (
+            {legal.map(({ key, label, shortLabel }) => (
               <li key={key}>
                 <Link href={routeFor(key, lang)} aria-label={label[lang]} className={link}>
                   {shortLabel[lang]}

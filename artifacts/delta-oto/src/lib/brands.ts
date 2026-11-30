@@ -7,6 +7,7 @@ export interface Brand {
   slug: string;
   name: string;
   website?: string;
+  logoUrl?: string;
   /** Excel kaynağında sınıflandırılmış markalarda dolu; diğerlerinde yok. */
   origin?: BrandOrigin;
   /** false ise doğrulanmış bir logo asset'i henüz yok — tipografik yer tutucu

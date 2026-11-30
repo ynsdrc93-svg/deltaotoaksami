@@ -7,6 +7,7 @@ import type { Lang } from "@/lib/i18n";
 // Ürün Grupları eşleşmeleri, Penbe Karagöynük’ün 19 Kasım 2026 tarihli Excel ekiyle güncellendi.
 export interface ProductCategory {
   name: string;
+  key?: string;
   nameEn: string;
   icon: LucideIcon;
   description: string;

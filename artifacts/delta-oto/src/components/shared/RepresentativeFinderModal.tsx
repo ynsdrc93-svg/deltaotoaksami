@@ -1,7 +1,9 @@
+import { phoneUrl, useCompany } from "@/lib/site-settings";
+import { useSiteRepresentatives } from "@/lib/site-representatives";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Mail, Phone, X } from "lucide-react";
 import { cities } from "turkey-map-react/lib/data";
-import { representativesForProvince, GENERAL_CONTACT, type Representative } from "@/lib/representatives";
+import { representativesForProvince, type Representative } from "@/lib/representatives";
 import { TURKEY_PROVINCES, provinceByPlate } from "@/lib/turkey-regions";
 import { PROVINCE_LABELS } from "@/lib/province-labels";
 import type { Lang } from "@/lib/i18n";
@@ -20,17 +22,13 @@ const UI = {
   general: { tr: "Genel satış", en: "General sales" },
 };
 
-function telHref(phone: string) {
-  return `tel:+90${phone.replace(/\s+/g, "").replace(/^0/, "")}`;
-}
-
 function RepresentativeCard({ rep, lang }: { rep: Representative; lang: Lang }) {
   const side = rep.side && (lang === "tr" ? `${rep.side} Yakası` : rep.side === "Avrupa" ? "European Side" : "Anatolian Side");
   const isOpar = rep.channel === "Opar" && !rep.general;
   return (
     <article className="rep-card">
       <div className="rep-card-person">
-        <img className="rep-portrait" src={`${import.meta.env.BASE_URL}images/representatives/${rep.id}.webp`} alt={rep.name} width="400" height="480" />
+        <img className="rep-portrait" src={rep.photoUrl || `${import.meta.env.BASE_URL}images/representatives/${rep.id}.webp`} alt={rep.name} width="400" height="480" />
         <div>
           <h4>{rep.name}</h4>
           <p className="rep-card-details">
@@ -43,7 +41,7 @@ function RepresentativeCard({ rep, lang }: { rep: Representative; lang: Lang }) 
           </p>
         </div>
       </div>
-      <a href={telHref(rep.phone)}><Phone aria-hidden="true" />{rep.phone}</a>
+      <a href={phoneUrl(rep.phone)}><Phone aria-hidden="true" />{rep.phone}</a>
       <a href={`mailto:${rep.email}`}><Mail aria-hidden="true" />{rep.email}</a>
     </article>
   );
@@ -51,7 +49,7 @@ function RepresentativeCard({ rep, lang }: { rep: Representative; lang: Lang }) 
 
 function Representatives({ plate, lang }: { plate: number; lang: Lang }) {
   const province = provinceByPlate(plate)!;
-  const reps = representativesForProvince(plate);
+  const reps = representativesForProvince(plate, useSiteRepresentatives());
   const generalSalesOnly = reps.length === 1 && reps[0].general;
   const rail = useRef<HTMLDivElement>(null);
   const [edges, setEdges] = useState({ start: true, end: true });
@@ -94,6 +92,7 @@ function Representatives({ plate, lang }: { plate: number; lang: Lang }) {
 }
 
 export function RepresentativeFinderModal({ open, onClose, lang, initialProvince = null }: { open: boolean; onClose: () => void; lang: Lang; initialProvince?: number | null }) {
+  const company = useCompany();
   const dialog = useRef<HTMLDialogElement>(null);
   const [selectedPlate, setSelectedPlate] = useState<number | null>(null);
 
@@ -149,8 +148,8 @@ export function RepresentativeFinderModal({ open, onClose, lang, initialProvince
       </div>
       <footer className="rep-footer">
         <span>{UI.general[lang]}</span>
-        <a href={telHref(GENERAL_CONTACT.phone)}>{GENERAL_CONTACT.phone}</a>
-        <a href={`mailto:${GENERAL_CONTACT.email}`}>{GENERAL_CONTACT.email}</a>
+        <a href={phoneUrl(company.phone)}>{company.phone}</a>
+        <a href={`mailto:${company.email}`}>{company.email}</a>
       </footer>
     </dialog>
   );

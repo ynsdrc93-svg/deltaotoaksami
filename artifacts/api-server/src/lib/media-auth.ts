@@ -33,7 +33,7 @@ mediaAdmin.use(cookieParser());
 mediaAdmin.use((req, res, next) => {
   res.set("Cache-Control", "no-store");
   if (!enabled) {
-    res.status(503).json({ error: "Medya yönetimi henüz yapılandırılmadı." });
+    res.status(503).json({ error: "Yönetim paneli henüz yapılandırılmadı." });
     return;
   }
   if (!["GET", "HEAD"].includes(req.method) && req.get("origin") !== origin) {
@@ -63,6 +63,7 @@ mediaAdmin.post("/login", async (req, res) => {
 });
 
 mediaAdmin.use(requireMediaAdmin);
+mediaAdmin.get("/session", (_req, res) => { res.sendStatus(204); });
 mediaAdmin.post("/logout", async (req, res) => {
   await pool.query("DELETE FROM media_admin_sessions WHERE token_hash = $1", [sessionHash(req)]);
   res.clearCookie(cookie, options).sendStatus(204);

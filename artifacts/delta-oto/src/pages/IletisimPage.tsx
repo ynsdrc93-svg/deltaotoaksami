@@ -1,3 +1,6 @@
+import { useVisuals } from "@/lib/site-settings";
+import { useCompany, phoneUrl, } from "@/lib/site-settings";
+import { useSiteCopy } from "@/lib/site-content";
 import React, { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { MapPin, Phone, Mail, Globe, ChevronRight, ArrowRight, Users, Package } from "lucide-react";
@@ -19,8 +22,6 @@ const ADDRESS_ICONS = [MapPin, Phone, Mail, Globe];
 const contactPhone = { text: GENERAL_CONTACT.phone, href: "tel:+902165266464" };
 const contactEmail = { text: GENERAL_CONTACT.email, href: `mailto:${GENERAL_CONTACT.email}` };
 const portal = { text: "Parçabul", href: "https://b2b.parcabul.com.tr/login.aspx" };
-const izmirAddress = "Kızılüzüm Caddesi, Kızılüzüm, Kırovası Kümeevler 12/1, 35730 Kemalpaşa/İzmir";
-const izmirDirections = "https://www.google.com/maps/dir/?api=1&destination=38.4463986%2C27.3819818";
 
 
 // Sayfa Kısaltma Turu: eskiden burada "LOKASYON SIRASI" notuyla belgelenen
@@ -31,7 +32,7 @@ const izmirDirections = "https://www.google.com/maps/dir/?api=1&destination=38.4
 // (addressCard, aşağıda) — Ümraniye merkez ofis bilgisini taşıyan asıl genel
 // iletişim bloğu — DOKUNULMADI.
 
-const content = {
+export const content = {
   tr: {
     meta: {
       title: "Bize Ulaşın — Satış, B2B ve Kurumsal İletişim | Delta Oto Aksamı",
@@ -182,7 +183,27 @@ const content = {
 
 export function IletisimPage() {
   const lang = useLang();
-  const t = content[lang];
+  const visuals = useVisuals();
+  const company = useCompany();
+  const copy = useSiteCopy("contact", content)[lang];
+  const resolvedLink = (item: { text: string; href: string }) => {
+    if (item.href === contactPhone.href) return { text: company.phone, href: phoneUrl(company.phone) };
+    if (item.href === contactEmail.href) return { text: company.email, href: `mailto:${company.email}` };
+    if (item.href === portal.href) return { ...item, href: company.portalUrl };
+    return item;
+  };
+  const t = {
+    ...copy,
+    departments: {
+      ...copy.departments,
+      list: copy.departments.list.map(card => ({ ...card, links: card.links.map(resolvedLink) })),
+    },
+    addressCard: { ...copy.addressCard, items: copy.addressCard.items.map((item, index) => ({
+      ...item,
+      lines: index === 0 && company.address !== GENERAL_CONTACT.address
+        ? [company.address] : item.lines.map(line => typeof line === "string" ? line : resolvedLink(line)),
+    })) },
+  };
   useDocumentMeta(t.meta.title, t.meta.description);
   const [emailDraftOpened, setEmailDraftOpened] = useState(false);
   const [subjectValue, setSubjectValue] = useState("");
@@ -221,7 +242,7 @@ export function IletisimPage() {
       String(fields.get("mesaj") ?? "").trim(),
     ].join("\r\n");
 
-    window.location.href = `${contactEmail.href}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:${company.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setEmailDraftOpened(true);
   }
 
@@ -271,7 +292,7 @@ export function IletisimPage() {
       <section className="relative min-h-[440px] sm:min-h-[650px] flex items-center text-white overflow-hidden bg-[#0e1016]">
         <div className="absolute inset-0">
           <img
-            src="/images/iletisim-hero-bosphorus.webp"
+            src={visuals.contactHero}
             alt=""
             className="w-full h-full object-cover object-[50%_42%] sm:object-[center_48%]"
           />
@@ -310,7 +331,7 @@ export function IletisimPage() {
               {t.hero.contactForm}
             </a>
             <a
-              href="https://b2b.parcabul.com.tr/login.aspx"
+              href={company.portalUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="do-tap-target group text-gray-200 hover:text-white active:scale-[0.98] text-[13.5px] font-medium flex items-center gap-2 border border-white/15 hover:border-white/30 px-6 py-2.5 rounded-md transition-all duration-200"
@@ -431,17 +452,17 @@ export function IletisimPage() {
             </div>
             <div className="mt-5 rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-700">
               <h3 className="mb-2 font-bold text-slate-900">{lang === "tr" ? "İzmir Bölge Ofisi ve Deposu" : "İzmir Regional Office and Warehouse"}</h3>
-              <a href={izmirDirections} target="_blank" rel="noopener noreferrer" className="font-medium text-[#1B3A8F] underline underline-offset-4">
-                {izmirAddress}
+              <a href={company.izmirDirectionsUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-[#1B3A8F] underline underline-offset-4">
+                {company.izmirAddress}
               </a>
               <dl className="mt-3 space-y-1 text-sm">
                 <dt className="font-semibold text-slate-900">{lang === "tr" ? "Çalışma saatleri" : "Opening hours"}</dt>
-                <dd>{lang === "tr" ? "Pazartesi–Cuma" : "Monday–Friday"} 08:30–18:00</dd>
-                <dd>{lang === "tr" ? "Cumartesi" : "Saturday"} 09:00–14:00</dd>
-                <dd>{lang === "tr" ? "Pazar kapalı" : "Closed on Sunday"}</dd>
+                <dd>{lang === "tr" ? "Pazartesi–Cuma" : "Monday–Friday"} {company.izmirWeekdays}</dd>
+                <dd>{lang === "tr" ? "Cumartesi" : "Saturday"} {company.izmirSaturday}</dd>
+                <dd>{company.izmirSunday[lang]}</dd>
               </dl>
               <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
-                <a href={izmirDirections} target="_blank" rel="noopener noreferrer" className="font-medium text-[#1B3A8F] underline underline-offset-4">
+                <a href={company.izmirDirectionsUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-[#1B3A8F] underline underline-offset-4">
                   {lang === "tr" ? "Yol Tarifi Al" : "Get Directions"}
                 </a>
                 <button type="button" onClick={() => { setInitialProvince(35); setRepModalOpen(true); }} className="font-medium text-[#1B3A8F] underline underline-offset-4">
@@ -510,7 +531,7 @@ export function IletisimPage() {
               </div>
               {emailDraftOpened && (
                 <p className="mt-5 text-sm text-slate-700" role="status">
-                  {t.form.emailHint} <a href={contactEmail.href} className="text-[#1B3A8F] underline">{contactEmail.text}</a>.
+                  {t.form.emailHint} <a href={`mailto:${company.email}`} className="text-[#1B3A8F] underline">{company.email}</a>.
                 </p>
               )}
               <button

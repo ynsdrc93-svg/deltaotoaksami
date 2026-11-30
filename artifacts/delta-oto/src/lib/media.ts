@@ -1,3 +1,6 @@
+import { useEffect, useState } from "react";
+import { AGENDA_ITEMS } from "./agenda";
+import { useSiteCopy } from "./site-content";
 import type { Lang } from "./i18n";
 import type { AgendaItem } from "./agenda";
 
@@ -31,4 +34,18 @@ export function toAgenda(post: MediaPost | MediaSummary): AgendaItem {
     sourceType: "article",
     featured: false,
   };
+}
+
+export function useAgenda() {
+  const legacy = useSiteCopy("newsArchive", AGENDA_ITEMS);
+  const [published, setPublished] = useState<MediaSummary[]>([]);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(`${mediaApi}/posts`, { signal: controller.signal })
+      .then(response => response.ok ? response.json() : [])
+      .then(items => { if (Array.isArray(items)) setPublished(items); })
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
+  return [...published.map(toAgenda), ...legacy];
 }

@@ -1,7 +1,9 @@
+import { hasExpectedSignature } from "../lib/media-file";
 import { randomUUID } from "node:crypto";
 import express, { Router } from "express";
 import { pool } from "@workspace/db";
 import { mediaAdmin } from "../lib/media-auth";
+import { siteEditor, siteImageEditor } from "./site-content";
 
 const route = Router();
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -11,17 +13,6 @@ const imageLimit = 8 * 1024 ** 2;
 const videoLimit = 40 * 1024 ** 2;
 const maxAssets = 12;
 const assetTypes = new Set(["image/jpeg", "image/png", "image/webp", "video/mp4", "video/webm"]);
-
-function hasExpectedSignature(bytes: Buffer, mime: string) {
-  switch (mime) {
-    case "image/jpeg": return bytes.subarray(0, 3).equals(Buffer.from([255, 216, 255]));
-    case "image/png": return bytes.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
-    case "image/webp": return bytes.toString("ascii", 0, 4) === "RIFF" && bytes.toString("ascii", 8, 12) === "WEBP";
-    case "video/mp4": return bytes.toString("ascii", 4, 8) === "ftyp";
-    case "video/webm": return bytes.subarray(0, 4).equals(Buffer.from([26, 69, 223, 163]));
-    default: return false;
-  }
-}
 
 function bilingual(value: unknown, maxLength: number) {
   if (typeof value !== "object" || value === null) return undefined;
@@ -182,5 +173,7 @@ mediaAdmin.delete("/assets/:id", async (req, res) => {
   res.sendStatus(rowCount ? 204 : 404);
 });
 
+mediaAdmin.use("/site", siteEditor);
+mediaAdmin.use("/images", siteImageEditor);
 route.use("/admin", mediaAdmin);
 export default route;
