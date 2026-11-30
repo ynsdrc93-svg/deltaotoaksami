@@ -79,7 +79,7 @@ export const content = {
       heading: "Depolar ve Dağıtım Ağı",
       body: "Dudullu Jet Depo, Gebze Ana Depo ve İzmir Ana Depo lojistik ağımızın parçasıdır. İstanbul ve İzmir çıkışlı kargo ağı 81 ili kapsar.",
       reachValue: "81 İl",
-      reachLabel: "Türkiye Geneline Dağıtım",
+      reachLabel: "Türkiye Geneli Dağıtım",
       panels: [
         { title: "Gebze Ana Depo", caption: "Gebze’de stok ve sipariş hazırlığı.", image: "/images/operations-gebze-interior.webp", position: "50% 50%" },
         { title: "İzmir Ana Depo", caption: "Kemalpaşa’dan Türkiye geneline kargo sevkiyatı.", image: "/images/operations-izmir-facade.webp", position: "58% 50%",
