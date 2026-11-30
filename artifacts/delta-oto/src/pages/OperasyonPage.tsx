@@ -7,16 +7,16 @@ import { useDocumentMeta } from "@/hooks/use-document-meta";
 import { useLang, type Lang } from "@/lib/i18n";
 
 /** Counts up from 0 once scrolled into view; snaps straight to target under prefers-reduced-motion (see useCounter). Adapted from LandingPage's CountUp. */
-function CountUp({ target, duration = 1600, className = "" }: { target: number; duration?: number; className?: string }) {
+function CountUp({ target, suffix = "", locale }: { target: number; suffix?: string; locale: string }) {
   const [started, setStarted] = useState(false);
   const spanRef = useRef<HTMLSpanElement>(null);
-  const count = useCounter(target, duration, started);
+  const count = useCounter(target, 1600, started);
   useEffect(() => {
     const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setStarted(true); obs.disconnect(); } }, { threshold: 0.4 });
     if (spanRef.current) obs.observe(spanRef.current);
     return () => obs.disconnect();
   }, []);
-  return <span ref={spanRef} className={className}>{(started ? count : 0).toLocaleString("tr-TR")}</span>;
+  return <span ref={spanRef}>{(started ? count : 0).toLocaleString(locale)}{suffix}</span>;
 }
 
 // Teslimat kartı ikonları — sıra content.tr/en.delivery.cards ile birebir eşleşir.
@@ -51,7 +51,7 @@ const content = {
       stats: [
         { target: 3, label: "Depo", sub: "Dudullu · Gebze · İzmir" },
         { value: "WMS", label: "Depo Yönetimi", sub: "Stok ve sipariş takibi" },
-        { value: "250.000+", label: "Parçabul’da Aktif SKU", sub: "Yedek parça ve Opar" },
+        { target: 250_000, suffix: "+", label: "Parçabul’da Aktif SKU", sub: "Yedek parça ve Opar" },
         { target: 81, label: "İl", sub: "Ulusal dağıtım kapsamı" },
       ],
     },
@@ -160,7 +160,7 @@ const content = {
       stats: [
         { target: 3, label: "Warehouses", sub: "Dudullu · Gebze · İzmir" },
         { value: "WMS", label: "Warehouse Management", sub: "Inventory and order tracking" },
-        { value: "250,000+", label: "Active SKUs in Parçabul", sub: "Spare parts and Opar" },
+        { target: 250_000, suffix: "+", label: "Active SKUs in Parçabul", sub: "Spare parts and Opar" },
         { target: 81, label: "Provinces", sub: "Nationwide distribution coverage" },
       ],
     },
@@ -408,10 +408,10 @@ export function OperasyonPage() {
               kartı içerik uzunluğundan bağımsız eşit görünür kılar. sm+'da
               (tek satır, divide-x) orijinal sola yaslı düzen korunur. */}
           <div ref={ref} className="do-reveal do-d3 grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-3 sm:gap-0 sm:divide-x sm:divide-white/10 border-t border-b border-white/15">
-            {t.hero.stats.map(({ target, value, label, sub }) => (
+            {t.hero.stats.map(({ target, suffix, value, label, sub }) => (
               <div key={label} className="py-3 sm:px-6 sm:py-5 text-center sm:text-left sm:first:pl-0">
                 <div className="text-[26px] sm:text-3xl md:text-4xl font-black text-white tabular-nums leading-none">
-                  {target !== undefined ? <CountUp target={target} /> : value}
+                  {target !== undefined ? <CountUp target={target} suffix={suffix} locale={lang === "tr" ? "tr-TR" : "en-GB"} /> : value}
                 </div>
                 <div className="text-[10.5px] sm:text-[11px] font-bold text-[#7d9bea] uppercase tracking-[0.12em] sm:tracking-[0.15em] mt-2 sm:mt-2.5">{label}</div>
                 <div className="text-[10.5px] sm:text-[11px] text-white/50 mt-1 leading-snug">{sub}</div>
