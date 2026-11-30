@@ -35,7 +35,6 @@ export const navigationDefaults: { key: NavKey; label: Record<Lang, string> }[] 
 export const visualDefaults = {
   headerLogo: "/images/delta-oto-header-logo.webp",
   homeHero: "/images/delta-oto-hero-facility.webp",
-  homeIzmir: "/images/operations-izmir-interior.webp",
   aboutHero: "/images/delta-oto-hero.png",
   aboutDepot: "/images/delta-oto-depot.jpg",
   operationsHero: "/images/delta-oto-hero-facility.webp",
