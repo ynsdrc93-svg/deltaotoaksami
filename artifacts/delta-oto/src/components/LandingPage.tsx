@@ -101,7 +101,7 @@ const content = {
     logistics: {
       eyebrow: "Lojistik Altyapı",
       titleLine1: "İstanbul ve İzmir’den.",
-      titleLine2: "Türkiye Genelinde Güçlü Dağıtım.",
+      titleLine2: "Türkiye Geneli Dağıtım",
       body: "İstanbul ve İzmir depolarımızın her birinden Türkiye’nin 81 iline kargo gönderiyoruz. Gün içi dağıtım bölgelerimizde teslimat, stok durumuna, sipariş saatine ve rotaya göre planlanır.",
       hubs: [{ label: "İstanbul · Dudullu", plate: 34 }, { label: "İzmir · Kemalpaşa", plate: 35 }],
       // İçerik/Sanat Yönetimi Turu (§36): eskiden 4 kart vardı — "Her İş Günü
@@ -182,7 +182,7 @@ const content = {
     logistics: {
       eyebrow: "Logistics Infrastructure",
       titleLine1: "From İstanbul and İzmir.",
-      titleLine2: "Strong Distribution Across Türkiye.",
+      titleLine2: "Nationwide Distribution",
       body: "Both our İstanbul and İzmir warehouses dispatch by carrier to all 81 provinces of Türkiye. In areas served by local delivery, timing depends on stock availability, order time and route.",
       hubs: [{ label: "İstanbul · Dudullu", plate: 34 }, { label: "İzmir · Kemalpaşa", plate: 35 }],
       cards: [
@@ -773,13 +773,6 @@ export function LandingPage() {
                       </div>
                     </div>
                   </Tag>
-                  {isOpar && (
-                    <Link href={routeFor("operations", lang) + "#depolar"} className="mt-4 flex items-center gap-4 rounded-xl border border-white/15 p-2 text-sm font-semibold text-white hover:bg-white/10">
-                      <img src="/images/operations-izmir-interior.webp" alt="" loading="lazy" className="h-16 w-28 rounded-lg object-cover" />
-                      {lang === "tr" ? "İzmir Ana Depo" : "İzmir Main Warehouse"}
-                      <ArrowRight className="ml-auto mr-2 h-4 w-4" aria-hidden="true" />
-                    </Link>
-                  )}
                 </div>
               );
             })}
