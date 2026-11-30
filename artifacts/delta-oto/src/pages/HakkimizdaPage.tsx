@@ -295,7 +295,7 @@ function StatCard({ icon: Icon, target, plus, grouped, label, sub, lang }: {
       <div className="w-11 h-11 bg-[#1B3A8F]/[0.07] rounded-xl flex items-center justify-center mb-4 group-hover:bg-[#1B3A8F]/[0.12] transition-colors">
         <Icon className="w-5 h-5 text-[#1B3A8F]" />
       </div>
-      <div className="text-4xl lg:text-5xl xl:text-6xl font-black text-slate-900 leading-tight tabular-nums">
+      <div className="text-4xl md:text-3xl lg:text-[2.625rem] xl:text-6xl font-black text-slate-900 leading-tight tabular-nums">
         {display}{plus ? "+" : ""}
       </div>
       <div className="text-[12px] font-bold text-[#1B3A8F] uppercase tracking-wider mt-2">{label}</div>
