@@ -3,7 +3,7 @@ import { useCompany, phoneUrl, } from "@/lib/site-settings";
 import { useSiteCopy } from "@/lib/site-content";
 import React, { useEffect, useState } from "react";
 import { Link } from "wouter";
-import { MapPin, Phone, Mail, Globe, ChevronRight, ArrowRight, Users, Package } from "lucide-react";
+import { MapPin, Phone, Mail, Globe, ChevronRight, Users, Package } from "lucide-react";
 import { SiteHeader } from "@/components/shared/SiteHeader";
 import { SiteFooter } from "@/components/shared/SiteFooter";
 import { RepresentativeFinderModal } from "@/components/shared/RepresentativeFinderModal";
@@ -44,7 +44,6 @@ export const content = {
       body: "Ürün sorguları, Parçabul erişimi veya kurumsal iletişim için size özel kanaldan ulaşın.",
       findRep: "Bölge Temsilcinizi Bulun",
       contactForm: "İletişim Formu",
-      b2bPortal: "Parçabul",
     },
     quickPaths: {
       eyebrow: "Nasıl Yardımcı Olabiliriz?",
@@ -117,7 +116,6 @@ export const content = {
       body: "Reach us through the right channel for product inquiries, Parçabul access, or corporate communications.",
       findRep: "Find Your Regional Representative",
       contactForm: "Contact Form",
-      b2bPortal: "Parçabul",
     },
     quickPaths: {
       eyebrow: "How Can We Help?",
@@ -329,15 +327,6 @@ export function IletisimPage() {
             >
               <Mail className="w-4 h-4" />
               {t.hero.contactForm}
-            </a>
-            <a
-              href={company.portalUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="do-tap-target group text-gray-200 hover:text-white active:scale-[0.98] text-[13.5px] font-medium flex items-center gap-2 border border-white/15 hover:border-white/30 px-6 py-2.5 rounded-md transition-all duration-200"
-            >
-              {t.hero.b2bPortal}
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </a>
           </div>
         </div>
