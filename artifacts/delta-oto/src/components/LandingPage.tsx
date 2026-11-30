@@ -32,7 +32,7 @@ const LogisticsMap = lazy(() => import("./LogisticsMap").then((m) => ({ default:
 // sayısı FARKLI kasıtlı şeyler — biri kamuya açık portföy iddiası, diğeri
 // şerit/duvarda gösterilen doğrulanmış logo veri kümesi (bkz. Content/UX
 // Pass 01 görev tanımı §5).
-function CountUp({ target, suffix = "", duration = 1600, className = "" }: { target: number; suffix?: string; duration?: number; className?: string }) {
+function CountUp({ target, suffix = "", duration = 1600, className = "", locale }: { target: number; suffix?: string; duration?: number; className?: string; locale?: string }) {
   const [started, setStarted] = useState(false);
   const ref = useRef<HTMLSpanElement>(null);
   const count = useCounter(target, duration, started);
@@ -41,7 +41,8 @@ function CountUp({ target, suffix = "", duration = 1600, className = "" }: { tar
     if (ref.current) obs.observe(ref.current);
     return () => obs.disconnect();
   }, []);
-  return <span ref={ref} className={className}>{started ? count : 0}{suffix}</span>;
+  const value = started ? count : 0;
+  return <span ref={ref} className={className}>{locale ? value.toLocaleString(locale) : value}{suffix}</span>;
 }
 
 
@@ -100,7 +101,7 @@ export const content = {
       // iki kart kaldı: aynı gün sevkiyat koşulu ve stok sorgulama.
       cards: [
         { title: "Gün İçi Teslimat", desc: "Gün içi dağıtım bölgelerinde stoktaki ürünleri sipariş saati ve teslimat rotasına göre aynı gün ulaştırıyoruz." },
-        { title: "250.000+ Aktif SKU", desc: "Parçabul kataloğunda 144.000+ yedek parça grubu SKU’su ve 107.000+ Opar SKU’su bulunuyor." },
+        { target: 250_000, title: "Aktif SKU", desc: "Parçabul kataloğunda 144.000+ yedek parça grubu SKU’su ve 107.000+ Opar SKU’su bulunuyor." },
       ],
     },
     partners: {
@@ -174,7 +175,7 @@ export const content = {
       hubs: [{ label: "İstanbul · Dudullu", plate: 34 }, { label: "İzmir · Kemalpaşa", plate: 35 }],
       cards: [
         { title: "Same-Day Local Delivery", desc: "In-stock orders in our local delivery areas can arrive the same day, depending on order time and route." },
-        { title: "250,000+ Active SKUs", desc: "The Parçabul catalogue includes 144,000+ spare parts SKUs and 107,000+ Opar SKUs." },
+        { target: 250_000, title: "Active SKUs", desc: "The Parçabul catalogue includes 144,000+ spare parts SKUs and 107,000+ Opar SKUs." },
       ],
     },
     partners: {
@@ -820,7 +821,12 @@ export function LandingPage() {
             {t.logistics.cards.map((card, i) => (
               <div key={card.title} ref={ref} className={`do-reveal ${i > 0 ? `do-d${i}` : ""} group relative border border-white/10 rounded-xl p-6 hover:border-white/30 hover:bg-white/[0.06] transition-all duration-300 cursor-default`}>
                 <div className="w-1.5 h-1.5 rounded-full bg-[#4d74d6] mb-4"></div>
-                <h3 className="text-[14px] font-bold text-white mb-2 leading-snug">{card.title}</h3>
+                <h3 className="text-[14px] font-bold text-white mb-2 leading-snug">
+                  {card.target !== undefined && (
+                    <><CountUp target={card.target} suffix="+" locale={lang === "tr" ? "tr-TR" : "en-GB"} className="tabular-nums" />{" "}</>
+                  )}
+                  {card.title}
+                </h3>
                 <p className="text-[13px] text-gray-400 leading-relaxed group-hover:text-gray-300 transition-colors duration-300">{card.desc}</p>
               </div>
             ))}
