@@ -8,6 +8,7 @@ import {
   ChevronDown,
   Award,
   TrendingUp,
+  Boxes,
   ShieldCheck,
   BadgeCheck,
   Gauge,
@@ -58,6 +59,7 @@ const FACT_META: {
 }[] = [
   { id: "founding-year", order: 1, published: true, icon: Award, target: 1976, plus: false, grouped: false },
   { id: "active-brands", order: 2, published: true, icon: TrendingUp, target: 100, plus: true, grouped: false }, // İçerik/UX Revizyon Notu: sitewide marka iddiası 250+ → 100+ değişti
+  { id: "active-product-references", order: 3, published: true, icon: Boxes, target: 250_000, plus: true, grouped: true },
 ];
 
 const MILESTONE_META = [
@@ -113,6 +115,7 @@ export const content = {
       items: {
         "founding-year": { label: "Kuruluş Yılı", sub: "50+ yıl sektör deneyimi" },
         "active-brands": { label: "Aktif Marka", sub: "Sürekli güncellenen portföy" },
+        "active-product-references": { label: "Aktif Ürün Referansı", sub: "Parçabul kataloğunda" },
       } as Record<string, FactCopy>,
     },
     timeline: {
@@ -195,6 +198,7 @@ export const content = {
       items: {
         "founding-year": { label: "Founding Year", sub: "50+ years of industry experience" },
         "active-brands": { label: "Active Brands", sub: "Continuously updated portfolio" },
+        "active-product-references": { label: "Active Product References", sub: "In the Parçabul catalogue" },
       } as Record<string, FactCopy>,
     },
     timeline: {
@@ -263,13 +267,14 @@ export const content = {
 } satisfies Record<Lang, any>;
 
 /** Kurumsal Rakamlar kartı: kart görünüre girince hedef değere sayarak ulaşır (LandingPage'deki MetricItem/CountUp desenine benzer, bu sayfaya özgü sadeleştirilmiş hali). */
-function StatCard({ icon: Icon, target, plus, grouped, label, sub }: {
+function StatCard({ icon: Icon, target, plus, grouped, label, sub, lang }: {
   icon: React.ElementType;
   target: number;
   plus: boolean;
   grouped: boolean;
   label: string;
   sub: string;
+  lang: Lang;
 }) {
   const [started, setStarted] = React.useState(false);
   const ref = React.useRef<HTMLDivElement>(null);
@@ -283,14 +288,14 @@ function StatCard({ icon: Icon, target, plus, grouped, label, sub }: {
     return () => obs.disconnect();
   }, []);
 
-  const display = grouped ? count.toLocaleString("tr-TR") : String(count);
+  const display = grouped ? count.toLocaleString(lang === "tr" ? "tr-TR" : "en-GB") : String(count);
 
   return (
-    <div ref={ref} className="border border-slate-200 rounded-xl p-5 sm:p-7 hover:border-[#1B3A8F]/30 hover:shadow-md transition-all group">
+    <div ref={ref} className="h-full border border-slate-200 rounded-xl p-5 sm:p-7 hover:border-[#1B3A8F]/30 hover:shadow-md transition-all group">
       <div className="w-11 h-11 bg-[#1B3A8F]/[0.07] rounded-xl flex items-center justify-center mb-4 group-hover:bg-[#1B3A8F]/[0.12] transition-colors">
         <Icon className="w-5 h-5 text-[#1B3A8F]" />
       </div>
-      <div className="text-4xl sm:text-5xl md:text-6xl font-black text-slate-900 leading-tight tabular-nums">
+      <div className="text-4xl lg:text-5xl xl:text-6xl font-black text-slate-900 leading-tight tabular-nums">
         {display}{plus ? "+" : ""}
       </div>
       <div className="text-[12px] font-bold text-[#1B3A8F] uppercase tracking-wider mt-2">{label}</div>
@@ -603,12 +608,7 @@ export function HakkimizdaPage() {
         </div>
       </section>
 
-      {/* KURUMSAL RAKAMLAR — light. Turu 6: "Ağ / Ekosistem Erişimi" alt
-          bölümü (118 ülke / 29 üye kartları, GROUPAUTO rozetleri, grup
-          başlıkları) kullanıcı kararıyla TAMAMEN kaldırıldı — CSS ile
-          gizlenmedi, başka yere taşınmadı. Geriye yalnızca Delta Oto Aksamı’nın
-          kendi iki verisi (kuruluş yılı, aktif marka) kalıyor: tek, başlıksız
-          iki kartlık bir grid. */}
+      {/* Kurumsal rakamlar */}
       <section className="bg-white py-20 border-b border-slate-100">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div ref={reveal} className="do-reveal mb-12">
@@ -616,7 +616,7 @@ export function HakkimizdaPage() {
             <h2 className="text-3xl md:text-4xl font-black text-slate-900 mt-2 tracking-tight">{t.facts.heading}</h2>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 sm:gap-5">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
             {FACT_STATS.map((stat, i) => (
               <div key={stat.id} ref={reveal} className={`do-reveal ${STAGGER_CLASSES[i] ?? ""}`}>
                 <StatCard
@@ -626,6 +626,7 @@ export function HakkimizdaPage() {
                   grouped={stat.grouped}
                   label={stat.label}
                   sub={stat.sub}
+                  lang={lang}
                 />
               </div>
             ))}
