@@ -13,7 +13,7 @@ const QUICK_LINKS: { key: RouteKey; label: Record<Lang, string> }[] = [
   { key: "partners", label: { tr: "İş Ortaklarımız", en: "Partners" } },
   { key: "operations", label: { tr: "Operasyon ve Lojistik", en: "Operations & Logistics" } },
   { key: "careers", label: { tr: "Kariyer", en: "Careers" } },
-  { key: "news", label: { tr: "Medya", en: "News" } },
+  { key: "news", label: { tr: "Haberler", en: "News" } },
   { key: "contact", label: { tr: "İletişim", en: "Contact" } },
 ];
 const LEGAL_LINKS: { key: RouteKey; label: Record<Lang, string>; shortLabel: Record<Lang, string> }[] = [

@@ -139,8 +139,7 @@ const content = {
       ],
     },
     gundem: {
-      eyebrow: "Gündem",
-      heading: "Sahadaki Gelişmeler",
+      heading: "Haberler",
       readMore: "Devamını Oku",
     },
     groupauto: {
@@ -222,8 +221,7 @@ const content = {
       ],
     },
     gundem: {
-      eyebrow: "Agenda",
-      heading: "Recent Developments",
+      heading: "News",
       readMore: "Read More",
     },
     groupauto: {
@@ -631,19 +629,11 @@ export function HakkimizdaPage() {
 
       <MilestoneTimeline t={t.timeline} />
 
-      {/* GÜNDEM — white. Anasayfa'nın kısa önizlemesinin (2 öğe) tam
-          karşılığı: burası "Tüm Gündem"in gittiği gerçek hedef. Aynı
-          AGENDA_ITEMS kaynağı (kopya içerik yok). 6 eşit kart/karusel/sahte
-          dergi DEĞİL (görev talimatı §8) — bir "lead" (öne çıkan, büyük) +
-          geri kalanı ince ayraçlı kompakt bir liste. Bu düzen kaç öğe
-          eklenirse eklensin aynı şekilde büyür; liste satırları kart değil,
-          sayfanın geri kalanında zaten kurulu "editoryal indeks" diliyle
-          (bkz. Operasyon capabilities, Tedarikçiler CategoryExplorer) tutarlı. */}
+      {/* Hakkımızda sayfasındaki haberler. */}
       <section id={lang === "tr" ? "gundem" : "agenda"} className="bg-white py-24 scroll-mt-24 sm:scroll-mt-28">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div ref={reveal} className="do-reveal mb-14 max-w-2xl">
-            <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#1B3A8F]">{t.gundem.eyebrow}</span>
-            <h2 className="text-3xl md:text-4xl font-black text-slate-900 mt-2 tracking-tight">{t.gundem.heading}</h2>
+            <h2 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight">{t.gundem.heading}</h2>
           </div>
 
           {/* overflow-x-clip: Kariyer sayfasındaki AYNI kök nedenin

@@ -9,7 +9,7 @@ import { gundemDetailRoute, useLang } from "@/lib/i18n";
 export function MedyaPage() {
   const lang = useLang();
   const tr = lang === "tr";
-  const title = tr ? "Medya ve Bizden Haberler" : "Media and News";
+  const title = tr ? "Haberler" : "News";
   const description = tr
     ? "Delta Oto Aksamı’ndan şirket haberleri ve operasyonel gelişmeler."
     : "Company news and operational updates from Delta Oto Aksamı.";

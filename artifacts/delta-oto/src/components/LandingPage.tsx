@@ -52,7 +52,7 @@ const NAV_LINKS: { key: RouteKey; label: Record<Lang, string> }[] = [
   { key: "partners", label: { tr: "İş Ortaklarımız", en: "Partners" } },
   { key: "operations", label: { tr: "Operasyon ve Lojistik", en: "Operations & Logistics" } },
   { key: "careers", label: { tr: "Kariyer", en: "Careers" } },
-  { key: "news", label: { tr: "Medya", en: "News" } },
+  { key: "news", label: { tr: "Haberler", en: "News" } },
   { key: "contact", label: { tr: "İletişim", en: "Contact" } },
 ];
 
@@ -121,10 +121,8 @@ const content = {
       cta: "Tüm iş ortaklarımızı inceleyin",
     },
     agenda: {
-      eyebrow: "Gündem",
-      titleA: "Sahadaki",
-      titleB: "Gelişmeler",
-      cta: "Tüm Gündem",
+      title: "Haberler",
+      cta: "Tüm Haberler",
       readMore: "Devamını Oku",
     },
     cta: {
@@ -197,10 +195,8 @@ const content = {
       cta: "View all our partners",
     },
     agenda: {
-      eyebrow: "Agenda",
-      titleA: "Recent",
-      titleB: "Developments",
-      cta: "View All Updates",
+      title: "News",
+      cta: "All News",
       readMore: "Read More",
     },
     cta: {
@@ -833,26 +829,13 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* GÜNDEM (light) — eskiden "Gündem & Vizyon", eşit iki kutulu bir
-          ızgaraydı. Bu turda: "Vizyon" kavramı kaldırıldı (kullanıcı kararı,
-          bkz. görev talimatı §4); veri artık paylaşılan agenda.ts'ten geliyor
-          (Hakkımızda'nın tam Gündem bölümüyle AYNI kaynak — kopya içerik
-          yok); sunum eşit-kutu ızgarasından editoryal bir hiyerarşiye
-          geçti — büyük/öncelikli bir gelişim + ona göre daha sakin ikincil
-          bir gelişim, tıklanabilir (kendi detay sayfasına gider). "Tüm
-          Gündem" CTA'sı Hakkımızda'daki tam Gündem bölümüne gider. */}
+      {/* Ana sayfada son iki haber, bağlantıda tüm haberler. */}
       <section className="py-20 md:py-28 bg-white">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="mb-14 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
-            <div>
-              <p ref={ref} className="do-reveal text-[#1B3A8F] text-xs font-bold uppercase tracking-[0.3em] mb-4 flex items-center gap-3">
-                <span className="w-8 h-[2px] bg-[#1B3A8F] inline-block"></span>
-                {t.agenda.eyebrow}
-              </p>
-              <h2 ref={ref} className="do-reveal do-d1 text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-                {t.agenda.titleA} <span className="text-[#1B3A8F]">{t.agenda.titleB}</span>
-              </h2>
-            </div>
+            <h2 ref={ref} className="do-reveal text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+              {t.agenda.title}
+            </h2>
             <Link
               ref={ref}
               href={routeFor("news", lang)}
