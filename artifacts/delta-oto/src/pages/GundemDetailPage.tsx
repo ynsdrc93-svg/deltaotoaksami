@@ -18,12 +18,11 @@ import { AGENDA_ITEMS } from "@/lib/agenda";
 // şekilde kuruldu (agenda.ts'teki body[] bir dizi, tek paragrafla sınırlı
 // değil), bugünün kısıtlı içeriği yapay biçimde şişirilmedi.
 const T = {
-  eyebrow: { tr: "Gündem", en: "Agenda" },
-  back: { tr: "Tüm Gündem", en: "All Updates" },
+  back: { tr: "Tüm Haberler", en: "All News" },
   notFoundTitle: { tr: "İçerik Bulunamadı", en: "Content Not Found" },
   notFoundBody: {
-    tr: "Aradığınız gündem öğesi taşınmış veya kaldırılmış olabilir.",
-    en: "The update you're looking for may have been moved or removed.",
+    tr: "Aradığınız haber taşınmış veya kaldırılmış olabilir.",
+    en: "The article you're looking for may have been moved or removed.",
   },
 } satisfies Record<string, Record<Lang, string>>;
 

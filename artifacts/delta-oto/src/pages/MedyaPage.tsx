@@ -8,8 +8,8 @@ import { useDocumentMeta } from "@/hooks/use-document-meta";
 import { gundemDetailRoute, useLang } from "@/lib/i18n";
 
 export const newsDefaults = {
-  tr: { title: "Medya ve Bizden Haberler", description: "Delta Oto Aksamı’ndan şirket haberleri ve operasyonel gelişmeler." },
-  en: { title: "Media and News", description: "Company news and operational updates from Delta Oto Aksamı." },
+  tr: { title: "Haberler", description: "Delta Oto Aksamı’ndan şirket haberleri ve operasyonel gelişmeler." },
+  en: { title: "News", description: "Company news and operational updates from Delta Oto Aksamı." },
 };
 
 export function MedyaPage() {

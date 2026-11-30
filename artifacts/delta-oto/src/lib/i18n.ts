@@ -32,7 +32,7 @@ export type RouteKey =
 const ROUTES: Record<RouteKey, Record<Lang, string>> = {
   home: { tr: "/", en: "/en" },
   about: { tr: "/hakkimizda", en: "/en/about" },
-  news: { tr: "/medya", en: "/en/news" },
+  news: { tr: "/haberler", en: "/en/news" },
   partners: { tr: "/tedarikciler", en: "/en/partners" },
   operations: { tr: "/operasyon", en: "/en/operations" },
   careers: { tr: "/kariyer", en: "/en/careers" },
@@ -47,10 +47,7 @@ export function routeFor(key: RouteKey, lang: Lang): string {
   return ROUTES[key][lang];
 }
 
-// Gündem detay sayfaları parametrik (:slug) olduğu için sabit ROUTES
-// tablosuna sığmıyor — kendi küçük yardımcıları var. Anchor (gundem/agenda),
-// Anasayfa'nın "Tüm Gündem" CTA'sının Hakkımızda'daki Gündem bölümüne
-// zıplaması için (bkz. görev talimatı §7: "/hakkimizda#gundem" / "/en/about#agenda").
+// Haber detaylarının mevcut adresleri, daha önce paylaşılmış bağlantılar için korunur.
 const GUNDEM_DETAIL_PREFIX: Record<Lang, string> = {
   tr: "/hakkimizda/gundem/",
   en: "/en/about/agenda/",

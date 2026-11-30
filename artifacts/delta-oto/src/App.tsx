@@ -56,7 +56,8 @@ function App() {
           <Route path="/en/about/agenda/:slug" component={GundemDetailPage} />
           <Route path="/yonetim" component={SiteAdminPage} />
           <Route path="/yonetim/medya" component={MediaAdminPage} />
-          <Route path="/medya" component={MedyaPage} />
+          <Route path="/haberler" component={MedyaPage} />
+          <Route path="/medya"><Redirect to="/haberler" replace /></Route>
           <Route path="/en/news" component={MedyaPage} />
           <Route path="/tedarikciler" component={TedarikciPage} />
           <Route path="/en/partners" component={TedarikciPage} />
