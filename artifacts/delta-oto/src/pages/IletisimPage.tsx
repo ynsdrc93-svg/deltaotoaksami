@@ -19,6 +19,9 @@ const ADDRESS_ICONS = [MapPin, Phone, Mail, Globe];
 const contactPhone = { text: GENERAL_CONTACT.phone, href: "tel:+902165266464" };
 const contactEmail = { text: GENERAL_CONTACT.email, href: `mailto:${GENERAL_CONTACT.email}` };
 const portal = { text: "Parçabul", href: "https://b2b.parcabul.com.tr/login.aspx" };
+const izmirAddress = "Kızılüzüm Caddesi, Kızılüzüm, Kırovası Kümeevler 12/1, 35730 Kemalpaşa/İzmir";
+const izmirDirections = "https://www.google.com/maps/dir/?api=1&destination=38.4463986%2C27.3819818";
+
 
 // Sayfa Kısaltma Turu: eskiden burada "LOKASYON SIRASI" notuyla belgelenen
 // "Bizi Nerede Bulabilirsiniz" / Operasyon Merkezlerimiz modülü TAMAMEN
@@ -428,10 +431,18 @@ export function IletisimPage() {
             </div>
             <div className="mt-5 rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-700">
               <h3 className="mb-2 font-bold text-slate-900">{lang === "tr" ? "İzmir Bölge Ofisi ve Deposu" : "İzmir Regional Office and Warehouse"}</h3>
-              <p>Kemalpaşa / İzmir</p>
+              <a href={izmirDirections} target="_blank" rel="noopener noreferrer" className="font-medium text-[#1B3A8F] underline underline-offset-4">
+                {izmirAddress}
+              </a>
+              <dl className="mt-3 space-y-1 text-sm">
+                <dt className="font-semibold text-slate-900">{lang === "tr" ? "Çalışma saatleri" : "Opening hours"}</dt>
+                <dd>{lang === "tr" ? "Pazartesi–Cuma" : "Monday–Friday"} 08:30–18:00</dd>
+                <dd>{lang === "tr" ? "Cumartesi" : "Saturday"} 09:00–14:00</dd>
+                <dd>{lang === "tr" ? "Pazar kapalı" : "Closed on Sunday"}</dd>
+              </dl>
               <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
-                <a href="https://www.google.com/maps/search/?api=1&query=Delta+Oto+Aksam%C4%B1+Opar+Kemalpa%C5%9Fa+%C4%B0zmir" target="_blank" rel="noopener noreferrer" className="font-medium text-[#1B3A8F] underline underline-offset-4">
-                  {lang === "tr" ? "Haritada Ara" : "Search on Maps"}
+                <a href={izmirDirections} target="_blank" rel="noopener noreferrer" className="font-medium text-[#1B3A8F] underline underline-offset-4">
+                  {lang === "tr" ? "Yol Tarifi Al" : "Get Directions"}
                 </a>
                 <button type="button" onClick={() => { setInitialProvince(35); setRepModalOpen(true); }} className="font-medium text-[#1B3A8F] underline underline-offset-4">
                   {lang === "tr" ? "İzmir temsilcilerine ulaşın" : "Find İzmir representatives"}
