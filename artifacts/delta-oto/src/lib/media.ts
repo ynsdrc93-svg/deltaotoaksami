@@ -1,0 +1,34 @@
+import type { Lang } from "./i18n";
+import type { AgendaItem } from "./agenda";
+
+export type LocalizedText = Record<Lang, string>;
+export type MediaContent = { title: LocalizedText; summary: LocalizedText; body: LocalizedText };
+export type MediaAsset = { id: string; mime: string; altTr: string; altEn: string };
+export type MediaPost = {
+  slug: string;
+  content: MediaContent;
+  publishedAt: string | null;
+  updatedAt: string;
+  assets?: MediaAsset[];
+};
+export type MediaSummary = Pick<MediaPost, "slug" | "publishedAt"> & { content: Omit<MediaContent, "body"> };
+
+export const mediaApi = "/api/media";
+
+export function toAgenda(post: MediaPost | MediaSummary): AgendaItem {
+  const date = post.publishedAt ? new Date(post.publishedAt) : undefined;
+  const localizedDate = (locale: string) => date?.toLocaleDateString(locale, {
+    year: "numeric", month: "long", day: "numeric", timeZone: "Europe/Istanbul",
+  }) ?? "";
+  const body = "body" in post.content ? post.content.body : undefined;
+  return {
+    slug: post.slug,
+    title: post.content.title,
+    summary: post.content.summary,
+    body: { tr: body?.tr.split(/\n+/).filter(Boolean) ?? [], en: body?.en.split(/\n+/).filter(Boolean) ?? [] },
+    date: { tr: localizedDate("tr-TR"), en: localizedDate("en-GB") },
+    category: { tr: "Haber", en: "News" },
+    sourceType: "article",
+    featured: false,
+  };
+}

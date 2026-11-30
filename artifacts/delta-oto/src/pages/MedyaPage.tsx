@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+import { mediaApi, toAgenda, type MediaSummary } from "@/lib/media";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "wouter";
 import { SiteHeader } from "@/components/shared/SiteHeader";
@@ -9,6 +11,16 @@ import { gundemDetailRoute, useLang } from "@/lib/i18n";
 export function MedyaPage() {
   const lang = useLang();
   const tr = lang === "tr";
+  const [published, setPublished] = useState<MediaSummary[]>([]);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(`${mediaApi}/posts`, { signal: controller.signal })
+      .then(response => response.ok ? response.json() : [])
+      .then(items => { if (Array.isArray(items)) setPublished(items); })
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
+
   const title = tr ? "Medya ve Bizden Haberler" : "Media and News";
   const description = tr
     ? "Delta Oto Aksamı’ndan şirket haberleri ve operasyonel gelişmeler."
@@ -27,7 +39,7 @@ export function MedyaPage() {
         </header>
         <div className="mx-auto max-w-6xl px-6 py-12">
           <ul className="divide-y divide-slate-200 border-y border-slate-200">
-            {AGENDA_ITEMS.map(item => (
+            {[...published.map(toAgenda), ...AGENDA_ITEMS].map(item => (
               <li key={item.slug}>
                 <Link href={gundemDetailRoute(item.slug, lang)} className="group flex items-start justify-between gap-5 py-6 focus-visible:outline-[#1B3A8F]">
                   <div>

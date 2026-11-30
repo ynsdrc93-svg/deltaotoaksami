@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+import { mediaApi, toAgenda, type MediaPost } from "@/lib/media";
 import React from "react";
 import { Link, useParams } from "wouter";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
@@ -27,7 +29,19 @@ const T = {
 export function GundemDetailPage() {
   const lang = useLang();
   const { slug = "" } = useParams<{ slug: string }>();
-  const item = agendaItemBySlug(slug);
+  const legacy = agendaItemBySlug(slug);
+  const [lookup, setLookup] = useState<{ slug: string; post?: MediaPost }>();
+  const remote = lookup?.slug === slug ? lookup.post : undefined;
+  const item = legacy ?? (remote ? toAgenda(remote) : undefined);
+  useEffect(() => {
+    if (legacy || !slug) return;
+    const controller = new AbortController();
+    fetch(`${mediaApi}/posts/${encodeURIComponent(slug)}`, { signal: controller.signal })
+      .then(response => response.ok ? response.json() : undefined)
+      .then(post => { if (!controller.signal.aborted) setLookup({ slug, post }); })
+      .catch(() => { if (!controller.signal.aborted) setLookup({ slug }); });
+    return () => controller.abort();
+  }, [legacy, slug]);
   const reveal = useReveal();
 
   useDocumentMeta(
@@ -36,6 +50,12 @@ export function GundemDetailPage() {
   );
 
   const backHref = routeFor("news", lang);
+
+  if (!item && slug && lookup?.slug !== slug) {
+    return <div className="min-h-screen bg-slate-50"><SiteHeader /><main className="px-6 py-16 text-center" role="status">
+      {lang === "tr" ? "Haber yükleniyor…" : "Loading article…"}
+    </main></div>;
+  }
 
   if (!item) {
     return (
@@ -82,6 +102,22 @@ export function GundemDetailPage() {
               {p}
             </p>
           ))}
+
+          {remote?.assets && remote.assets.length > 0 && (
+            <div className="mt-10 grid gap-5" aria-label={lang === "tr" ? "Fotoğraf ve videolar" : "Photos and videos"}>
+              {remote.assets.map(asset => {
+                const url = `${mediaApi}/assets/${asset.id}`;
+                const label = lang === "tr" ? asset.altTr : asset.altEn;
+                return asset.mime.startsWith("video/") ? (
+                  <video key={asset.id} className="w-full rounded-lg bg-black" controls playsInline preload="metadata" aria-label={label}>
+                    <source src={url} type={asset.mime} />
+                  </video>
+                ) : (
+                  <img key={asset.id} src={url} alt={label} loading="lazy" className="w-full rounded-lg bg-slate-100" />
+                );
+              })}
+            </div>
+          )}
 
           {item.sourceUrl && (
             <a

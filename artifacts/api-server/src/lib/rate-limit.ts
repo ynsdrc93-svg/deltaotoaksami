@@ -142,3 +142,8 @@ export async function checkEmailRateLimit(email: string): Promise<RateLimitResul
   const identifierHash = hashEmail(normalizeEmail(email));
   return checkRateLimit(identifierHash, EMAIL_LIMIT, EMAIL_WINDOW_MS);
 }
+
+export async function checkMediaLoginRateLimit(): Promise<RateLimitResult> {
+  await cleanupExpired();
+  return checkRateLimit("media-admin-login", 20, 10 * 60 * 1000);
+}

@@ -18,3 +18,4 @@
 
 export * from "./contact-submissions";
 export * from "./rate-limit-hits";
+export * from "./media";

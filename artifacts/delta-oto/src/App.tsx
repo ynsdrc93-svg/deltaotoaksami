@@ -22,6 +22,7 @@ const GizlilikPolitikasiPage = lazy(() => import("@/pages/GizlilikPolitikasiPage
 const CerezPolitikasiPage = lazy(() => import("@/pages/CerezPolitikasiPage").then((m) => ({ default: m.CerezPolitikasiPage })));
 const KvkkAydinlatmaMetniPage = lazy(() => import("@/pages/KvkkAydinlatmaMetniPage").then((m) => ({ default: m.KvkkAydinlatmaMetniPage })));
 const MedyaPage = lazy(() => import("@/pages/MedyaPage").then((m) => ({ default: m.MedyaPage })));
+const MediaAdminPage = lazy(() => import("@/pages/MediaAdminPage"));
 const NotFound = lazy(() => import("@/pages/not-found"));
 
 // Tüm iç sayfalar koyu (#0e1016) bir hero ile açılıyor — Suspense fallback'i
@@ -51,6 +52,7 @@ function App() {
           <Route path="/en/about" component={HakkimizdaPage} />
           <Route path="/hakkimizda/gundem/:slug" component={GundemDetailPage} />
           <Route path="/en/about/agenda/:slug" component={GundemDetailPage} />
+          <Route path="/yonetim/medya" component={MediaAdminPage} />
           <Route path="/medya" component={MedyaPage} />
           <Route path="/en/news" component={MedyaPage} />
           <Route path="/tedarikciler" component={TedarikciPage} />
