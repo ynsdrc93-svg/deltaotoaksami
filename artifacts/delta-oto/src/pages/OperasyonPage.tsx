@@ -22,6 +22,21 @@ function CountUp({ target, duration = 1600, className = "" }: { target: number; 
 // Teslimat kartı ikonları — sıra content.tr/en.delivery.cards ile birebir eşleşir.
 const DELIVERY_ICONS = [Zap, Truck, Calendar];
 
+type DepotPanel = {
+  title: string;
+  caption: string;
+  image: string;
+  position: string;
+  gallery?: {
+    exteriorLabel: string;
+    interiorLabel: string;
+    exteriorAlt: string;
+    interiorAlt: string;
+    interiorImage: string;
+  };
+};
+
+
 const content = {
   tr: {
     meta: {
@@ -64,7 +79,15 @@ const content = {
       reachLabel: "Türkiye Geneline Dağıtım",
       panels: [
         { title: "Gebze Ana Depo", caption: "Gebze’de stok ve sipariş hazırlığı.", image: "/images/operations-gebze-interior.webp", position: "50% 50%" },
-        { title: "İzmir Ana Depo", caption: "Kemalpaşa’dan Türkiye geneline kargo sevkiyatı.", image: "/images/operations-izmir-interior.webp", position: "78% 50%" },
+        { title: "İzmir Ana Depo", caption: "Kemalpaşa’dan Türkiye geneline kargo sevkiyatı.", image: "/images/operations-izmir-facade.webp", position: "58% 50%",
+          gallery: {
+            exteriorLabel: "Dış cephe",
+            interiorLabel: "Depo içi",
+            exteriorAlt: "Delta Oto Aksamı İzmir Ana Depo binasının dış cephesi ve girişi",
+            interiorAlt: "İzmir Ana Depo içindeki raflar ve ofis alanı",
+            interiorImage: "/images/operations-izmir-warehouse.webp",
+          },
+        },
       ],
     },
     // Hard-edit (§21-22): 8 madde → 3. Kalan 5 madde bu sayfada BAŞKA YERDE
@@ -138,7 +161,15 @@ const content = {
       reachLabel: "Nationwide Distribution",
       panels: [
         { title: "Gebze Main Warehouse", caption: "Stock management and order preparation in Gebze.", image: "/images/operations-gebze-interior.webp", position: "50% 50%" },
-        { title: "İzmir Main Warehouse", caption: "Nationwide carrier dispatch from Kemalpaşa.", image: "/images/operations-izmir-interior.webp", position: "78% 50%" },
+        { title: "İzmir Main Warehouse", caption: "Nationwide carrier dispatch from Kemalpaşa.", image: "/images/operations-izmir-facade.webp", position: "58% 50%",
+          gallery: {
+            exteriorLabel: "Exterior",
+            interiorLabel: "Interior",
+            exteriorAlt: "Exterior and entrance of the Delta Oto Aksamı İzmir Main Warehouse",
+            interiorAlt: "Storage racks and office inside the İzmir Main Warehouse",
+            interiorImage: "/images/operations-izmir-warehouse.webp",
+          },
+        },
       ],
     },
     capabilities: {
@@ -171,6 +202,7 @@ const content = {
 } satisfies Record<Lang, any>;
 
 export function OperasyonPage() {
+  const [showInterior, setShowInterior] = useState(false);
   const ref = useReveal();
   const lang = useLang();
   const t = content[lang];
@@ -412,24 +444,38 @@ export function OperasyonPage() {
               aynı nesnenin bir PARÇASI gibi okunuyor. */}
           <div ref={ref} className="do-reveal rounded-2xl overflow-hidden">
             <div className="grid md:grid-cols-2 gap-px bg-slate-200">
-              {t.depots.panels.map((panel: { title: string; caption: string; image: string; position: string }) => (
-                <div
-                  key={panel.title}
-                  className="relative aspect-[4/3] lg:aspect-[16/10]"
-                >
-                  <img
-                    src={panel.image}
-                    alt=""
-                    className="absolute inset-0 w-full h-full object-cover"
-                    style={{ objectPosition: panel.position }}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-tr from-[#0e1016]/92 from-0% via-[#0e1016]/55 via-[35%] to-transparent to-[72%]" />
-                  <div className="absolute inset-0 p-6 md:p-7 lg:p-8 flex flex-col justify-end text-white max-w-[85%] sm:max-w-[70%] lg:max-w-[88%]">
-                    <h3 className="text-2xl md:text-3xl font-black tracking-tight">{panel.title}</h3>
-                    <p className="mt-1.5 text-[13px] md:text-sm text-white/75 font-medium leading-snug">{panel.caption}</p>
+              {t.depots.panels.map((panel: DepotPanel) => {
+                const gallery = panel.gallery;
+                const interior = gallery && showInterior;
+                return (
+                  <div key={panel.title} className="relative aspect-[4/3] lg:aspect-[16/10]">
+                    <img
+                      src={interior ? gallery.interiorImage : panel.image}
+                      alt={gallery ? (interior ? gallery.interiorAlt : gallery.exteriorAlt) : ""}
+                      loading="lazy"
+                      className="absolute inset-0 h-full w-full object-cover"
+                      style={{ objectPosition: interior ? "57% 50%" : panel.position }}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-tr from-[#0e1016]/92 from-0% via-[#0e1016]/55 via-[35%] to-transparent to-[72%]" />
+                    <div className="absolute inset-0 flex max-w-[85%] flex-col justify-end p-6 text-white sm:max-w-[70%] md:p-7 lg:max-w-[88%] lg:p-8">
+                      <h3 className="text-2xl font-black tracking-tight md:text-3xl">{panel.title}</h3>
+                      <p className="mt-1.5 text-[13px] font-medium leading-snug text-white/75 md:text-sm">{panel.caption}</p>
+                    </div>
+                    {gallery && (
+                      <div role="group" aria-label={panel.title}
+                        className="absolute right-3 top-3 flex gap-1 rounded-lg bg-[#10192e]/90 p-1 text-xs font-semibold text-white md:right-4 md:top-4">
+                        {[gallery.exteriorLabel, gallery.interiorLabel].map((label, index) => (
+                          <button key={index} type="button" aria-pressed={showInterior === (index === 1)}
+                            onClick={() => setShowInterior(index === 1)}
+                            className="min-h-9 rounded-md px-3 outline-offset-2 hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white aria-pressed:bg-white aria-pressed:text-slate-900">
+                            {label}
+                          </button>
+                        ))}
+                      </div>
+                    )}
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
             {/* 81 İL — artık ayrı bir kart DEĞİL, yukarıdaki fotoğraf
