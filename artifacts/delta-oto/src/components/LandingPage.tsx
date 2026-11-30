@@ -78,6 +78,7 @@ const content = {
     metrics: {
       eyebrow: "Rakamlarla Güç",
       brands: "Marka",
+      sku: "Aktif SKU",
       provinces: "İl",
       founded: "Kuruluş",
       body: "1976'dan bu yana otomotiv yedek parça dağıtımında istikrarlı bir güç.",
@@ -157,6 +158,7 @@ const content = {
     metrics: {
       eyebrow: "Power in Numbers",
       brands: "Brands",
+      sku: "Active SKUs",
       provinces: "Provinces",
       founded: "Established",
       body: "A steady force in automotive spare parts distribution since 1976.",
@@ -534,30 +536,36 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* POWER METRICS (light) — üç bağımsız rakam birimi, kart değil; tipografi ve boşlukla ayrışıyor */}
+      {/* Rakamlarla Güç */}
       <section className="relative bg-[#f4f6f9] border-y border-slate-200 py-24 md:py-32 overflow-hidden">
         <div className="absolute inset-0 do-grid-bg-light"></div>
         <div className="absolute left-0 top-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#1B3A8F]/40 to-transparent"></div>
 
-        <div ref={ref} className="do-reveal max-w-5xl mx-auto px-6 lg:px-8 relative z-10 text-center">
+        <div ref={ref} className="do-reveal max-w-6xl mx-auto px-6 lg:px-8 relative z-10 text-center">
           <span className="text-xs font-bold uppercase tracking-[0.3em] text-[#1B3A8F]/60">{t.metrics.eyebrow}</span>
 
-          <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-10 sm:gap-0">
-            <div className="px-4 sm:px-12">
-              <div className="do-metric-num text-7xl md:text-8xl font-black text-slate-900 tabular-nums leading-none">
+          <div className="mt-12 grid grid-cols-2 items-start gap-x-3 gap-y-8 sm:gap-8 lg:grid-cols-4 lg:gap-x-4">
+            <div className="min-w-0">
+              <div className="do-metric-num text-[clamp(1.625rem,6.8vw,3.25rem)] lg:text-[clamp(2.5rem,4.25vw,2.875rem)] font-black text-slate-900 tabular-nums leading-none">
                 <CountUp target={100} suffix="+" />
               </div>
-              <div className="mt-3 text-[13px] font-bold uppercase tracking-[0.2em] text-slate-500">{t.metrics.brands}</div>
+              <div className="mt-3 text-[11px] font-bold uppercase tracking-[0.14em] sm:text-[13px] text-slate-500">{t.metrics.brands}</div>
             </div>
-            <div className="px-4 sm:px-12">
-              <div className="do-metric-num text-7xl md:text-8xl font-black text-[#1B3A8F] tabular-nums leading-none">
+            <div className="min-w-0">
+              <div className="do-metric-num whitespace-nowrap text-[clamp(1.625rem,6.8vw,3.25rem)] lg:text-[clamp(2.5rem,4.25vw,2.875rem)] font-black text-slate-900 tabular-nums leading-none">
+                <CountUp target={250_000} suffix="+" locale={lang === "tr" ? "tr-TR" : "en-GB"} />
+              </div>
+              <div className="mt-3 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500 sm:text-[13px]">{t.metrics.sku}</div>
+            </div>
+            <div className="min-w-0">
+              <div className="do-metric-num text-[clamp(1.625rem,6.8vw,3.25rem)] lg:text-[clamp(2.5rem,4.25vw,2.875rem)] font-black text-[#1B3A8F] tabular-nums leading-none">
                 <CountUp target={81} />
               </div>
-              <div className="mt-3 text-[13px] font-bold uppercase tracking-[0.2em] text-slate-500">{t.metrics.provinces}</div>
+              <div className="mt-3 text-[11px] font-bold uppercase tracking-[0.14em] sm:text-[13px] text-slate-500">{t.metrics.provinces}</div>
             </div>
-            <div className="px-4 sm:px-12">
-              <div className="do-metric-num text-7xl md:text-8xl font-black text-slate-900 tabular-nums leading-none">1976</div>
-              <div className="mt-3 text-[13px] font-bold uppercase tracking-[0.2em] text-slate-500">{t.metrics.founded}</div>
+            <div className="min-w-0">
+              <div className="do-metric-num text-[clamp(1.625rem,6.8vw,3.25rem)] lg:text-[clamp(2.5rem,4.25vw,2.875rem)] font-black text-slate-900 tabular-nums leading-none">1976</div>
+              <div className="mt-3 text-[11px] font-bold uppercase tracking-[0.14em] sm:text-[13px] text-slate-500">{t.metrics.founded}</div>
             </div>
           </div>
 
