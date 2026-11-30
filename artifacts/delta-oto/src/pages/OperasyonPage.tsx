@@ -36,6 +36,7 @@ type DepotPanel = {
     exteriorAlt: string;
     interiorAlt: string;
     interiorImage: string;
+    interiorPosition?: string;
   };
 };
 
@@ -81,7 +82,17 @@ export const content = {
       reachValue: "81 İl",
       reachLabel: "Türkiye Geneli Dağıtım",
       panels: [
-        { title: "Gebze Ana Depo", caption: "Gebze’de stok ve sipariş hazırlığı.", image: "/images/operations-gebze-interior.webp", position: "50% 50%" },
+        {
+          title: "Gebze Ana Depo", caption: "Gebze’de stok ve sipariş hazırlığı.", image: "/images/operations-gebze-facade.webp", position: "43% 58%",
+          gallery: {
+            exteriorLabel: "Dış cephe",
+            interiorLabel: "Depo içi",
+            exteriorAlt: "Gebze Ana Depo’nun dış cephesi ve yükleme rampaları",
+            interiorAlt: "Gebze Ana Depo’nun stok rafları ve depo koridoru",
+            interiorImage: "/images/operations-gebze-warehouse.webp",
+            interiorPosition: "50% 50%",
+          },
+        },
         { title: "İzmir Ana Depo", caption: "Kemalpaşa’dan Türkiye geneline kargo sevkiyatı.", image: "/images/operations-izmir-facade.webp", position: "58% 50%",
           gallery: {
             exteriorLabel: "Dış cephe",
@@ -89,6 +100,17 @@ export const content = {
             exteriorAlt: "Delta Oto Aksamı İzmir Ana Depo binasının dış cephesi ve girişi",
             interiorAlt: "İzmir Ana Depo içindeki raflar ve ofis alanı",
             interiorImage: "/images/operations-izmir-warehouse.webp",
+          },
+        },
+        {
+          title: "Dudullu Jet Depo", caption: "Dudullu, Ümraniye / İstanbul", image: "/images/operations-dudullu-facade.webp", position: "50% 50%",
+          gallery: {
+            exteriorLabel: "Dış cephe",
+            interiorLabel: "Depo içi",
+            exteriorAlt: "Dudullu Jet Depo’nun girişi ve Delta tabelası",
+            interiorAlt: "Dudullu Jet Depo’da stok rafları ve ana koridor",
+            interiorImage: "/images/operations-dudullu-warehouse.webp",
+            interiorPosition: "50% 50%",
           },
         },
       ],
@@ -163,7 +185,17 @@ export const content = {
       reachValue: "81 Provinces",
       reachLabel: "Nationwide Distribution",
       panels: [
-        { title: "Gebze Main Warehouse", caption: "Stock management and order preparation in Gebze.", image: "/images/operations-gebze-interior.webp", position: "50% 50%" },
+        {
+          title: "Gebze Main Warehouse", caption: "Stock management and order preparation in Gebze.", image: "/images/operations-gebze-facade.webp", position: "43% 58%",
+          gallery: {
+            exteriorLabel: "Exterior",
+            interiorLabel: "Interior",
+            exteriorAlt: "Exterior and loading bays of the Gebze Main Warehouse",
+            interiorAlt: "Stock racks and aisle in the Gebze Main Warehouse",
+            interiorImage: "/images/operations-gebze-warehouse.webp",
+            interiorPosition: "50% 50%",
+          },
+        },
         { title: "İzmir Main Warehouse", caption: "Nationwide carrier dispatch from Kemalpaşa.", image: "/images/operations-izmir-facade.webp", position: "58% 50%",
           gallery: {
             exteriorLabel: "Exterior",
@@ -171,6 +203,17 @@ export const content = {
             exteriorAlt: "Exterior and entrance of the Delta Oto Aksamı İzmir Main Warehouse",
             interiorAlt: "Storage racks and office inside the İzmir Main Warehouse",
             interiorImage: "/images/operations-izmir-warehouse.webp",
+          },
+        },
+        {
+          title: "Dudullu Jet Warehouse", caption: "Dudullu, Ümraniye / İstanbul", image: "/images/operations-dudullu-facade.webp", position: "50% 50%",
+          gallery: {
+            exteriorLabel: "Exterior",
+            interiorLabel: "Interior",
+            exteriorAlt: "Entrance and Delta sign of the Dudullu Jet Warehouse",
+            interiorAlt: "Stock racks and main aisle in the Dudullu Jet Warehouse",
+            interiorImage: "/images/operations-dudullu-warehouse.webp",
+            interiorPosition: "50% 50%",
           },
         },
       ],
@@ -204,8 +247,42 @@ export const content = {
   },
 } satisfies Record<Lang, any>;
 
-export function OperasyonPage() {
+function DepotCard({ panel }: { panel: DepotPanel }) {
   const [showInterior, setShowInterior] = useState(false);
+  const { gallery } = panel;
+  const interior = showInterior ? gallery : undefined;
+  return (
+    <article className="relative aspect-[3/2] overflow-hidden bg-slate-900 md:aspect-[4/3] lg:aspect-[3/2]">
+      <img
+        src={interior?.interiorImage ?? panel.image}
+        alt={interior?.interiorAlt ?? gallery?.exteriorAlt ?? ""}
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-0 size-full object-cover"
+        style={{ objectPosition: interior ? (interior.interiorPosition ?? "57% 50%") : panel.position }}
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0e1016]/95 via-[#0e1016]/30 via-[40%] to-transparent to-[70%]" />
+      <div className="absolute inset-x-0 bottom-0 p-5 text-white lg:p-6">
+        <h3 className="text-xl font-black tracking-tight lg:text-2xl">{panel.title}</h3>
+        <p className="mt-1 text-[13px] font-medium leading-snug text-white/80">{panel.caption}</p>
+      </div>
+      {gallery && (
+        <div role="group" aria-label={panel.title}
+          className="absolute right-3 top-3 flex gap-1 rounded-lg bg-[#10192e]/90 p-1 text-xs font-semibold text-white">
+          {[gallery.exteriorLabel, gallery.interiorLabel].map((label, index) => (
+            <button key={index} type="button" aria-pressed={showInterior === (index === 1)}
+              onClick={() => setShowInterior(index === 1)}
+              className="min-h-10 rounded-md px-3 outline-offset-2 hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white aria-pressed:bg-white aria-pressed:text-slate-900">
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
+    </article>
+  );
+}
+
+export function OperasyonPage() {
   const ref = useReveal();
   const lang = useLang();
   const visuals = useVisuals();
@@ -401,94 +478,17 @@ export function OperasyonPage() {
         </div>
       </section>
 
-      {/* OPERASYON ALTYAPISI — Görsel Bütünleşme Turu 2: önceki turda "81 İl"
-          DOM'da aynı <section>'a taşınmıştı ama hâlâ ayrı, tam genişlikte,
-          kendi büyük lacivert bloğuyla (py-14/16, max-w-7xl'in DIŞINA taşan
-          full-bleed) canlı QA'da "farklı bir bölüm" gibi okunuyordu — DOM
-          bütünleşmesi görsel bütünleşme YERİNE GEÇMEDİ. Artık "81 İl" ayrı
-          bir blok değil: fotoğraf çiftiyle AYNI konteynerde (aynı max-w-7xl,
-          aynı yatay kenarlar), fotoğraf grid'iyle aynı dar boşlukla (mt-5
-          lg:mt-6 — panel arası gap-5/gap-6 ile birebir aynı ritim) hemen
-          altına oturan, aynı köşe yarıçapına (rounded-2xl) sahip KOMPAKT bir
-          kapanış rayı — iki fotoğrafın "ulusal sonucu" gibi okunuyor, ayrı
-          bir bölüm/KPI kartı/banner gibi değil. */}
-      <section id="depolar" className="bg-white py-16 md:py-20 lg:py-16 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div ref={ref} className="do-reveal max-w-4xl mb-8 md:mb-10 lg:mb-12">
+      <section id="depolar" className="overflow-hidden bg-white py-16 md:py-20 lg:py-16">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div ref={ref} className="do-reveal mb-8 max-w-4xl md:mb-10 lg:mb-12">
             <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#1B3A8F]">{t.depots.eyebrow}</span>
-            <h2 className="text-2xl md:text-3xl lg:text-4xl font-black text-slate-900 mt-2 tracking-tight">{t.depots.heading}</h2>
-            {/* Ana Başlık Açıklaması Turu: önceki tur yanlışlıkla fotoğraf
-                caption'larına odaklanmıştı — asıl kısılan yer buradaki
-                max-w-xl (576px) idi. Cümle artık kısa/vurucu, sınır tamamen
-                kaldırıldı — dış max-w-4xl konteyner zaten yeterli sınırı
-                sağlıyor; masaüstünde (1280/1440/1920) canlı ölçümle tek
-                satır doğrulandı (bkz. görev raporu). */}
-            <p className="text-slate-500 mt-3 text-[15px] leading-relaxed">{t.depots.body}</p>
+            <h2 className="mt-2 text-2xl font-black tracking-tight text-slate-900 md:text-3xl lg:text-4xl">{t.depots.heading}</h2>
+            <p className="mt-3 text-[15px] leading-relaxed text-slate-500">{t.depots.body}</p>
           </div>
 
-          {/* Kırpma notu: kaynak fotoğraflar geniş-format depo iç mekanı
-              (1672x941, ~16:9) — eski md:aspect-[3/4] (dikey) kırpımı
-              genişliğin yarısından fazlasını kesip "aşırı yakınlaştırılmış"
-              hissi veriyordu. Artık tüm kırılımlarda ölçüsüz olmayan, geniş-
-              formata daha sadık bir oran kullanılıyor; her panelin kendi
-              object-position'ı (bkz. veri: Gebze ortalı, İzmir sağa yaslı —
-              Opar tabelasının kadraj dışı kalmaması için) korunuyor.
-
-              Görsel Bütünleşme Turu 3 (canlı inceleme — kullanıcı Turu 2'den
-              SONRA da "81 İl hâlâ ayrı bir bant gibi duruyor" dedi): DOM
-              bitişikliği ve eşit dış ritim (mt-5/6) yeterli gelmedi, çünkü
-              üç eleman hâlâ GÖRSEL OLARAK üç ayrı köşeli/yuvarlatılmış kutu
-              olarak kodlanıyordu (her biri kendi rounded-2xl + aralarında
-              gerçek boşluk) — bir "galeri + ayrı banner" gibi okunmaya devam
-              etti. Kök çözüm: üçü artık TEK bir dıştan yuvarlatılmış
-              (rounded-2xl overflow-hidden) kap içinde, aralarında hiç boşluk
-              olmadan bitişik — iki fotoğraf `gap-px` (bir piksellik nötr
-              ayraç, galeri hissi) ile yan yana, 81 İl şeridi hemen altında
-              sıfır boşlukla devam ediyor. Artık üç ayrı kart değil, TEK bir
-              bileşik panel — 81 İl artık fotoğrafların "kapanışı" gibi değil,
-              aynı nesnenin bir PARÇASI gibi okunuyor. */}
-          <div ref={ref} className="do-reveal rounded-2xl overflow-hidden">
-            <div className="grid md:grid-cols-2 gap-px bg-slate-200">
-              {t.depots.panels.map((panel: DepotPanel) => {
-                const gallery = panel.gallery;
-                const interior = gallery && showInterior;
-                return (
-                  <div key={panel.title} className="relative aspect-[4/3] lg:aspect-[16/10]">
-                    <img
-                      src={interior ? gallery.interiorImage : panel.image}
-                      alt={gallery ? (interior ? gallery.interiorAlt : gallery.exteriorAlt) : ""}
-                      loading="lazy"
-                      className="absolute inset-0 h-full w-full object-cover"
-                      style={{ objectPosition: interior ? "57% 50%" : panel.position }}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-tr from-[#0e1016]/92 from-0% via-[#0e1016]/55 via-[35%] to-transparent to-[72%]" />
-                    <div className="absolute inset-0 flex max-w-[85%] flex-col justify-end p-6 text-white sm:max-w-[70%] md:p-7 lg:max-w-[88%] lg:p-8">
-                      <h3 className="text-2xl font-black tracking-tight md:text-3xl">{panel.title}</h3>
-                      <p className="mt-1.5 text-[13px] font-medium leading-snug text-white/75 md:text-sm">{panel.caption}</p>
-                    </div>
-                    {gallery && (
-                      <div role="group" aria-label={panel.title}
-                        className="absolute right-3 top-3 flex gap-1 rounded-lg bg-[#10192e]/90 p-1 text-xs font-semibold text-white md:right-4 md:top-4">
-                        {[gallery.exteriorLabel, gallery.interiorLabel].map((label, index) => (
-                          <button key={index} type="button" aria-pressed={showInterior === (index === 1)}
-                            onClick={() => setShowInterior(index === 1)}
-                            className="min-h-9 rounded-md px-3 outline-offset-2 hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white aria-pressed:bg-white aria-pressed:text-slate-900">
-                            {label}
-                          </button>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* 81 İL — artık ayrı bir kart DEĞİL, yukarıdaki fotoğraf
-                ızgarasıyla aynı dış çerçevenin bitişik devamı (bkz. üstteki
-                not). Kendi köşe yarıçapı/boşluğu yok. */}
-            <div className="border-t border-slate-200 bg-white px-6 py-5">
-              <h3 className="font-bold text-slate-900">{lang === "tr" ? "Dudullu Jet Depo" : "Dudullu Jet Warehouse"}</h3>
-              <p className="mt-1 text-sm text-slate-600">Dudullu, Ümraniye / İstanbul</p>
+          <div ref={ref} className="do-reveal overflow-hidden rounded-2xl">
+            <div className="grid gap-px bg-slate-200 md:grid-cols-3">
+              {t.depots.panels.map((panel: DepotPanel) => <DepotCard key={panel.title} panel={panel} />)}
             </div>
 
             <div className="bg-[#1B3A8F] px-8 md:px-12 py-7 md:py-8 flex items-center justify-center gap-4 md:gap-5 text-white text-center">
