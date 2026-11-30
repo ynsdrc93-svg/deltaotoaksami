@@ -3,6 +3,7 @@ import { Switch, Route, Redirect } from "wouter";
 import { LandingPage } from "@/components/LandingPage";
 import { ScrollToTopButton } from "@/components/shared/ScrollToTopButton";
 import { ScrollToTop } from "@/components/shared/ScrollToTop";
+import { SiteAnnouncement } from "@/components/shared/SiteAnnouncement";
 import { useLang } from "@/lib/i18n";
 
 // Ana sayfa dışındaki tüm rotalar lazy-load edilir — ilk yüklemede yalnızca
@@ -20,6 +21,7 @@ const SpartPage = lazy(() => import("@/pages/SpartPage").then((m) => ({ default:
 const GizlilikPolitikasiPage = lazy(() => import("@/pages/GizlilikPolitikasiPage").then((m) => ({ default: m.GizlilikPolitikasiPage })));
 const CerezPolitikasiPage = lazy(() => import("@/pages/CerezPolitikasiPage").then((m) => ({ default: m.CerezPolitikasiPage })));
 const KvkkAydinlatmaMetniPage = lazy(() => import("@/pages/KvkkAydinlatmaMetniPage").then((m) => ({ default: m.KvkkAydinlatmaMetniPage })));
+const MedyaPage = lazy(() => import("@/pages/MedyaPage").then((m) => ({ default: m.MedyaPage })));
 const NotFound = lazy(() => import("@/pages/not-found"));
 
 // Tüm iç sayfalar koyu (#0e1016) bir hero ile açılıyor — Suspense fallback'i
@@ -49,6 +51,8 @@ function App() {
           <Route path="/en/about" component={HakkimizdaPage} />
           <Route path="/hakkimizda/gundem/:slug" component={GundemDetailPage} />
           <Route path="/en/about/agenda/:slug" component={GundemDetailPage} />
+          <Route path="/medya" component={MedyaPage} />
+          <Route path="/en/news" component={MedyaPage} />
           <Route path="/tedarikciler" component={TedarikciPage} />
           <Route path="/en/partners" component={TedarikciPage} />
           <Route path="/operasyon" component={OperasyonPage} />
@@ -57,8 +61,8 @@ function App() {
           <Route path="/en/careers" component={KariyerPage} />
           <Route path="/iletisim" component={IletisimPage} />
           <Route path="/en/contact" component={IletisimPage} />
-          <Route path="/temsilcilerimiz"><Redirect to="/iletisim" replace /></Route>
-          <Route path="/en/representatives"><Redirect to="/en/contact" replace /></Route>
+          <Route path="/temsilcilerimiz"><Redirect to="/iletisim#temsilci" replace /></Route>
+          <Route path="/en/representatives"><Redirect to="/en/contact#temsilci" replace /></Route>
           <Route path="/spart" component={SpartPage} />
           <Route path="/en/spart" component={SpartPage} />
           <Route path="/gizlilik-politikasi" component={GizlilikPolitikasiPage} />
@@ -70,6 +74,7 @@ function App() {
           <Route component={NotFound} />
         </Switch>
       </Suspense>
+      <SiteAnnouncement lang={lang} />
       <ScrollToTopButton />
     </>
   );

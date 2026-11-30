@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/shared/SiteHeader";
 import { SiteFooter } from "@/components/shared/SiteFooter";
 import { useReveal } from "@/hooks/use-motion";
 import { useDocumentMeta } from "@/hooks/use-document-meta";
-import { useLang, routeFor, gundemAnchor, type Lang } from "@/lib/i18n";
+import { useLang, routeFor, type Lang } from "@/lib/i18n";
 import { agendaItemBySlug } from "@/lib/agenda";
 
 // Gündem'in detay katmanı (görev talimatı §9): Anasayfa önizlemesi →
@@ -31,11 +31,11 @@ export function GundemDetailPage() {
   const reveal = useReveal();
 
   useDocumentMeta(
-    item ? `${item.title[lang]} | Delta Oto` : `${T.notFoundTitle[lang]} | Delta Oto`,
+    item ? `${item.title[lang]} | Delta Oto Aksamı` : `${T.notFoundTitle[lang]} | Delta Oto Aksamı`,
     item ? item.summary[lang] : T.notFoundBody[lang],
   );
 
-  const backHref = `${routeFor("about", lang)}#${gundemAnchor(lang)}`;
+  const backHref = routeFor("news", lang);
 
   if (!item) {
     return (

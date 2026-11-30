@@ -51,7 +51,7 @@ export function SpartPage() {
   const intro = tr
     ? "SPART, Delta Oto Aksamı’nın otomotiv yedek parça markasıdır."
     : "SPART is Delta Oto Aksamı’s automotive replacement parts brand.";
-  useDocumentMeta("SPART — Original Replacement | Delta Oto", intro);
+  useDocumentMeta("SPART — Original Replacement | Delta Oto Aksamı", intro);
 
   return (
     <div className="do-site min-h-screen bg-white text-slate-900">
@@ -114,8 +114,8 @@ export function SpartPage() {
                 ? "Doğru parçayı bulmak için araç marka, model, yıl ve motor kodunu, varsa şasi ya da OE numarasını paylaşın."
                 : "To find the right part, provide the vehicle make, model, year and engine code, plus the VIN or OE number if available."}</p>
               <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm font-bold">
-                <Link href={routeFor("contact", lang)} className="underline underline-offset-4">{tr ? "Delta Oto İletişim" : "Contact Delta Oto"}</Link>
-                <a href="https://b2b.parcabul.com.tr/login.aspx" className="underline underline-offset-4">Parçabul B2B</a>
+                <Link href={routeFor("contact", lang)} className="underline underline-offset-4">{tr ? "Delta Oto Aksamı İletişim" : "Contact Delta Oto Aksamı"}</Link>
+                <a href="https://b2b.parcabul.com.tr/login.aspx" className="underline underline-offset-4">Parçabul</a>
                 <a href={brandUrl} className="inline-flex items-center gap-1 underline underline-offset-4">SPART <ArrowUpRight size={14} /></a>
               </div>
             </div>

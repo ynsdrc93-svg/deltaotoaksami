@@ -63,8 +63,8 @@ type BenefitCopy = { label: string; sub: string; alt: string };
 const content = {
   tr: {
     meta: {
-      title: "Kariyer Fırsatları — İnsan Kaynakları | Delta Oto",
-      description: "Delta Oto'da kariyer: kurumsal kültür değerlerimiz, çalışan deneyimlerimiz, açık pozisyonlarımız ve sunduğumuz yan haklar hakkında bilgi edinin.",
+      title: "Kariyer Fırsatları — İnsan Kaynakları | Delta Oto Aksamı",
+      description: "Delta Oto Aksamı'da kariyer: kurumsal kültür değerlerimiz, çalışan deneyimlerimiz, açık pozisyonlarımız ve sunduğumuz yan haklar hakkında bilgi edinin.",
     },
     // Kariyer Hero Yeniden Yazım Turu 2: "50+ Yıllık Sektör Uzmanlığı" başlığı
     // hâlâ jenerik işe alım ilanı gibi okunuyordu (heritage mesajı zaten
@@ -75,13 +75,13 @@ const content = {
     hero: {
       eyebrow: "İnsan Kaynakları · Kariyer Fırsatları",
       title: ["BİRLİKTE", "UZMANLAŞIYOR,", "BİRLİKTE GELİŞİYORUZ."],
-      body: "Delta Oto'da deneyim; sorumluluk, uzmanlık ve sürekli gelişim kültürüyle büyür.",
+      body: "Delta Oto Aksamı'da deneyim; sorumluluk, uzmanlık ve sürekli gelişim kültürüyle büyür.",
       cta: "Açık Pozisyonları Gör",
     },
     culture: {
       eyebrow: "Çalışma Kültürü",
       heading: "Kurumsal Kültür Değerlerimiz",
-      desc: "Delta Oto'da başarı bireysel değil, kolektiftir. Sonuç odaklı, dürüst ve gelişime açık bir ortamda çalışıyoruz.",
+      desc: "Delta Oto Aksamı'da başarı bireysel değil, kolektiftir. Sonuç odaklı, dürüst ve gelişime açık bir ortamda çalışıyoruz.",
       items: [
         { title: "Sözünü Tutmak", desc: "Bir teslim tarihine, bir siparişe ya da bir müşteriye verilen söz belirleyicidir. Hedefler net konur, sonucun arkasında durulur." },
         { title: "Birlikte Çalışmak", desc: "Tek başına iyi olmak yetmez; bilgiyi paylaşan, birbirinin işini kolaylaştıran bir ekip yapısı önceliklidir." },
@@ -94,12 +94,12 @@ const content = {
     },
     testimonials: {
       eyebrow: "Çalışan Deneyimi",
-      heading: "Delta Oto'da Olmak",
-      desc: "Farklı departmanlardan çalışanların Delta Oto deneyimi.",
+      heading: "Delta Oto Aksamı'da Olmak",
+      desc: "Farklı departmanlardan çalışanların Delta Oto Aksamı deneyimi.",
       items: [
-        { quote: "Delta Oto'da geçen yıllar, sektörün derinliklerini keşfetmemi sağladı. Hem ürün bilgisi hem de ticari ilişki yönetimi açısından kendimi buraya borçluyum.", name: "Satış & Müşteri Yönetimi", yrs: "9 Yıl" },
+        { quote: "Delta Oto Aksamı'da geçen yıllar, sektörün derinliklerini keşfetmemi sağladı. Hem ürün bilgisi hem de ticari ilişki yönetimi açısından kendimi buraya borçluyum.", name: "Satış & Müşteri Yönetimi", yrs: "9 Yıl" },
         { quote: "Lojistik ve tedarik zinciri alanında sıfırdan öğrenmek için doğru adres. Ekip olarak hedeflerimizi paylaşıyor, başarıyı birlikte inşa ediyoruz.", name: "Operasyon & Planlama", yrs: "5 Yıl" },
-        { quote: "Ürün portföyünü yönetmek; hem teknik hem de stratejik yetkinlik gerektiriyor. Delta Oto bu ikisini bir arada geliştirme fırsatı sunuyor.", name: "Ürün & Portföy Yönetimi", yrs: "7 Yıl" },
+        { quote: "Ürün portföyünü yönetmek; hem teknik hem de stratejik yetkinlik gerektiriyor. Delta Oto Aksamı bu ikisini bir arada geliştirme fırsatı sunuyor.", name: "Ürün & Portföy Yönetimi", yrs: "7 Yıl" },
       ],
       expSuffix: "Deneyim",
     },
@@ -108,7 +108,7 @@ const content = {
       heading: "Kariyer Fırsatları",
       desc: "Güncel pozisyonlarımız LinkedIn ve Kariyer.net üzerinde yayımlanmaktadır. Başvuru için tercih ettiğiniz platformu seçin.",
       items: [
-        { desc: "Delta Oto'nun LinkedIn sayfasını takip ederek açık pozisyonlara başvurabilir, şirket güncellemelerini ve sektör haberlerini takip edebilirsiniz.", label: "LinkedIn'de Pozisyonları İnceleyin" },
+        { desc: "Delta Oto Aksamı’nın LinkedIn sayfasını takip ederek açık pozisyonlara başvurabilir, şirket güncellemelerini ve sektör haberlerini takip edebilirsiniz.", label: "LinkedIn'de Pozisyonları İnceleyin" },
         { desc: "Güncel iş ilanlarımızı Kariyer.net üzerinden inceleyebilir, online başvurunuzu kolayca tamamlayabilirsiniz.", label: "Kariyer.net'i Ziyaret Edin" },
       ],
       proactive: {
@@ -137,19 +137,19 @@ const content = {
   },
   en: {
     meta: {
-      title: "Careers — Human Resources | Delta Oto",
-      description: "Careers at Delta Oto: learn about our workplace culture, employee experiences, open positions and the benefits we offer.",
+      title: "Careers — Human Resources | Delta Oto Aksamı",
+      description: "Careers at Delta Oto Aksamı: learn about our workplace culture, employee experiences, open positions and the benefits we offer.",
     },
     hero: {
       eyebrow: "Human Resources · Career Opportunities",
       title: ["WE BUILD", "EXPERTISE", "TOGETHER."],
-      body: "At Delta Oto, experience grows through responsibility, expertise and a culture of continuous development.",
+      body: "At Delta Oto Aksamı, experience grows through responsibility, expertise and a culture of continuous development.",
       cta: "View Open Positions",
     },
     culture: {
       eyebrow: "Workplace Culture",
       heading: "Our Corporate Culture Values",
-      desc: "At Delta Oto, success is collective, not individual. We work in an environment that is results-driven, honest, and open to growth.",
+      desc: "At Delta Oto Aksamı, success is collective, not individual. We work in an environment that is results-driven, honest, and open to growth.",
       items: [
         { title: "Keeping Our Word", desc: "A commitment made on a delivery date, an order, or to a customer is what defines us. Goals are set clearly, and we stand behind the outcome." },
         { title: "Working Together", desc: "Being good on your own isn't enough; what matters most is a team that shares knowledge and makes each other's work easier." },
@@ -162,12 +162,12 @@ const content = {
     },
     testimonials: {
       eyebrow: "Employee Experience",
-      heading: "Working at Delta Oto",
-      desc: "Employees from different departments share their experience at Delta Oto.",
+      heading: "Working at Delta Oto Aksamı",
+      desc: "Employees from different departments share their experience at Delta Oto Aksamı.",
       items: [
-        { quote: "My years at Delta Oto have let me explore the depths of this industry. I owe much of what I know about both product knowledge and managing commercial relationships to my time here.", name: "Sales & Account Management", yrs: "9 Years" },
+        { quote: "My years at Delta Oto Aksamı have let me explore the depths of this industry. I owe much of what I know about both product knowledge and managing commercial relationships to my time here.", name: "Sales & Account Management", yrs: "9 Years" },
         { quote: "This is the right place to learn logistics and supply chain from the ground up. We share our goals as a team and build success together.", name: "Operations & Planning", yrs: "5 Years" },
-        { quote: "Managing the product portfolio takes both technical know-how and strategic thinking. Delta Oto gives you the chance to build both at once.", name: "Product & Portfolio Management", yrs: "7 Years" },
+        { quote: "Managing the product portfolio takes both technical know-how and strategic thinking. Delta Oto Aksamı gives you the chance to build both at once.", name: "Product & Portfolio Management", yrs: "7 Years" },
       ],
       expSuffix: "of Experience",
     },
@@ -176,7 +176,7 @@ const content = {
       heading: "Career Opportunities",
       desc: "Our current openings are posted on LinkedIn and Kariyer.net. Choose whichever platform you prefer to apply.",
       items: [
-        { desc: "Follow Delta Oto's LinkedIn page to apply for open positions and stay up to date with company news and industry updates.", label: "View Positions on LinkedIn" },
+        { desc: "Follow Delta Oto Aksamı's LinkedIn page to apply for open positions and stay up to date with company news and industry updates.", label: "View Positions on LinkedIn" },
         { desc: "Browse our current job postings on Kariyer.net and complete your online application easily.", label: "Visit Kariyer.net" },
       ],
       proactive: {
@@ -758,7 +758,7 @@ export function KariyerPage() {
           <div className="p-7 bg-slate-50 border border-slate-200 rounded-xl text-center">
             <p className="text-slate-600 text-[14px]">{t.platforms.proactive.title}</p>
             <p className="text-slate-900 font-semibold text-[14px] mt-1">
-              {lang === "tr" ? "Delta Oto’nun güncel ilanlarını Kariyer.net profilinden takip edebilirsiniz." : "Visit Delta Oto’s Kariyer.net profile for current vacancies."}
+              {lang === "tr" ? "Delta Oto Aksamı’nın güncel ilanlarını Kariyer.net profilinden takip edebilirsiniz." : "Visit Delta Oto Aksamı’s Kariyer.net profile for current vacancies."}
             </p>
           </div>
         </div>

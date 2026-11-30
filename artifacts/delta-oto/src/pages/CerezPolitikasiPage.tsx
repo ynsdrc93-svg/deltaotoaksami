@@ -9,12 +9,12 @@ const content = {
       {
         "id": "bolum-1",
         "heading": "Bu sitede çerez kullanımı",
-        "paragraph": "Delta Oto’nun kurumsal sitesi reklam, analitik ve ziyaretçi takip çerezleri kullanmaz. Yazı tipleri siteyle birlikte yüklenir."
+        "paragraph": "Delta Oto Aksamı’nın kurumsal sitesi reklam, analitik ve ziyaretçi takip çerezleri kullanmaz. Yazı tipleri siteyle birlikte yüklenir."
       },
       {
         "id": "bolum-2",
         "heading": "Dış hizmetler",
-        "paragraph": "Parçabul B2B, sosyal medya ve yol tarifi bağlantılarına gittiğinizde ilgili hizmet kendi çerezlerini ve oturum araçlarını uygulayabilir."
+        "paragraph": "Parçabul, sosyal medya ve yol tarifi bağlantılarına gittiğinizde ilgili hizmet kendi çerezlerini ve oturum araçlarını uygulayabilir."
       }
     ]
   },
@@ -24,12 +24,12 @@ const content = {
       {
         "id": "bolum-1",
         "heading": "Cookies on this site",
-        "paragraph": "Delta Oto’s corporate website does not use advertising, analytics or visitor tracking cookies. Fonts are served with the website."
+        "paragraph": "Delta Oto Aksamı’s corporate website does not use advertising, analytics or visitor tracking cookies. Fonts are served with the website."
       },
       {
         "id": "bolum-2",
         "heading": "External services",
-        "paragraph": "Parçabul B2B, social media and map providers may use their own cookies or session technologies when you follow links to their services."
+        "paragraph": "Parçabul, social media and map providers may use their own cookies or session technologies when you follow links to their services."
       }
     ]
   }
@@ -39,7 +39,7 @@ export function CerezPolitikasiPage() {
   const lang = useLang();
   const { title, sections } = content[lang];
   const tr = lang === "tr";
-  useDocumentMeta(`${title} | Delta Oto`, sections[0].paragraph, "noindex, follow");
+  useDocumentMeta(`${title} | Delta Oto Aksamı`, sections[0].paragraph, "noindex, follow");
 
   return (
     <LegalPageLayout

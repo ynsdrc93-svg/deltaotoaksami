@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { MapPin, Phone, Mail, Globe, ChevronRight, ArrowRight, Users, Package } from "lucide-react";
 import { SiteHeader } from "@/components/shared/SiteHeader";
@@ -18,7 +18,7 @@ const DEPT_ICONS = [Package, Mail];
 const ADDRESS_ICONS = [MapPin, Phone, Mail, Globe];
 const contactPhone = { text: GENERAL_CONTACT.phone, href: "tel:+902165266464" };
 const contactEmail = { text: GENERAL_CONTACT.email, href: `mailto:${GENERAL_CONTACT.email}` };
-const portal = { text: "Parçabul B2B", href: "https://b2b.parcabul.com.tr/login.aspx" };
+const portal = { text: "Parçabul", href: "https://b2b.parcabul.com.tr/login.aspx" };
 
 // Sayfa Kısaltma Turu: eskiden burada "LOKASYON SIRASI" notuyla belgelenen
 // "Bizi Nerede Bulabilirsiniz" / Operasyon Merkezlerimiz modülü TAMAMEN
@@ -31,23 +31,23 @@ const portal = { text: "Parçabul B2B", href: "https://b2b.parcabul.com.tr/login
 const content = {
   tr: {
     meta: {
-      title: "Bize Ulaşın — Satış, B2B ve Kurumsal İletişim | Delta Oto",
-      description: "Satış, sipariş, Parçabul B2B desteği ve genel talepleriniz için Delta Oto ile iletişime geçin.",
+      title: "Bize Ulaşın — Satış, B2B ve Kurumsal İletişim | Delta Oto Aksamı",
+      description: "Satış, sipariş, Parçabul desteği ve genel talepleriniz için Delta Oto Aksamı ile iletişime geçin.",
     },
     hero: {
       eyebrow: "İletişim Kanallarımız · Ümraniye, İstanbul",
       title: ["BİZE", "ULAŞIN"],
-      body: "Ürün sorguları, B2B portal erişimi veya kurumsal iletişim için size özel kanaldan ulaşın.",
+      body: "Ürün sorguları, Parçabul erişimi veya kurumsal iletişim için size özel kanaldan ulaşın.",
       findRep: "Bölge Temsilcinizi Bulun",
       contactForm: "İletişim Formu",
-      b2bPortal: "B2B Portal",
+      b2bPortal: "Parçabul",
     },
     quickPaths: {
       eyebrow: "Nasıl Yardımcı Olabiliriz?",
       heading: "İki Hızlı Yol",
       general: {
         title: "Genel İletişim",
-        desc: "Satış, Parçabul B2B ve kurumsal iletişim kanallarına ulaşın.",
+        desc: "Satış, Parçabul ve kurumsal iletişim kanallarına ulaşın.",
         link: "İletişim kanallarını görün",
       },
       findRep: {
@@ -62,7 +62,7 @@ const content = {
       body: "Talebinize uygun iletişim kanalını seçin.",
       list: [
         {
-          dept: "Satış, Sipariş ve Portal Desteği",
+          dept: "Satış, Sipariş ve Parçabul Desteği",
           links: [contactPhone, portal],
           info: "Ürün, fiyat ve sipariş sorularınız veya Parçabul’a giriş desteği için bizi arayın.",
         },
@@ -77,10 +77,10 @@ const content = {
       eyebrow: "Merkez Adres",
       heading: "Genel İletişim",
       items: [
-        { label: "Merkez Ofis", lines: ["Barbaros Cd. Beyit Sk. No:17,", "Yukarı Dudullu — Ümraniye / İstanbul"] as (string | { text: string; href: string })[] },
+        { label: "Ümraniye Merkez Ofis", lines: ["Barbaros Cd. Beyit Sk. No:17,", "Yukarı Dudullu — Ümraniye / İstanbul"] as (string | { text: string; href: string })[] },
         { label: "Santral", lines: [contactPhone] as (string | { text: string; href: string })[] },
         { label: "Kurumsal E-posta", lines: [contactEmail] as (string | { text: string; href: string })[] },
-        { label: "Dijital Kanallar", lines: [{ text: "b2b.parcabul.com.tr (B2B Portal)", href: "https://b2b.parcabul.com.tr/login.aspx" }] as (string | { text: string; href: string })[] },
+        { label: "Dijital Kanallar", lines: [{ text: "Parçabul", href: "https://b2b.parcabul.com.tr/login.aspx" }] as (string | { text: string; href: string })[] },
       ],
     },
     form: {
@@ -104,23 +104,23 @@ const content = {
   },
   en: {
     meta: {
-      title: "Contact Us — Sales, B2B and Corporate Contacts | Delta Oto",
-      description: "Contact Delta Oto for sales, orders, Parçabul B2B support and general inquiries.",
+      title: "Contact Us — Sales, B2B and Corporate Contacts | Delta Oto Aksamı",
+      description: "Contact Delta Oto Aksamı for sales, orders, Parçabul support and general inquiries.",
     },
     hero: {
       eyebrow: "Contact Channels · Ümraniye, İstanbul",
       title: ["CONTACT", "US"],
-      body: "Reach us through the right channel for product inquiries, B2B portal access, or corporate communications.",
+      body: "Reach us through the right channel for product inquiries, Parçabul access, or corporate communications.",
       findRep: "Find Your Regional Representative",
       contactForm: "Contact Form",
-      b2bPortal: "B2B Portal",
+      b2bPortal: "Parçabul",
     },
     quickPaths: {
       eyebrow: "How Can We Help?",
       heading: "Two Quick Paths",
       general: {
         title: "General Contact",
-        desc: "Find our sales, Parçabul B2B and corporate contact channels.",
+        desc: "Find our sales, Parçabul and corporate contact channels.",
         link: "View contact channels",
       },
       findRep: {
@@ -135,7 +135,7 @@ const content = {
       body: "Choose the contact channel that matches your inquiry.",
       list: [
         {
-          dept: "Sales, Orders and Portal Support",
+          dept: "Sales, Orders and Parçabul Support",
           links: [contactPhone, portal],
           info: "Call us for product, pricing and order inquiries or help signing in to Parçabul.",
         },
@@ -150,10 +150,10 @@ const content = {
       eyebrow: "Head Office Address",
       heading: "General Contact",
       items: [
-        { label: "Head Office", lines: ["Barbaros Cd. Beyit Sk. No:17,", "Yukarı Dudullu — Ümraniye / İstanbul"] as (string | { text: string; href: string })[] },
+        { label: "Ümraniye Head Office", lines: ["Barbaros Cd. Beyit Sk. No:17,", "Yukarı Dudullu — Ümraniye / İstanbul"] as (string | { text: string; href: string })[] },
         { label: "Switchboard", lines: [contactPhone] as (string | { text: string; href: string })[] },
         { label: "Corporate Email", lines: [contactEmail] as (string | { text: string; href: string })[] },
-        { label: "Digital Channels", lines: [{ text: "b2b.parcabul.com.tr (B2B Portal)", href: "https://b2b.parcabul.com.tr/login.aspx" }] as (string | { text: string; href: string })[] },
+        { label: "Digital Channels", lines: [{ text: "Parçabul", href: "https://b2b.parcabul.com.tr/login.aspx" }] as (string | { text: string; href: string })[] },
       ],
     },
     form: {
@@ -182,8 +182,29 @@ export function IletisimPage() {
   const t = content[lang];
   useDocumentMeta(t.meta.title, t.meta.description);
   const [emailDraftOpened, setEmailDraftOpened] = useState(false);
+  const [subjectValue, setSubjectValue] = useState("");
+  const oparSubject = lang === "tr" ? "Opar / İzmir Bölge Satış" : "Opar / İzmir Regional Sales";
   const [repModalOpen, setRepModalOpen] = useState(false);
+  const [initialProvince, setInitialProvince] = useState<number | null>(null);
   const reveal = useReveal();
+
+  useEffect(() => {
+    function openFromLink() {
+      if (window.location.hash === "#temsilci") setRepModalOpen(true);
+    }
+    openFromLink();
+    window.addEventListener("hashchange", openFromLink);
+    return () => window.removeEventListener("hashchange", openFromLink);
+  }, []);
+
+  function closeRepresentatives() {
+    setRepModalOpen(false);
+    setInitialProvince(null);
+    if (window.location.hash === "#temsilci") {
+      window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+    }
+  }
+
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -405,6 +426,18 @@ export function IletisimPage() {
                 );
               })}
             </div>
+            <div className="mt-5 rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-700">
+              <h3 className="mb-2 font-bold text-slate-900">{lang === "tr" ? "İzmir Bölge Ofisi ve Deposu" : "İzmir Regional Office and Warehouse"}</h3>
+              <p>Kemalpaşa / İzmir</p>
+              <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+                <a href="https://www.google.com/maps/search/?api=1&query=Delta+Oto+Aksam%C4%B1+Opar+Kemalpa%C5%9Fa+%C4%B0zmir" target="_blank" rel="noopener noreferrer" className="font-medium text-[#1B3A8F] underline underline-offset-4">
+                  {lang === "tr" ? "Haritada Ara" : "Search on Maps"}
+                </a>
+                <button type="button" onClick={() => { setInitialProvince(35); setRepModalOpen(true); }} className="font-medium text-[#1B3A8F] underline underline-offset-4">
+                  {lang === "tr" ? "İzmir temsilcilerine ulaşın" : "Find İzmir representatives"}
+                </button>
+              </div>
+            </div>
           </div>
 
           <div ref={reveal} className="do-reveal-right lg:col-span-3 bg-white rounded-2xl border border-slate-200 shadow-sm p-10">
@@ -443,8 +476,14 @@ export function IletisimPage() {
                   required
                   maxLength={120}
                   placeholder={t.form.subjectPlaceholder}
+                  value={subjectValue}
+                  onChange={(event) => setSubjectValue(event.target.value)}
                   className="w-full border border-slate-200 rounded-lg px-4 py-3 text-[14px] text-slate-900 focus:outline-none focus:border-[#1B3A8F]"
                 />
+                <button type="button" onClick={() => setSubjectValue(oparSubject)}
+                  className="mt-2 rounded-md border border-slate-200 px-2.5 py-1.5 text-xs font-semibold text-[#1B3A8F] hover:bg-slate-50">
+                  {oparSubject}
+                </button>
               </div>
               <div className="mt-5">
                 <label htmlFor="mesaj" className="block text-[11.5px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">{t.form.messageLabel}</label>
@@ -482,7 +521,7 @@ export function IletisimPage() {
 
       <SiteFooter />
 
-      <RepresentativeFinderModal open={repModalOpen} onClose={() => setRepModalOpen(false)} lang={lang} />
+      <RepresentativeFinderModal initialProvince={initialProvince} open={repModalOpen} onClose={closeRepresentatives} lang={lang} />
     </div>
   );
 }

@@ -53,14 +53,14 @@ type ReasonCopy = { title: string; desc: string; alt: string };
 const content = {
   tr: {
     meta: {
-      title: "İş Ortaklarımız — 100+ Marka, Tek Çatı | Delta Oto",
-      description: "Delta Oto'nun global ve yerli iş ortağı markaları: 100'den fazla marka, 23 ürün kategorisi ve OEM standardında kalite güvencesi tek portföyde.",
+      title: "İş Ortaklarımız — 100+ Marka, Tek Çatı | Delta Oto Aksamı",
+      description: "Delta Oto Aksamı’nın global ve yerli iş ortağı markaları: 100'den fazla marka, 23 ürün kategorisi ve OEM standardında kalite güvencesi tek portföyde.",
     },
     hero: {
       eyebrow: "Ürün Portföyü · 100+ Marka",
       title: ["GLOBAL KALİTE,", "TEK ÇATI"],
       body: "Global ve yerli aftermarket üreticilerini, güçlü stok yapımızla tek portföyde bir araya getiriyoruz.",
-      cta: "B2B Portal",
+      cta: "Parçabul",
     },
     brandWall: {
       eyebrow: "Marka Portföyü",
@@ -82,7 +82,7 @@ const content = {
       itemsSuffix: (n: number) => `${n} kategori`,
       relatedBrands: "İlgili Markalar",
       brandsSuffix: (n: number) => `${n} marka`,
-      viewInB2B: "B2B Portal'da incele",
+      viewInB2B: "Parçabul’da incele",
       prevFamily: "Önceki ürün ailesi",
       nextFamily: "Sonraki ürün ailesi",
       allFamilies: "Tüm Aileler",
@@ -106,7 +106,7 @@ const content = {
     // istatistik/sertifika/garanti iddiası eklenmedi.
     advantages: {
       eyebrow: "Tedarik Üstünlüğü",
-      heading: "Neden Delta Oto?",
+      heading: "Neden Delta Oto Aksamı?",
       trust: { value: "50+", unit: "Yıldır", sub: "Otomotiv Aftermarket Deneyimi" },
       pause: "Duraklat",
       resume: "Devam Et",
@@ -121,25 +121,25 @@ const content = {
         "guven": { title: "Güven", desc: "Açık iletişim ve uzun vadeli iş ortaklığı odağı.", alt: "Temsili soyut illüstrasyon: iç içe geçen iki halka" },
         "deneyim": { title: "Deneyim", desc: "Ürün ve pazar bilgisini bir araya getiren sektörel birikim.", alt: "Temsili soyut illüstrasyon: ortak merkezli, genişleyen halkalar" },
         "urun-cesitliligi": { title: "Ürün Çeşitliliği", desc: "Farklı parça ihtiyaçlarını buluşturan kapsamlı ürün kategorileri.", alt: "Temsili soyut illüstrasyon: farklı boyut ve biçimlerde geometrik şekiller" },
-        "dijital-kolaylik": { title: "Dijital Kolaylık", desc: "B2B portalından stok, fiyat ve sipariş işlemlerine erişim.", alt: "Temsili soyut illüstrasyon: ekran çerçevesi, sütun grafik ve durum noktaları" },
+        "dijital-kolaylik": { title: "Dijital Kolaylık", desc: "Parçabul’dan stok, fiyat ve sipariş işlemlerine erişim.", alt: "Temsili soyut illüstrasyon: ekran çerçevesi, sütun grafik ve durum noktaları" },
       } as Record<string, ReasonCopy>,
     },
     cta: {
-      heading: "Stok Sorgulama ve Sipariş için B2B Portal",
-      body: "Anlık stok durumu, fiyat listesi ve sipariş yönetimi; B2B portalımız üzerinden 7/24 erişilebilir.",
+      heading: "Bayi Portalına Giriş",
+      body: "Anlık stok durumu, fiyat listesi ve sipariş yönetimi; Parçabul üzerinden 7/24 erişilebilir.",
       button: "Portala Giriş Yapın",
     },
   },
   en: {
     meta: {
-      title: "Our Partners — 100+ Brands, One Roof | Delta Oto",
-      description: "Delta Oto's global and domestic partner brands: more than 100 brands, 23 product categories and OEM-standard quality assurance in a single portfolio.",
+      title: "Our Partners — 100+ Brands, One Roof | Delta Oto Aksamı",
+      description: "Delta Oto Aksamı's global and domestic partner brands: more than 100 brands, 23 product categories and OEM-standard quality assurance in a single portfolio.",
     },
     hero: {
       eyebrow: "Product Portfolio · 100+ Brands",
       title: ["GLOBAL QUALITY,", "ONE ROOF"],
       body: "We bring global and domestic aftermarket manufacturers together in a single portfolio, backed by strong stock depth.",
-      cta: "B2B Portal",
+      cta: "Parçabul",
     },
     brandWall: {
       eyebrow: "Brand Portfolio",
@@ -161,7 +161,7 @@ const content = {
       itemsSuffix: (n: number) => `${n} categories`,
       relatedBrands: "Related Brands",
       brandsSuffix: (n: number) => `${n} brands`,
-      viewInB2B: "View in B2B Portal",
+      viewInB2B: "View in Parçabul",
       prevFamily: "Previous product family",
       nextFamily: "Next product family",
       allFamilies: "All Families",
@@ -170,7 +170,7 @@ const content = {
     },
     advantages: {
       eyebrow: "Supply Advantage",
-      heading: "Why Delta Oto?",
+      heading: "Why Delta Oto Aksamı?",
       trust: { value: "50+", unit: "Years", sub: "Automotive Aftermarket Experience" },
       pause: "Pause",
       resume: "Resume",
@@ -181,12 +181,12 @@ const content = {
         "guven": { title: "Trust", desc: "A focus on open communication and long-term business partnership.", alt: "Representative abstract illustration: two interlocking rings" },
         "deneyim": { title: "Experience", desc: "Industry expertise that brings together product and market knowledge.", alt: "Representative abstract illustration: expanding concentric rings" },
         "urun-cesitliligi": { title: "Product Range", desc: "Comprehensive product categories covering diverse parts needs.", alt: "Representative abstract illustration: geometric shapes of varied sizes and forms" },
-        "dijital-kolaylik": { title: "Digital Convenience", desc: "Stock, pricing and order access through the B2B portal.", alt: "Representative abstract illustration: a screen frame, bar chart and status dots" },
+        "dijital-kolaylik": { title: "Digital Convenience", desc: "Stock, pricing and order access through Parçabul.", alt: "Representative abstract illustration: a screen frame, bar chart and status dots" },
       } as Record<string, ReasonCopy>,
     },
     cta: {
-      heading: "B2B Portal for Stock Inquiries and Orders",
-      body: "Real-time stock availability, price lists and order management are accessible around the clock through our B2B portal.",
+      heading: "Dealer Portal Login",
+      body: "Real-time stock availability, price lists and order management are accessible around the clock through Parçabul.",
       button: "Go to Portal",
     },
   },
@@ -1031,6 +1031,7 @@ export function TedarikciPage() {
             rel="noopener noreferrer"
             className="do-tap-target bg-white text-[#1B3A8F] hover:bg-gray-100 active:scale-[0.98] font-bold px-6 py-2.5 text-[13.5px] rounded-md transition-all inline-flex items-center gap-2 shadow-lg group"
           >
+            <img src="/images/parcabul-logo.png" alt="Parçabul" width={400} height={100} className="h-6 w-auto" />
             {t.cta.button} <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </a>
         </div>

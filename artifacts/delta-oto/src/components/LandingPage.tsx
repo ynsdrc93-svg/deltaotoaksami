@@ -1,3 +1,4 @@
+import { ContactMenuLink } from "@/components/shared/ContactMenuLink";
 import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import { ChevronRight, ArrowRight, Menu, X } from "lucide-react";
@@ -8,7 +9,7 @@ import { BrandLogo } from "./shared/BrandLogo";
 import { LanguageSwitcher } from "./shared/LanguageSwitcher";
 import { CLASSIFIED_BRANDS, type Brand } from "../lib/brands";
 import { latestAgendaItems } from "../lib/agenda";
-import { useLang, routeFor, gundemAnchor, gundemDetailRoute, type Lang, type RouteKey } from "../lib/i18n";
+import { useLang, routeFor, gundemDetailRoute, type Lang, type RouteKey } from "../lib/i18n";
 
 // turkey-map-react, LandingPage'in JS entry chunk'ının en büyük tek
 // katkısıydı (bkz. LogisticsMap.tsx üst notu) — bu yüzden ayrı bir dosyaya
@@ -51,6 +52,7 @@ const NAV_LINKS: { key: RouteKey; label: Record<Lang, string> }[] = [
   { key: "partners", label: { tr: "İş Ortaklarımız", en: "Partners" } },
   { key: "operations", label: { tr: "Operasyon ve Lojistik", en: "Operations & Logistics" } },
   { key: "careers", label: { tr: "Kariyer", en: "Careers" } },
+  { key: "news", label: { tr: "Medya", en: "News" } },
   { key: "contact", label: { tr: "İletişim", en: "Contact" } },
 ];
 
@@ -60,17 +62,17 @@ const NAV_LINKS: { key: RouteKey; label: Record<Lang, string> }[] = [
 const content = {
   tr: {
     meta: {
-      title: "Delta Oto — Otomotiv Yedek Parça Distribütörü | Kuruluş 1976",
-      description: "Delta Oto, 1976'dan bu yana 100+ marka ile Türkiye genelinde binek ve hafif ticari araç yedek parça dağıtımı, geniş ürün portföyü ve güçlü lojistik altyapısı sunar. Groupauto üyesi, 81 il dağıtım ağı.",
+      title: "Delta Oto Aksamı — Otomotiv Yedek Parça Distribütörü | Kuruluş 1976",
+      description: "Delta Oto Aksamı, 1976'dan bu yana 100+ marka ile Türkiye genelinde binek ve hafif ticari araç yedek parça dağıtımı, geniş ürün portföyü ve güçlü lojistik altyapısı sunar. Groupauto üyesi, 81 il dağıtım ağı.",
     },
-    tickerItems: ["100+ Marka", "81 İl Dağıtım", "Kuruluş 1976", "GROUPAUTO Üyesi", "Opar Ege Bölge Bayiliği", "Ümraniye Merkez", "Binek & Hafif Ticari", "2 Operasyon Merkezi"],
+    tickerItems: ["100+ Marka", "81 İl Dağıtım", "Kuruluş 1976", "GROUPAUTO Üyesi", "Opar Ege Bölge Bayiliği", "Ümraniye Merkez", "Binek & Hafif Ticari", "Dudullu · Gebze · İzmir"],
     hero: {
-      eyebrow: "Kuruluş 1976 · Delta Oto",
+      eyebrow: "Kuruluş 1976 · Delta Oto Aksamı",
       titleLine1: "50+ YILDIR OTOMOTİV AFTERMARKET'İN",
       titleLine2: "KESİNTİSİZ GÜCÜ",
       body: "Binek ve hafif ticari araç yedek parça pazarında, bağımsız yenileme sektörünü güçlü lojistik altyapımız ve küresel tedarik ağımızla yönlendiriyoruz.",
       ctaContact: "Bize Ulaşın",
-      ctaB2B: "B2B Portal",
+      ctaB2B: "Parçabul",
     },
     metrics: {
       eyebrow: "Rakamlarla Güç",
@@ -82,34 +84,34 @@ const content = {
     partnership: {
       eyebrow: "Stratejik İş Birlikleri",
       headline: "Güçlü Bağlantılar. Yerel Uzmanlık.",
-      intro: "Delta Oto; GROUPAUTO Türkiye yapılanması ve Opar Ege Bölge Bayiliği ile güçlü iş birliklerini, stok ve dağıtım kabiliyetiyle Türkiye pazarında somut değere dönüştürür.",
+      intro: "Delta Oto Aksamı; GROUPAUTO Türkiye yapılanması ve Opar Ege Bölge Bayiliği ile güçlü iş birliklerini, stok ve dağıtım kabiliyetiyle Türkiye pazarında somut değere dönüştürür.",
       groupauto: {
         eyebrow: "Global Ağ",
         title: "GROUPAUTO Türkiye",
-        body: "Delta Oto, GROUPAUTO Türkiye yapılanması içerisinde güçlü iş ortaklıkları ve yaygın tedarik ağıyla konumlanır. Bu yapı; satış sonrası pazar dinamiklerine hızlı uyum, güçlü marka erişimi ve sektörel iş birliği açısından önemli bir avantaj sağlar.",
+        body: "Delta Oto Aksamı, GROUPAUTO Türkiye yapılanması içerisinde güçlü iş ortaklıkları ve yaygın tedarik ağıyla konumlanır. Bu yapı; satış sonrası pazar dinamiklerine hızlı uyum, güçlü marka erişimi ve sektörel iş birliği açısından önemli bir avantaj sağlar.",
         identifier: "GROUPAUTO Türkiye Üyeliği",
       },
       opar: {
         eyebrow: "Bölgesel Ortaklık",
         title: "Opar",
-        body: "Delta Oto'nun Opar Ege Bölge Bayiliği; bölgesel stok gücü, düzenli sevkiyat yapısı ve yaygın saha organizasyonu ile desteklenir. İzmir merkezli operasyon yapımız sayesinde Ege Bölgesi'nde süreklilik, erişilebilirlik ve güçlü bayi desteği sağlanır.",
+        body: "Delta Oto Aksamı’nın Opar Ege Bölge Bayiliği; bölgesel stok gücü, düzenli sevkiyat yapısı ve yaygın saha organizasyonu ile desteklenir. İzmir merkezli operasyon yapımız sayesinde Ege Bölgesi'nde süreklilik, erişilebilirlik ve güçlü bayi desteği sağlanır.",
         identifier: "Ege Bölge Bayiliği",
       },
     },
     logistics: {
       eyebrow: "Lojistik Altyapı",
-      titleLine1: "Gebze ve İzmir'den.",
+      titleLine1: "İstanbul ve İzmir’den.",
       titleLine2: "Türkiye Genelinde Güçlü Dağıtım.",
-      body: "Gebze ve İzmir'deki operasyon noktalarımızdan Türkiye genelinde planlı, hızlı ve güvenilir dağıtım sağlıyoruz. 100'den fazla markayı güçlü stok yapımız ve düzenli sevkiyat operasyonumuzla müşterilerimize ulaştırıyoruz.",
-      hubs: [{ label: "Gebze", plate: 41 }, { label: "İzmir", plate: 35 }],
+      body: "İstanbul ve İzmir depolarımızın her birinden Türkiye’nin 81 iline kargo gönderiyoruz. Gün içi dağıtım bölgelerimizde teslimat, stok durumuna, sipariş saatine ve rotaya göre planlanır.",
+      hubs: [{ label: "İstanbul · Dudullu", plate: 34 }, { label: "İzmir · Kemalpaşa", plate: 35 }],
       // İçerik/Sanat Yönetimi Turu (§36): eskiden 4 kart vardı — "Her İş Günü
       // Sevkiyat" ve "Türkiye Geneli Dağıtım" bu bölümün kendi başlığı VE
       // gövde metniyle (üç merkez, Türkiye geneli dağıtım) aynı gerçeği
       // ÜÇÜNCÜ kez tekrarlıyordu. Yalnızca bu bölümde henüz söylenmemiş, somut
       // iki kart kaldı: aynı gün sevkiyat koşulu ve stok sorgulama.
       cards: [
-        { title: "Aynı Gün Sevk", desc: "Stokta bulunan ürünlerde, sevkiyat günlerinde saat 17.00’ye kadar alınan siparişlerin aynı gün sevk edilmesi hedeflenir." },
-        { title: "Stok Sorgulama", desc: "Güncel stok durumunu Parçabul B2B üzerinden sorgulayabilirsiniz." },
+        { title: "Gün İçi Teslimat", desc: "Gün içi dağıtım bölgelerinde stoktaki ürünleri sipariş saati ve teslimat rotasına göre aynı gün ulaştırıyoruz." },
+        { title: "250.000+ Aktif SKU", desc: "Parçabul kataloğunda 144.000+ yedek parça grubu SKU’su ve 107.000+ Opar SKU’su bulunuyor." },
       ],
     },
     partners: {
@@ -126,13 +128,13 @@ const content = {
       readMore: "Devamını Oku",
     },
     cta: {
-      title: "Yedek Parça Siparişleriniz için B2B Portalımız",
+      title: "Yedek Parça Siparişleriniz için Parçabul",
       body: "Portalımız üzerinden yedek parça siparişi verebilir, stok ve fiyat bilgilerine ulaşabilirsiniz.",
       contact: "İletişim",
     },
     leaveModal: {
       title: "Siteden ayrılıyorsunuz",
-      body: (name: string) => `${name} için Delta Oto sitesinden ayrılıp markanın resmi web sitesine yönlendirileceksiniz.`,
+      body: (name: string) => `${name} için Delta Oto Aksamı sitesinden ayrılıp markanın resmi web sitesine yönlendirileceksiniz.`,
       cancel: "İptal",
       continue: "Devam Et",
     },
@@ -141,17 +143,17 @@ const content = {
   },
   en: {
     meta: {
-      title: "Delta Oto — Automotive Aftermarket Parts Distributor | Est. 1976",
-      description: "Since 1976, Delta Oto has supplied 100+ brands of passenger and light commercial vehicle aftermarket parts across Türkiye, backed by a broad product portfolio and strong logistics infrastructure. GROUPAUTO member, distribution to 81 provinces.",
+      title: "Delta Oto Aksamı — Automotive Aftermarket Parts Distributor | Est. 1976",
+      description: "Since 1976, Delta Oto Aksamı has supplied 100+ brands of passenger and light commercial vehicle aftermarket parts across Türkiye, backed by a broad product portfolio and strong logistics infrastructure. GROUPAUTO member, distribution to 81 provinces.",
     },
-    tickerItems: ["100+ Brands", "81 Provinces", "Est. 1976", "GROUPAUTO Member", "Opar Aegean Dealership", "Ümraniye HQ", "Passenger & Light Commercial", "2 Operations Centers"],
+    tickerItems: ["100+ Brands", "81 Provinces", "Est. 1976", "GROUPAUTO Member", "Opar Aegean Dealership", "Ümraniye HQ", "Passenger & Light Commercial", "Dudullu · Gebze · İzmir"],
     hero: {
-      eyebrow: "Established 1976 · Delta Oto",
+      eyebrow: "Established 1976 · Delta Oto Aksamı",
       titleLine1: "50+ YEARS OF AUTOMOTIVE AFTERMARKET'S",
       titleLine2: "UNINTERRUPTED STRENGTH",
       body: "In the passenger and light commercial vehicle spare parts market, we guide the independent aftermarket with our strong logistics infrastructure and global supply network.",
       ctaContact: "Contact Us",
-      ctaB2B: "B2B Portal",
+      ctaB2B: "Parçabul",
     },
     metrics: {
       eyebrow: "Power in Numbers",
@@ -163,29 +165,29 @@ const content = {
     partnership: {
       eyebrow: "Strategic Partnerships",
       headline: "Strong Connections. Local Expertise.",
-      intro: "Through its position within the GROUPAUTO Türkiye structure and Opar Aegean Regional Dealership, Delta Oto combines strong partnerships with deep inventory and nationwide distribution capabilities.",
+      intro: "Through its position within the GROUPAUTO Türkiye structure and Opar Aegean Regional Dealership, Delta Oto Aksamı combines strong partnerships with deep inventory and nationwide distribution capabilities.",
       groupauto: {
         eyebrow: "Global Network",
         title: "GROUPAUTO Türkiye",
-        body: "Delta Oto is positioned within the GROUPAUTO Türkiye structure through strong business partnerships and a wide-reaching supply network. This gives us a real edge — fast adaptation to aftermarket dynamics, strong brand access and close industry collaboration.",
+        body: "Delta Oto Aksamı is positioned within the GROUPAUTO Türkiye structure through strong business partnerships and a wide-reaching supply network. This gives us a real edge — fast adaptation to aftermarket dynamics, strong brand access and close industry collaboration.",
         identifier: "GROUPAUTO Türkiye Membership",
       },
       opar: {
         eyebrow: "Regional Partnership",
         title: "Opar",
-        body: "Delta Oto's Opar Aegean Regional Dealership is backed by strong regional inventory, a consistent dispatch structure and wide-reaching field organization. Our İzmir-based operations deliver continuity, accessibility and strong dealer support across the Aegean Region.",
+        body: "Delta Oto Aksamı's Opar Aegean Regional Dealership is backed by strong regional inventory, a consistent dispatch structure and wide-reaching field organization. Our İzmir-based operations deliver continuity, accessibility and strong dealer support across the Aegean Region.",
         identifier: "Aegean Regional Dealership",
       },
     },
     logistics: {
       eyebrow: "Logistics Infrastructure",
-      titleLine1: "From Gebze and İzmir.",
+      titleLine1: "From İstanbul and İzmir.",
       titleLine2: "Strong Distribution Across Türkiye.",
-      body: "From our operations points in Gebze and İzmir, we provide planned, fast and reliable distribution across Türkiye. Our strong inventory structure and regular delivery operations support a portfolio of more than 100 brands.",
-      hubs: [{ label: "Gebze", plate: 41 }, { label: "İzmir", plate: 35 }],
+      body: "Both our İstanbul and İzmir warehouses dispatch by carrier to all 81 provinces of Türkiye. In areas served by local delivery, timing depends on stock availability, order time and route.",
+      hubs: [{ label: "İstanbul · Dudullu", plate: 34 }, { label: "İzmir · Kemalpaşa", plate: 35 }],
       cards: [
-        { title: "Same-Day Dispatch", desc: "On dispatch days, we aim to ship orders for in-stock items the same day when received by 5:00 p.m. Türkiye time." },
-        { title: "Stock Availability", desc: "Check current stock availability in the Parçabul B2B portal." },
+        { title: "Same-Day Local Delivery", desc: "In-stock orders in our local delivery areas can arrive the same day, depending on order time and route." },
+        { title: "250,000+ Active SKUs", desc: "The Parçabul catalogue includes 144,000+ spare parts SKUs and 107,000+ Opar SKUs." },
       ],
     },
     partners: {
@@ -202,13 +204,13 @@ const content = {
       readMore: "Read More",
     },
     cta: {
-      title: "Your B2B Portal for Spare Parts Orders",
+      title: "Order Spare Parts in Parçabul",
       body: "Place spare parts orders and access stock and pricing information through our portal.",
       contact: "Contact",
     },
     leaveModal: {
       title: "You're leaving this site",
-      body: (name: string) => `You'll be redirected from the Delta Oto site to ${name}'s official website.`,
+      body: (name: string) => `You'll be redirected from the Delta Oto Aksamı site to ${name}'s official website.`,
       cancel: "Cancel",
       continue: "Continue",
     },
@@ -344,7 +346,7 @@ export function LandingPage() {
               Düzeltme Turu §1: scrolled durumda motto'suz delta-oto-logo-
               classic.webp'e crossfade — bkz. SiteHeader.tsx'teki birebir
               aynı gerekçe/genişlik hesabı yorumu. */}
-          <Link href={routeFor("home", lang)} className="flex items-center shrink-0" aria-label="Delta Oto 50. Yıl">
+          <Link href={routeFor("home", lang)} className="flex items-center shrink-0" aria-label="Delta Oto Aksamı 50. Yıl">
             <span
               className={`relative inline-block shrink-0 transition-[height,width] duration-300 -mt-0.5 sm:mt-0 ${
                 scrolled ? "h-9 sm:h-12 w-[133px] sm:w-[177px]" : "h-[58px] sm:h-20 w-[213px] sm:w-[294px]"
@@ -369,13 +371,16 @@ export function LandingPage() {
             </span>
           </Link>
 
-          {/* Sağ grup: nav + dil + B2B Portal butonu — Header Rebalance Round:
+          {/* Sağ grup: nav + dil + Parçabul butonu — Header Rebalance Round:
               bkz. SiteHeader.tsx'teki birebir aynı gerekçe, gap-3/gap-4 →
               gap-4/gap-5. */}
           <div className="flex items-center gap-4 xl:gap-6 shrink-0">
-            <nav className="hidden xl:flex items-center gap-5 xl:gap-7 text-[13.5px] font-medium tracking-tight text-slate-600">
+            <nav className="hidden xl:flex items-center gap-4 2xl:gap-6 text-[13.5px] font-medium tracking-tight text-slate-600">
               {NAV_LINKS.map(({ key, label }) => (
-                <Link key={key} href={routeFor(key, lang)} className="do-nav-link whitespace-nowrap hover:text-[#1B3A8F] transition-colors duration-200">{label[lang]}</Link>
+                <div key={key} className="group/contact relative">
+<Link  href={routeFor(key, lang)} className="do-nav-link whitespace-nowrap hover:text-[#1B3A8F] transition-colors duration-200">{label[lang]}</Link>
+{key === "contact" && <ContactMenuLink lang={lang} desktop />}
+</div>
               ))}
             </nav>
 
@@ -385,7 +390,7 @@ export function LandingPage() {
               <LanguageSwitcher />
             </div>
 
-            {/* B2B Portal — bkz. SiteHeader.tsx'teki birebir aynı desen
+            {/* Parçabul — bkz. SiteHeader.tsx'teki birebir aynı desen
                 (Header/Supplier Assets Round): SPART header'dan tamamen
                 kaldırıldı, B2B artık tek başına duran kompakt bir buton
                 (px-4 h-9, text-[11px]) — eski dikey SPART/B2B stack'i
@@ -413,14 +418,17 @@ export function LandingPage() {
           <div>
             <nav className="w-full px-6 py-3 flex flex-col">
               {NAV_LINKS.map(({ key, label }) => (
-                <Link
-                  key={key}
+                <div key={key} className="flex flex-col">
+<Link
+
                   href={routeFor(key, lang)}
                   onClick={() => setMobileOpen(false)}
                   className="py-3 text-[15px] font-medium text-slate-700 hover:text-[#1B3A8F] border-b border-slate-100 last:border-b-0"
                 >
                   {label[lang]}
                 </Link>
+{key === "contact" && <ContactMenuLink lang={lang} />}
+</div>
               ))}
               <div className="py-3 flex items-center justify-between border-t border-slate-100 mt-1 pt-4">
                 <span className="text-[13px] font-medium text-slate-500">{lang === "tr" ? "Dil" : "Language"}</span>
@@ -765,6 +773,13 @@ export function LandingPage() {
                       </div>
                     </div>
                   </Tag>
+                  {isOpar && (
+                    <Link href={routeFor("operations", lang) + "#depolar"} className="mt-4 flex items-center gap-4 rounded-xl border border-white/15 p-2 text-sm font-semibold text-white hover:bg-white/10">
+                      <img src="/images/operations-izmir-interior.webp" alt="" loading="lazy" className="h-16 w-28 rounded-lg object-cover" />
+                      {lang === "tr" ? "İzmir Ana Depo" : "İzmir Main Warehouse"}
+                      <ArrowRight className="ml-auto mr-2 h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  )}
                 </div>
               );
             })}
@@ -847,7 +862,7 @@ export function LandingPage() {
             </div>
             <Link
               ref={ref}
-              href={`${routeFor("about", lang)}#${gundemAnchor(lang)}`}
+              href={routeFor("news", lang)}
               className="do-reveal do-d2 inline-flex items-center gap-2 text-[#1B3A8F] font-semibold text-sm hover:text-[#2547B5] transition-colors shrink-0 group"
             >
               {t.agenda.cta}
@@ -910,6 +925,7 @@ export function LandingPage() {
           </div>
           <div ref={ref} className="do-reveal do-d2 flex gap-4 shrink-0">
             <a href="https://b2b.parcabul.com.tr/login.aspx" target="_blank" rel="noopener noreferrer" className="do-tap-target bg-white text-[#1B3A8F] font-bold px-6 py-2.5 rounded-md hover:bg-gray-100 active:scale-[0.98] transition-colors text-[13.5px] flex items-center gap-2 group">
+              <img src="/images/parcabul-logo.png" alt="" width={400} height={100} className="h-5 w-auto" />
               {t.hero.ctaB2B}
               <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </a>

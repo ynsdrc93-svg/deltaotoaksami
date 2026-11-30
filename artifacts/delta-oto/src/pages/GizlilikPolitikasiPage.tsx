@@ -9,12 +9,12 @@ const content = {
       {
         "id": "bolum-1",
         "heading": "İletişim formu",
-        "paragraph": "Formda yazdığınız bilgiler cihazınızda bir e-posta taslağına aktarılır. Bu form bilgilerinizi internet sitesinin sunucusuna göndermez veya veritabanına kaydetmez. Mesajı e-posta uygulamanızdan gönderirseniz bilgiler Delta Oto’nun kurumsal e-posta kutusuna ulaşır ve talebinizi yanıtlamak için kullanılır."
+        "paragraph": "Formda yazdığınız bilgiler cihazınızda bir e-posta taslağına aktarılır. Bu form bilgilerinizi internet sitesinin sunucusuna göndermez veya veritabanına kaydetmez. Mesajı e-posta uygulamanızdan gönderirseniz bilgiler Delta Oto Aksamı’nın kurumsal e-posta kutusuna ulaşır ve talebinizi yanıtlamak için kullanılır."
       },
       {
         "id": "bolum-2",
         "heading": "Site ve dış bağlantılar",
-        "paragraph": "Bu kurumsal sitede reklam veya ziyaretçi takibi yapılmaz. Parçabul B2B, harita ve sosyal medya gibi bağlantılar sizi ilgili hizmete götürür. Bu hizmetlerin kendi gizlilik koşulları geçerlidir."
+        "paragraph": "Bu kurumsal sitede reklam veya ziyaretçi takibi yapılmaz. Parçabul, harita ve sosyal medya gibi bağlantılar sizi ilgili hizmete götürür. Bu hizmetlerin kendi gizlilik koşulları geçerlidir."
       },
       {
         "id": "bolum-3",
@@ -29,12 +29,12 @@ const content = {
       {
         "id": "bolum-1",
         "heading": "Contact form",
-        "paragraph": "The form prepares an email draft on your device. It does not submit your details to the website server or store them in a website database. If you send the message from your email app, Delta Oto receives it in its corporate inbox and uses it to respond to your inquiry."
+        "paragraph": "The form prepares an email draft on your device. It does not submit your details to the website server or store them in a website database. If you send the message from your email app, Delta Oto Aksamı receives it in its corporate inbox and uses it to respond to your inquiry."
       },
       {
         "id": "bolum-2",
         "heading": "Website and external links",
-        "paragraph": "This corporate site does not use advertising or visitor tracking. Links to services such as Parçabul B2B, maps and social media take you to those services, which have their own privacy terms."
+        "paragraph": "This corporate site does not use advertising or visitor tracking. Links to services such as Parçabul, maps and social media take you to those services, which have their own privacy terms."
       },
       {
         "id": "bolum-3",
@@ -49,7 +49,7 @@ export function GizlilikPolitikasiPage() {
   const lang = useLang();
   const { title, sections } = content[lang];
   const tr = lang === "tr";
-  useDocumentMeta(`${title} | Delta Oto`, sections[0].paragraph, "noindex, follow");
+  useDocumentMeta(`${title} | Delta Oto Aksamı`, sections[0].paragraph, "noindex, follow");
 
   return (
     <LegalPageLayout

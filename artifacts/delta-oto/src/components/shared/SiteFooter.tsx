@@ -13,6 +13,7 @@ const QUICK_LINKS: { key: RouteKey; label: Record<Lang, string> }[] = [
   { key: "partners", label: { tr: "İş Ortaklarımız", en: "Partners" } },
   { key: "operations", label: { tr: "Operasyon ve Lojistik", en: "Operations & Logistics" } },
   { key: "careers", label: { tr: "Kariyer", en: "Careers" } },
+  { key: "news", label: { tr: "Medya", en: "News" } },
   { key: "contact", label: { tr: "İletişim", en: "Contact" } },
 ];
 const LEGAL_LINKS: { key: RouteKey; label: Record<Lang, string>; shortLabel: Record<Lang, string> }[] = [
@@ -24,7 +25,7 @@ const LEGAL_LINKS: { key: RouteKey; label: Record<Lang, string>; shortLabel: Rec
 const T = {
   quickLinks: { tr: "Hızlı Bağlantılar", en: "Quick Links" },
   membershipsHeading: { tr: "Üyelikler ve Bayilikler", en: "Memberships and Dealerships" },
-  rights: { tr: "© 2026 Delta Oto. Tüm hakları saklıdır.", en: "© 2026 Delta Oto. All rights reserved." },
+  rights: { tr: "© 2026 Delta Oto Aksamı. Tüm hakları saklıdır.", en: "© 2026 Delta Oto Aksamı. All rights reserved." },
   directions: { tr: "Yol Tarifi", en: "Directions" },
   fax: { tr: "Faks", en: "Fax" },
   groupautoMember: { tr: "GROUPAUTO Türkiye Üyesi", en: "GROUPAUTO Türkiye Member" },
@@ -46,7 +47,7 @@ export function SiteFooter() {
           <div>
             <img
               src="/images/delta-oto-logo-classic.webp"
-              alt="Delta Oto"
+              alt="Delta Oto Aksamı"
               width={918}
               height={222}
               className="do-logo-invert mb-4 block h-auto w-56 max-w-full lg:w-64"

@@ -14,12 +14,12 @@ const content = {
       {
         "id": "bolum-2",
         "heading": "E-posta ile iletişim",
-        "paragraph": "İletişim formu cihazınızda e-posta taslağı hazırlar. Mesajı gönderirseniz adınız, e-posta adresiniz, varsa telefonunuz ve ilettiğiniz mesaj Delta Oto tarafından talebinizi değerlendirmek ve yanıtlamak amacıyla işlenir. Form girdileri site veritabanına kaydedilmez."
+        "paragraph": "İletişim formu cihazınızda e-posta taslağı hazırlar. Mesajı gönderirseniz adınız, e-posta adresiniz, varsa telefonunuz ve ilettiğiniz mesaj Delta Oto Aksamı tarafından talebinizi değerlendirmek ve yanıtlamak amacıyla işlenir. Form girdileri site veritabanına kaydedilmez."
       },
       {
         "id": "bolum-3",
         "heading": "Başvuru",
-        "paragraph": "Kişisel verilerinizle ilgili sorularınızı veya 6698 sayılı Kanun’un 11. maddesi kapsamındaki taleplerinizi Delta Oto’nun yukarıdaki adresine ya da info@deltaoto.com adresine iletebilirsiniz."
+        "paragraph": "Kişisel verilerinizle ilgili sorularınızı veya 6698 sayılı Kanun’un 11. maddesi kapsamındaki taleplerinizi Delta Oto Aksamı’nın yukarıdaki adresine ya da info@deltaoto.com adresine iletebilirsiniz."
       }
     ]
   },
@@ -34,12 +34,12 @@ const content = {
       {
         "id": "bolum-2",
         "heading": "Contact by email",
-        "paragraph": "The form prepares an email draft on your device. If you send the message, Delta Oto processes your name, email address, phone number if provided, and message to assess and respond to your inquiry. Form inputs are not stored in a website database."
+        "paragraph": "The form prepares an email draft on your device. If you send the message, Delta Oto Aksamı processes your name, email address, phone number if provided, and message to assess and respond to your inquiry. Form inputs are not stored in a website database."
       },
       {
         "id": "bolum-3",
         "heading": "Requests",
-        "paragraph": "For questions about your personal data or requests under Article 11 of Turkish Law No. 6698, contact Delta Oto at the address above or at info@deltaoto.com."
+        "paragraph": "For questions about your personal data or requests under Article 11 of Turkish Law No. 6698, contact Delta Oto Aksamı at the address above or at info@deltaoto.com."
       }
     ]
   }
@@ -49,7 +49,7 @@ export function KvkkAydinlatmaMetniPage() {
   const lang = useLang();
   const { title, sections } = content[lang];
   const tr = lang === "tr";
-  useDocumentMeta(`${title} | Delta Oto`, sections[0].paragraph, "noindex, follow");
+  useDocumentMeta(`${title} | Delta Oto Aksamı`, sections[0].paragraph, "noindex, follow");
 
   return (
     <LegalPageLayout

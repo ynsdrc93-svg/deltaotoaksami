@@ -59,8 +59,10 @@ const FACT_META: {
 
 const MILESTONE_META = [
   { id: "founding", order: 1, published: true, year: "1976" },
-  { id: "anniversary-50", order: 2, published: true, year: "2026" },
-  { id: "opar-aegean", order: 3, published: true, year: "2026" },
+  { id: "umraniye", order: 2, published: true, year: "2018" },
+  { id: "tls-depo", order: 3, published: true, year: "2023" },
+  { id: "opar-aegean", order: 4, published: true, year: "2026" },
+  { id: "anniversary-50", order: 5, published: true, year: "2026" },
 ];
 
 type FactCopy = { label: string; sub: string };
@@ -93,17 +95,17 @@ const ESG_ICONS = [Route, Recycle, Laptop];
 const content = {
   tr: {
     meta: {
-      title: "Hakkımızda — Otomotiv Aftermarket'in 50+ Yıllık Kurumsal Birikimi | Delta Oto",
-      description: "Delta Oto'nun 1976'dan bugüne kurumsal tarihçesi, değer çerçevesi, iş birimleri ve GROUPAUTO Türkiye üyeliği; 118 ülkede küresel tedarik gücü.",
+      title: "Hakkımızda — Otomotiv Aftermarket'in 50+ Yıllık Kurumsal Birikimi | Delta Oto Aksamı",
+      description: "Delta Oto Aksamı’nın 1976'dan bugüne kurumsal tarihçesi, değer çerçevesi, iş birimleri ve GROUPAUTO Türkiye üyeliği; 118 ülkede küresel tedarik gücü.",
     },
     hero: {
-      eyebrow: "Kuruluş 1976 · Delta Oto",
+      eyebrow: "Kuruluş 1976 · Delta Oto Aksamı",
       title: ["OTOMOTİV AFTERMARKET'İN", "50+ YILLIK", "KURUMSAL BİRİKİMİ"],
-      body: "1976'dan bu yana otomotiv yedek parça dağıtım sektöründe faaliyet gösteren Delta Oto; güçlü tedarik altyapısı, geniş marka portföyü ve GROUPAUTO Türkiye üyeliğiyle sektörün yapıcı güçlerinden biri olmaya devam etmektedir.",
+      body: "1976'dan bu yana otomotiv yedek parça dağıtım sektöründe faaliyet gösteren Delta Oto Aksamı; güçlü tedarik altyapısı, geniş marka portföyü ve GROUPAUTO Türkiye üyeliğiyle sektörün yapıcı güçlerinden biri olmaya devam etmektedir.",
       cta: "Operasyon Altyapımızı İnceleyin",
     },
     facts: {
-      eyebrow: "Rakamlarla Delta Oto",
+      eyebrow: "Rakamlarla Delta Oto Aksamı",
       heading: "Kurumsal Ölçek ve Erişim",
       items: {
         "founding-year": { label: "Kuruluş Yılı", sub: "50+ yıl sektör deneyimi" },
@@ -115,9 +117,11 @@ const content = {
       heading: "50+ Yıllık Gelişim Kronolojisi",
       listAriaLabel: "Kuruluştan bugüne kurumsal tarihçe zaman çizelgesi",
       items: {
-        "founding": { label: "Kuruluş", desc: "Delta Oto Aksamı, otomotiv yedek parça dağıtımı alanında faaliyet göstermek üzere kuruldu." },
-        "anniversary-50": { label: "50. Kuruluş Yılı", desc: "Delta Oto, otomotiv yedek parça dağıtımında 50. yılını kutladı." },
-        "opar-aegean": { label: "Opar Ege Bölge Bayiliği", desc: "Mayıs 2026’da Opar Ege Bölge Bayiliği operasyonu devralındı." },
+        "founding": { label: "Kuruluş", desc: "Delta Oto Aksamı, 1976’da İstanbul’un Taksim semtinde otomotiv yedek parça dağıtımı alanında faaliyete başladı." },
+        "anniversary-50": { label: "50. Kuruluş Yılı", desc: "Delta Oto Aksamı, otomotiv yedek parça dağıtımında 50. yılını kutladı." },
+        "umraniye": { label: "Ümraniye’ye Taşınma", desc: "Şirket, Ağustos 2018’de Ümraniye lokasyonuna taşındı." },
+        "tls-depo": { label: "TLS Depo", desc: "TLS Depo, 2023 yılında lojistik yapılanmasına katıldı." },
+        "opar-aegean": { label: "Opar Ege Bölge Bayiliği", desc: "Nisan 2026’da Opar Ege Bölge Bayiliği süreci başladı." },
       } as Record<string, MilestoneCopy>,
     },
     values: {
@@ -125,10 +129,10 @@ const content = {
       heading: "Değer Çerçevemiz",
       body: "50+ yıllık deneyim, dört temel kurumsal ilke üzerine inşa edilmiştir. Bu ilkeler her karar sürecinde referans alınır.",
       items: [
-        { title: "Kurumsal Güvenilirlik", desc: "Ticari ilişkilerde öngörülebilirlik ve taahhüt bütünlüğü, Delta Oto'nun temel kurumsal kimliğini oluşturur. Her sipariş ve her iş birliği bu güven çerçevesinde yürütülür." },
+        { title: "Kurumsal Güvenilirlik", desc: "Ticari ilişkilerde öngörülebilirlik ve taahhüt bütünlüğü, Delta Oto Aksamı’nın temel kurumsal kimliğini oluşturur. Her sipariş ve her iş birliği bu güven çerçevesinde yürütülür." },
         { title: "Ürün Kalite Güvencesi", desc: "Portföydeki her marka, denetimli kaynak doğrulamasından geçer. Kayıt dışı ve sahte ürün sıfır toleranstır; ürün kaynağı ve izlenebilirliği esas alınır." },
         { title: "Operasyonel Mükemmellik", desc: "Siparişten teslimata uzanan sürecin her halkasında performans standardı titizlikle korunur. WMS destekli süreçler, stok doğruluğunu ve hız taahhüdünü güvence altına alır." },
-        { title: "Sürdürülebilir Büyüme", desc: "Müşteri portföyünün rekabet gücünü artırmak ve uzun vadeli iş ortaklıkları kurmak, Delta Oto'nun büyüme stratejisinin merkezindedir. Kısa vadeli kâr yerine ilişki kalitesi önceliklidir." },
+        { title: "Sürdürülebilir Büyüme", desc: "Müşteri portföyünün rekabet gücünü artırmak ve uzun vadeli iş ortaklıkları kurmak, Delta Oto Aksamı’nın büyüme stratejisinin merkezindedir. Kısa vadeli kâr yerine ilişki kalitesi önceliklidir." },
       ],
     },
     gundem: {
@@ -139,7 +143,7 @@ const content = {
     groupauto: {
       eyebrow: "Küresel Ağ",
       heading: "GROUPAUTO Türkiye Üyeliği",
-      body: "Delta Oto, GROUPAUTO Türkiye üyesidir. 118 ülkeye ulaşan uluslararası ağ, otomotiv satış sonrası sektöründe distribütörleri ve üreticileri bir araya getirir.",
+      body: "Delta Oto Aksamı, GROUPAUTO Türkiye üyesidir. 118 ülkeye ulaşan uluslararası ağ, otomotiv satış sonrası sektöründe distribütörleri ve üreticileri bir araya getirir.",
       stats: [["28", "Üye"], ["75", "Referans Tedarikçi"], ["2.010", "Distribütör"]] as [string, string][],
       sourceLabel: "Kaynak: GROUPAUTO International, 27 Kasım 2026",
       exploreLink: "Marka Portföyümüzü İnceleyin",
@@ -155,35 +159,35 @@ const content = {
       eyebrow: "Kurumsal Sorumluluk",
       heading: "Çevre ve Sürdürülebilirlik",
       body: "Lojistik ve operasyon süreçlerimizde çevresel etkiyi azaltmaya yönelik uygulamalar hayata geçirilmektedir.",
-      imageAlt: "Delta Oto lojistik deposu",
+      imageAlt: "Delta Oto Aksamı lojistik deposu",
       overlayLabel: "Gerçek Operasyon",
-      overlayText: "Uygulamalar, Delta Oto'nun kendi lojistik merkezlerinde hayata geçirilir.",
+      overlayText: "Uygulamalar, Delta Oto Aksamı’nın kendi lojistik merkezlerinde hayata geçirilir.",
       items: [
         { title: "Lojistik Optimizasyonu", desc: "Rota planlaması ve yük konsolidasyonuyla teslimat başına karbon ayak izinin azaltılması hedeflenmektedir." },
         { title: "Ambalaj ve Atık Yönetimi", desc: "Tedarikçilerle birlikte yürütülen ambalaj azaltım çalışmaları ile depo atık yönetimi süreçleri hayata geçirilmiştir." },
-        { title: "Sayısal Dönüşüm", desc: "Kağıtsız sipariş ve fatura süreçleri, B2B portal entegrasyonuyla müşteri operasyonlarına sunulmaktadır." },
+        { title: "Sayısal Dönüşüm", desc: "Kağıtsız sipariş ve fatura süreçleri, Parçabul entegrasyonuyla müşteri operasyonlarına sunulmaktadır." },
       ],
     },
     cta: {
-      heading: "Delta Oto ile İş Ortaklığına Başlayın",
-      body: "50+ yıllık kurumsal birikimimizle tanışın; B2B portalımızdan sipariş verin veya ekibimizle doğrudan iletişime geçin.",
-      b2b: "B2B Portal",
+      heading: "Delta Oto Aksamı ile İş Ortaklığına Başlayın",
+      body: "50+ yıllık kurumsal birikimimizle tanışın; Parçabul üzerinden sipariş verin veya ekibimizle doğrudan iletişime geçin.",
+      b2b: "Parçabul",
       contact: "İletişim",
     },
   },
   en: {
     meta: {
-      title: "About Us — 50+ Years of Corporate Experience in the Automotive Aftermarket | Delta Oto",
-      description: "Explore the history of Delta Oto, founded in 1976, and its membership in the GROUPAUTO Türkiye network.",
+      title: "About Us — 50+ Years of Corporate Experience in the Automotive Aftermarket | Delta Oto Aksamı",
+      description: "Explore the history of Delta Oto Aksamı, founded in 1976, and its membership in the GROUPAUTO Türkiye network.",
     },
     hero: {
-      eyebrow: "Founded 1976 · Delta Oto",
+      eyebrow: "Founded 1976 · Delta Oto Aksamı",
       title: ["50+ YEARS OF", "CORPORATE EXPERIENCE", "IN THE AUTOMOTIVE AFTERMARKET"],
-      body: "Delta Oto has operated in the automotive spare parts distribution industry since 1976. With a strong supply infrastructure, a broad brand portfolio and its GROUPAUTO Türkiye membership, it continues to be one of the industry's constructive forces.",
+      body: "Delta Oto Aksamı has operated in the automotive spare parts distribution industry since 1976. With a strong supply infrastructure, a broad brand portfolio and its GROUPAUTO Türkiye membership, it continues to be one of the industry's constructive forces.",
       cta: "Explore Our Operations Infrastructure",
     },
     facts: {
-      eyebrow: "Delta Oto by the Numbers",
+      eyebrow: "Delta Oto Aksamı by the Numbers",
       heading: "Corporate Scale and Reach",
       items: {
         "founding-year": { label: "Founding Year", sub: "50+ years of industry experience" },
@@ -195,9 +199,11 @@ const content = {
       heading: "A 50+ Year Timeline of Growth",
       listAriaLabel: "Corporate history timeline from founding to today",
       items: {
-        "founding": { label: "Founding", desc: "Delta Oto Aksamı was founded as an automotive spare parts distributor." },
-        "anniversary-50": { label: "50th Anniversary", desc: "Delta Oto marked 50 years in automotive spare parts distribution." },
-        "opar-aegean": { label: "Opar Aegean Regional Dealership", desc: "Delta Oto took over the Opar Aegean Regional Dealership operation in May 2026." },
+        "founding": { label: "Founding", desc: "Delta Oto Aksamı began distributing automotive spare parts in Taksim, İstanbul, in 1976." },
+        "anniversary-50": { label: "50th Anniversary", desc: "Delta Oto Aksamı marked 50 years in automotive spare parts distribution." },
+        "umraniye": { label: "Move to Ümraniye", desc: "The company moved to its Ümraniye location in August 2018." },
+        "tls-depo": { label: "TLS Warehouse", desc: "TLS Warehouse joined the logistics network in 2023." },
+        "opar-aegean": { label: "Opar Aegean Regional Dealership", desc: "The Opar Aegean Regional Dealership process began in April 2026." },
       } as Record<string, MilestoneCopy>,
     },
     values: {
@@ -205,10 +211,10 @@ const content = {
       heading: "Our Value Framework",
       body: "50+ years of experience are built on four core corporate principles. These principles are the reference point in every decision-making process.",
       items: [
-        { title: "Corporate Reliability", desc: "Predictability and integrity of commitment in business relationships form the core of Delta Oto's corporate identity. Every order and every partnership is carried out within this framework of trust." },
+        { title: "Corporate Reliability", desc: "Predictability and integrity of commitment in business relationships form the core of Delta Oto Aksamı's corporate identity. Every order and every partnership is carried out within this framework of trust." },
         { title: "Product Quality Assurance", desc: "Every brand in the portfolio undergoes audited source verification. Unregistered and counterfeit products are subject to zero tolerance; we focus on product sourcing and traceability." },
         { title: "Operational Excellence", desc: "Performance standards are carefully maintained at every link in the process from order to delivery. WMS-supported processes safeguard stock accuracy and our commitment to speed." },
-        { title: "Sustainable Growth", desc: "Strengthening the competitiveness of our customer portfolio and building long-term business partnerships are at the center of Delta Oto's growth strategy. Relationship quality takes priority over short-term profit." },
+        { title: "Sustainable Growth", desc: "Strengthening the competitiveness of our customer portfolio and building long-term business partnerships are at the center of Delta Oto Aksamı's growth strategy. Relationship quality takes priority over short-term profit." },
       ],
     },
     gundem: {
@@ -219,7 +225,7 @@ const content = {
     groupauto: {
       eyebrow: "Global Network",
       heading: "GROUPAUTO Türkiye Membership",
-      body: "Delta Oto is a member of GROUPAUTO Türkiye. The international network brings together automotive aftermarket distributors and manufacturers across 118 countries.",
+      body: "Delta Oto Aksamı is a member of GROUPAUTO Türkiye. The international network brings together automotive aftermarket distributors and manufacturers across 118 countries.",
       stats: [["28", "Members"], ["75", "Referenced Suppliers"], ["2,010", "Distributors"]] as [string, string][],
       sourceLabel: "Source: GROUPAUTO International, 27 November 2026",
       exploreLink: "Explore Our Brand Portfolio",
@@ -235,19 +241,19 @@ const content = {
       eyebrow: "Corporate Responsibility",
       heading: "Environment and Sustainability",
       body: "Practices aimed at reducing environmental impact are being implemented across our logistics and operational processes.",
-      imageAlt: "Delta Oto logistics warehouse",
+      imageAlt: "Delta Oto Aksamı logistics warehouse",
       overlayLabel: "Real Operations",
-      overlayText: "These practices are implemented at Delta Oto's own logistics centers.",
+      overlayText: "These practices are implemented at Delta Oto Aksamı's own logistics centers.",
       items: [
         { title: "Logistics Optimization", desc: "Route planning and load consolidation aim to reduce the carbon footprint per delivery." },
         { title: "Packaging and Waste Management", desc: "Packaging-reduction efforts carried out together with our suppliers, along with warehouse waste management processes, have been put into practice." },
-        { title: "Digital Transformation", desc: "Paperless ordering and invoicing processes are made available to customer operations through B2B portal integration." },
+        { title: "Digital Transformation", desc: "Paperless ordering and invoicing processes are made available to customer operations through Parçabul integration." },
       ],
     },
     cta: {
-      heading: "Start a Business Partnership with Delta Oto",
-      body: "Get to know our 50+ years of institutional heritage; place an order through our B2B portal or contact our team directly.",
-      b2b: "B2B Portal",
+      heading: "Start a Business Partnership with Delta Oto Aksamı",
+      body: "Get to know our 50+ years of institutional heritage; place an order through Parçabul or contact our team directly.",
+      b2b: "Parçabul",
       contact: "Contact",
     },
   },
@@ -595,7 +601,7 @@ export function HakkimizdaPage() {
       {/* KURUMSAL RAKAMLAR — light. Turu 6: "Ağ / Ekosistem Erişimi" alt
           bölümü (118 ülke / 29 üye kartları, GROUPAUTO rozetleri, grup
           başlıkları) kullanıcı kararıyla TAMAMEN kaldırıldı — CSS ile
-          gizlenmedi, başka yere taşınmadı. Geriye yalnızca Delta Oto'nun
+          gizlenmedi, başka yere taşınmadı. Geriye yalnızca Delta Oto Aksamı’nın
           kendi iki verisi (kuruluş yılı, aktif marka) kalıyor: tek, başlıksız
           iki kartlık bir grid. */}
       <section className="bg-white py-20 border-b border-slate-100">
@@ -899,7 +905,7 @@ export function HakkimizdaPage() {
           </div>
 
           <div className="rounded-xl border border-slate-200 overflow-hidden shadow-sm grid lg:grid-cols-5">
-            {/* Gerçek tesis görseli: konuya uydurma stok görsel yerine Delta Oto'nun kendi deposu */}
+            {/* Gerçek tesis görseli: konuya uydurma stok görsel yerine Delta Oto Aksamı’nın kendi deposu */}
             <div ref={reveal} className="do-reveal-left relative lg:col-span-2 aspect-video lg:aspect-auto min-h-[260px]">
               <img
                 src="/images/delta-oto-depot.jpg"

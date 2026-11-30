@@ -11,14 +11,14 @@ import { useLang, routeFor, type Lang } from "@/lib/i18n";
 // içerik (Content/UX Pass 01, §2 — "404/fallback" içerik kapsamında).
 const content = {
   tr: {
-    meta: { title: "Sayfa Bulunamadı | Delta Oto", description: "Aradığınız sayfa bulunamadı. Delta Oto anasayfasına dönebilirsiniz." },
+    meta: { title: "Sayfa Bulunamadı | Delta Oto Aksamı", description: "Aradığınız sayfa bulunamadı. Delta Oto Aksamı anasayfasına dönebilirsiniz." },
     eyebrow: "Hata 404",
     title: "Sayfa Bulunamadı",
     body: "Aradığınız sayfa taşınmış, kaldırılmış veya hiç var olmamış olabilir.",
     cta: "Anasayfaya Dön",
   },
   en: {
-    meta: { title: "Page Not Found | Delta Oto", description: "The page you're looking for could not be found. Return to the Delta Oto homepage." },
+    meta: { title: "Page Not Found | Delta Oto Aksamı", description: "The page you're looking for could not be found. Return to the Delta Oto Aksamı homepage." },
     eyebrow: "Error 404",
     title: "Page Not Found",
     body: "The page you're looking for may have been moved, removed, or never existed.",

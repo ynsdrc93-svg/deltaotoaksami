@@ -25,17 +25,17 @@ const DELIVERY_ICONS = [Zap, Truck, Calendar];
 const content = {
   tr: {
     meta: {
-      title: "Operasyon ve Lojistik — Gebze ve İzmir'den 81 İle | Delta Oto",
-      description: "Delta Oto'nun Gebze ve İzmir operasyon noktalarından 81 ile ulaşan lojistik altyapısı: aynı gün sevkiyat, WMS destekli depo yönetimi ve güvenilir teslimat ağı.",
+      title: "Operasyon ve Lojistik — İstanbul ve İzmir’den 81 İle | Delta Oto Aksamı",
+      description: "İstanbul ve İzmir’den 81 ile kargo sevkiyatı, bölgesel gün içi teslimat ve depo yönetimi.",
     },
     hero: {
       eyebrow: "Lojistik & Operasyon Altyapısı",
-      title: ["GEBZE VE İZMİR'DEN", "81 İLE", "PLANLI DAĞITIM"],
-      body: "Lojistik ağımız; Gebze ve İzmir'deki operasyon noktalarımızdan 81 ile hızlı, güvenilir ve planlı dağıtım sunar.",
+      title: ["İSTANBUL VE İZMİR’DEN", "81 İLE", "KARGO SEVKİYATI"],
+      body: "İstanbul ve İzmir depolarımızın her birinden 81 ilin tamamına kargo sevkiyatı yapıyoruz.",
       stats: [
-        { target: 2, label: "Operasyon Merkezi", sub: "Gebze · İzmir" },
+        { target: 3, label: "Depo", sub: "Dudullu · Gebze · İzmir" },
         { value: "WMS", label: "Depo Yönetimi", sub: "Stok ve sipariş takibi" },
-        { value: "17.00", label: "Son Sipariş Saati", sub: "Aynı gün sevkiyat" },
+        { value: "250.000+", label: "Parçabul’da Aktif SKU", sub: "Yedek parça ve Opar" },
         { target: 81, label: "İl", sub: "Ulusal dağıtım kapsamı" },
       ],
     },
@@ -46,59 +46,25 @@ const content = {
     // Aynı operasyonel gerçekler (17.00 kesim, ertesi gün, Cumartesi) sade
     // B2B diliyle kaldı; hiçbir taahhüt güçlendirilmedi.
     delivery: {
-      eyebrow: "Teslimat Yapısı",
-      heading: "Planlı Sevkiyat",
-      body: "Sevkiyat, stok durumu ve sipariş saatine göre planlanır. Teslimat süresi varış noktasına ve sevkiyat planına bağlıdır.",
-      featuredBadge: "Öne Çıkan",
+      eyebrow: "Teslimat ve Sevkiyat",
+      heading: "Siparişiniz Nasıl Ulaşır?",
+      body: "Bölgesel dağıtımda teslimatı, kargo gönderilerinde ise taşıyıcıya teslim ve tahmini varış zamanını ayrı planlıyoruz.",
+      featuredBadge: "Bölgesel Dağıtım",
       cards: [
-        {
-          title: "Aynı Gün Sevkiyat",
-          highlight: "17.00 Son Sipariş Saati",
-          desc: "Stokta bulunan ürünlerde, sevkiyat günlerinde saat 17.00’ye kadar alınan siparişlerin aynı gün sevk edilmesi hedeflenir.",
-          featured: true,
-        },
-        {
-          title: "Ertesi İş Günü Teslimat",
-          highlight: "İstanbul ve Çevre İller",
-          desc: "İstanbul ve yakın illerdeki standart siparişlerde ertesi iş günü teslimat hedeflenir.",
-          featured: false,
-        },
-        {
-          title: "Cumartesi Operasyonu",
-          highlight: "Sevkiyat Planına Göre",
-          desc: "Cumartesi sevkiyatları güzergâha ve yükleme planına göre düzenlenir.",
-          featured: false,
-        },
+        { title: "Gün İçi Teslimat", highlight: "Hizmet Bölgelerinde", desc: "Gün içi dağıtım yaptığımız bölgelerde, stokta bulunan ürünleri sipariş saati ve teslimat rotasına bağlı olarak aynı gün müşterilerimize ulaştırıyoruz.", featured: true },
+        { title: "Kargo ile Sevkiyat", highlight: "Türkiye’nin 81 İline", desc: "Kargoya veriliş tarihi, stok durumuna ve siparişin o günkü çıkış planına yetişmesine bağlıdır. Tahmini varış, teslimat iline ve taşıyıcının hizmet süresine göre belirlenir.", featured: false },
+        { title: "Cumartesi Çıkışları", highlight: "Güzergâh ve Yükleme Planı", desc: "Cumartesi çıkışları güzergâh ve yükleme planına göre yapılır. Siparişiniz için geçerli çıkış ve tahmini teslimat bilgilerini satış ekibimizden alabilirsiniz.", featured: false },
       ],
     },
-    // Fotoğraf-Öncelikli Depo Modülü Turu: eski tipografi-ağırlıklı "Gebze/
-    // İzmir sütunu → Ümraniye navy panel → 81 İl kapanışı" yatay kompozisyonu
-    // (plaka numaralı, node/flow-line bağlantılı) TAMAMEN kaldırıldı —
-    // kullanıcı artık plaka-numarası ağırlıklı bir infografik değil, GERÇEK
-    // fotoğrafla anlatılan iki eşit-ağırlıklı operasyon noktası istiyor.
-    // Ümraniye bu modülden ÇIKARILDI (dağıtım anlatısı artık yalnızca Gebze +
-    // İzmir → Türkiye geneli; Ümraniye merkez/HQ kimliği İletişim sayfasında
-    // ve footer'da zaten var, oradan SİLİNMEDİ — bkz. görev talimatı §K).
-    // Görsel varlık notu — Gerçek Depo Fotoğrafı Turu: artık Gebze'ye ve
-    // İzmir'e ÖZGÜ, gerçek depo içi fotoğraflar repoda mevcut
-    // (operations-gebze-interior.png/webp, operations-izmir-interior.png/webp
-    // — eski jenerik stand-in'lerin (delta-oto-hero-facility.webp,
-    // delta-oto-depot.webp) yerini bu modülde aldı; o iki dosya kaldırılmadı,
-    // yalnızca burada kullanılmıyor). Her iki fotoğrafta da rafların
-    // üzerinde doğal olarak asılı "delta50" tabelaları var; İzmir'de ayrıca
-    // Opar tabelası da doğal biçimde görünüyor — bu HTML/CSS ile eklenmiş bir
-    // logo bindirmesi DEĞİL, fotoğrafın kendi içeriği. Panel üzerine yalnızca
-    // şehir adı (Gebze/İzmir) metin katmanı bindiriliyor, başka hiçbir
-    // logo/tabela eklenmedi ya da kaldırılmadı.
     depots: {
       eyebrow: "Operasyon Altyapısı",
-      heading: "Gebze ve İzmir'den Türkiye Geneline Dağıtım",
-      body: "Gebze ve İzmir'den Türkiye'nin 81 iline sevkiyat sağlıyoruz.",
+      heading: "Depolar ve Dağıtım Ağı",
+      body: "Dudullu Jet Depo, Gebze Ana Depo ve İzmir Ana Depo lojistik ağımızın parçasıdır. İstanbul ve İzmir çıkışlı kargo ağı 81 ili kapsar.",
       reachValue: "81 İl",
       reachLabel: "Türkiye Geneline Dağıtım",
       panels: [
-        { title: "Gebze", caption: "Marmara'dan Türkiye geneline sevkiyat.", image: "/images/operations-gebze-interior.webp", position: "50% 50%" },
-        { title: "İzmir", caption: "Ege'den bölgesel sevkiyat.", image: "/images/operations-izmir-interior.webp", position: "78% 50%" },
+        { title: "Gebze Ana Depo", caption: "Gebze’de stok ve sipariş hazırlığı.", image: "/images/operations-gebze-interior.webp", position: "50% 50%" },
+        { title: "İzmir Ana Depo", caption: "Kemalpaşa’dan Türkiye geneline kargo sevkiyatı.", image: "/images/operations-izmir-interior.webp", position: "78% 50%" },
       ],
     },
     // Hard-edit (§21-22): 8 madde → 3. Kalan 5 madde bu sayfada BAŞKA YERDE
@@ -124,7 +90,7 @@ const content = {
       heading: "Siparişten Teslimata Dört Adım",
       body: "Standartlaştırılmış süreç; her siparişte öngörülebilir, izlenebilir ve şeffaf bir deneyim sağlar.",
       steps: [
-        { num: "01", title: "Talep İletimi", desc: "B2B portalı veya yetkili satış temsilcisi aracılığıyla sipariş kaydı oluşturulur." },
+        { num: "01", title: "Talep İletimi", desc: "Parçabul veya yetkili satış temsilcisi aracılığıyla sipariş kaydı oluşturulur." },
         { num: "02", title: "Anlık Stok Doğrulama", desc: "Envanter sistemi ürün varlığını gerçek zamanlı teyit eder; alternatif ürün gerekiyorsa satış temsilcisi devreye girer." },
         { num: "03", title: "WMS Sevkiyat Hazırlığı", desc: "Sistem talimatıyla depo personeli picking ve paketleme sürecini başlatır; her adım kayıt altına alınır." },
         { num: "04", title: "Sevk & Teslimat Takibi", desc: "Sipariş, planlanan güzergâha göre sevk edilir ve teslimat durumu takip edilir." },
@@ -132,62 +98,47 @@ const content = {
       cta: {
         eyebrow: "Hemen Başlayın",
         heading: "Sipariş Sürecinizi Bugün Başlatın",
-        body: "B2B portalımız üzerinden anlık stok ve fiyat bilgisine ulaşın.",
-        button: "B2B Portal",
+        body: "Parçabul üzerinden anlık stok ve fiyat bilgisine ulaşın.",
+        button: "Parçabul",
       },
     },
   },
   en: {
     meta: {
-      title: "Operations & Logistics — From Gebze and İzmir to 81 Provinces | Delta Oto",
-      description: "Delta Oto's logistics infrastructure reaches all 81 provinces from our Gebze and İzmir operations points: same-day dispatch, WMS-supported warehousing and reliable delivery.",
+      title: "Operations & Logistics — From İstanbul and İzmir to 81 Provinces | Delta Oto Aksamı",
+      description: "Carrier dispatch to all 81 provinces from İstanbul and İzmir, regional same-day delivery and warehouse operations.",
     },
     hero: {
       eyebrow: "Logistics & Operations Infrastructure",
-      title: ["FROM GEBZE AND İZMİR", "TO 81 PROVINCES", "PLANNED DELIVERY"],
-      body: "Our logistics network delivers fast, reliable and planned distribution to all 81 provinces from our operations points in Gebze and İzmir.",
+      title: ["FROM İSTANBUL AND İZMİR", "TO ALL 81 PROVINCES", "CARRIER DISPATCH"],
+      body: "Both our İstanbul and İzmir warehouses ship by carrier to all 81 provinces of Türkiye.",
       stats: [
-        { target: 2, label: "Operations Centers", sub: "Gebze · İzmir" },
+        { target: 3, label: "Warehouses", sub: "Dudullu · Gebze · İzmir" },
         { value: "WMS", label: "Warehouse Management", sub: "Inventory and order tracking" },
-        { value: "17:00", label: "Order Cutoff Time", sub: "Same-day dispatch" },
+        { value: "250,000+", label: "Active SKUs in Parçabul", sub: "Spare parts and Opar" },
         { target: 81, label: "Provinces", sub: "Nationwide distribution coverage" },
       ],
     },
     delivery: {
-      eyebrow: "Delivery Structure",
-      heading: "Planned Dispatch",
-      body: "We plan dispatch around stock availability and order time. Delivery timing depends on the destination and dispatch schedule.",
-      featuredBadge: "Featured",
+      eyebrow: "Delivery and Dispatch",
+      heading: "How Your Order Reaches You",
+      body: "For local distribution we plan delivery. For carrier shipments we plan handover and estimated arrival separately.",
+      featuredBadge: "Local Distribution",
       cards: [
-        {
-          title: "Same-Day Dispatch",
-          highlight: "17:00 Order Cutoff",
-          desc: "On dispatch days, we aim to ship orders for in-stock items the same day when received by 5:00 p.m. Türkiye time.",
-          featured: true,
-        },
-        {
-          title: "Next-Business-Day Delivery",
-          highlight: "İstanbul and Surrounding Provinces",
-          desc: "For standard orders, next-business-day delivery is targeted for customers in İstanbul and neighboring provinces.",
-          featured: false,
-        },
-        {
-          title: "Saturday Operations",
-          highlight: "Subject to the Dispatch Schedule",
-          desc: "Saturday dispatch is scheduled according to the route and loading plan.",
-          featured: false,
-        },
+        { title: "Same-Day Local Delivery", highlight: "In Served Areas", desc: "In areas served by our local distribution, in-stock items can be delivered on the same day, depending on order time and route.", featured: true },
+        { title: "Carrier Dispatch", highlight: "All 81 Provinces", desc: "Handover depends on stock and whether the order makes that day’s dispatch schedule. Estimated arrival depends on the destination and the carrier’s transit time.", featured: false },
+        { title: "Saturday Dispatch", highlight: "Route and Loading Schedule", desc: "Saturday departures follow the route and loading plan. Contact our sales team for the dispatch and estimated delivery times applicable to your order.", featured: false },
       ],
     },
     depots: {
       eyebrow: "Operations Infrastructure",
-      heading: "Nationwide Distribution from Gebze and İzmir",
-      body: "We dispatch to all 81 provinces of Türkiye from Gebze and İzmir.",
+      heading: "Warehouses and Distribution Network",
+      body: "Dudullu Jet Warehouse, Gebze Main Warehouse and İzmir Main Warehouse are part of our logistics network. Carrier dispatch from İstanbul and İzmir covers all 81 provinces.",
       reachValue: "81 Provinces",
       reachLabel: "Nationwide Distribution",
       panels: [
-        { title: "Gebze", caption: "Nationwide dispatch from Marmara.", image: "/images/operations-gebze-interior.webp", position: "50% 50%" },
-        { title: "İzmir", caption: "Regional dispatch from the Aegean.", image: "/images/operations-izmir-interior.webp", position: "78% 50%" },
+        { title: "Gebze Main Warehouse", caption: "Stock management and order preparation in Gebze.", image: "/images/operations-gebze-interior.webp", position: "50% 50%" },
+        { title: "İzmir Main Warehouse", caption: "Nationwide carrier dispatch from Kemalpaşa.", image: "/images/operations-izmir-interior.webp", position: "78% 50%" },
       ],
     },
     capabilities: {
@@ -204,7 +155,7 @@ const content = {
       heading: "Four Steps From Order to Delivery",
       body: "A standardized process that delivers a predictable, traceable and transparent experience with every order.",
       steps: [
-        { num: "01", title: "Order Submission", desc: "The order is logged through the B2B portal or an authorized sales representative." },
+        { num: "01", title: "Order Submission", desc: "The order is logged through Parçabul or an authorized sales representative." },
         { num: "02", title: "Real-Time Stock Verification", desc: "The inventory system confirms product availability in real time; a sales representative steps in if an alternative product is needed." },
         { num: "03", title: "WMS Dispatch Preparation", desc: "Following system instructions, warehouse staff begin picking and packing; every step is logged." },
         { num: "04", title: "Dispatch & Delivery Tracking", desc: "Orders are dispatched on the planned route and tracked through delivery." },
@@ -212,8 +163,8 @@ const content = {
       cta: {
         eyebrow: "Start Now",
         heading: "Start Your Order Process Today",
-        body: "Access real-time stock and pricing information through our B2B portal.",
-        button: "B2B Portal",
+        body: "Access real-time stock and pricing information through Parçabul.",
+        button: "Parçabul",
       },
     },
   },
@@ -259,7 +210,7 @@ export function OperasyonPage() {
     <div className="do-site bg-white min-h-screen">
       <SiteHeader />
 
-      {/* HERO — ana sayfayla AYNI gerçek Delta Oto tesis fotoğrafı
+      {/* HERO — ana sayfayla AYNI gerçek Delta Oto Aksamı tesis fotoğrafı
           (delta-oto-hero-facility.webp — "delta50" tabelası + 5 kamyonluk
           filo), eski ayrı depot.jpg kaynağı yerine (Lojistik Sayfası Revizyon
           Turu). Bu container SABİT min-h-[560px] yükseklikte — ana sayfanın
@@ -424,7 +375,7 @@ export function OperasyonPage() {
           altına oturan, aynı köşe yarıçapına (rounded-2xl) sahip KOMPAKT bir
           kapanış rayı — iki fotoğrafın "ulusal sonucu" gibi okunuyor, ayrı
           bir bölüm/KPI kartı/banner gibi değil. */}
-      <section className="bg-white py-16 md:py-20 lg:py-16 overflow-hidden">
+      <section id="depolar" className="bg-white py-16 md:py-20 lg:py-16 overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div ref={ref} className="do-reveal max-w-4xl mb-8 md:mb-10 lg:mb-12">
             <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#1B3A8F]">{t.depots.eyebrow}</span>
@@ -484,6 +435,11 @@ export function OperasyonPage() {
             {/* 81 İL — artık ayrı bir kart DEĞİL, yukarıdaki fotoğraf
                 ızgarasıyla aynı dış çerçevenin bitişik devamı (bkz. üstteki
                 not). Kendi köşe yarıçapı/boşluğu yok. */}
+            <div className="border-t border-slate-200 bg-white px-6 py-5">
+              <h3 className="font-bold text-slate-900">{lang === "tr" ? "Dudullu Jet Depo" : "Dudullu Jet Warehouse"}</h3>
+              <p className="mt-1 text-sm text-slate-600">Dudullu, Ümraniye / İstanbul</p>
+            </div>
+
             <div className="bg-[#1B3A8F] px-8 md:px-12 py-7 md:py-8 flex items-center justify-center gap-4 md:gap-5 text-white text-center">
               <span className="text-4xl md:text-5xl font-black tracking-tight tabular-nums">{t.depots.reachValue}</span>
               <span aria-hidden="true" className="w-px h-8 md:h-9 bg-white/25 shrink-0" />
@@ -510,7 +466,7 @@ export function OperasyonPage() {
           şerit — sınırlar kompozisyona "bunlar üç GERÇEK, sınırlı unsur"
           diyen bir kapsayıcılık veriyor (site genelinde zaten kullanılan
           numaralı-liste/divide-x dili, yeni icat edilmiş değil — bkz.
-          TedarikciPage "Neden Delta Oto" ve bu sayfanın kendi Operasyon
+          TedarikciPage "Neden Delta Oto Aksamı" ve bu sayfanın kendi Operasyon
           Altyapısı plaka numaraları), (3) ikonlar yerine 01/02/03 numaralı
           endeks (aynı sebep: mevcut site dili), (4) üç ayrı gecikmeli
           do-reveal yerine TEK bir kapsayıcı reveal — üç maddenin farklı

@@ -93,18 +93,19 @@ function Representatives({ plate, lang }: { plate: number; lang: Lang }) {
   );
 }
 
-export function RepresentativeFinderModal({ open, onClose, lang }: { open: boolean; onClose: () => void; lang: Lang }) {
+export function RepresentativeFinderModal({ open, onClose, lang, initialProvince = null }: { open: boolean; onClose: () => void; lang: Lang; initialProvince?: number | null }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [selectedPlate, setSelectedPlate] = useState<number | null>(null);
 
   useEffect(() => {
     const el = dialog.current;
     if (!open || !el) return;
+    if (initialProvince !== null) setSelectedPlate(initialProvince);
     const previous = document.body.style.overflow;
     el.showModal();
     document.body.style.overflow = "hidden";
     return () => { el.close(); document.body.style.overflow = previous; };
-  }, [open]);
+  }, [open, initialProvince]);
 
   return (
     <dialog className="rep-finder" ref={dialog} aria-label={UI.title[lang]}

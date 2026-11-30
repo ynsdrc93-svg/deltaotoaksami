@@ -16,6 +16,7 @@ export function useLang(): Lang {
 export type RouteKey =
   | "home"
   | "about"
+  | "news"
   | "partners"
   | "operations"
   | "careers"
@@ -31,6 +32,7 @@ export type RouteKey =
 const ROUTES: Record<RouteKey, Record<Lang, string>> = {
   home: { tr: "/", en: "/en" },
   about: { tr: "/hakkimizda", en: "/en/about" },
+  news: { tr: "/medya", en: "/en/news" },
   partners: { tr: "/tedarikciler", en: "/en/partners" },
   operations: { tr: "/operasyon", en: "/en/operations" },
   careers: { tr: "/kariyer", en: "/en/careers" },

@@ -29,22 +29,22 @@ export interface AgendaItem {
 export const AGENDA_ITEMS: AgendaItem[] = [
   {
     slug: "opar-ege-bolge-bayiligi",
-    date: { tr: "Mayıs 2026", en: "May 2026" },
+    date: { tr: "Nisan 2026", en: "April 2026" },
     category: { tr: "Yeni Operasyon", en: "New Operation" },
     title: {
-      tr: "Opar Ege Bölge Bayiliği Operasyonu Başladı",
-      en: "Opar Aegean Regional Dealership Operations Begin",
+      tr: "Opar Ege Bölge Bayiliği Süreci Başladı",
+      en: "Opar Aegean Regional Dealership Process Begins",
     },
     summary: {
-      tr: "Mayıs 2026 itibarıyla Opar Ege Bölge Bayiliği operasyonunu devralarak Ege bölgesindeki tedarik ağımızı doğrudan genişlettik.",
-      en: "As of May 2026, we took over the Opar Aegean Regional Dealership operation, directly expanding our supply network in the Aegean region.",
+      tr: "Nisan 2026’da Opar Ege Bölge Bayiliği süreci başladı. Bayilik, İzmir merkezli bölgesel dağıtım ağımızı destekliyor.",
+      en: "The Opar Aegean Regional Dealership process began in April 2026. The dealership supports our İzmir-based regional distribution network.",
     },
     body: {
       tr: [
-        "Mayıs 2026 itibarıyla Opar Ege Bölge Bayiliği operasyonunu devralarak Ege bölgesindeki tedarik ağımızı doğrudan genişlettik. Bu adımla birlikte bölgeye yönelik ürün çeşitliliğimiz ve teslimat kapasitemiz önemli ölçüde güçlendi.",
+        "Nisan 2026’da Opar Ege Bölge Bayiliği süreci başladı. Bayilik, İzmir merkezli bölgesel dağıtım ağımızı destekliyor.",
       ],
       en: [
-        "As of May 2026, we took over the Opar Aegean Regional Dealership operation, directly expanding our supply network in the Aegean region. This step significantly strengthened our product range and delivery capacity for the region.",
+        "The Opar Aegean Regional Dealership process began in April 2026. The dealership supports our İzmir-based regional distribution network.",
       ],
     },
     sourceType: "article",

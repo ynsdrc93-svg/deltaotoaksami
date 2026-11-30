@@ -1,3 +1,4 @@
+import { ContactMenuLink } from "@/components/shared/ContactMenuLink";
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { ArrowRight, Menu, X } from "lucide-react";
@@ -9,15 +10,16 @@ import { LanguageSwitcher } from "./LanguageSwitcher";
 // "İş Ortaklarımız" (nav'da kısaca "Partners"/"İş Ortaklarımız") oldu — route
 // (/tedarikciler) bilinçli olarak DEĞİŞMEDİ, mevcut linkler kırılmasın diye
 // (bkz. lib/i18n.ts routeFor). İç veri adı hâlâ "partners" (RouteKey).
-const NAV: { key: "about" | "partners" | "operations" | "careers" | "contact"; label: Record<Lang, string> }[] = [
+const NAV: { key: "about" | "partners" | "operations" | "careers" | "news" | "contact"; label: Record<Lang, string> }[] = [
   { key: "about", label: { tr: "Hakkımızda", en: "About Us" } },
   { key: "partners", label: { tr: "İş Ortaklarımız", en: "Partners" } },
   { key: "operations", label: { tr: "Operasyon ve Lojistik", en: "Operations & Logistics" } },
   { key: "careers", label: { tr: "Kariyer", en: "Careers" } },
+  { key: "news", label: { tr: "Medya", en: "News" } },
   { key: "contact", label: { tr: "İletişim", en: "Contact" } },
 ];
 
-const B2B_LABEL: Record<Lang, string> = { tr: "B2B Portal", en: "B2B Portal" };
+const B2B_LABEL: Record<Lang, string> = { tr: "Parçabul", en: "Parçabul" };
 const MENU_OPEN_LABEL: Record<Lang, string> = { tr: "Menüyü aç", en: "Open menu" };
 const MENU_CLOSE_LABEL: Record<Lang, string> = { tr: "Menüyü kapat", en: "Close menu" };
 
@@ -67,7 +69,7 @@ export function SiteHeader() {
               içerideki iki <img> mutlak konumlu, object-contain ile bu kutuyu
               hizasını bozmadan dolduruyor ve opacity ile çapraz geçiş yapıyor.
               Sonuç: pürüzsüz crossfade, sıçrama/jitter/nav kayması yok. */}
-          <Link href={routeFor("home", lang)} className="flex items-center shrink-0" aria-label="Delta Oto 50. Yıl">
+          <Link href={routeFor("home", lang)} className="flex items-center shrink-0" aria-label="Delta Oto Aksamı 50. Yıl">
             <span
               className={`relative inline-block shrink-0 transition-[height,width] duration-300 -mt-0.5 sm:mt-0 ${
                 scrolled ? "h-9 sm:h-12 w-[133px] sm:w-[177px]" : "h-[58px] sm:h-20 w-[213px] sm:w-[294px]"
@@ -92,18 +94,19 @@ export function SiteHeader() {
             </span>
           </Link>
 
-          {/* Sağ grup: nav + dil + B2B Portal butonu — Header Rebalance
+          {/* Sağ grup: nav + dil + Parçabul butonu — Header Rebalance
               Round: eski gap-3/gap-4 sıkışık duruyordu (kullanıcı geri
               bildirimi), gap-4/gap-5'e çıkarıldı — daha kurumsal, daha az
               "yığılmış" bir sağ küme. */}
           <div className="flex items-center gap-4 xl:gap-6 shrink-0">
-            <nav className="hidden xl:flex items-center gap-5 xl:gap-7 text-[13.5px] font-medium tracking-tight text-slate-600">
+            <nav className="hidden xl:flex items-center gap-4 2xl:gap-6 text-[13.5px] font-medium tracking-tight text-slate-600">
               {NAV.map(({ key, label }) => {
                 const href = routeFor(key, lang);
                 const isActive = location === href;
                 return (
-                  <Link
-                    key={key}
+                  <div key={key} className="group/contact relative">
+<Link
+
                     href={href}
                     className={`do-nav-link whitespace-nowrap transition-colors duration-200 ${
                       isActive ? "text-[#1B3A8F] font-semibold do-active" : "hover:text-[#1B3A8F]"
@@ -111,6 +114,8 @@ export function SiteHeader() {
                   >
                     {label[lang]}
                   </Link>
+{key === "contact" && <ContactMenuLink lang={lang} desktop />}
+</div>
                 );
               })}
             </nav>
@@ -121,7 +126,7 @@ export function SiteHeader() {
               <LanguageSwitcher />
             </div>
 
-            {/* B2B Portal — Header/Supplier Assets Round: SPART tamamen
+            {/* Parçabul — Header/Supplier Assets Round: SPART tamamen
                 header'dan kaldırıldı (kullanıcı kararı; SPART footer'da
                 kalmaya devam ediyor). B2B artık paylaşılan bir çerçeve/stack
                 içinde değil, kendi başına duran kompakt bir buton — SPART
@@ -163,13 +168,16 @@ export function SiteHeader() {
                 const href = routeFor(key, lang);
                 const isActive = location === href;
                 return (
-                  <Link
-                    key={key}
+                  <div key={key} className="flex flex-col">
+<Link
+
                     href={href}
                     className={`py-3 text-[15px] font-medium border-b border-slate-100 last:border-b-0 ${isActive ? "text-[#1B3A8F] font-semibold" : "text-slate-700 hover:text-[#1B3A8F]"}`}
                   >
                     {label[lang]}
                   </Link>
+{key === "contact" && <ContactMenuLink lang={lang} />}
+</div>
                 );
               })}
               <div className="py-3 flex items-center justify-between border-t border-slate-100 mt-1 pt-4">
