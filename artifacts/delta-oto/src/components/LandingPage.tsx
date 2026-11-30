@@ -70,7 +70,7 @@ export const content = {
       sku: "Aktif SKU",
       provinces: "İl",
       founded: "Kuruluş",
-      body: "1976'dan bu yana otomotiv yedek parça dağıtımında istikrarlı bir güç.",
+      body: "1976'dan bu yana otomotiv yedek parça dağıtımında istikrarlı güç.",
     },
     partnership: {
       eyebrow: "Stratejik İş Birlikleri",
@@ -563,7 +563,9 @@ export function LandingPage() {
               <div className="mt-3 text-[11px] font-bold uppercase tracking-[0.14em] sm:text-[13px] text-slate-500">{t.metrics.provinces}</div>
             </div>
             <div className="min-w-0">
-              <div className="do-metric-num text-[clamp(1.625rem,6.8vw,3.25rem)] lg:text-[clamp(2.5rem,4.25vw,2.875rem)] font-black text-slate-900 tabular-nums leading-none">1976</div>
+              <div className="do-metric-num text-[clamp(1.625rem,6.8vw,3.25rem)] lg:text-[clamp(2.5rem,4.25vw,2.875rem)] font-black text-slate-900 tabular-nums leading-none">
+                <CountUp target={1976} />
+              </div>
               <div className="mt-3 text-[11px] font-bold uppercase tracking-[0.14em] sm:text-[13px] text-slate-500">{t.metrics.founded}</div>
             </div>
           </div>
