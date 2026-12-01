@@ -5,11 +5,11 @@ import "./hero-carousel.css";
 
 const interval = 6500;
 const slideSources = [
-  "/images/delta-oto-hero-facility.webp",
-  "/images/operations-gebze-warehouse.webp",
-  "/images/operations-izmir-facade.webp",
+  "/images/hero-aftermarket-parts.webp",
+  "/images/hero-aftermarket-selection.webp",
+  "/images/hero-aftermarket-application.webp",
 ];
-const positions = ["object-[88%_50%] lg:object-[50%_38%]", "object-center", "object-[55%_40%]"];
+const positions = ["object-[82%_50%] lg:object-center", "object-[73%_50%] lg:object-center", "object-[70%_50%] lg:object-center"];
 
 export function HeroCarousel({ lang, sources = slideSources, children }: {
   lang: Lang; sources?: string[]; children: ReactNode;
@@ -52,7 +52,7 @@ export function HeroCarousel({ lang, sources = slideSources, children }: {
             onError={() => setLoadRest(true)}
             className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 motion-reduce:transition-none ${positions[i]} ${index === i ? "opacity-100" : "opacity-0"}`} />
         ))}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#090e19]/95 via-[#090e19]/65 to-[#090e19]/20" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#090e19]/95 via-[#090e19]/65 to-[#090e19]/20 lg:via-[#090e19]/35 lg:to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#090e19]/80 via-transparent to-transparent" />
       </div>
       {children}
