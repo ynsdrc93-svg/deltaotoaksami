@@ -3,14 +3,14 @@ import { Pause, Play } from "lucide-react";
 import type { Lang } from "../lib/i18n";
 import "./hero-carousel.css";
 
-const interval = 6500;
+const interval = 5000;
 const slideSources = [
+  "/images/delta-oto-hero-facility.webp",
   "/images/hero-aftermarket-parts.webp",
   "/images/hero-aftermarket-selection.webp",
   "/images/hero-aftermarket-application.webp",
-  "/images/delta-oto-hero-facility.webp",
 ];
-const positions = ["object-[82%_50%] lg:object-center", "object-[73%_50%] lg:object-center", "object-[70%_50%] lg:object-center", "object-[88%_50%] lg:object-[50%_38%]"];
+const positions = ["object-[88%_50%] lg:object-[50%_38%]", "object-[82%_50%] lg:object-center", "object-[73%_50%] lg:object-center", "object-[70%_50%] lg:object-center"];
 
 export function HeroCarousel({ lang, sources = slideSources, children }: {
   lang: Lang; sources?: string[]; children: (controls: ReactNode) => ReactNode;

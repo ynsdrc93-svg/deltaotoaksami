@@ -447,7 +447,7 @@ export function LandingPage() {
         </div>
       </header>
 
-      <HeroCarousel lang={lang} sources={[visuals.homeHero, visuals.homeHeroGebze, visuals.homeHeroIzmir, visuals.homeHeroFacility]}>
+      <HeroCarousel lang={lang} sources={[visuals.homeHeroFacility, visuals.homeHero, visuals.homeHeroGebze, visuals.homeHeroIzmir]}>
         {(controls) => (<>
         <div className="do-hero-stripe"></div>
         <div className="absolute inset-0 do-grid-bg opacity-60"></div>

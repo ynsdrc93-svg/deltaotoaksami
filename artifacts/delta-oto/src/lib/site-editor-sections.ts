@@ -34,7 +34,7 @@ const labels: Record<string, string> = {
   izmirWeekdays: "İzmir Hafta İçi Saatleri", izmirSaturday: "İzmir Cumartesi Saatleri",
   izmirSunday: "İzmir Pazar", provinces: "İller", channel: "Kanal", side: "İstanbul Yakası",
   general: "Genel Satış", visible: "Görünür", photoUrl: "Fotoğraf URL’si", website: "Web Sitesi",
-  homeHero: "Ana Sayfa Slayt 1", homeHeroGebze: "Ana Sayfa Slayt 2", homeHeroIzmir: "Ana Sayfa Slayt 3", homeHeroFacility: "Ana Sayfa Slayt 4", headerLogo: "Menü Logosu", aboutHero: "Hakkımızda Üst Görseli", aboutDepot: "Hakkımızda Depo Görseli", operationsHero: "Operasyon Üst Görseli", careersHero: "Kariyer Üst Görseli", contactHero: "İletişim Üst Görseli", portalLogo: "Parçabul Logosu", spartLogo: "SPART Logosu", spartHero: "SPART Üst Görseli", spartFilters: "SPART Filtre Görseli", market: "Pazar (yerli veya global)", new: "Yeni Kayıt", brands: "Marka Adres Adları", enabled: "Etkin", startsAt: "Başlangıç", endsAt: "Bitiş", message: "Mesaj",
+  homeHeroFacility: "Ana Sayfa Slayt 1", homeHero: "Ana Sayfa Slayt 2", homeHeroGebze: "Ana Sayfa Slayt 3", homeHeroIzmir: "Ana Sayfa Slayt 4", headerLogo: "Menü Logosu", aboutHero: "Hakkımızda Üst Görseli", aboutDepot: "Hakkımızda Depo Görseli", operationsHero: "Operasyon Üst Görseli", careersHero: "Kariyer Üst Görseli", contactHero: "İletişim Üst Görseli", portalLogo: "Parçabul Logosu", spartLogo: "SPART Logosu", spartHero: "SPART Üst Görseli", spartFilters: "SPART Filtre Görseli", market: "Pazar (yerli veya global)", new: "Yeni Kayıt", brands: "Marka Adres Adları", enabled: "Etkin", startsAt: "Başlangıç", endsAt: "Bitiş", message: "Mesaj",
 };
 
 export function fieldLabel(path: string) {
