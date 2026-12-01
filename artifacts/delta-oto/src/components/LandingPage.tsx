@@ -455,7 +455,7 @@ export function LandingPage() {
         <div className="absolute left-0 top-0 w-[3px] h-full bg-gradient-to-b from-transparent via-[#1B3A8F] to-transparent opacity-60"></div>
         <div className="do-beam"></div>
 
-        <div className="w-full max-w-7xl mx-auto px-6 lg:px-8 relative z-10 py-6 sm:py-10 lg:py-[clamp(24px,5vh,64px)]">
+        <div className="w-full max-w-7xl mx-auto px-4 min-[360px]:px-6 lg:px-8 relative z-10 py-6 sm:py-10 lg:py-[clamp(24px,5vh,64px)]">
           <div className="max-w-4xl">
             <div ref={ref} className="do-reveal flex items-center gap-3 mb-3 sm:mb-5 lg:mb-6">
               <div className="w-8 h-[2px] bg-[#4d74d6]"></div>
@@ -490,7 +490,7 @@ export function LandingPage() {
               <Link to={routeFor("contact", lang)}>
                 <button className="do-tap-target bg-[#1B3A8F] hover:bg-[#2547B5] active:scale-[0.98] text-white font-semibold px-2.5 sm:px-6 py-2.5 rounded-md text-[12px] sm:text-[13.5px] transition-all duration-200 flex items-center gap-1 sm:gap-2.5 group shadow-[0_0_32px_rgba(27,58,143,0.3)] hover:shadow-[0_0_48px_rgba(27,58,143,0.45)]">
                   {t.hero.ctaContact}
-                  <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  <ChevronRight className="hidden min-[360px]:block w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </button>
               </Link>
               <a href="https://b2b.parcabul.com.tr/login.aspx" target="_blank" rel="noopener noreferrer" className="do-tap-target text-gray-200 hover:text-white active:scale-[0.98] text-[12px] sm:text-[13.5px] font-medium flex items-center gap-2 border border-white/15 hover:border-white/30 px-2.5 sm:px-6 py-2.5 rounded-md transition-all duration-200">

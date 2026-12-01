@@ -8,8 +8,9 @@ const slideSources = [
   "/images/hero-aftermarket-parts.webp",
   "/images/hero-aftermarket-selection.webp",
   "/images/hero-aftermarket-application.webp",
+  "/images/delta-oto-hero-facility.webp",
 ];
-const positions = ["object-[82%_50%] lg:object-center", "object-[73%_50%] lg:object-center", "object-[70%_50%] lg:object-center"];
+const positions = ["object-[82%_50%] lg:object-center", "object-[73%_50%] lg:object-center", "object-[70%_50%] lg:object-center", "object-[88%_50%] lg:object-[50%_38%]"];
 
 export function HeroCarousel({ lang, sources = slideSources, children }: {
   lang: Lang; sources?: string[]; children: (controls: ReactNode) => ReactNode;
