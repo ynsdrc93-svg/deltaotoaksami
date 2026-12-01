@@ -37,6 +37,7 @@ export const visualDefaults = {
   homeHero: "/images/hero-aftermarket-parts.webp",
   homeHeroGebze: "/images/hero-aftermarket-selection.webp",
   homeHeroIzmir: "/images/hero-aftermarket-application.webp",
+  homeHeroFacility: "/images/delta-oto-hero-facility.webp",
   aboutHero: "/images/delta-oto-hero.png",
   aboutDepot: "/images/delta-oto-depot.jpg",
   operationsHero: "/images/delta-oto-hero-facility.webp",
