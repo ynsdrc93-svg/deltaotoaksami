@@ -1,0 +1,11 @@
+.delta-slide-progress {
+  transform-origin: left;
+  animation: delta-slide-fill linear both;
+}
+@keyframes delta-slide-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .delta-slide-progress { animation: none; }
+}

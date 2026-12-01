@@ -33,15 +33,7 @@ const JOB_PLATFORMS = [
 // bir kart gizlenir/yeniden sıralanırsa görsel, başlık ve açıklama birlikte
 // gider. (Eskiden React key'i etiket metniydi.)
 //
-// GÖRSELLER (dürüst durum): sekiz hakkın her biri için AYRI bir fotoğraf var —
-// public/images/benefits/<id>-photo.webp (900×1200, 3:4) ve mobil için
-// <id>-photo-sm.webp (450×600; srcSet ile seçilir). Kullanıcının sağladığı
-// bağımsız yapay-zekâ üretimi TEMSİLİ görsellerdir (stok değil, kolaj değil,
-// görsele gömülü logo/yazı/koyu katman yok); Delta Oto'nun gerçek personeli
-// ya da tesisi DEĞİLDİR. `alt` metinleri bunu açıkça söyler ("Temsili görsel:"
-// / "Representative image:"). Dosya boyutu: sekiz büyük dosya toplam 844.634 B,
-// sekiz küçük dosya toplam 274.544 B. Görseller değişirse yalnızca bu
-// kayıtlardaki `image`/`imageSmall`/`focalPoint` (ve dile göre `alt`) güncellenir.
+// Each benefit has its own representative photograph in two responsive sizes.
 const BENEFIT_META: {
   id: string;
   order: number;
@@ -50,14 +42,14 @@ const BENEFIT_META: {
   imageSmall: string;
   focalPoint: string;
 }[] = [
-  { id: "saglik-sigortasi", order: 1, published: true, image: "/images/benefits/saglik-sigortasi-photo.webp", imageSmall: "/images/benefits/saglik-sigortasi-photo-sm.webp", focalPoint: "50% 50%" },
-  { id: "yemek-karti", order: 2, published: true, image: "/images/benefits/yemek-karti-photo.webp", imageSmall: "/images/benefits/yemek-karti-photo-sm.webp", focalPoint: "50% 50%" },
-  { id: "ulasim-destegi", order: 3, published: true, image: "/images/benefits/ulasim-destegi-photo.webp", imageSmall: "/images/benefits/ulasim-destegi-photo-sm.webp", focalPoint: "50% 50%" },
-  { id: "esnek-calisma", order: 4, published: true, image: "/images/benefits/esnek-calisma-photo.webp", imageSmall: "/images/benefits/esnek-calisma-photo-sm.webp", focalPoint: "50% 50%" },
-  { id: "egitim-butcesi", order: 5, published: true, image: "/images/benefits/egitim-butcesi-photo.webp", imageSmall: "/images/benefits/egitim-butcesi-photo-sm.webp", focalPoint: "50% 50%" },
-  { id: "kariyer-gorusmesi", order: 6, published: true, image: "/images/benefits/kariyer-gorusmesi-photo.webp", imageSmall: "/images/benefits/kariyer-gorusmesi-photo-sm.webp", focalPoint: "50% 50%" },
-  { id: "urun-egitimleri", order: 7, published: true, image: "/images/benefits/urun-egitimleri-photo.webp", imageSmall: "/images/benefits/urun-egitimleri-photo-sm.webp", focalPoint: "50% 50%" },
-  { id: "mentorluk", order: 8, published: true, image: "/images/benefits/mentorluk-photo.webp", imageSmall: "/images/benefits/mentorluk-photo-sm.webp", focalPoint: "50% 50%" },
+  { id: "saglik-sigortasi", order: 1, published: true, image: "/images/benefits/saglik-sigortasi-scene.webp", imageSmall: "/images/benefits/saglik-sigortasi-scene-sm.webp", focalPoint: "50% 50%" },
+  { id: "yemek-karti", order: 2, published: true, image: "/images/benefits/yemek-karti-scene.webp", imageSmall: "/images/benefits/yemek-karti-scene-sm.webp", focalPoint: "50% 50%" },
+  { id: "ulasim-destegi", order: 3, published: true, image: "/images/benefits/ulasim-destegi-scene.webp", imageSmall: "/images/benefits/ulasim-destegi-scene-sm.webp", focalPoint: "50% 50%" },
+  { id: "esnek-calisma", order: 4, published: true, image: "/images/benefits/esnek-calisma-scene.webp", imageSmall: "/images/benefits/esnek-calisma-scene-sm.webp", focalPoint: "50% 50%" },
+  { id: "egitim-butcesi", order: 5, published: true, image: "/images/benefits/egitim-butcesi-scene.webp", imageSmall: "/images/benefits/egitim-butcesi-scene-sm.webp", focalPoint: "50% 50%" },
+  { id: "kariyer-gorusmesi", order: 6, published: true, image: "/images/benefits/kariyer-gorusmesi-scene.webp", imageSmall: "/images/benefits/kariyer-gorusmesi-scene-sm.webp", focalPoint: "50% 50%" },
+  { id: "urun-egitimleri", order: 7, published: true, image: "/images/benefits/urun-egitimleri-scene.webp", imageSmall: "/images/benefits/urun-egitimleri-scene-sm.webp", focalPoint: "50% 50%" },
+  { id: "mentorluk", order: 8, published: true, image: "/images/benefits/mentorluk-scene.webp", imageSmall: "/images/benefits/mentorluk-scene-sm.webp", focalPoint: "50% 50%" },
 ];
 
 type BenefitCopy = { label: string; sub: string; alt: string };
@@ -126,14 +118,14 @@ export const content = {
       pause: "Duraklat",
       resume: "Devam Et",
       items: {
-        "saglik-sigortasi": { label: "Özel sağlık sigortası", sub: "Tüm çalışanlar için", alt: "Temsili görsel: aydınlık bir klinikte hekimle görüşen yetişkin." },
-        "yemek-karti": { label: "Yemek kartı katkısı", sub: "Her iş günü için sağlanır", alt: "Temsili görsel: öğle molasında bir yemek masası." },
-        "ulasim-destegi": { label: "Ulaşım desteği", sub: "Servis hattı veya yol bedeli", alt: "Temsili görsel: kent içi toplu taşıma platformunda yolcu." },
-        "esnek-calisma": { label: "Esnek çalışma saatleri", sub: "Pozisyona göre uygulanır", alt: "Temsili görsel: ofis masasında saat, defter ve çalışma planlaması." },
-        "egitim-butcesi": { label: "Sektörel eğitim bütçesi", sub: "Yıllık gelişim programı", alt: "Temsili görsel: profesyonel eğitimde not alan yetişkin katılımcı." },
-        "kariyer-gorusmesi": { label: "Yıllık kariyer görüşmesi", sub: "Şeffaf performans değerlendirmesi", alt: "Temsili görsel: ofiste yüz yüze değerlendirme görüşmesi yapan iki yetişkin." },
-        "urun-egitimleri": { label: "Marka ve ürün eğitimleri", sub: "Tedarikçi işbirliğiyle", alt: "Temsili görsel: otomotiv parçalarını birlikte inceleyen iki yetişkin." },
-        "mentorluk": { label: "Mentorluk programı", sub: "Kıdemli çalışan rehberliği", alt: "Temsili görsel: deneyim paylaşımı sırasında birlikte notları inceleyen iki yetişkin." },
+        "saglik-sigortasi": { label: "Özel sağlık sigortası", sub: "Tüm çalışanlar için", alt: "Temsili görsel: Klinikte tansiyon ölçümü." },
+        "yemek-karti": { label: "Yemek kartı katkısı", sub: "Her iş günü için sağlanır", alt: "Temsili görsel: Öğle yemeğinde kartla ödeme." },
+        "ulasim-destegi": { label: "Ulaşım desteği", sub: "Servis hattı veya yol bedeli", alt: "Temsili görsel: Sabah servisine yürüyen bir yolcu." },
+        "esnek-calisma": { label: "Esnek çalışma saatleri", sub: "Pozisyona göre uygulanır", alt: "Temsili görsel: Çalışma masasında saat ve açık ajanda." },
+        "egitim-butcesi": { label: "Sektörel eğitim bütçesi", sub: "Yıllık gelişim programı", alt: "Temsili görsel: Sınıf eğitiminde not alan bir katılımcı." },
+        "kariyer-gorusmesi": { label: "Yıllık kariyer görüşmesi", sub: "Şeffaf performans değerlendirmesi", alt: "Temsili görsel: Bir yönetici ve çalışanın kariyer görüşmesi." },
+        "urun-egitimleri": { label: "Marka ve ürün eğitimleri", sub: "Tedarikçi işbirliğiyle", alt: "Temsili görsel: Uygulamalı eğitimde incelenen filtre ve fren diski." },
+        "mentorluk": { label: "Mentorluk programı", sub: "Kıdemli çalışan rehberliği", alt: "Temsili görsel: Depoda el terminali kullanımını gösteren bir mentor." },
       } as Record<string, BenefitCopy>,
     },
   },
@@ -194,14 +186,14 @@ export const content = {
       pause: "Pause",
       resume: "Resume",
       items: {
-        "saglik-sigortasi": { label: "Private health insurance", sub: "For all employees", alt: "Representative image: an adult consulting a clinician in a bright office." },
-        "yemek-karti": { label: "Meal card allowance", sub: "Provided for every working day", alt: "Representative image: a meal during a lunch break." },
-        "ulasim-destegi": { label: "Transportation support", sub: "Shuttle service or commuting allowance", alt: "Representative image: a commuter on an urban public transport platform." },
-        "esnek-calisma": { label: "Flexible working hours", sub: "Applied depending on the role", alt: "Representative image: a desk clock and notebook used for work planning." },
-        "egitim-butcesi": { label: "Industry training budget", sub: "Annual development program", alt: "Representative image: an adult taking notes during professional training." },
-        "kariyer-gorusmesi": { label: "Annual career review", sub: "Transparent performance evaluation", alt: "Representative image: two adults in a face-to-face professional review meeting." },
-        "urun-egitimleri": { label: "Brand and product training", sub: "Delivered in collaboration with suppliers", alt: "Representative image: two adults examining automotive components together." },
-        "mentorluk": { label: "Mentorship program", sub: "Guidance from senior colleagues", alt: "Representative image: two adults reviewing notes during a mentoring conversation." },
+        "saglik-sigortasi": { label: "Private health insurance", sub: "For all employees", alt: "Representative image: Blood pressure check at a clinic." },
+        "yemek-karti": { label: "Meal card allowance", sub: "Provided for every working day", alt: "Representative image: A meal card payment at lunch." },
+        "ulasim-destegi": { label: "Transportation support", sub: "Shuttle service or commuting allowance", alt: "Representative image: A commuter walking towards a staff shuttle." },
+        "esnek-calisma": { label: "Flexible working hours", sub: "Applied depending on the role", alt: "Representative image: A watch and an open planner on a desk." },
+        "egitim-butcesi": { label: "Industry training budget", sub: "Annual development program", alt: "Representative image: A participant taking notes during a training course." },
+        "kariyer-gorusmesi": { label: "Annual career review", sub: "Transparent performance evaluation", alt: "Representative image: A manager and a colleague in a career review." },
+        "urun-egitimleri": { label: "Brand and product training", sub: "Delivered in collaboration with suppliers", alt: "Representative image: A filter and brake disc examined during product training." },
+        "mentorluk": { label: "Mentorship program", sub: "Guidance from senior colleagues", alt: "Representative image: A mentor demonstrating a handheld scanner in a warehouse." },
       } as Record<string, BenefitCopy>,
     },
   },
@@ -404,18 +396,6 @@ function BenefitCard({
       onClick={onOpen}
       className="group relative shrink-0 w-[148px] sm:w-[280px] aspect-[3/4] rounded-2xl overflow-hidden text-left appearance-none cursor-pointer bg-[#0b1230] ring-1 ring-white/15 shadow-[0_18px_40px_-18px_rgba(2,6,24,0.75)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7d9bea] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1B3A8F]"
     >
-      {/* Kartın kendi görseli. Boyutlar (width/height) en-boy oranını (3:4)
-          yüklenmeden önce de sabitler — görsel yüklemesi döngü ölçümünü
-          etkilemez. srcSet: mobil kart (148px) 450w dosyayı, masaüstü (280px,
-          2x ekranlarda 560px) 900w dosyayı seçer. `loading="lazy"` BİLİNÇLİ olarak
-          YOK: bant `overflow-hidden` bir kırpma penceresinde akıyor ve tarayıcı
-          lazy görselleri, kırpma alanının dışındaki kartlar için kök-marjla
-          önceden YÜKLEMİYOR — kartlar pencereye girerken görsel sonradan
-          "pop" ederdi (canlı QA'da: mobilde 8. kart, tablette 6–8. kartlar
-          boş geliyordu). Gerçek dosya boyutları: sekiz küçük (450w) dosya toplam
-          274.544 B, sekiz büyük (900w) dosya toplam 844.634 B; tarayıcı ekran
-          yoğunluğuna göre yalnızca birini seçer (kopya kartlar aynı URL'yi
-          paylaştığından ek istek oluşmaz). */}
       <img
         src={item.image}
         srcSet={`${item.imageSmall} 450w, ${item.image} 900w`}
@@ -442,7 +422,7 @@ function BenefitCard({
           geçer. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(8,18,48,0.96)_0%,rgba(10,24,68,0.90)_16%,rgba(14,34,96,0.78)_34%,rgba(27,58,143,0.44)_55%,rgba(27,58,143,0.14)_76%,rgba(27,58,143,0.06)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(8,18,48,0.96)_0%,rgba(10,20,40,0.72)_16%,rgba(10,20,40,0.38)_34%,transparent_65%)]"
       />
       {/* Mobil Yoğunluk Turu: p-5→p-4 yalnızca <sm — kart genişliğiyle (148px)
           orantılı, açıklama açıldığında sabit (aspect-[3/4]) yükseklikte
