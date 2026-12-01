@@ -67,7 +67,7 @@ const content = {
       title: "Delta Oto Aksamı — Otomotiv Yedek Parça Distribütörü | Kuruluş 1976",
       description: "Delta Oto Aksamı, 1976'dan bu yana 100+ marka ile Türkiye genelinde binek ve hafif ticari araç yedek parça dağıtımı, geniş ürün portföyü ve güçlü lojistik altyapısı sunar. Groupauto üyesi, 81 il dağıtım ağı.",
     },
-    tickerItems: ["100+ Marka", "81 İl Dağıtım", "Kuruluş 1976", "GROUPAUTO Üyesi", "Opar Ege Bölge Bayiliği", "Ümraniye Merkez", "Binek & Hafif Ticari", "Dudullu · Gebze · İzmir"],
+    tickerItems: ["100+ Marka", "81 İl Dağıtım", "Kuruluş 1976", "GROUPAUTO Üyesi", "Opar Ege Bölge Bayiliği", "Ümraniye Merkez", "Binek & Hafif Ticari", "İstanbul · Gebze · İzmir", "250.000+ Aktif SKU"],
     hero: {
       eyebrow: "Kuruluş 1976 · Delta Oto Aksamı",
       titleLine1: "50+ YILDIR OTOMOTİV AFTERMARKET'İN",
@@ -147,7 +147,7 @@ const content = {
       title: "Delta Oto Aksamı — Automotive Aftermarket Parts Distributor | Est. 1976",
       description: "Since 1976, Delta Oto Aksamı has supplied 100+ brands of passenger and light commercial vehicle aftermarket parts across Türkiye, backed by a broad product portfolio and strong logistics infrastructure. GROUPAUTO member, distribution to 81 provinces.",
     },
-    tickerItems: ["100+ Brands", "81 Provinces", "Est. 1976", "GROUPAUTO Member", "Opar Aegean Dealership", "Ümraniye HQ", "Passenger & Light Commercial", "Dudullu · Gebze · İzmir"],
+    tickerItems: ["100+ Brands", "81 Provinces", "Est. 1976", "GROUPAUTO Member", "Opar Aegean Dealership", "Ümraniye HQ", "Passenger & Light Commercial", "Istanbul · Gebze · Izmir", "250,000+ Active SKUs"],
     hero: {
       eyebrow: "Established 1976 · Delta Oto Aksamı",
       titleLine1: "50+ YEARS OF AUTOMOTIVE AFTERMARKET'S",
@@ -320,10 +320,10 @@ export function LandingPage() {
       </div>
 
       {/* TICKER BAR */}
-      <div className="bg-[#1B3A8F] py-2 overflow-hidden">
+      <div className="bg-[#1B3A8F] py-[5px] overflow-hidden">
         <div className="do-ticker-inner">
           {[...t.tickerItems, ...t.tickerItems].map((item, i) => (
-            <span key={i} aria-hidden={i >= t.tickerItems.length} className="px-8 text-xs font-bold uppercase tracking-[0.2em] text-white/90 flex items-center gap-8">
+            <span key={i} aria-hidden={i >= t.tickerItems.length} className="px-6 text-[11px] leading-[14px] font-semibold uppercase tracking-[0.16em] text-white/90 flex items-center gap-8">
               {item}
               <span className="w-1 h-1 rounded-full bg-white/40 inline-block"></span>
             </span>
@@ -449,14 +449,15 @@ export function LandingPage() {
       </header>
 
       <HeroCarousel lang={lang}>
+        {(controls) => (<>
         <div className="do-hero-stripe"></div>
         <div className="absolute inset-0 do-grid-bg opacity-60"></div>
         <div className="absolute left-0 top-0 w-[3px] h-full bg-gradient-to-b from-transparent via-[#1B3A8F] to-transparent opacity-60"></div>
         <div className="do-beam"></div>
 
-        <div className="w-full max-w-7xl mx-auto px-6 lg:px-8 relative z-10 pt-20 pb-16 lg:pt-20 lg:pb-32">
+        <div className="w-full max-w-7xl mx-auto px-6 lg:px-8 relative z-10 py-6 sm:py-10 lg:py-[clamp(24px,5vh,64px)]">
           <div className="max-w-4xl">
-            <div ref={ref} className="do-reveal flex items-center gap-3 mb-5 lg:mb-8">
+            <div ref={ref} className="do-reveal flex items-center gap-3 mb-3 sm:mb-5 lg:mb-6">
               <div className="w-8 h-[2px] bg-[#4d74d6]"></div>
               <span className="text-[#7d9bea] text-xs font-bold uppercase tracking-[0.3em]">{t.hero.eyebrow}</span>
             </div>
@@ -471,7 +472,7 @@ export function LandingPage() {
                 bkz. Operasyon hero'sundaki birebir aynı kök neden). */}
             <h1
               ref={ref}
-              className="do-reveal do-d1 text-[34px] sm:text-5xl md:text-6xl lg:text-[72px] xl:text-[80px] font-black leading-[1.05] sm:leading-[1.0] mb-4 lg:mb-6 tracking-[-0.02em] break-words"
+              className="do-reveal do-d1 text-[clamp(26px,8vw,34px)] sm:text-5xl md:text-6xl lg:text-[clamp(48px,8.4vh,80px)] font-black leading-[1.05] sm:leading-[1.0] mb-4 lg:mb-6 tracking-[-0.02em] break-words"
             >
               <span className="text-white">{t.hero.titleLine1}</span>
               <br />
@@ -480,25 +481,26 @@ export function LandingPage() {
 
             <p
               ref={ref}
-              className="do-reveal do-d2 text-[17px] text-gray-300 leading-[1.75] max-w-2xl mb-7 lg:mb-12 font-light"
+              className="do-reveal do-d2 text-[15px] sm:text-[17px] text-gray-300 leading-[1.55] sm:leading-[1.7] max-w-2xl mb-5 lg:mb-8 font-light"
             >
               {t.hero.body}
             </p>
 
-            <div ref={ref} className="do-reveal do-d3 flex flex-wrap gap-4 items-center">
+            <div className="flex items-center gap-1.5 sm:gap-4 whitespace-nowrap">
               <Link to={routeFor("contact", lang)}>
-                <button className="do-tap-target bg-[#1B3A8F] hover:bg-[#2547B5] active:scale-[0.98] text-white font-semibold px-6 py-2.5 rounded-md text-[13.5px] transition-all duration-200 flex items-center gap-2.5 group shadow-[0_0_32px_rgba(27,58,143,0.3)] hover:shadow-[0_0_48px_rgba(27,58,143,0.45)]">
+                <button className="do-tap-target bg-[#1B3A8F] hover:bg-[#2547B5] active:scale-[0.98] text-white font-semibold px-2.5 sm:px-6 py-2.5 rounded-md text-[12px] sm:text-[13.5px] transition-all duration-200 flex items-center gap-1 sm:gap-2.5 group shadow-[0_0_32px_rgba(27,58,143,0.3)] hover:shadow-[0_0_48px_rgba(27,58,143,0.45)]">
                   {t.hero.ctaContact}
                   <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </button>
               </Link>
-              <a href="https://b2b.parcabul.com.tr/login.aspx" target="_blank" rel="noopener noreferrer" className="do-tap-target text-gray-200 hover:text-white active:scale-[0.98] text-[13.5px] font-medium flex items-center gap-2 border border-white/15 hover:border-white/30 px-6 py-2.5 rounded-md transition-all duration-200">
+              <a href="https://b2b.parcabul.com.tr/login.aspx" target="_blank" rel="noopener noreferrer" className="do-tap-target text-gray-200 hover:text-white active:scale-[0.98] text-[12px] sm:text-[13.5px] font-medium flex items-center gap-2 border border-white/15 hover:border-white/30 px-2.5 sm:px-6 py-2.5 rounded-md transition-all duration-200">
                 {t.hero.ctaB2B}
               </a>
+              {controls}
             </div>
           </div>
         </div>
-
+        </>)}
       </HeroCarousel>
 
       {/* Rakamlarla Güç */}

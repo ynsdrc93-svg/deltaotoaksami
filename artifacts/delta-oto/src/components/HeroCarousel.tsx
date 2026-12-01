@@ -12,7 +12,7 @@ const slideSources = [
 const positions = ["object-[82%_50%] lg:object-center", "object-[73%_50%] lg:object-center", "object-[70%_50%] lg:object-center"];
 
 export function HeroCarousel({ lang, sources = slideSources, children }: {
-  lang: Lang; sources?: string[]; children: ReactNode;
+  lang: Lang; sources?: string[]; children: (controls: ReactNode) => ReactNode;
 }) {
   const root = useRef<HTMLElement>(null);
   const [index, setIndex] = useState(0);
@@ -43,8 +43,26 @@ export function HeroCarousel({ lang, sources = slideSources, children }: {
     return () => window.clearTimeout(timer);
   }, [next, running]);
   const tr = lang === "tr";
+  const controls = (
+    <div className="inline-flex shrink-0 items-center sm:ml-2">
+      {sources.map((_, i) => (
+        <button key={i} type="button" aria-label={tr ? `${i + 1}. görseli göster` : `Show image ${i + 1}`}
+          aria-current={index === i ? "true" : undefined}
+          onClick={() => { setIndex(i); setPaused(true); }}
+          className="h-11 w-6 sm:w-9 px-0.5 sm:px-1 flex items-center focus-visible:outline-white">
+          <span className={`block relative overflow-hidden h-[3px] rounded-full w-full ${index === i ? "bg-white/50" : "bg-white/30"}`}>
+            {index === i && <span style={{ animationDuration: interval + "ms" }} className={`block h-full bg-white ${running ? "delta-slide-progress" : ""}`} />}
+          </span>
+        </button>
+      ))}
+      <button type="button" aria-label={paused ? (tr ? "Slaytları oynat" : "Play slideshow") : (tr ? "Slaytları duraklat" : "Pause slideshow")}
+        onClick={() => setPaused(!paused)} className="h-11 w-7 sm:w-11 inline-grid place-items-center text-white rounded-full hover:bg-white/15">
+        {paused ? <Play size={15} /> : <Pause size={15} />}
+      </button>
+    </div>
+  );
   return (
-    <section ref={root} aria-label="Delta Oto" className="relative min-h-[560px] lg:min-h-screen flex items-center overflow-hidden bg-[#0e1016] text-white">
+    <section ref={root} aria-label="Delta Oto" className="relative min-h-[min(560px,calc(100svh-112px))] lg:min-h-[calc(100svh-136px)] flex items-center overflow-hidden bg-[#0e1016] text-white">
       <div className="absolute inset-0" aria-hidden="true">
         {sources.map((src, i) => (i === 0 || loadRest || index === i) && (
           <img key={src + i} src={src} alt="" fetchPriority={i === 0 ? "high" : "low"}
@@ -55,23 +73,7 @@ export function HeroCarousel({ lang, sources = slideSources, children }: {
         <div className="absolute inset-0 bg-gradient-to-r from-[#090e19]/95 via-[#090e19]/65 to-[#090e19]/20 lg:via-[#090e19]/35 lg:to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#090e19]/80 via-transparent to-transparent" />
       </div>
-      {children}
-      <div className="absolute z-20 left-0 right-0 bottom-2 lg:bottom-7 max-w-7xl mx-auto px-6 lg:px-8 flex items-center gap-1">
-        {sources.map((_, i) => (
-          <button key={i} type="button" aria-label={tr ? `${i + 1}. görseli göster` : `Show image ${i + 1}`}
-            aria-current={index === i ? "true" : undefined}
-            onClick={() => { setIndex(i); setPaused(true); }}
-            className="h-11 w-11 px-1 flex items-center focus-visible:outline-white">
-            <span className={`block relative overflow-hidden h-[3px] rounded-full w-full ${index === i ? "bg-white/50" : "bg-white/30"}`}>
-              {index === i && <span style={{ animationDuration: interval + "ms" }} className={`block h-full bg-white ${running ? "delta-slide-progress" : ""}`} />}
-            </span>
-          </button>
-        ))}
-        <button type="button" aria-label={paused ? (tr ? "Slaytları oynat" : "Play slideshow") : (tr ? "Slaytları duraklat" : "Pause slideshow")}
-          onClick={() => setPaused(!paused)} className="h-11 w-11 inline-grid place-items-center text-white rounded-full hover:bg-white/15">
-          {paused ? <Play size={15} /> : <Pause size={15} />}
-        </button>
-      </div>
+      {children(controls)}
     </section>
   );
 }
