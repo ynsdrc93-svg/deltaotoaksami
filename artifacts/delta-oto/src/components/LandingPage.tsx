@@ -782,6 +782,7 @@ export function LandingPage() {
             </div>
 
             <div
+              id="dagitim-haritasi"
               ref={(el) => { ref(el); mapSectionRef.current = el; }}
               className="do-reveal-right lg:w-[56%] w-full relative"
               style={{ aspectRatio: "1050 / 585" }}
