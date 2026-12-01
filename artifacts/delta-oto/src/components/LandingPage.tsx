@@ -1,8 +1,9 @@
+import { HeroCarousel } from "./HeroCarousel";
 import { ContactMenuLink } from "@/components/shared/ContactMenuLink";
 import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import { ChevronRight, ArrowRight, Menu, X } from "lucide-react";
-import { useReveal, useScrolled, useCounter, useScrollProgress, useParallax, useEscapeKey } from "../hooks/use-motion";
+import { useReveal, useScrolled, useCounter, useScrollProgress, useEscapeKey } from "../hooks/use-motion";
 import { useDocumentMeta } from "../hooks/use-document-meta";
 import { SiteFooter } from "./shared/SiteFooter";
 import { BrandLogo } from "./shared/BrandLogo";
@@ -232,7 +233,6 @@ export function LandingPage() {
   // sınırda ileri-geri salınıma (jitter) yol açıyordu — bkz. useScrolled.
   const scrolled = useScrolled(90, 20);
   const progress = useScrollProgress();
-  const heroParallax = useParallax<HTMLImageElement>(0.12);
   const [mobileOpen, setMobileOpen] = useState(false);
   useEscapeKey(() => setMobileOpen(false), mobileOpen);
 
@@ -448,45 +448,13 @@ export function LandingPage() {
         </div>
       </header>
 
-      {/* HERO (dark) — mobilde min-h-screen yerine diğer sayfalardaki
-          kompakt yükseklik (560px); tam ekran yükseklik yalnızca lg+'da
-          korunur, böylece başlık+açıklama+CTA'lar ilk mobil ekranda daha
-          yukarıda ve görünür oturur.
-          Görsel (Desktop Feedback Round, hero değişimi): yeni "delta50"
-          tesis/kamyon filosu fotoğrafı (Codex üretimi) — kompozisyonun
-          KENDİSİ zaten solda koyu/loş, sağda aydınlık bir gradyan taşıyor,
-          bu yüzden eski görselin ağır opaklık indirimi (65%) ve koyu
-          gradyan katmanı burada abartılı kalırdı ("no excessive additional
-          overlays if the image already provides enough contrast" — görev
-          talimatı). Opaklık ~90%'a çıkarıldı, gradyan katmanı ince/yönlü bir
-          "metin okunabilirlik güvencesi"ne indirildi — fotoğrafın kendi
-          atmosferi korunuyor. object-position: bina tabelası (~üst-orta/sağ)
-          VE kamyon filosu (~alt-sağ) her iki kırpımda da kadraj içinde
-          kalacak şekilde ayarlandı (mobilde dar-dikey kırpım konuyu sağa
-          kaydırır — solda zaten boş/koyu alan var; masaüstünde geniş-kısa
-          kırpım kaynağın neredeyse tamamını gösterir). Hero başlığı/metin/
-          parallax mekaniği DEĞİŞMEDİ — yalnızca görsel kaynağı ve onun
-          opaklık/gradyan ayarı bu görsele özgü güncellendi. */}
-      <section className="relative min-h-[560px] lg:min-h-screen flex items-center overflow-hidden bg-[#0e1016] text-white">
-        <div className="absolute inset-0">
-          <img
-            ref={heroParallax}
-            src="/images/delta-oto-hero-facility.webp"
-            alt=""
-            width={1920}
-            height={1081}
-            fetchPriority="high"
-            className="w-full h-full object-cover object-[88%_50%] lg:object-[50%_38%] opacity-90 will-change-transform"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0e1016]/78 via-[#0e1016]/28 to-transparent"></div>
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0e1016]/70 via-transparent to-transparent"></div>
-        </div>
+      <HeroCarousel lang={lang}>
         <div className="do-hero-stripe"></div>
         <div className="absolute inset-0 do-grid-bg opacity-60"></div>
         <div className="absolute left-0 top-0 w-[3px] h-full bg-gradient-to-b from-transparent via-[#1B3A8F] to-transparent opacity-60"></div>
         <div className="do-beam"></div>
 
-        <div className="w-full max-w-7xl mx-auto px-6 lg:px-8 relative z-10 pt-14 pb-10 lg:pt-20 lg:pb-32">
+        <div className="w-full max-w-7xl mx-auto px-6 lg:px-8 relative z-10 pt-20 pb-16 lg:pt-20 lg:pb-32">
           <div className="max-w-4xl">
             <div ref={ref} className="do-reveal flex items-center gap-3 mb-5 lg:mb-8">
               <div className="w-8 h-[2px] bg-[#4d74d6]"></div>
@@ -531,10 +499,7 @@ export function LandingPage() {
           </div>
         </div>
 
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-40">
-          <div className="w-[1px] h-10 bg-gradient-to-b from-transparent to-white animate-pulse"></div>
-        </div>
-      </section>
+      </HeroCarousel>
 
       {/* Rakamlarla Güç */}
       <section className="relative bg-[#f4f6f9] border-y border-slate-200 py-24 md:py-32 overflow-hidden">
