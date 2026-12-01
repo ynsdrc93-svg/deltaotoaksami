@@ -26,21 +26,18 @@ function telHref(phone: string) {
 
 function RepresentativeCard({ rep, lang }: { rep: Representative; lang: Lang }) {
   const side = rep.side && (lang === "tr" ? `${rep.side} Yakası` : rep.side === "Avrupa" ? "European Side" : "Anatolian Side");
-  const isOpar = rep.channel === "Opar" && !rep.general;
   return (
     <article className="rep-card">
       <div className="rep-card-person">
         <img className="rep-portrait" src={`${import.meta.env.BASE_URL}images/representatives/${rep.id}.webp`} alt={rep.name} width="400" height="480" />
         <div>
           <h4>{rep.name}</h4>
-          <p className="rep-card-details">
-            <span className={isOpar ? "rep-channel rep-channel-opar" : "rep-channel"}>
-              {isOpar
-                ? <img src={`${import.meta.env.BASE_URL}images/opar-logo.svg`} alt="Opar" width="849" height="341" />
-                : rep.general ? UI.general[lang] : rep.channel}
-            </span>
-            {side && <span>{side}</span>}
-          </p>
+          {(rep.general || side) && (
+            <p className="rep-card-details">
+              {rep.general && <span className="rep-general-sales">{UI.general[lang]}</span>}
+              {side && <span>{side}</span>}
+            </p>
+          )}
         </div>
       </div>
       <a href={telHref(rep.phone)}><Phone aria-hidden="true" />{rep.phone}</a>
