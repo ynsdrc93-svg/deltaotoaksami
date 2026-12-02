@@ -3,6 +3,8 @@ import { useSiteCopy } from "@/lib/site-content";
 import React from "react";
 import {
   ExternalLink,
+  Eye,
+  Target,
   Quote,
   Linkedin,
   ChevronDown,
@@ -72,6 +74,17 @@ export const content = {
       body: "Delta Oto Aksamı'da deneyim; sorumluluk, uzmanlık ve sürekli gelişim kültürüyle büyür.",
       cta: "Açık Pozisyonları Gör",
     },
+    hrPurpose: {
+      heading: "İK Vizyonumuz ve Misyonumuz",
+      vision: {
+        title: "Vizyonumuz",
+        desc: "Otomotiv yedek parça sektöründe uzmanlığı, profesyonel çalışma kültürü ve insana verdiği değerle fark yaratan, yetenekli profesyoneller tarafından tercih edilen bir işveren olmak.",
+      },
+      mission: {
+        title: "Misyonumuz",
+        desc: "Delta’nın kurumsal hedefleri doğrultusunda doğru yetenekleri organizasyonumuza kazandırmak, çalışanlarımızın potansiyellerini geliştirmek ve insan kaynağımızla birlikte sürdürülebilir kurumsal başarıya katkı sağlamak.",
+      },
+    },
     culture: {
       eyebrow: "Çalışma Kültürü",
       heading: "Kurumsal Kültür Değerlerimiz",
@@ -139,6 +152,17 @@ export const content = {
       title: ["WE BUILD", "EXPERTISE", "TOGETHER."],
       body: "At Delta Oto Aksamı, experience grows through responsibility, expertise and a culture of continuous development.",
       cta: "View Open Positions",
+    },
+    hrPurpose: {
+      heading: "Our HR Vision and Mission",
+      vision: {
+        title: "Our Vision",
+        desc: "To be an employer of choice for talented professionals in the automotive parts sector through our expertise, professional culture and the value we place on people.",
+      },
+      mission: {
+        title: "Our Mission",
+        desc: "To recruit people whose talents support Delta’s goals, help our employees develop their potential and work together for the company’s long-term success.",
+      },
     },
     culture: {
       eyebrow: "Workplace Culture",
@@ -650,6 +674,25 @@ export function KariyerPage() {
             {t.hero.cta}
             <ChevronDown className="w-4 h-4 group-hover:translate-y-0.5 transition-transform" />
           </button>
+        </div>
+      </section>
+
+      <section aria-labelledby="hr-purpose-heading" className="bg-slate-50 py-14 md:py-20">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <h2 id="hr-purpose-heading" className="text-3xl md:text-4xl font-black tracking-tight text-slate-900">
+            {t.hrPurpose.heading}
+          </h2>
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            {([{ key: "vision", Icon: Eye }, { key: "mission", Icon: Target }] as const).map(({ key, Icon }) => (
+              <article key={key} className="rounded-xl border border-slate-200 bg-white p-6 md:p-8">
+                <div className="flex items-center gap-3 text-[#1B3A8F]">
+                  <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
+                  <h3 className="text-xl font-bold">{t.hrPurpose[key].title}</h3>
+                </div>
+                <p className="mt-3 leading-relaxed text-slate-700">{t.hrPurpose[key].desc}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
