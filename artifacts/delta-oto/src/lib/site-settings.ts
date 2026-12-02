@@ -5,7 +5,7 @@ import type { RouteKey, Lang } from "./i18n";
 export const companyDefaults = {
   ...GENERAL_CONTACT,
   portalUrl: "https://b2b.parcabul.com.tr/login.aspx",
-  logoUrl: "/images/delta-oto-logo-classic.webp",
+  logoUrl: "/images/delta-oto-mottolu.svg",
   izmirAddress: "Kızılüzüm Caddesi, Kızılüzüm, Kırovası Kümeevler 12/1, 35730 Kemalpaşa/İzmir",
   izmirDirectionsUrl: "https://www.google.com/maps/dir/?api=1&destination=38.4463986%2C27.3819818",
   izmirWeekdays: "08:30–18:00",
@@ -14,7 +14,11 @@ export const companyDefaults = {
 };
 
 export function useCompany() {
-  return useSiteCopy("company", companyDefaults);
+  const company = useSiteCopy("company", companyDefaults);
+  if (company.logoUrl === "/images/delta-oto-logo-classic.webp" || company.logoUrl === "/images/delta-oto-header-logo.webp") {
+    return { ...company, logoUrl: companyDefaults.logoUrl };
+  }
+  return company;
 }
 
 export function phoneUrl(phone: string) {
@@ -33,7 +37,6 @@ export const navigationDefaults: { key: NavKey; label: Record<Lang, string> }[] 
 ];
 
 export const visualDefaults = {
-  headerLogo: "/images/delta-oto-header-logo.webp",
   homeHeroFacility: "/images/delta-oto-hero-facility.webp",
   homeHero: "/images/hero-aftermarket-parts.webp",
   homeHeroGebze: "/images/hero-aftermarket-selection.webp",

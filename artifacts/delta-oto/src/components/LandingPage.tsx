@@ -1,3 +1,4 @@
+import { CompanyLogo } from "@/components/shared/CompanyLogo";
 import { PortalLogo } from "@/components/shared/PortalLogo";
 import { HeroCarousel } from "./HeroCarousel";
 import { useVisuals } from "@/lib/site-settings";
@@ -272,29 +273,8 @@ export function LandingPage() {
       >
         <div className={`w-full px-6 lg:px-10 xl:px-16 flex items-center justify-between transition-[height] duration-300 ${scrolled ? "h-[59px] sm:h-[68px]" : "h-[88px] sm:h-28"}`}>
 
-          <Link href={routeFor("home", lang)} className="flex items-center shrink-0" aria-label={company.companyName}>
-            <span
-              className={`relative inline-block shrink-0 transition-[height,width] duration-300 -mt-0.5 sm:mt-0 ${
-                scrolled ? "h-9 sm:h-12 w-[133px] sm:w-[177px]" : "h-[58px] sm:h-20 w-[213px] sm:w-[294px]"
-              }`}
-            >
-              <img
-                src={visuals.headerLogo}
-                alt=""
-                aria-hidden="true"
-                width={883}
-                height={240}
-                className={`absolute inset-0 h-full w-full object-contain object-left transition-opacity duration-300 ${scrolled ? "opacity-0" : "opacity-100"}`}
-              />
-              <img
-                src={company.logoUrl}
-                alt=""
-                aria-hidden="true"
-                width={918}
-                height={222}
-                className={`absolute inset-0 h-full w-full object-contain object-left transition-opacity duration-300 ${scrolled ? "opacity-100" : "opacity-0"}`}
-              />
-            </span>
+          <Link href={routeFor("home", lang)} className="flex shrink-0 items-center">
+            <CompanyLogo className={`block h-auto transition-[width] duration-300 motion-reduce:transition-none ${scrolled ? "w-[148px] sm:w-[174px]" : "w-[196px] sm:w-[252px]"}`} />
           </Link>
 
           <div className="flex items-center gap-4 xl:gap-6 shrink-0">

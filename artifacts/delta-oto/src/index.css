@@ -278,8 +278,6 @@
   .do-brand-ticker:hover, .do-brand-ticker-reverse:hover { animation-play-state: paused; }
 }
 
-/* Logo filters */
-.do-logo-invert { filter: brightness(0) invert(1); }
 .do-spart-logo-filter { filter: brightness(0) invert(1) sepia(1) saturate(0) brightness(1.6); }
 .do-spart-dark { filter: brightness(0) saturate(0); opacity: 0.72; }
 
