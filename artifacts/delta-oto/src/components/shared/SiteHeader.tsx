@@ -94,7 +94,7 @@ export function SiteHeader() {
               href="https://b2b.parcabul.com.tr/login.aspx"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden xl:flex h-9 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white px-3 py-1.5 transition-colors hover:border-[#1B3A8F]/50 focus-visible:outline-offset-2"
+              className="hidden xl:flex h-9 shrink-0 items-center justify-center rounded-md border-2 border-[#1B3A8F] bg-white px-3 py-1.5 transition-colors hover:border-[#102763] hover:bg-[#F3F6FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B3A8F]"
             >
               <PortalLogo />
             </a>
@@ -141,7 +141,7 @@ export function SiteHeader() {
                 href="https://b2b.parcabul.com.tr/login.aspx"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 flex min-h-11 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white px-3 py-1.5 transition-colors hover:border-[#1B3A8F]/50 focus-visible:outline-offset-2"
+                className="mt-3 flex min-h-11 shrink-0 items-center justify-center rounded-md border-2 border-[#1B3A8F] bg-white px-3 py-1.5 transition-colors hover:border-[#102763] hover:bg-[#F3F6FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B3A8F]"
               >
                 <PortalLogo />
               </a>
