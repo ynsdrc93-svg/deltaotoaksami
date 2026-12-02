@@ -47,3 +47,10 @@ Thumbs.db
 # Replit
 .cache/
 .local/
+
+# Local deployment credentials and database backups
+.env
+.env.*
+!.env.example
+*.dump
+*.backup

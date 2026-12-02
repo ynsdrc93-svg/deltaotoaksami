@@ -1,11 +1,18 @@
 import express, { type Express, type ErrorRequestHandler } from "express";
-import cors from "cors";
 import pinoHttp from "pino-http";
 import router from "./routes";
 import { logger } from "./lib/logger";
 import type { ApiErrorBody } from "@workspace/api-zod";
 
 const app: Express = express();
+app.disable("x-powered-by");
+app.use((_req, res, next) => {
+  res.set({
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+  });
+  next();
+});
 
 app.use(
   pinoHttp({
@@ -26,9 +33,6 @@ app.use(
     },
   }),
 );
-app.use(cors());
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
 
 app.use("/api", router);
 
@@ -43,7 +47,11 @@ const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
   const code = err && typeof err === "object" && "code" in err ? String((err as { code: unknown }).code) : undefined;
   logger.error({ errorName: name, errorCode: code }, "İşlenmeyen istek hatası");
 
-  if (res.headersSent) return;
+  if (res.headersSent) { _next(err); return; }
+  if (err?.type === "entity.parse.failed") {
+    res.status(400).json({ error: "Geçersiz JSON." });
+    return;
+  }
   const body: ApiErrorBody = { error: "Beklenmeyen bir hata oluştu, lütfen tekrar deneyin." };
   res.status(500).json(body);
 };
