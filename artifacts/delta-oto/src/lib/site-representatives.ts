@@ -1,17 +1,5 @@
-import { representatives, type Representative } from "./representatives";
+import type { Representative } from "./representatives";
 import { addedCopy, useOverrides, useSiteCopy } from "./site-content";
-
-export const representativeDefaults = Object.fromEntries(representatives.map(rep => [rep.id, {
-  name: rep.name,
-  provinces: rep.provinces.join(", "),
-  phone: rep.phone,
-  email: rep.email,
-  channel: rep.channel,
-  side: rep.side ?? "",
-  general: !!rep.general,
-  photoUrl: "",
-  visible: true,
-}]));
 
 export const newRepresentative = {
   name: "", provinces: "", phone: "", email: "", channel: "Aftermarket", side: "",
@@ -19,8 +7,13 @@ export const newRepresentative = {
 };
 
 export function useSiteRepresentatives(): Representative[] {
-  const existing = useSiteCopy("representatives", representativeDefaults);
-  const added = addedCopy(useOverrides("representatives"), newRepresentative);
+  const fields = useOverrides("representatives");
+  const defaults = Object.fromEntries(Object.keys(fields ?? {}).flatMap(key => {
+    const match = /^([a-z0-9-]+)\.name$/.exec(key);
+    return match ? [[match[1], newRepresentative]] : [];
+  }));
+  const existing = useSiteCopy("representatives", defaults);
+  const added = addedCopy(fields, newRepresentative);
   return Object.entries({ ...added, ...existing }).flatMap(([id, member]) => {
     const { name, provinces, phone, email, channel, side, general, photoUrl, visible } = member;
     if (!visible || !name.trim() || !phone.trim() || !email.trim()) return [];

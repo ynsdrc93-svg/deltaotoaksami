@@ -1,12 +1,19 @@
 import { resolve } from "node:path";
 import express, { type Express, type ErrorRequestHandler } from "express";
-import cors from "cors";
 import pinoHttp from "pino-http";
 import router from "./routes";
 import { logger } from "./lib/logger";
 import type { ApiErrorBody } from "@workspace/api-zod";
 
 const app: Express = express();
+app.disable("x-powered-by");
+app.use((_req, res, next) => {
+  res.set({
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+  });
+  next();
+});
 
 app.use(
   pinoHttp({
@@ -27,9 +34,6 @@ app.use(
     },
   }),
 );
-app.use(cors());
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
 
 app.use("/api", router);
 
@@ -38,7 +42,7 @@ if (staticDirectory) {
   const directory = resolve(staticDirectory);
   app.use("/api", (_req, res) => { res.sendStatus(404); });
   app.use("/yonetim", (_req, res, next) => {
-    res.set({ "X-Robots-Tag": "noindex", "Cache-Control": "no-store" });
+    res.set({ "X-Robots-Tag": "noindex", "Cache-Control": "no-store", "X-Frame-Options": "DENY", "Content-Security-Policy": "frame-ancestors 'none'" });
     next();
   });
   app.use(express.static(directory));
@@ -59,7 +63,11 @@ const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
   const code = err && typeof err === "object" && "code" in err ? String((err as { code: unknown }).code) : undefined;
   logger.error({ errorName: name, errorCode: code }, "İşlenmeyen istek hatası");
 
-  if (res.headersSent) return;
+  if (res.headersSent) { _next(err); return; }
+  if (err?.type === "entity.parse.failed") {
+    res.status(400).json({ error: "Geçersiz JSON." });
+    return;
+  }
   if (err?.status === 413 || err?.status === 415) {
     res.status(err.status).json({ error: err.status === 413 ? "Dosya veya istek boyutu sınırı aşıldı." : "İstek biçimi desteklenmiyor." });
     return;

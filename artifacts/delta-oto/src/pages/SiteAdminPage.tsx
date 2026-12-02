@@ -5,7 +5,7 @@ import { addedCopy, fieldsFor, type CopyField, type Overrides } from "@/lib/site
 import { editorSections, fieldLabel } from "@/lib/site-editor-sections";
 
 type Section = (typeof editorSections)[number];
-type RecordData = { draft: Overrides; published: Overrides; revision: number };
+type RecordData = { defaults?: unknown; draft: Overrides; published: Overrides; revision: number };
 const fieldClass = "block w-full rounded-md border border-slate-300 px-3 py-2 text-slate-900";
 const button = "rounded-md border border-slate-300 px-4 py-2 text-sm font-semibold disabled:opacity-50";
 const primary = "rounded-md bg-[#1B3A8F] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50";
@@ -37,7 +37,7 @@ function Editor({ section, onDirty }: { section: Section; onDirty: (value: boole
     Promise.all([section.load(), request<RecordData>(path, { signal: abort.signal })])
       .then(([defaults, value]) => {
         if (abort.signal.aborted) return;
-        setFields(fieldsFor(defaults));
+        setFields(fieldsFor(value.defaults ?? defaults));
         setRecord(value);
         setChanges(value.draft);
       }).catch(error => { if (!abort.signal.aborted) setMessage(error.message); });

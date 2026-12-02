@@ -1,6 +1,8 @@
+import { fileURLToPath } from "node:url";
+import { representativeDefaults, representativeFields } from "../lib/representative-defaults";
 import { randomUUID } from "node:crypto";
 import express, { Router } from "express";
-import { hasExpectedSignature } from "../lib/media-file";
+import { prepareMedia } from "../lib/media-file";
 import { pool } from "@workspace/db";
 
 const sections = new Set([
@@ -11,9 +13,25 @@ const sections = new Set([
 export const siteContent = Router();
 export const siteEditor = Router();
 
+// Both the public JSON and the binary image route use the same publication rules.
+const publicFields = `
+  SELECT section, field.key, field.value
+  FROM (
+    SELECT section, published FROM site_content WHERE section <> 'representatives'
+    UNION ALL
+    SELECT 'representatives', $1::jsonb || COALESCE(
+      (SELECT published FROM site_content WHERE section = 'representatives'), '{}'::jsonb)
+  ) AS sections CROSS JOIN LATERAL jsonb_each(published) AS field
+  WHERE section NOT IN ('representatives', 'brands') OR (
+    (field.key NOT LIKE 'new.%' OR published -> (split_part(field.key, '.', 1) || '.' ||
+       split_part(field.key, '.', 2) || '.record') = 'true'::jsonb)
+    AND (published -> (regexp_replace(field.key, '[^.]+$', '') || 'visible') IS DISTINCT FROM 'false'::jsonb
+       OR (section = 'brands' AND field.key NOT LIKE 'new.%' AND field.key LIKE '%.visible'))
+  )`;
+
 siteContent.get("/", async (_req, res) => {
-  res.set("Cache-Control", "no-cache");
-  const { rows } = await pool.query("SELECT section, published FROM site_content WHERE published <> '{}'::jsonb");
+  res.set("Cache-Control", "no-store");
+  const { rows } = await pool.query(`SELECT section, jsonb_object_agg(key, value) AS published FROM (${publicFields}) AS fields GROUP BY section`, [representativeFields]);
   res.json(Object.fromEntries(rows.map(({ section, published }) => [section, published])));
 });
 
@@ -21,7 +39,8 @@ siteEditor.get("/:section", async (req, res) => {
   const { section } = req.params;
   if (!sections.has(section)) { res.sendStatus(404); return; }
   const { rows: [record] } = await pool.query("SELECT draft, published, revision FROM site_content WHERE section = $1", [section]);
-  res.json(record ?? { draft: {}, published: {}, revision: 0 });
+  res.json({ ...(record ?? { draft: {}, published: {}, revision: 0 }),
+    ...(section === "representatives" ? { defaults: representativeDefaults } : {}) });
 });
 
 siteEditor.put("/:section", async (req, res) => {
@@ -88,23 +107,37 @@ export const siteImages = Router();
 
 siteImageEditor.post("/", express.raw({ type: siteImageTypes, limit: "8mb", inflate: false }), async (req, res) => {
   const mime = req.get("content-type") ?? "";
-  if (!siteImageTypes.includes(mime) || !Buffer.isBuffer(req.body) || !hasExpectedSignature(req.body, mime)) {
+  const bytes = siteImageTypes.includes(mime) && Buffer.isBuffer(req.body) ? await prepareMedia(req.body, mime) : undefined;
+  if (!bytes) {
     res.status(415).json({ error: "JPEG, PNG veya WebP görseli seçin." });
     return;
   }
   const id = randomUUID();
-  await pool.query("INSERT INTO site_images (id, mime, bytes) VALUES ($1, $2, $3)", [id, mime, req.body]);
+  await pool.query("INSERT INTO site_images (id, mime, bytes) VALUES ($1, $2, $3)", [id, mime, bytes]);
   res.status(201).json({ url: `/api/site/images/${id}` });
 });
 
 siteImages.get("/:id", async (req, res) => {
   if (!imageId.test(req.params.id)) { res.sendStatus(404); return; }
   const { rows: [image] } = await pool.query(`
-    SELECT mime, bytes FROM site_images WHERE id = $1
+    SELECT mime, bytes FROM site_images WHERE id = $2
     AND EXISTS (
-      SELECT 1 FROM site_content CROSS JOIN LATERAL jsonb_each_text(published) AS value(field, url)
-      WHERE url = $2
-    )`, [req.params.id, `/api/site/images/${req.params.id}`]);
+      SELECT 1 FROM (${publicFields}) AS fields WHERE fields.value = to_jsonb($3::text)
+    )`, [representativeFields, req.params.id, `/api/site/images/${req.params.id}`]);
   if (!image || !siteImageTypes.includes(image.mime)) { res.sendStatus(404); return; }
-  res.set({ "Cache-Control": "no-cache", "Content-Type": image.mime, "X-Content-Type-Options": "nosniff" }).send(image.bytes);
+  res.set({ "Cache-Control": "no-store", "Content-Type": image.mime, "X-Content-Type-Options": "nosniff" }).send(image.bytes);
+});
+
+
+export const sitePortraits = Router();
+sitePortraits.get("/:id.webp", async (req, res) => {
+  res.set("Cache-Control", "no-store");
+  const { id } = req.params;
+  if (!Object.hasOwn(representativeDefaults, id)) { res.sendStatus(404); return; }
+  const { rows } = await pool.query(
+    "SELECT published -> $1 AS visible, published ->> $2 AS replacement FROM site_content WHERE section = 'representatives'",
+    [id + ".visible", id + ".photoUrl"],
+  );
+  if (rows[0]?.visible === false || rows[0]?.replacement) { res.sendStatus(404); return; }
+  res.sendFile(fileURLToPath(new URL("./representative-photos/" + id + ".webp", import.meta.url)));
 });

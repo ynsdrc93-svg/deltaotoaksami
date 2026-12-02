@@ -1,5 +1,5 @@
 import { companyDefaults, navigationDefaults, visualDefaults } from "./site-settings";
-import { newRepresentative, representativeDefaults } from "./site-representatives";
+import { newRepresentative } from "./site-representatives";
 import { brandDefaults, newBrand, productGroupDefaults } from "./site-catalog";
 
 export const editorSections = [
@@ -19,7 +19,7 @@ export const editorSections = [
   { id: "footer", label: "Alt Bilgi", load: () => import("@/components/shared/SiteFooter").then(module => module.footerDefaults) },
   { id: "visuals", label: "Site Görselleri", load: async () => visualDefaults },
   { id: "company", label: "Şirket ve İletişim Bilgileri", load: async () => companyDefaults },
-  { id: "representatives", label: "Satış Temsilcileri", template: newRepresentative, load: async () => representativeDefaults, hint: "İlleri plaka numarasıyla, virgülle ayırarak girin. İstanbul yakası için Avrupa veya Anadolu yazın." },
+  { id: "representatives", label: "Satış Temsilcileri", template: newRepresentative, load: async () => ({}), hint: "İlleri plaka numarasıyla, virgülle ayırarak girin. İstanbul yakası için Avrupa veya Anadolu yazın." },
   { id: "brands", label: "Markalar", template: newBrand, load: async () => brandDefaults },
   { id: "productGroups", label: "Ürün Grupları", load: async () => productGroupDefaults, hint: "Markalar alanına marka kayıtlarının adres adlarını virgülle ayırarak girin. Örneğin opar, marelli, ufifilters." },
   { id: "announcement", label: "Duyuru Penceresi", load: () => import("@/components/shared/SiteAnnouncement").then(module => module.announcementDefaults), hint: "Başlangıç ve bitişi saat dilimiyle yazın. Örnek: 2026-12-31T18:00:00+03:00." },
