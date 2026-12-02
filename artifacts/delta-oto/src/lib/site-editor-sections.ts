@@ -28,13 +28,13 @@ const labels: Record<string, string> = {
   tr: "Türkçe", en: "İngilizce", title: "Başlık", heading: "Başlık", summary: "Özet",
   description: "Açıklama", body: "Metin", name: "Ad", meta: "Arama Motoru", hero: "Üst Alan",
   hrPurpose: "İK Vizyonumuz ve Misyonumuz", vision: "Vizyon", mission: "Misyon", desc: "Açıklama",
-  companyName: "Şirket Unvanı", logoUrl: "Logo URL’si", address: "Merkez Adres",
+  companyName: "Şirket Unvanı", logoUrl: "Site Genelinde Kurumsal Logo", address: "Merkez Adres",
   phone: "Telefon", fax: "Faks", email: "E-posta", portalUrl: "Parçabul Adresi",
   izmirAddress: "İzmir Adresi", izmirDirectionsUrl: "İzmir Yol Tarifi",
   izmirWeekdays: "İzmir Hafta İçi Saatleri", izmirSaturday: "İzmir Cumartesi Saatleri",
   izmirSunday: "İzmir Pazar", provinces: "İller", channel: "Kanal", side: "İstanbul Yakası",
   general: "Genel Satış", visible: "Görünür", photoUrl: "Fotoğraf URL’si", website: "Web Sitesi",
-  homeHeroFacility: "Ana Sayfa Slayt 1", homeHero: "Ana Sayfa Slayt 2", homeHeroGebze: "Ana Sayfa Slayt 3", homeHeroIzmir: "Ana Sayfa Slayt 4", headerLogo: "Menü Logosu", aboutHero: "Hakkımızda Üst Görseli", aboutDepot: "Hakkımızda Depo Görseli", operationsHero: "Operasyon Üst Görseli", careersHero: "Kariyer Üst Görseli", contactHero: "İletişim Üst Görseli", portalLogo: "Parçabul Logosu", spartLogo: "SPART Logosu", market: "Pazar (yerli veya global)", new: "Yeni Kayıt", brands: "Marka Adres Adları", enabled: "Etkin", startsAt: "Başlangıç", endsAt: "Bitiş", message: "Mesaj",
+  homeHeroFacility: "Ana Sayfa Slayt 1", homeHero: "Ana Sayfa Slayt 2", homeHeroGebze: "Ana Sayfa Slayt 3", homeHeroIzmir: "Ana Sayfa Slayt 4", aboutHero: "Hakkımızda Üst Görseli", aboutDepot: "Hakkımızda Depo Görseli", operationsHero: "Operasyon Üst Görseli", careersHero: "Kariyer Üst Görseli", contactHero: "İletişim Üst Görseli", portalLogo: "Parçabul Logosu", spartLogo: "SPART Logosu", market: "Pazar (yerli veya global)", new: "Yeni Kayıt", brands: "Marka Adres Adları", enabled: "Etkin", startsAt: "Başlangıç", endsAt: "Bitiş", message: "Mesaj",
 };
 
 export function fieldLabel(path: string) {

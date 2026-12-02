@@ -146,7 +146,7 @@ export const content = {
       eyebrow: "Türkiye Ağı",
       heading: "GROUPAUTO Türkiye Üyeliği",
       body: "Delta Oto Aksamı, GROUPAUTO Türkiye’nin iş ortaklarından biridir. Aşağıdaki rakamlar GROUPAUTO Türkiye’nin yurt içindeki ağını gösterir.",
-      stats: [["30", "İş Ortağı"], ["67", "Tedarikçi"], ["148", "Dağıtım Noktası"]] as [string, string][],
+      stats: [["31", "İş Ortağı"], ["67", "Tedarikçi"], ["148", "Dağıtım Noktası"]] as [string, string][],
       exploreLink: "Marka Portföyümüzü İnceleyin",
       benefitsHeading: "İş Ortaklarına Sağlanan Destek",
       benefits: [
@@ -227,7 +227,7 @@ export const content = {
       eyebrow: "Network in Türkiye",
       heading: "GROUPAUTO Türkiye Membership",
       body: "Delta Oto Aksamı is a GROUPAUTO Türkiye business partner. These figures describe GROUPAUTO Türkiye’s network across the country.",
-      stats: [["30", "Business Partners"], ["67", "Suppliers"], ["148", "Distribution Points"]] as [string, string][],
+      stats: [["31", "Business Partners"], ["67", "Suppliers"], ["148", "Distribution Points"]] as [string, string][],
       exploreLink: "Explore Our Brand Portfolio",
       benefitsHeading: "Support for business partners",
       benefits: [
