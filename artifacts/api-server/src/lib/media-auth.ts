@@ -1,22 +1,37 @@
-import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
+import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import cookieParser from "cookie-parser";
-import { Router, type Request, type Response, type NextFunction } from "express";
+import { json, Router, type Request, type Response, type NextFunction } from "express";
 import { pool } from "@workspace/db";
 import { checkMediaLoginRateLimit, setRateLimitHeaders } from "./rate-limit";
 
 const origin = process.env.MEDIA_ADMIN_ORIGIN;
 const password = process.env.MEDIA_ADMIN_PASSWORD;
-const localOrigin = origin !== undefined && /^http:\/\/(?:localhost|127\.0\.0\.1):\d+$/.test(origin);
-const enabled = Boolean(password && password.length >= 24 && (origin?.startsWith("https://") || localOrigin));
+function validAdminOrigin(value: string | undefined) {
+  if (!value) return false;
+  try {
+    const url = new URL(value);
+    if (url.origin !== value) return false;
+    return url.protocol === "https:" || (process.env.NODE_ENV !== "production" &&
+      url.protocol === "http:" && ["localhost", "127.0.0.1"].includes(url.hostname));
+  } catch {
+    return false;
+  }
+}
+const enabled = Boolean(password && password.length >= 24 && validAdminOrigin(origin));
 const cookie = "delta_media_session";
 const options = { httpOnly: true, sameSite: "strict" as const, secure: origin?.startsWith("https://"), path: "/api/media/admin" };
 const sessionHours = 8;
 
 const digest = (value: string) => createHash("sha256").update(value).digest();
 
+// Changing the admin password invalidates previously issued session cookies.
+function tokenHash(token: string) {
+  return createHmac("sha256", password!).update("delta-admin-session-v2:").update(token).digest("hex");
+}
+
 function sessionHash(req: Request) {
   const token = req.cookies?.[cookie];
-  return typeof token === "string" && /^[a-f0-9]{64}$/.test(token) ? digest(token).toString("hex") : undefined;
+  return typeof token === "string" && /^[a-f0-9]{64}$/.test(token) ? tokenHash(token) : undefined;
 }
 
 export async function requireMediaAdmin(req: Request, res: Response, next: NextFunction) {
@@ -43,7 +58,7 @@ mediaAdmin.use((req, res, next) => {
   next();
 });
 
-mediaAdmin.post("/login", async (req, res) => {
+mediaAdmin.post("/login", json({ limit: "8kb", inflate: false }), async (req, res) => {
   const rate = await checkMediaLoginRateLimit();
   if (!rate.allowed) {
     setRateLimitHeaders(res, rate);
@@ -58,11 +73,12 @@ mediaAdmin.post("/login", async (req, res) => {
   const token = randomBytes(32).toString("hex");
   const maxAge = sessionHours * 60 * 60 * 1000;
   await pool.query("DELETE FROM media_admin_sessions WHERE expires_at <= now() OR token_hash = $1", [sessionHash(req) ?? null]);
-  await pool.query("INSERT INTO media_admin_sessions (token_hash, expires_at) VALUES ($1, $2)", [digest(token).toString("hex"), new Date(Date.now() + maxAge)]);
+  await pool.query("INSERT INTO media_admin_sessions (token_hash, expires_at) VALUES ($1, $2)", [tokenHash(token), new Date(Date.now() + maxAge)]);
   res.cookie(cookie, token, { ...options, maxAge }).sendStatus(204);
 });
 
 mediaAdmin.use(requireMediaAdmin);
+mediaAdmin.use(json({ limit: "100kb", inflate: false }));
 mediaAdmin.get("/session", (_req, res) => { res.sendStatus(204); });
 mediaAdmin.post("/logout", async (req, res) => {
   await pool.query("DELETE FROM media_admin_sessions WHERE token_hash = $1", [sessionHash(req)]);

@@ -27,7 +27,7 @@ function RepresentativeCard({ rep, lang }: { rep: Representative; lang: Lang }) 
   return (
     <article className="rep-card">
       <div className="rep-card-person">
-        <img className="rep-portrait" src={rep.photoUrl || `${import.meta.env.BASE_URL}images/representatives/${rep.id}.webp`} alt={rep.name} width="400" height="480" />
+        <img className="rep-portrait" src={rep.photoUrl || `/api/site/portraits/${rep.id}.webp`} alt={rep.name} width="400" height="480" />
         <div>
           <h4>{rep.name}</h4>
           {(rep.general || side) && (

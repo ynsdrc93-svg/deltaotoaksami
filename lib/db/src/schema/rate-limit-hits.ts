@@ -1,4 +1,4 @@
-import { pgTable, text, timestamp, integer, primaryKey } from "drizzle-orm/pg-core";
+import { pgTable, text, timestamp, integer, index, primaryKey } from "drizzle-orm/pg-core";
 
 // İletişim formu için Postgres tabanlı, kalıcı rate-limit sayacı (sabit
 // pencere modeli). Autoscale altında birden fazla instance çalışabildiği
@@ -30,7 +30,7 @@ export const rateLimitHitsTable = pgTable(
     requestCount: integer("request_count").notNull().default(1),
     expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
   },
-  (table) => [primaryKey({ columns: [table.identifierHash, table.windowStart] })],
+  (table) => [primaryKey({ columns: [table.identifierHash, table.windowStart] }), index("rate_limit_hits_expiry_idx").on(table.expiresAt)],
 );
 
 export type RateLimitHit = typeof rateLimitHitsTable.$inferSelect;

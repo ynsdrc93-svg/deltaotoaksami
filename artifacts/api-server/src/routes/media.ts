@@ -1,4 +1,4 @@
-import { hasExpectedSignature } from "../lib/media-file";
+import { prepareMedia } from "../lib/media-file";
 import { randomUUID } from "node:crypto";
 import express, { Router } from "express";
 import { pool } from "@workspace/db";
@@ -128,7 +128,7 @@ mediaAdmin.post("/posts/:slug/assets", (req, res, next) => {
 }, async (req, res) => {
   const { slug } = req.params;
   const mime = req.get("content-type")!;
-  const bytes: unknown = req.body;
+  const input: unknown = req.body;
   let alt: ReturnType<typeof bilingual>;
   try {
     alt = bilingual({ tr: decodeURIComponent(req.get("x-media-alt-tr") ?? ""),
@@ -136,7 +136,8 @@ mediaAdmin.post("/posts/:slug/assets", (req, res, next) => {
   } catch {
     alt = undefined;
   }
-  if (!alt || !Buffer.isBuffer(bytes) || !hasExpectedSignature(bytes, mime)) {
+  const bytes = alt && Buffer.isBuffer(input) ? await prepareMedia(input, mime) : undefined;
+  if (!alt || !bytes) {
     res.status(400).json({ error: "Dosya türünü ve iki dildeki açıklamayı kontrol edin." });
     return;
   }
