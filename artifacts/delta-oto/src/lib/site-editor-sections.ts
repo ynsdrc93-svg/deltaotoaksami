@@ -28,6 +28,7 @@ export const editorSections = [
 const labels: Record<string, string> = {
   tr: "Türkçe", en: "İngilizce", title: "Başlık", heading: "Başlık", summary: "Özet",
   description: "Açıklama", body: "Metin", name: "Ad", meta: "Arama Motoru", hero: "Üst Alan",
+  hrPurpose: "İK Vizyonumuz ve Misyonumuz", vision: "Vizyon", mission: "Misyon", desc: "Açıklama",
   companyName: "Şirket Unvanı", logoUrl: "Logo URL’si", address: "Merkez Adres",
   phone: "Telefon", fax: "Faks", email: "E-posta", portalUrl: "Parçabul Adresi",
   izmirAddress: "İzmir Adresi", izmirDirectionsUrl: "İzmir Yol Tarifi",
