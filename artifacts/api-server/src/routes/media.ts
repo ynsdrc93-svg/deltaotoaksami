@@ -8,7 +8,14 @@ import { siteEditor, siteImageEditor } from "./site-content";
 const route = Router();
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const idPattern = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
-const legacySlugs = new Set(["opar-ege-bolge-bayiligi", "dubai-o2o-tedarikci-gunleri"]);
+const legacySlugs = new Set([
+  "opar-ege-bolge-bayiligi",
+  "dubai-o2o-tedarikci-gunleri",
+  "oss-slimstock-tedarik-zinciri-paneli",
+  "bilstein-group-corteco-satis-toplantisi",
+  "groupauto-turkiye-30-tedarikciyle-birebir",
+  "sapanca-groupauto-is-ortaklari-bulusmasi",
+]);
 const imageLimit = 8 * 1024 ** 2;
 const videoLimit = 40 * 1024 ** 2;
 const maxAssets = 12;

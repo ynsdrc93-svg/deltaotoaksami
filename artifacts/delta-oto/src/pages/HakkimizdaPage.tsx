@@ -1,3 +1,4 @@
+import { PortalLogo } from "@/components/shared/PortalLogo";
 import { useVisuals } from "@/lib/site-settings";
 import { useCompany, } from "@/lib/site-settings";
 import { useSiteCopy } from "@/lib/site-content";
@@ -6,9 +7,6 @@ import { Link } from "wouter";
 import {
   ChevronRight,
   ChevronDown,
-  Award,
-  TrendingUp,
-  Boxes,
   ShieldCheck,
   BadgeCheck,
   Gauge,
@@ -35,14 +33,13 @@ const FACT_META: {
   id: string;
   order: number;
   published: boolean;
-  icon: React.ElementType;
   target: number;
   plus: boolean;
   grouped: boolean;
 }[] = [
-  { id: "founding-year", order: 1, published: true, icon: Award, target: 1976, plus: false, grouped: false },
-  { id: "active-brands", order: 2, published: true, icon: TrendingUp, target: 100, plus: true, grouped: false }, // İçerik/UX Revizyon Notu: sitewide marka iddiası 250+ → 100+ değişti
-  { id: "active-product-references", order: 3, published: true, icon: Boxes, target: 250_000, plus: true, grouped: true },
+  { id: "founding-year", order: 1, published: true, target: 1976, plus: false, grouped: false },
+  { id: "active-brands", order: 2, published: true, target: 100, plus: true, grouped: false }, // İçerik/UX Revizyon Notu: sitewide marka iddiası 250+ → 100+ değişti
+  { id: "active-product-references", order: 3, published: true, target: 250_000, plus: true, grouped: true },
 ];
 
 const MILESTONE_META = [
@@ -63,7 +60,7 @@ export const content = {
   tr: {
     meta: {
       title: "Hakkımızda — Otomotiv Aftermarket'in 50+ Yıllık Kurumsal Birikimi | Delta Oto Aksamı",
-      description: "Delta Oto Aksamı’nın 1976'dan bugüne kurumsal tarihçesi, değer çerçevesi, iş birimleri ve GROUPAUTO Türkiye üyeliği; 118 ülkede küresel tedarik gücü.",
+      description: "Delta Oto Aksamı’nın 1976'dan bugüne kurumsal tarihçesi, değer çerçevesi, iş birimleri ve GROUPAUTO Türkiye üyeliği.",
     },
     hero: {
       eyebrow: "Kuruluş 1976 · Delta Oto Aksamı",
@@ -108,18 +105,17 @@ export const content = {
       readMore: "Devamını Oku",
     },
     groupauto: {
-      eyebrow: "Küresel Ağ",
+      eyebrow: "Türkiye Ağı",
       heading: "GROUPAUTO Türkiye Üyeliği",
-      body: "Delta Oto Aksamı, GROUPAUTO Türkiye üyesidir. 118 ülkeye ulaşan uluslararası ağ, otomotiv satış sonrası sektöründe distribütörleri ve üreticileri bir araya getirir.",
-      stats: [["28", "Üye"], ["75", "Referans Tedarikçi"], ["2.010", "Distribütör"]] as [string, string][],
-      sourceLabel: "Kaynak: GROUPAUTO International, 27 Kasım 2026",
+      body: "Delta Oto Aksamı, GROUPAUTO Türkiye’nin iş ortaklarından biridir. Aşağıdaki rakamlar GROUPAUTO Türkiye’nin yurt içindeki ağını gösterir.",
+      stats: [["30", "İş Ortağı"], ["67", "Tedarikçi"], ["148", "Dağıtım Noktası"]] as [string, string][],
       exploreLink: "Marka Portföyümüzü İnceleyin",
-      benefitsHeading: "Üyeliğin Faydaları",
+      benefitsHeading: "İş Ortaklarına Sağlanan Destek",
       benefits: [
-        { t: "Küresel Satın Alma Gücü", d: "Ortak müzakere kapasitesiyle üreticilerden daha rekabetçi koşullar ve fiyatlar elde edilir." },
-        { t: "Ürün Erişim Önceliği", d: "Yeni model kapsamları ve tedarikçi başlatmaları Groupauto kanalı üzerinden öncelikli erişimle portföye eklenir." },
-        { t: "Piyasa İstihbarat Ağı", d: "Avrupa ve bölge pazarlarındaki talep trendleri, üretici haberleri ve fiyat hareketleri üye ağı üzerinden gerçek zamanlı takip edilir." },
-        { t: "Kalite Protokolleri", d: "Groupauto tedarikçi kalite standartları, ürün doğrulama ve katalog yönetim süreçlerine doğrudan entegre edilmektedir." },
+        { t: "Ortak satın alma", d: "Merkezi satın alma ve tedarikçi anlaşmaları, iş ortaklarının satın alma gücünü bir araya getirir." },
+        { t: "Ürün yönetimi", d: "Tedarikçi ağı, ürün bulunurluğunu ve parça portföyünün yönetimini destekler." },
+        { t: "Dijital platformlar", d: "İş ortakları dijital platformlar üzerinden sipariş, stok ve fiyat bilgilerini takip edebilir." },
+        { t: "Lojistik ve dağıtım", d: "Entegre depo ve dağıtım ağı, parçaların sevkiyatını ve teslimat takibini destekler." },
       ],
     },
     esg: {
@@ -190,18 +186,17 @@ export const content = {
       readMore: "Read More",
     },
     groupauto: {
-      eyebrow: "Global Network",
+      eyebrow: "Network in Türkiye",
       heading: "GROUPAUTO Türkiye Membership",
-      body: "Delta Oto Aksamı is a member of GROUPAUTO Türkiye. The international network brings together automotive aftermarket distributors and manufacturers across 118 countries.",
-      stats: [["28", "Members"], ["75", "Referenced Suppliers"], ["2,010", "Distributors"]] as [string, string][],
-      sourceLabel: "Source: GROUPAUTO International, 27 November 2026",
+      body: "Delta Oto Aksamı is a GROUPAUTO Türkiye business partner. These figures describe GROUPAUTO Türkiye’s network across the country.",
+      stats: [["30", "Business Partners"], ["67", "Suppliers"], ["148", "Distribution Points"]] as [string, string][],
       exploreLink: "Explore Our Brand Portfolio",
-      benefitsHeading: "Benefits of Membership",
+      benefitsHeading: "Support for business partners",
       benefits: [
-        { t: "Global Purchasing Power", d: "Shared negotiating capacity secures more competitive terms and prices from manufacturers." },
-        { t: "Priority Product Access", d: "New model coverage and supplier launches are added to the portfolio with priority access through the GROUPAUTO channel." },
-        { t: "Market Intelligence Network", d: "Demand trends, manufacturer news and price movements across European and regional markets are tracked in real time through the member network." },
-        { t: "Quality Protocols", d: "GROUPAUTO supplier quality standards are directly integrated into our product verification and catalog management processes." },
+        { t: "Joint purchasing", d: "Central purchasing and supplier agreements bring together the purchasing power of business partners." },
+        { t: "Product management", d: "The supplier network supports parts availability and portfolio planning." },
+        { t: "Digital platforms", d: "Partners can use digital platforms to track orders, stock and prices." },
+        { t: "Logistics and distribution", d: "An integrated warehouse and distribution network supports dispatch and delivery tracking." },
       ],
     },
     esg: {
@@ -227,8 +222,7 @@ export const content = {
 } satisfies Record<Lang, any>;
 
 /** Kurumsal Rakamlar kartı: kart görünüre girince hedef değere sayarak ulaşır (LandingPage'deki MetricItem/CountUp desenine benzer, bu sayfaya özgü sadeleştirilmiş hali). */
-function StatCard({ icon: Icon, target, plus, grouped, label, sub, lang }: {
-  icon: React.ElementType;
+function StatCard({ target, plus, grouped, label, sub, lang }: {
   target: number;
   plus: boolean;
   grouped: boolean;
@@ -252,9 +246,6 @@ function StatCard({ icon: Icon, target, plus, grouped, label, sub, lang }: {
 
   return (
     <div ref={ref} className="h-full border border-slate-200 rounded-xl p-5 sm:p-7 hover:border-[#1B3A8F]/30 hover:shadow-md transition-all group">
-      <div className="w-11 h-11 bg-[#1B3A8F]/[0.07] rounded-xl flex items-center justify-center mb-4 group-hover:bg-[#1B3A8F]/[0.12] transition-colors">
-        <Icon className="w-5 h-5 text-[#1B3A8F]" />
-      </div>
       <div className="text-4xl md:text-3xl lg:text-[2.625rem] xl:text-6xl font-black text-slate-900 leading-tight tabular-nums">
         {display}{plus ? "+" : ""}
       </div>
@@ -522,7 +513,6 @@ export function HakkimizdaPage() {
             {FACT_STATS.map((stat, i) => (
               <div key={stat.id} ref={reveal} className={`do-reveal ${STAGGER_CLASSES[i] ?? ""}`}>
                 <StatCard
-                  icon={stat.icon}
                   target={stat.target}
                   plus={stat.plus}
                   grouped={stat.grouped}
@@ -705,9 +695,6 @@ export function HakkimizdaPage() {
                   </div>
                 ))}
               </div>
-              <a href="https://groupauto.com/group" className="block mb-5 text-xs text-gray-400 hover:text-white underline underline-offset-2">
-                {t.groupauto.sourceLabel}
-              </a>
               <Link href={routeFor("partners", lang)} className="inline-flex items-center gap-2 text-[#a9c0ff] text-[14px] font-semibold hover:text-white transition-colors group">
                 {t.groupauto.exploreLink} <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
@@ -749,13 +736,12 @@ export function HakkimizdaPage() {
             </div>
 
             <div ref={reveal} className="do-reveal-right lg:col-span-3 bg-white divide-y divide-slate-200">
-              {ESG_ITEMS.map(({ icon: Icon, title, desc }, i) => (
+              {ESG_ITEMS.map(({ icon: Icon, title, desc }) => (
                 <div key={title} className="group relative flex gap-4 sm:gap-6 items-start p-5 sm:p-7 lg:p-8 hover:bg-slate-50/80 transition-colors duration-300">
                   <div className="absolute left-0 top-0 bottom-0 w-0 group-hover:w-1 bg-[#1B3A8F] transition-all duration-300" aria-hidden="true" />
                   <Icon className="w-7 h-7 text-[#1B3A8F] shrink-0 mt-0.5" strokeWidth={1.5} />
 
                   <div className="flex-1 min-w-0">
-                    <span className="text-[11px] font-mono text-slate-400 tracking-wider">0{i + 1}</span>
                     <h3 className="text-lg font-black text-slate-900 mt-1 mb-2 leading-snug">{title}</h3>
                     <p className="text-slate-500 text-sm leading-relaxed max-w-md">{desc}</p>
                   </div>
@@ -773,9 +759,8 @@ export function HakkimizdaPage() {
             <p className="text-white/75 text-sm mt-2 max-w-lg">{t.cta.body}</p>
           </div>
           <div ref={reveal} className="do-reveal-right flex gap-4 shrink-0">
-            <a href={company.portalUrl} target="_blank" rel="noopener noreferrer" className="do-tap-target bg-white text-[#1B3A8F] font-bold px-6 py-2.5 rounded-md hover:bg-gray-100 transition-colors text-[13.5px] inline-flex items-center gap-2 group">
-              {t.cta.b2b}
-              <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+            <a href={company.portalUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white px-3 py-1.5 transition-colors hover:border-[#1B3A8F]/50 focus-visible:outline-offset-2">
+              <PortalLogo />
             </a>
             <Link href={routeFor("contact", lang)} className="do-tap-target border border-white/30 hover:border-white/60 text-white font-medium px-6 py-2.5 rounded-md transition-colors text-[13.5px]">
               {t.cta.contact}

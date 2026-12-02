@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AGENDA_ITEMS } from "./agenda";
+import { AGENDA_ITEMS, newestFirst } from "./agenda";
 import { useSiteCopy } from "./site-content";
 import type { Lang } from "./i18n";
 import type { AgendaItem } from "./agenda";
@@ -26,6 +26,7 @@ export function toAgenda(post: MediaPost | MediaSummary): AgendaItem {
   const body = "body" in post.content ? post.content.body : undefined;
   return {
     slug: post.slug,
+    sortDate: post.publishedAt ?? "",
     title: post.content.title,
     summary: post.content.summary,
     body: { tr: body?.tr.split(/\n+/).filter(Boolean) ?? [], en: body?.en.split(/\n+/).filter(Boolean) ?? [] },
@@ -47,5 +48,5 @@ export function useAgenda() {
       .catch(() => {});
     return () => controller.abort();
   }, []);
-  return [...published.map(toAgenda), ...legacy];
+  return newestFirst([...published.map(toAgenda), ...legacy]);
 }

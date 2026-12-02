@@ -1,3 +1,4 @@
+import { PortalLogo } from "@/components/shared/PortalLogo";
 import { useVisuals } from "@/lib/site-settings";
 import { useCompany, phoneUrl, } from "@/lib/site-settings";
 import { useSiteCopy } from "@/lib/site-content";
@@ -331,7 +332,7 @@ export function IletisimPage() {
                   <div className="border-t border-slate-100 pt-3 space-y-1.5">
                     {links.map(({ href, text }) => (
                       <a key={href} href={href} className="block text-[13px] text-[#1B3A8F] hover:underline font-medium">
-                        {text}
+                        {href === company.portalUrl ? <PortalLogo /> : text}
                       </a>
                     ))}
                   </div>
@@ -366,7 +367,7 @@ export function IletisimPage() {
                         const href = typeof l === "string" ? undefined : l.href;
                         const cls = `text-[12.5px] leading-snug ${idx === 0 ? "text-slate-900 font-semibold" : "text-slate-500"}`;
                         return href ? (
-                          <a key={idx} href={href} target={href.startsWith("https:") ? "_blank" : undefined} rel="noopener noreferrer" className={`${cls} hover:text-[#1B3A8F] hover:underline transition-colors`}>{text}</a>
+                          <a key={idx} href={href} target={href.startsWith("https:") ? "_blank" : undefined} rel="noopener noreferrer" className={`${cls} hover:text-[#1B3A8F] hover:underline transition-colors`}>{href === company.portalUrl ? <PortalLogo /> : text}</a>
                         ) : (
                           <div key={idx} className={cls}>{text}</div>
                         );
@@ -377,7 +378,7 @@ export function IletisimPage() {
               })}
             </div>
             <div className="mt-5 rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-700">
-              <h3 className="mb-2 font-bold text-slate-900">{lang === "tr" ? "İzmir Bölge Ofisi ve Deposu" : "İzmir Regional Office and Warehouse"}</h3>
+              <h3 className="mb-2 font-bold text-slate-900">{lang === "tr" ? "İzmir Dağıtım Merkezi" : "İzmir Distribution Center"}</h3>
               <a href={company.izmirDirectionsUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-[#1B3A8F] underline underline-offset-4">
                 {company.izmirAddress}
               </a>

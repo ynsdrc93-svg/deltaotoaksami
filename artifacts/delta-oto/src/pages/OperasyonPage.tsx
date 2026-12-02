@@ -1,8 +1,9 @@
+import { PortalLogo } from "@/components/shared/PortalLogo";
 import { useVisuals } from "@/lib/site-settings";
 import { useCompany, } from "@/lib/site-settings";
 import { useSiteCopy } from "@/lib/site-content";
 import React, { useEffect, useRef, useState } from "react";
-import { Truck, Zap, ChevronRight, Calendar, ArrowRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { SiteHeader } from "@/components/shared/SiteHeader";
 import { SiteFooter } from "@/components/shared/SiteFooter";
 import { useReveal, useCounter, useSectionProgress } from "../hooks/use-motion";
@@ -22,8 +23,6 @@ function CountUp({ target, suffix = "", locale }: { target: number; suffix?: str
   return <span ref={spanRef}>{(started ? count : 0).toLocaleString(locale)}{suffix}</span>;
 }
 
-// Teslimat kartı ikonları — sıra content.tr/en.delivery.cards ile birebir eşleşir.
-const DELIVERY_ICONS = [Zap, Truck, Calendar];
 
 type DepotPanel = {
   title: string;
@@ -49,7 +48,7 @@ export const content = {
     hero: {
       eyebrow: "Lojistik & Operasyon Altyapısı",
       title: ["İSTANBUL VE İZMİR’DEN", "81 İLE", "KARGO SEVKİYATI"],
-      body: "İstanbul ve İzmir depolarımızın her birinden 81 ilin tamamına kargo sevkiyatı yapıyoruz.",
+      body: "İstanbul’daki depolarımızdan ve İzmir Dağıtım Merkezi’nden 81 ilin tamamına kargo sevkiyatı yapıyoruz.",
       stats: [
         { target: 3, label: "Depo", sub: "Dudullu · Gebze · İzmir" },
         { value: "WMS", label: "Depo Yönetimi", sub: "Stok ve sipariş takibi" },
@@ -72,7 +71,7 @@ export const content = {
     depots: {
       eyebrow: "Operasyon Altyapısı",
       heading: "Depolar ve Dağıtım Ağı",
-      body: "Dudullu Jet Depo, Gebze Ana Depo ve İzmir Ana Depo lojistik ağımızın parçasıdır. İstanbul ve İzmir çıkışlı kargo ağı 81 ili kapsar.",
+      body: "Dudullu Jet Depo, Gebze Ana Depo ve İzmir Dağıtım Merkezi lojistik ağımızın parçasıdır. İstanbul ve İzmir çıkışlı kargo ağı 81 ili kapsar.",
       reachValue: "81 İl",
       reachLabel: "Türkiye Geneli Dağıtım",
       panels: [
@@ -87,12 +86,12 @@ export const content = {
             interiorPosition: "50% 50%",
           },
         },
-        { title: "İzmir Ana Depo", caption: "Kemalpaşa’dan Türkiye geneline kargo sevkiyatı.", image: "/images/operations-izmir-facade.webp", position: "58% 50%",
+        { title: "İzmir Dağıtım Merkezi", caption: "Kemalpaşa’dan Türkiye geneline kargo sevkiyatı.", image: "/images/operations-izmir-facade.webp", position: "58% 50%",
           gallery: {
             exteriorLabel: "Dış cephe",
             interiorLabel: "Depo içi",
-            exteriorAlt: "Delta Oto Aksamı İzmir Ana Depo binasının dış cephesi ve girişi",
-            interiorAlt: "İzmir Ana Depo içindeki raflar ve ofis alanı",
+            exteriorAlt: "Delta Oto Aksamı İzmir Dağıtım Merkezi binasının dış cephesi ve girişi",
+            interiorAlt: "İzmir Dağıtım Merkezi’ndeki raflar ve ofis alanı",
             interiorImage: "/images/operations-izmir-warehouse.webp",
           },
         },
@@ -145,7 +144,7 @@ export const content = {
     hero: {
       eyebrow: "Logistics & Operations Infrastructure",
       title: ["FROM İSTANBUL AND İZMİR", "TO ALL 81 PROVINCES", "CARRIER DISPATCH"],
-      body: "Both our İstanbul and İzmir warehouses ship by carrier to all 81 provinces of Türkiye.",
+      body: "Our İstanbul warehouses and İzmir Distribution Center ship by carrier to all 81 provinces of Türkiye.",
       stats: [
         { target: 3, label: "Warehouses", sub: "Dudullu · Gebze · İzmir" },
         { value: "WMS", label: "Warehouse Management", sub: "Inventory and order tracking" },
@@ -167,7 +166,7 @@ export const content = {
     depots: {
       eyebrow: "Operations Infrastructure",
       heading: "Warehouses and Distribution Network",
-      body: "Dudullu Jet Warehouse, Gebze Main Warehouse and İzmir Main Warehouse are part of our logistics network. Carrier dispatch from İstanbul and İzmir covers all 81 provinces.",
+      body: "Dudullu Jet Warehouse, Gebze Main Warehouse and İzmir Distribution Center are part of our logistics network. Carrier dispatch from İstanbul and İzmir covers all 81 provinces.",
       reachValue: "81 Provinces",
       reachLabel: "Nationwide Distribution",
       panels: [
@@ -182,12 +181,12 @@ export const content = {
             interiorPosition: "50% 50%",
           },
         },
-        { title: "İzmir Main Warehouse", caption: "Nationwide carrier dispatch from Kemalpaşa.", image: "/images/operations-izmir-facade.webp", position: "58% 50%",
+        { title: "İzmir Distribution Center", caption: "Nationwide carrier dispatch from Kemalpaşa.", image: "/images/operations-izmir-facade.webp", position: "58% 50%",
           gallery: {
             exteriorLabel: "Exterior",
             interiorLabel: "Interior",
-            exteriorAlt: "Exterior and entrance of the Delta Oto Aksamı İzmir Main Warehouse",
-            interiorAlt: "Storage racks and office inside the İzmir Main Warehouse",
+            exteriorAlt: "Exterior and entrance of the Delta Oto Aksamı İzmir Distribution Center",
+            interiorAlt: "Storage racks and office inside the İzmir Distribution Center",
             interiorImage: "/images/operations-izmir-warehouse.webp",
           },
         },
@@ -340,8 +339,7 @@ export function OperasyonPage() {
             </p>
           </div>
           <div className="grid md:grid-cols-3 lg:grid-cols-4 gap-5">
-            {t.delivery.cards.map(({ title, highlight, desc, featured }: { title: string; highlight: string; desc: string; featured: boolean }, i: number) => {
-              const Icon = DELIVERY_ICONS[i];
+            {t.delivery.cards.map(({ title, highlight, desc, featured }: { title: string; highlight: string; desc: string; featured: boolean }) => {
               return (
                 <div
                   key={title}
@@ -357,9 +355,6 @@ export function OperasyonPage() {
                     </span>
                   )}
                   <div className="flex items-start justify-between">
-                    <div className={`rounded-xl border flex items-center justify-center ${featured ? "w-12 h-12 bg-[#7d9bea]/20 border-[#7d9bea]/40" : "w-11 h-11 bg-white/10 border-white/15"}`}>
-                      <Icon className={`${featured ? "w-6 h-6" : "w-5 h-5"} text-[#7d9bea]`} />
-                    </div>
                     <span className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md ${featured ? "bg-[#7d9bea] text-[#0e1016]" : "text-[#7d9bea] bg-white/10 border border-white/15"}`}>{highlight}</span>
                   </div>
                   <div>
@@ -474,9 +469,8 @@ export function OperasyonPage() {
                   {t.process.cta.body}
                 </p>
               </div>
-              <a href={company.portalUrl} target="_blank" rel="noopener noreferrer" className="do-tap-target shrink-0 bg-white text-[#1B3A8F] font-bold px-6 py-2.5 rounded-md hover:bg-gray-100 active:scale-[0.98] transition-colors text-[13.5px] flex items-center gap-2 group">
-                {t.process.cta.button}
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+              <a href={company.portalUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white px-3 py-1.5 transition-colors hover:border-[#1B3A8F]/50 focus-visible:outline-offset-2">
+                <PortalLogo />
               </a>
             </div>
           </div>
