@@ -1,3 +1,5 @@
+export const SPART_WEBSITE_URL = "https://spartauto.replit.app/";
+
 export type BrandOrigin = "yerli" | "global";
 
 export interface Brand {

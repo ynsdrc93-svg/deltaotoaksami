@@ -5,7 +5,7 @@ import { prepareMedia } from "../lib/media-file";
 import { pool } from "../lib/database";
 
 const sections = new Set([
-  "home", "about", "partners", "operations", "careers", "contact", "news", "newsArchive", "spart",
+  "home", "about", "partners", "operations", "careers", "contact", "news", "newsArchive",
   "privacy", "cookies", "kvkk", "navigation", "footer", "company", "representatives",
   "brands", "productGroups", "announcement", "visuals",
 ]);
@@ -16,7 +16,7 @@ export const siteEditor = Router();
 const publicFields = `
   SELECT section, field.key, field.value
   FROM (
-    SELECT section, published FROM site_content WHERE section <> 'representatives'
+    SELECT section, published FROM site_content WHERE section NOT IN ('representatives', 'spart')
     UNION ALL
     SELECT 'representatives', COALESCE((
       SELECT jsonb_object_agg(r.id || '.' || f.key, f.value)

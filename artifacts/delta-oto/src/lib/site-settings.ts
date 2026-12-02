@@ -45,8 +45,6 @@ export const visualDefaults = {
   contactHero: "/images/iletisim-hero-bosphorus.webp",
   portalLogo: "/images/parcabul-logo.png",
   spartLogo: "/images/spart/logo.webp",
-  spartHero: "/images/spart/hero-product.webp",
-  spartFilters: "/images/spart/filter-tight.webp",
 };
 
 export function useVisuals() {

@@ -15,7 +15,6 @@ export type RouteKey =
   | "operations"
   | "careers"
   | "contact"
-  | "spart"
   | "privacy"
   | "cookies"
   | "kvkk";
@@ -31,7 +30,6 @@ const ROUTES: Record<RouteKey, Record<Lang, string>> = {
   operations: { tr: "/operasyon", en: "/en/operations" },
   careers: { tr: "/kariyer", en: "/en/careers" },
   contact: { tr: "/iletisim", en: "/en/contact" },
-  spart: { tr: "/spart", en: "/en/spart" },
   privacy: { tr: "/gizlilik-politikasi", en: "/en/privacy-policy" },
   cookies: { tr: "/cerez-politikasi", en: "/en/cookie-policy" },
   kvkk: { tr: "/kvkk-aydinlatma-metni", en: "/en/kvkk-notice" },

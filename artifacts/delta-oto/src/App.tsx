@@ -1,3 +1,4 @@
+import { SPART_WEBSITE_URL } from "@/lib/brands";
 import { SiteContentProvider } from "@/lib/site-content";
 import { lazy, Suspense, useEffect } from "react";
 import { Switch, Route, Redirect } from "wouter";
@@ -13,7 +14,6 @@ const TedarikciPage = lazy(() => import("@/pages/TedarikciPage").then((m) => ({ 
 const OperasyonPage = lazy(() => import("@/pages/OperasyonPage").then((m) => ({ default: m.OperasyonPage })));
 const KariyerPage = lazy(() => import("@/pages/KariyerPage").then((m) => ({ default: m.KariyerPage })));
 const IletisimPage = lazy(() => import("@/pages/IletisimPage").then((m) => ({ default: m.IletisimPage })));
-const SpartPage = lazy(() => import("@/pages/SpartPage").then((m) => ({ default: m.SpartPage })));
 const GizlilikPolitikasiPage = lazy(() => import("@/pages/GizlilikPolitikasiPage").then((m) => ({ default: m.GizlilikPolitikasiPage })));
 const CerezPolitikasiPage = lazy(() => import("@/pages/CerezPolitikasiPage").then((m) => ({ default: m.CerezPolitikasiPage })));
 const KvkkAydinlatmaMetniPage = lazy(() => import("@/pages/KvkkAydinlatmaMetniPage").then((m) => ({ default: m.KvkkAydinlatmaMetniPage })));
@@ -21,6 +21,13 @@ const MedyaPage = lazy(() => import("@/pages/MedyaPage").then((m) => ({ default:
 const SiteAdminPage = lazy(() => import("@/pages/SiteAdminPage"));
 const MediaAdminPage = lazy(() => import("@/pages/MediaAdminPage"));
 const NotFound = lazy(() => import("@/pages/not-found"));
+
+function SpartRedirect() {
+  useEffect(() => {
+    window.location.replace(SPART_WEBSITE_URL);
+  }, []);
+  return null;
+}
 
 function RouteFallback() {
   return <div className="min-h-screen bg-[#0e1016]" aria-hidden="true" />;
@@ -60,8 +67,8 @@ function App() {
           <Route path="/en/contact" component={IletisimPage} />
           <Route path="/temsilcilerimiz"><Redirect to="/iletisim#temsilci" replace /></Route>
           <Route path="/en/representatives"><Redirect to="/en/contact#temsilci" replace /></Route>
-          <Route path="/spart" component={SpartPage} />
-          <Route path="/en/spart" component={SpartPage} />
+          <Route path="/spart" component={SpartRedirect} />
+          <Route path="/en/spart" component={SpartRedirect} />
           <Route path="/gizlilik-politikasi" component={GizlilikPolitikasiPage} />
           <Route path="/en/privacy-policy" component={GizlilikPolitikasiPage} />
           <Route path="/cerez-politikasi" component={CerezPolitikasiPage} />
