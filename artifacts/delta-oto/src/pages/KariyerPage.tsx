@@ -59,7 +59,7 @@ export const content = {
       cta: "Açık Pozisyonları Gör",
     },
     hrPurpose: {
-      heading: "İK Vizyonumuz ve Misyonumuz",
+      heading: "İnsan Kaynakları Vizyonumuz ve Misyonumuz",
       vision: {
         title: "Vizyonumuz",
         desc: "Otomotiv yedek parça sektöründe uzmanlığı, profesyonel çalışma kültürü ve insana verdiği değerle fark yaratan, yetenekli profesyoneller tarafından tercih edilen bir işveren olmak.",
@@ -138,7 +138,7 @@ export const content = {
       cta: "View Open Positions",
     },
     hrPurpose: {
-      heading: "Our HR Vision and Mission",
+      heading: "Our Human Resources Vision and Mission",
       vision: {
         title: "Our Vision",
         desc: "To be an employer of choice for talented professionals in the automotive parts sector through our expertise, professional culture and the value we place on people.",
