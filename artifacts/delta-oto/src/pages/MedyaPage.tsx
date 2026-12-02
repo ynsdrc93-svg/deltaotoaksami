@@ -3,7 +3,7 @@ import { Link } from "wouter";
 import { SiteHeader } from "@/components/shared/SiteHeader";
 import { SiteFooter } from "@/components/shared/SiteFooter";
 import { useDocumentMeta } from "@/hooks/use-document-meta";
-import { AGENDA_ITEMS } from "@/lib/agenda";
+import { AGENDA_ITEMS, newestFirst } from "@/lib/agenda";
 import { gundemDetailRoute, useLang } from "@/lib/i18n";
 
 export function MedyaPage() {
@@ -27,7 +27,7 @@ export function MedyaPage() {
         </header>
         <div className="mx-auto max-w-6xl px-6 py-12">
           <ul className="divide-y divide-slate-200 border-y border-slate-200">
-            {AGENDA_ITEMS.map(item => (
+            {newestFirst(AGENDA_ITEMS).map(item => (
               <li key={item.slug}>
                 <Link href={gundemDetailRoute(item.slug, lang)} className="group flex items-start justify-between gap-5 py-6 focus-visible:outline-[#1B3A8F]">
                   <div>

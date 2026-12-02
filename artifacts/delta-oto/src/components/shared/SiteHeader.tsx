@@ -1,7 +1,8 @@
+import { PortalLogo } from "@/components/shared/PortalLogo";
 import { ContactMenuLink } from "@/components/shared/ContactMenuLink";
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "wouter";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useEscapeKey, useScrolled } from "../../hooks/use-motion";
 import { useLang, routeFor, type Lang } from "@/lib/i18n";
 import { LanguageSwitcher } from "./LanguageSwitcher";
@@ -19,7 +20,6 @@ const NAV: { key: "about" | "partners" | "operations" | "careers" | "news" | "co
   { key: "contact", label: { tr: "İletişim", en: "Contact" } },
 ];
 
-const B2B_LABEL: Record<Lang, string> = { tr: "Parçabul", en: "Parçabul" };
 const MENU_OPEN_LABEL: Record<Lang, string> = { tr: "Menüyü aç", en: "Open menu" };
 const MENU_CLOSE_LABEL: Record<Lang, string> = { tr: "Menüyü kapat", en: "Close menu" };
 
@@ -140,10 +140,9 @@ export function SiteHeader() {
               href="https://b2b.parcabul.com.tr/login.aspx"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden xl:flex items-center justify-center gap-1.5 px-5 h-9 rounded-[4px] bg-[#1B3A8F] hover:bg-[#2547B5] text-white text-[11px] font-bold tracking-[0.03em] transition-colors group whitespace-nowrap shrink-0"
+              className="hidden xl:flex h-9 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white px-3 py-1.5 transition-colors hover:border-[#1B3A8F]/50 focus-visible:outline-offset-2"
             >
-              {B2B_LABEL[lang].toUpperCase()}
-              <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+              <PortalLogo />
             </a>
 
             <button
@@ -188,10 +187,9 @@ export function SiteHeader() {
                 href="https://b2b.parcabul.com.tr/login.aspx"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="do-tap-target mt-3 bg-[#1B3A8F] hover:bg-[#2547B5] active:scale-[0.98] text-white text-[13.5px] font-semibold px-6 py-2.5 rounded-md transition-all duration-200 flex items-center justify-center gap-1.5"
+                className="mt-3 flex min-h-11 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white px-3 py-1.5 transition-colors hover:border-[#1B3A8F]/50 focus-visible:outline-offset-2"
               >
-                {B2B_LABEL[lang]}
-                <ArrowRight className="w-4 h-4" />
+                <PortalLogo />
               </a>
             </nav>
           </div>
