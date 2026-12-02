@@ -22,7 +22,7 @@ import { SiteHeader } from "@/components/shared/SiteHeader";
 import { SiteFooter } from "@/components/shared/SiteFooter";
 import { useCounter, useReveal } from "../hooks/use-motion";
 import { useDocumentMeta } from "@/hooks/use-document-meta";
-import { useLang, routeFor, gundemAnchor, gundemDetailRoute, type Lang } from "@/lib/i18n";
+import { useLang, routeFor, gundemDetailRoute, type Lang } from "@/lib/i18n";
 import { useAgenda } from "@/lib/media";
 import { joinById } from "@/lib/join-by-id";
 
@@ -31,23 +31,6 @@ import { joinById } from "@/lib/join-by-id";
 // utility'si değil, index.css'te elle yazılmış düz CSS kuralları.
 const STAGGER_CLASSES = ["do-d1", "do-d2", "do-d3", "do-d4"];
 
-// Turu 6 — veri modeli: her kaydın YAPISAL alanları (id/order/published, ikon,
-// hedef sayı, yıl…) dil-bağımsız olarak burada; dile göre değişen METİN ise
-// `content.tr`/`content.en` içinde AYNI `id` ile anahtarlanan bir sözlükte
-// (bkz. `facts.items` / `timeline.items`). İkisi `joinById` ile id üzerinden
-// birleşir — index'e göre eşleme YOK (bkz. src/lib/join-by-id.ts). Bir kaydın
-// sırası/yayın durumu değişse de hangi metni aldığı asla değişmez.
-//
-// "Rakamlarla Delta Oto": YALNIZCA Delta Oto'nun kendi verileri (kuruluş yılı,
-// aktif marka). Turu 6'da kullanıcı kararıyla "Ağ / Ekosistem Erişimi" alt
-// bölümü (GROUPAUTO Türkiye üyeliği üzerinden gelen 118 ülke / 29 üye rakamları,
-// GROUPAUTO rozetleri, grup başlıkları) TAMAMEN kaldırıldı — gizlenmedi,
-// başka bir bölüme taşınmadı, yerine yeni ağ rakamı konmadı.
-//
-// grouped: tr-TR binlik ayraç (nokta) uygulanır — sadece 1000 ve üzeri gerçek miktarlarda kullanılır (1976 bir yıl, ayraç almaz).
-// NOT: toLocaleString("tr-TR") çağrısı StatCard içinde sabit — bu, sitedeki
-// diğer sayaç bileşenleriyle (LandingPage CountUp, OperasyonPage CountUp)
-// aynı, önceden kurulmuş davranıştır; bu görevin kapsamı dışında değiştirilmedi.
 const FACT_META: {
   id: string;
   order: number;
@@ -76,27 +59,6 @@ type MilestoneCopy = { label: string; desc: string };
 const VALUE_ICONS = [ShieldCheck, BadgeCheck, Gauge, Sprout];
 const ESG_ICONS = [Route, Recycle, Laptop];
 
-// İçerik/UX Revizyon Notu (zorunlu düzeltmeler):
-// 1) Groupauto International üyelik istatistik satırındaki üçüncü öğe
-//    ("İhracat" / "Kapasitesi") Delta'nın KENDİSİNİN ihracat/uluslararası
-//    dağıtım kapasitesine sahip olduğu iddiasıydı — şirket politikası bunu
-//    yasaklıyor (Delta yalnızca Türkiye çapında dağıtım yapar; yalnızca
-//    Groupauto International özel adı/ağı uluslararası olarak nitelenebilir).
-// 2) Sitewide marka sayısı iddiası "250+" → "100+" olarak değişti (bkz.
-//    FACT_META["active-brands"], BUSINESS_UNITS[0], timeline "anniversary-50").
-// 3) 2015 dönüm noktasındaki bir cümle kaldırıldı — Delta'nın kendisinin
-//    ihracat yaptığı iddiasıydı; şirket Türkiye çapında bir distribütör
-//    olarak konumlandırılır.
-// 4) Düzeltme turu: yukarıdaki (1) maddesinin İLK düzeltmesinde yerine
-//    konan "3.000+ Üye Firma" rakamı da desteksizdi (uydurma/doğrulanmamış
-//    bir sayıydı, gerçek bir kaynağa dayanmıyordu). `groupauto.stats`
-//    YALNIZCA GROUPAUTO International'ın kendi resmi kamuya açık
-//    rakamlarından (29 Members / 71 Referenced Suppliers / 1.958
-//    Distributors) alınan üç değeri kullanıyor — hiçbiri yukarı
-//    yuvarlanmadı veya yeniden yorumlanmadı. (Turu 6: aynı rakamların
-//    "Rakamlarla Delta Oto" içindeki kopyaları — 118 ülke / 29 üye kartları —
-//    kullanıcı kararıyla kaldırıldı; GROUPAUTO anlatısının kendisi, bu
-//    bölüm dahil, değişmedi.)
 export const content = {
   tr: {
     meta: {
@@ -302,46 +264,6 @@ function StatCard({ icon: Icon, target, plus, grouped, label, sub, lang }: {
   );
 }
 
-/**
- * Zaman Çizgisi — Turu 6 (Bağımsız Kaydırma + Yalnız Tıklamayla Açılma).
- *
- * Turu 5'teki sayfa-scroll senkronu (`useViewportFocusIndex` + 2.5 sn'lik
- * manuel muafiyet penceresi) kullanıcı kararıyla KALDIRILDI: açık kayıt artık
- * sayfa ya da liste kaydırılırken kendiliğinden değişmez, zamanlayıcıyla
- * geri alınmaz — bu modülde seçimi değiştiren TEK şey kullanıcının tıklaması/
- * dokunması/klavye etkinleştirmesidir. (Paylaşılan `useViewportFocusIndex`
- * hook'unun kendisi — Kariyer'in kültür modülü kullanıyor — DEĞİŞMEDİ.)
- *
- * Yerleşim: bölüm başlığı dışarıda; yıllar SINIRLI YÜKSEKLİKLİ, native
- * `overflow-y: auto` bir bölgede (mobilde ~5, masaüstünde ~5,5 satır sığar —
- * son satır kırpık kalarak "devamı var" ipucu verir). Ek ipuçları: ince ama
- * GÖRÜNÜR scrollbar (`.do-thin-scroll`, index.css) + uçlarda beliren solma
- * gradyanları. Touch/wheel kaydırma tamamen native: `preventDefault` yok,
- * body scroll kilidi yok, `overscroll-behavior` varsayılan (uçlarda sayfaya
- * zincirlenir → kullanıcı listenin içinde mahsur kalmaz).
- *
- * Seçim: `openId` (kayıt id'si) — index ya da görünen yıl metni DEĞİL; aynı
- * yıla ileride iki olay eklense de karışmaz, dil değişince de açık kayıt aynı
- * kalır. Satırın TAMAMI (yıl + düğüm + başlık) tek bir `<button>`: yıla ya da
- * başlığa dokunmak aynı açıklamayı açar; aynı satıra tekrar basınca kapanır,
- * başka satır seçilince öncekini kapatır. Kapalı açıklama görsel olarak değil
- * ERİŞİLEBİLİRLİK açısından da kapalı (`inert` + `aria-hidden` + visibility).
- *
- * Açıklama açılırken gerekiyorsa YALNIZCA listenin kendi `scrollTop`'u
- * düzeltilir (açıklama alt kenardan taşıyorsa) — `window.scrollTo` /
- * `scrollIntoView` yok, sayfa hiç oynamaz. Düzeltme, açılış geçişi
- * BİTTİKTEN sonra (onTransitionEnd) yapılır: o an satırın son yüksekliği
- * bilinir. `prefers-reduced-motion`'da yalnızca geçiş süresi kısalır (global
- * kural), seçim/davranış aynı kalır; düzeltme de `smooth` yerine anında.
- *
- * Eksen geometrisi: yıl sütunu / düğüm sütunu genişlikleri ve ilk satır
- * yüksekliği CSS değişkenleri (--tl-yw/--tl-nw/--tl-lh) — çizgi tam düğüm
- * merkezinden (yıl + düğüm/2) geçer, üç sütunun ortak hizası tek kaynaktan.
- * (Turu 5'te çizgi sabit px ofsetlerle (72/116/140px) konumlanıyordu ve düğüm
- * merkezinden 12–24px kayıktı — çizgi başlık sütununun sol kenarına denk
- * geliyordu; tek kaynaktan türetme bunu da giderdi.)
- *
- */
 function MilestoneTimeline({ t }: { t: (typeof content)["tr"]["timeline"] }) {
   const MILESTONES = joinById(MILESTONE_META, t.items);
   const reveal = useReveal();
@@ -419,10 +341,7 @@ function MilestoneTimeline({ t }: { t: (typeof content)["tr"]["timeline"] }) {
             onScroll={updateEdges}
             className="do-thin-scroll relative max-h-[min(300px,72svh)] sm:max-h-[min(340px,72svh)] lg:max-h-[min(380px,72svh)] overflow-y-auto pr-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/60"
           >
-            {/* Eksen geometrisi tek yerde (bkz. üstteki not): --tl-yw yıl
-                sütunu, --tl-nw düğüm sütunu, --tl-lh satırın ilk metin satırı
-                yüksekliği (yıl/düğüm/başlık aynı düşey merkezde), --tl-py
-                satırın üst/alt iç boşluğu. */}
+
             <ol className="list-none m-0 p-0 [--tl-py:1.25rem] [--tl-yw:3.5rem] [--tl-nw:1.5rem] [--tl-lh:22px] sm:[--tl-yw:5rem] sm:[--tl-nw:2rem] sm:[--tl-lh:25px] lg:[--tl-yw:6rem] lg:[--tl-nw:2.5rem] lg:[--tl-lh:28px]">
               {MILESTONES.map((m, i) => {
                 const isOpen = openId === m.id;
@@ -542,31 +461,19 @@ export function HakkimizdaPage() {
   // ayrı IntersectionObserver kurma deseni yerine, çok-elemanlı useReveal kaydı).
   const reveal = useReveal();
 
-  // Rakamlar: yapısal alanlar (FACT_META) + dile göre metin (t.facts.items),
-  // `id` üzerinden birleşir (bkz. src/lib/join-by-id.ts) — index eşlemesi yok.
   const FACT_STATS = joinById(FACT_META, t.facts.items);
   const VALUES = t.values.items.map((v, i) => ({ ...v, icon: VALUE_ICONS[i] }));
-  // Değer Çerçevemiz Etkileşim Turu 2: varsayılan yüzey beyaz + lacivert
-  // başlık (editoryal indeks); aktif öğe (hover/focus/dokunma) TÜM hücreyi
-  // Delta lacivertine çeviriyor, başlık+açıklama beyaza dönüyor — masaüstünde
-  // CSS group-hover/group-focus-within ile anlık önizleme, dokunmatikte bu
-  // React state ile kalıcı açma sağlanıyor. Tek index tutuluyor (Set değil):
-  // bir öğeye dokunmak, açıksa başka bir öğeyi otomatik kapatıp aktif durumu
-  // temiz biçimde taşıyor — aynı anda yalnızca bir hücre lacivert olabilir,
-  // komşular her zaman sakin kalır.
+
   const [activeValueIndex, setActiveValueIndex] = React.useState<number | null>(null);
   const toggleValue = (i: number) => setActiveValueIndex((prev) => (prev === i ? null : i));
   const ESG_ITEMS = t.esg.items.map((e, i) => ({ ...e, icon: ESG_ICONS[i] }));
-  // Gündem: dizi zaten en-yeniden-en-eskiye sıralı (bkz. agenda.ts) — ilk öğe
-  // "lead" (büyük), geri kalanı kompakt editoryal liste. Bugün 2 öğe var ama
-  // düzen kaç öğe eklenirse eklensin aynı şekilde büyür (görev talimatı §8).
+
   const [gundemLead, ...gundemRest] = useAgenda();
 
   return (
     <div className="do-site bg-white min-h-screen">
       <SiteHeader />
 
-      {/* HERO */}
       <section className="relative min-h-[560px] flex items-center text-white overflow-hidden bg-[#0e1016]">
         <div className="absolute inset-0">
           <img
@@ -594,9 +501,7 @@ export function HakkimizdaPage() {
           <p className="text-base text-gray-300 leading-[1.8] max-w-2xl mb-6 lg:mb-10 font-light">
             {t.hero.body}
           </p>
-          {/* Sitewide ince/yatay CTA ölçüsü: tüm breakpoint'lerde tek, tutarlı
-              px-6 py-2.5 + text-[13.5px] — artık ayrı bir mobil/masaüstü
-              ölçüsü yok, .do-tap-target görünmez dokunma payını genişletiyor. */}
+
           <Link
             href={routeFor("operations", lang)}
             className="do-tap-target inline-flex items-center gap-2.5 bg-[#1B3A8F] hover:bg-[#2547B5] text-white font-semibold text-[13.5px] px-6 py-2.5 rounded-md transition-colors shadow-[0_0_32px_rgba(27,58,143,0.3)] group"
@@ -606,7 +511,6 @@ export function HakkimizdaPage() {
         </div>
       </section>
 
-      {/* Kurumsal rakamlar */}
       <section className="bg-white py-20 border-b border-slate-100">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div ref={reveal} className="do-reveal mb-12">
@@ -634,20 +538,12 @@ export function HakkimizdaPage() {
 
       <MilestoneTimeline t={t.timeline} />
 
-      {/* Hakkımızda sayfasındaki haberler. */}
       <section id={lang === "tr" ? "gundem" : "agenda"} className="bg-white py-24 scroll-mt-24 sm:scroll-mt-28">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div ref={reveal} className="do-reveal mb-14 max-w-2xl">
             <h2 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight">{t.gundem.heading}</h2>
           </div>
 
-          {/* overflow-x-clip: Kariyer sayfasındaki AYNI kök nedenin
-              (do-reveal-left/right'ın pre-reveal translateX(±32px)
-              durumu, .do-in eklenmeden önce) burada da ~8px mobil yatay
-              taşmaya yol açtığı bulundu (390/375px QA) — aynı kanıtlanmış,
-              yerel/kapsamlı çözüm uygulandı: paylaşılan .do-reveal-left/
-              right CSS'i veya animasyonun kendisi DEĞİŞMEDİ, yalnızca bu
-              ızgara taşmayı kırpıyor. */}
           <div className="grid lg:grid-cols-5 gap-10 lg:gap-14 overflow-x-clip">
             {gundemLead && (
               <Link
@@ -664,24 +560,13 @@ export function HakkimizdaPage() {
                   {gundemLead.title[lang]}
                 </h3>
                 <p className="text-slate-500 text-[15px] leading-[1.8] font-light max-w-xl">{gundemLead.summary[lang]}</p>
-                {/* Mobil Okunurluk Turu: bkz. LandingPage.tsx'teki birebir
-                    aynı gerekçe — dokunmatik cihazda hover tetiklenmediği
-                    için ipucu görünmez kalıyordu, artık varsayılan görünür,
-                    yalnızca gerçek hover destekleyen cihazlarda soluk başlar. */}
+
                 <span className="inline-flex items-center gap-1.5 mt-5 text-[13px] font-semibold text-[#1B3A8F] opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 transition-opacity">
                   {t.gundem.readMore} <ArrowRight className="w-3.5 h-3.5" />
                 </span>
               </Link>
             )}
 
-            {/* Mobil Okunurluk Turu: lead ile "rest" grubu arasındaki sınır
-                masaüstünde lg:border-l ile ayrışıyordu ama <lg'de (dikey
-                istifte) hiç ayraç yoktu — iki haber grubu birbirine
-                karışıyordu (canlı telefon incelemesinde bulundu). "rest"
-                grubunun İÇİNDEKİ öğeler zaten divide-y ile ayrışıyor
-                (değişmedi) — yalnızca lead→rest sınırına mobil üst
-                ayraç eklendi, lg+'da devre dışı (mevcut lg:border-l
-                korunuyor, üst üste binmiyor). */}
             {gundemRest.length > 0 && (
               <div ref={reveal} className="do-reveal-right lg:col-span-2 pt-6 border-t border-slate-200 lg:pt-0 lg:border-t-0 lg:border-l lg:border-slate-200 lg:pl-10 divide-y divide-slate-100">
                 {gundemRest.map((item) => (
@@ -701,14 +586,6 @@ export function HakkimizdaPage() {
         </div>
       </section>
 
-      {/* DEĞERLER — Görsel Ayrışma Turu: hemen üstündeki Gündem bölümü de
-          bg-white olduğu için ikisi ayrım çizgisi olmadan tek bir beyaz
-          blok gibi akıyordu (kullanıcı geri bildirimi). Çözüm: sayfanın
-          zaten kullandığı, kurumsal renk sisteminde tanımlı "light section"
-          tonuna (#f8fafc — bkz. aşağıdaki SÜRDÜRÜLEBİLİRLİK bölümünde aynı
-          desen) + ince bir üst kenarlığa geçildi; yeni bir renk icat
-          edilmedi, mevcut tasarım sistemi tekrar kullanıldı. Kart-grid
-          yerine tam genişlik bölmeli editorial panel aynen korunuyor. */}
       <section className="bg-[#f8fafc] py-24 border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div ref={reveal} className="do-reveal mb-14 max-w-xl">
@@ -721,17 +598,7 @@ export function HakkimizdaPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-px bg-slate-200">
               {VALUES.map(({ icon: Icon, title, desc }, i) => {
                 const isOpen = activeValueIndex === i;
-                // React/useReveal Çakışma Turu: aşağıdaki div ref={reveal} taşıyor —
-                // useReveal()'ın IntersectionObserver'ı görünür olunca .do-in
-                // sınıfını doğrudan DOM'a (React'ın bilgisi DIŞINDA) ekliyor.
-                // isOpen'a göre className STRING'i değişirse, React yeniden
-                // render'da bu elementin class attribute'unu YENİDEN YAZAR ve
-                // elle eklenmiş .do-in'i SİLER (kart kalıcı opacity:0'da
-                // takılı kalır — canlı QA'da yakalandı). Çözüm: bu elementin
-                // className'i i'ye göre SABİT tutuluyor (asla isOpen'a göre
-                // değişmiyor); aktif navy arka plan onun yerine className'den
-                // bağımsız bir style prop'uyla uygulanıyor (React style'ı
-                // class'tan ayrı yönetir, .do-in'e dokunmaz).
+
                 return (
                   <div
                     key={title}
@@ -788,32 +655,6 @@ export function HakkimizdaPage() {
         </div>
       </section>
 
-      {/* Görsel/UX Düzeltme Turu (§1): eski "YAPIMIZ / Üç İş Kolu, Tek
-          Altyapı" bölümü (İş Birimlerimiz'in bir önceki turda kart-gridden
-          tek-cümle+adlandırma-satırına indirgenmiş hali) kullanıcı
-          tarafından tamamen reddedildi — yeniden tasarlanmadı, sadece
-          silindi. Yerine başka bir "Ne Yapıyoruz" bölümü KONMADI; sayfa
-          Değerler'den doğrudan GROUPAUTO'ya akıyor (aşağıdaki dark bölüm
-          zaten kendi üst boşluğunu taşıyor, ayrı bir dolgu bloğuna gerek
-          yok). */}
-
-      {/* GROUPAUTO — marka mavisi.
-          Zemin artık düz siyah (#0e1016) DEĞİL: GROUPAUTO logosundan türetilmiş
-          palet — logonun derin laciverti (≈#001060) → kraliyet mavisi (≈#0050a0)
-          — çapraz bir gradyan; sağ üstte soğuk bir ışık odağı, sol altta
-          vinyet, bir de çok hafif çapraz parıltı bandı. Katman sırası (alttan):
-          zemin gradyanı → ışık/vinyet/parıltı → grid doku → "G" filigranı →
-          içerik. Tüm dekoratif katmanlar aria-hidden + pointer-events-none.
-          "G" FİLİGRANI: harici/uydurma logo YOK — mevcut
-          /images/groupauto-turkiye-logo-color.webp dosyasından kırpılıp
-          türetilen /images/groupauto-g-mark.webp (572×408, yalnızca alfa maskesi;
-          hızlı çizgilerin parlak şeritleri %30 alfaya indirilerek çizgi detayı
-          korunmuş). CSS mask-image ile, düşük opaklıklı beyaz→açık mavi gradyanla
-          boyanır; büyük ve sağa taşırılmış — içeriğin ARKASINDA, silik.
-          Marka sarısı (logodaki hız çizgileri ≈#e7df34) yalnızca bölümün üst
-          kenarında ince bir vurgu çizgisi olarak kullanılır.
-          (Eski not: önceki dönemde burada çok silik bir depo görseli vardı;
-          kaldırılmıştı, grid doku korunuyor.) */}
       <section
         className="relative isolate bg-[#061440] text-white py-24 overflow-hidden"
         style={{ background: "linear-gradient(118deg, #050f35 0%, #07205f 34%, #0a3786 68%, #0b4aa0 100%)" }}
@@ -848,14 +689,7 @@ export function HakkimizdaPage() {
           }}
         />
         <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-          {/* Mobil Taşma Turu (regresyon): bu gridin do-reveal-left/right
-              çifti, Gündem gridindeki AYNI kök nedenle (bkz. o bölümdeki
-              yorum — pre-reveal translateX(±32px), .do-in eklenmeden önce)
-              320/768px'te ~8px yatay sayfa taşmasına yol açıyordu; canlı
-              QA'da bulundu, git stash ile bu turun DEĞİŞİKLİKLERİNDEN ÖNCE
-              de var olduğu (regresyon, önceki bir turda başka bir bölüme
-              uygulanan düzeltme buraya hiç taşınmamış) doğrulandı. Aynı
-              kanıtlanmış yerel çözüm: overflow-x-clip. */}
+
           <div className="grid lg:grid-cols-2 gap-14 items-start overflow-x-clip">
             <div ref={reveal} className="do-reveal-left">
               <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#a9c0ff] block mb-4">{t.groupauto.eyebrow}</span>
@@ -891,7 +725,6 @@ export function HakkimizdaPage() {
         </div>
       </section>
 
-      {/* SÜRDÜRÜLEBİLİRLİK — light, kart grid yerine gerçek depo görseli + editorial liste ikilisi */}
       <section className="bg-[#f8fafc] py-20 lg:py-24 border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div ref={reveal} className="do-reveal mb-14 max-w-2xl">
@@ -901,7 +734,7 @@ export function HakkimizdaPage() {
           </div>
 
           <div className="rounded-xl border border-slate-200 overflow-hidden shadow-sm grid lg:grid-cols-5">
-            {/* Gerçek tesis görseli: konuya uydurma stok görsel yerine Delta Oto Aksamı’nın kendi deposu */}
+
             <div ref={reveal} className="do-reveal-left relative lg:col-span-2 aspect-video lg:aspect-auto min-h-[260px]">
               <img
                 src={visuals.aboutDepot}
@@ -920,9 +753,7 @@ export function HakkimizdaPage() {
                 <div key={title} className="group relative flex gap-4 sm:gap-6 items-start p-5 sm:p-7 lg:p-8 hover:bg-slate-50/80 transition-colors duration-300">
                   <div className="absolute left-0 top-0 bottom-0 w-0 group-hover:w-1 bg-[#1B3A8F] transition-all duration-300" aria-hidden="true" />
                   <Icon className="w-7 h-7 text-[#1B3A8F] shrink-0 mt-0.5" strokeWidth={1.5} />
-                  {/* min-w-0: flex item'ların varsayılan min-width:auto'suna karşı
-                      koruma — metin uzun kelime içermese de garanti şekilde
-                      sarmalanır, satır taşma riski kalmaz. */}
+
                   <div className="flex-1 min-w-0">
                     <span className="text-[11px] font-mono text-slate-400 tracking-wider">0{i + 1}</span>
                     <h3 className="text-lg font-black text-slate-900 mt-1 mb-2 leading-snug">{title}</h3>
@@ -935,7 +766,6 @@ export function HakkimizdaPage() {
         </div>
       </section>
 
-      {/* KAPANIŞ CTA — navy (footer öncesi son bölüm daima #1B3A8F olmalı; ESG'nin rengi değişmedi, araya yeni bant eklendi) */}
       <section className="bg-[#1B3A8F] py-16 text-white overflow-x-clip">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
           <div ref={reveal} className="do-reveal-left">

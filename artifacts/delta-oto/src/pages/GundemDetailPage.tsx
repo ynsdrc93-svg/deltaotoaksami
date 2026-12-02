@@ -11,12 +11,6 @@ import { useDocumentMeta } from "@/hooks/use-document-meta";
 import { useLang, routeFor, type Lang } from "@/lib/i18n";
 import { AGENDA_ITEMS } from "@/lib/agenda";
 
-// Gündem'in detay katmanı (görev talimatı §9): Anasayfa önizlemesi →
-// Hakkımızda Gündem → tek bir öğenin kendi sayfası. Mevcut iki gerçek
-// gelişim için içerik zaten kısa (tek paragraf) — burada UZATILMADI,
-// UYDURULMADI; mimari gelecekte daha uzun/gerçek içerik eklenebilecek
-// şekilde kuruldu (agenda.ts'teki body[] bir dizi, tek paragrafla sınırlı
-// değil), bugünün kısıtlı içeriği yapay biçimde şişirilmedi.
 const T = {
   back: { tr: "Tüm Haberler", en: "All News" },
   notFoundTitle: { tr: "İçerik Bulunamadı", en: "Content Not Found" },

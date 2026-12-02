@@ -5,10 +5,6 @@ import { SiteFooter } from "@/components/shared/SiteFooter";
 import { useDocumentMeta } from "@/hooks/use-document-meta";
 import { useLang, routeFor, type Lang } from "@/lib/i18n";
 
-// Eskiden jenerik shadcn iskeleti ("Did you forget to add the page to the
-// router?" — geliştirici hata mesajı, hiç markalanmamıştı). Artık sitenin
-// geri kalanıyla tutarlı: SiteHeader/SiteFooter + koyu hero dili + iki dilli
-// içerik (Content/UX Pass 01, §2 — "404/fallback" içerik kapsamında).
 const content = {
   tr: {
     meta: { title: "Sayfa Bulunamadı | Delta Oto Aksamı", description: "Aradığınız sayfa bulunamadı. Delta Oto Aksamı anasayfasına dönebilirsiniz." },

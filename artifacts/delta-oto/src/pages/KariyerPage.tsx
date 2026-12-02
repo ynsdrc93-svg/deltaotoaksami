@@ -25,15 +25,6 @@ const JOB_PLATFORMS = [
   { name: "Kariyer.net", url: "https://www.kariyer.net/firma-profil/delta-oto-aksami-san-tic-a-s-96885-430603", Icon: ExternalLink },
 ];
 
-// Yan Haklar — veri modeli ve görseller (Turu 7). Her hakkın YAPISAL alanları
-// burada, dil-bağımsız (id/order/published/image/imageSmall/focalPoint); dile
-// göre değişen METİN (label/sub/alt) content.*.benefits.items içinde AYNI
-// `id` ile anahtarlanan bir sözlükte. İkisi `joinById` ile id üzerinden
-// birleşir (src/lib/join-by-id.ts) — index/etiket metnine göre eşleme YOK;
-// bir kart gizlenir/yeniden sıralanırsa görsel, başlık ve açıklama birlikte
-// gider. (Eskiden React key'i etiket metniydi.)
-//
-// Each benefit has its own representative photograph in two responsive sizes.
 const BENEFIT_META: {
   id: string;
   order: number;
@@ -60,12 +51,7 @@ export const content = {
       title: "Kariyer Fırsatları — İnsan Kaynakları | Delta Oto Aksamı",
       description: "Delta Oto Aksamı'da kariyer: kurumsal kültür değerlerimiz, çalışan deneyimlerimiz, açık pozisyonlarımız ve sunduğumuz yan haklar hakkında bilgi edinin.",
     },
-    // Kariyer Hero Yeniden Yazım Turu 2: "50+ Yıllık Sektör Uzmanlığı" başlığı
-    // hâlâ jenerik işe alım ilanı gibi okunuyordu (heritage mesajı zaten
-    // sitenin başka yerlerinde veriliyor) — kullanıcı 50+'ı başlığa tekrar
-    // zorlamadan, ortak uzmanlık/gelişim çerçevesine odaklanan daha kısa bir
-    // başlık istedi. Hero mimarisi (3 satırlı başlık, tek CTA, mevcut hero
-    // fotoğrafı) DEĞİŞMEDİ — yalnızca metin.
+
     hero: {
       eyebrow: "İnsan Kaynakları · Kariyer Fırsatları",
       title: ["BİRLİKTE", "UZMANLAŞIYOR,", "BİRLİKTE GELİŞİYORUZ."],
@@ -199,51 +185,6 @@ export const content = {
   },
 } satisfies Record<Lang, any>;
 
-/**
- * Kültür bölümü — Görsel/UX Düzeltme Turu (§11-17, önceki tur): önceki
- * ince-ayraçlı düz metin listesi kullanıcı tarafından reddedildi ("sıkıcı,
- * düz metin, ucuz, okul projesi gibi"). İçerik (7 ilke) AYNI kaldı —
- * istenen sadece sunumun sıfırdan yeniden tasarlanmasıydı. "Kinetik
- * manifesto" konsepti (büyük gölge numaralar + oversized editorial
- * tipografi + solda ilerleme rayı) KORUNUYOR — bu turda değişen yalnızca
- * HANGİ maddenin "aktif" sayıldığını belirleyen mekanizma.
- *
- * Canlı İnceleme Turu (bu tur): önceki iki deneme de ("transit", sonra
- * "story" modu) bölümün TÜM YÜKSEKLİĞİNE yayılan TEK bir scroll-yüzdesi
- * hesaplayıp buradan "hangi madde aktif" çıkarımı yapıyordu — kullanıcının
- * kendi sözleriyle: "1'den itibaren ekrana gelmeden aslında
- * animasyonlanıyor... ekranın ortasına geldiğinde sırasıyla highlight
- * olmalı". Bölüm-geneli bir yüzde, HİÇBİR eşleştirmeyle "kullanıcının o an
- * gerçekten neyi okuduğu" ile birebir örtüşmüyor — yaklaşık bir tahmin.
- *
- * Kesin çözüm: useViewportFocusIndex (use-motion.ts) — artık madde-geneli
- * BİR yüzde yok; her maddenin KENDİ DOM konumu ölçülüyor, viewport'un dikey
- * ORTASINA (odak çizgisi, ~%50) en yakın MERKEZE sahip madde aktif olur.
- * "Ben şu an bunu okuyorum, o yüzden aktif oluyor" hissi — "bölüm-geneli
- * hesaplama bunun aktif olacağına önceden karar verdi" değil. Bir madde
- * viewport'tan (odak çizgisinden) çok uzaktaysa ADAY bile sayılmıyor
- * (maxDistanceFraction koruması) — bu, ilk maddenin daha bölüm ekrana
- * gelmeden "aktif" görünmesini engelliyor.
- *
- * Üç durum (§3, "keep the art direction, only change WHEN each state
- * fires"): UPCOMING (henüz sırası gelmedi, sakin) → ACTIVE (viewport
- * ortasına en yakın, en güçlü vurgu) → PASSED (geçildi, hâlâ okunur ama
- * ACTIVE'den sakin — ASLA kaybolmaz). activeIndex'ten türetilir:
- * i < activeIndex → passed, i === activeIndex → active, i > activeIndex
- * (veya activeIndex henüz hiç ayarlanmadıysa, -1) → upcoming.
- *
- * Numara rengi (§4): nötr gri yerine AYNI marka-mavisi ailesinin (#1B3A8F)
- * üç opaklık kademesi — upcoming/passed/active net ayrışıyor ama numara
- * hiçbir zaman başlığın (text-slate-900, en yüksek kontrast) önüne
- * geçmiyor.
- *
- * Reduced-motion: useViewportFocusIndex reduced-motion'da scroll
- * dinleyicisini HİÇ eklemez, activeIndex -1'de sabit kalır — bu component
- * o -1'i "scroll dinlemiyoruz" (reducedMotion true) ile "henüz odak
- * aralığına girmedi" (reducedMotion false, sayfa henüz kaydırılmadı) diye
- * AYIRT ediyor: reduced-motion'da her yedi madde ACTIVE muamelesi görür
- * (maksimum okunurluk, hiçbiri gizli/sönük değil); normal ilk karede ise
- * hepsi UPCOMING'de başlar (kullanıcı henüz bölümü görmedi demek doğru). */
 function CultureManifesto({ items }: { items: { title: string; desc: string }[] }) {
   const reducedMotion = usePrefersReducedMotion();
   const [setItemRef, activeIndex] = useViewportFocusIndex(items.length, 0.5, 0.4);
@@ -257,9 +198,7 @@ function CultureManifesto({ items }: { items: { title: string; desc: string }[] 
 
   return (
     <div className="relative">
-      {/* İlerleme rayı — yalnızca masaüstü; HakkimizdaPage zaman çizgisi
-          nokta-navigasyonuyla aynı görsel dil (küçük/büyük nokta geçişi),
-          şimdi üç durumlu (upcoming/active/passed) aynı renk kademesiyle. */}
+
       <div className="hidden lg:block absolute left-0 top-2 bottom-2 w-1.5" aria-hidden="true">
         <div className="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-px bg-slate-200" />
         <div className="relative h-full flex flex-col justify-between py-1">
@@ -334,36 +273,6 @@ type BenefitItem = {
   focalPoint: string;
 };
 
-/**
- * Yan Haklar — tek bant. Yapı:
- *  - TEK yönlü (sağdan sola), TEK bant — ikinci sıra yok, grup pill'i yok.
- *  - Her kartın KENDİ görseli var (bkz. BENEFIT_META üstündeki not): ilk bakışta
- *    görsel + başlık görünür; açıklama KAPALI.
- *  - İki okunurluk katmanı, ikisi de sabit (hover/açık/kapalıdan bağımsız):
- *    (1) fotoğrafın TAMAMINI kaplayan, aşağıdan yukarı saydamlaşan lacivert
- *    gradyan (alt ≈ opak, orta yumuşak geçiş, üst oldukça saydam — bkz. img'nin
- *    altındaki not); (2) metin bloğunun çocuğu olan scrim: yüksekliği metnin
- *    GERÇEK yüksekliğini + üstündeki 56px'lik yumuşak geçişi izler (başlık 1–3
- *    satıra sarsa da, açıklama açılsa da metin koyu bölgede kalır). Fotoğrafın
- *    üst bölümü (yüzler, ürün, tabak, fren diski) doğal renginde kalır.
- *    Gerçek fotoğraflarla ölçüldü: beyaz metnin en kötü piksel kontrastı
- *    ≥ 8,3:1 (TR+EN, 390/1440/1920, kapalı+açık).
- *  - Hover/focus/tap: bant durur (useMeasuredMarquee pausedRef), görsel çok hafif
- *    büyür, başlık yukarı kayar, açıklama grid-rows 0fr→1fr ile (kart boyutunu
- *    değiştirmeden, kendi katmanında) açılır; scrim metinle birlikte uzar.
- *  - Açık kart `id` ile tutulur (index değil).
- *  - Her benzersiz hak GERÇEK bir <button> (klavye odaklanabilir, görünür
- *    focus-visible ring); ikinci (görsel) kopya aria-hidden + tabIndex=-1 —
- *    ekran okuyucu sekiz hakkı iki kez duymaz, Tab asla görünmeyen kopyaya
- *    girmez. Fare her iki kopyada da çalışır (aria-hidden mouse'u etkilemez).
- *  - Klavye odağı bandı durdurur VE odaklanan kart kırpma penceresinin
- *    dışındaysa içine kaydırır (useMeasuredMarquee.focusItemIntoView).
- *  - Görsel `aria-hidden`: kartın erişilebilir adı başlık + açıklamadır;
- *    `alt` yine de dile göre kayıttan gelir (görsel yüklenemezse/arama
- *    motorları için) ve "temsili görsel" olduğunu söyler.
- *  - prefers-reduced-motion: otomatik akış tamamen kapalı; sekiz hak TEK
- *    kopya olarak yatay kaydırılabilir (overflow-x-auto) bir sırada.
- */
 function BenefitCard({
   item,
   isOpen,
@@ -409,30 +318,12 @@ function BenefitCard({
         className={`absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out ${isOpen ? "scale-[1.05]" : "scale-100"}`}
         style={{ objectPosition: item.focalPoint }}
       />
-      {/* Lacivert marka katmanı: fotoğrafın TAMAMINI kaplayan, AŞAĞIDAN YUKARI
-          saydamlaşan tek gradyan — alt bölüm opağa yakın derin lacivert (yazıların
-          zemini), orta bölüm yumuşak geçiş, üst bölüm oldukça saydam (fotoğraf
-          doğal kalır, "cam gibi" netlik kırılır). Sabit: hover/açık/kapalı
-          durumundan bağımsız, aynı karakter. Sıra: fotoğraf → bu katman → metin
-          okunurluk katmanı (aşağıda) → yazılar. Blur/filtre yok; zoom yapan
-          img'nin DIŞINDA ayrı katman (açılışta ölçeklenmez). pointer-events-none:
-          tıklama/hover/odak etkileşimlerini engellemez.
-          Duraklar (alttan yukarı): %0 .96 · %16 .90 · %34 .78 · %55 .44 · %76 .14 ·
-          %100 .06 — renk de derin laciverdden (8,18,48) marka lacivertine (27,58,143)
-          geçer. */}
+
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(8,18,48,0.96)_0%,rgba(10,20,40,0.72)_16%,rgba(10,20,40,0.38)_34%,transparent_65%)]"
       />
-      {/* Mobil Yoğunluk Turu: p-5→p-4 yalnızca <sm — kart genişliğiyle (148px)
-          orantılı, açıklama açıldığında sabit (aspect-[3/4]) yükseklikte
-          kesilme/taşma riskini azaltır. Font boyutları KORUNDU.
-          Okunurluk katmanı (scrim) METİN BLOĞUNUN çocuğu: yüksekliği sabit bir
-          kart yüzdesi değil, başlığın/açıklamanın GERÇEK yüksekliğidir (üstüne
-          56px'lik yumuşak geçiş eklenir). Böylece başlık 1–3 satıra sarsa da
-          (EN etiketleri 148px'te 3 satır), açıklama açılsa da metin her zaman
-          kapalı koyu bölgenin içinde kalır; metnin üstündeki fotoğraf (yüz /
-          ürün) doğal renginde kalır; bu scrim tek başına kartı karartmaz (üstte alt→üst gradyan ayrı katmandır). */}
+
       <div className="relative h-full p-4 sm:p-5 flex flex-col justify-end">
         <div className="relative">
           <div
@@ -459,30 +350,6 @@ function BenefitCard({
   );
 }
 
-/**
- * Tek yönlü sonsuz bant. Döngü mesafesi VARSAYILMAZ, ÖLÇÜLÜR (useMeasuredMarquee).
- *
- * Geniş ekran boşluğu düzeltmesi — kopya sayısı da ölçüme dayalı: eski sabit
- * "iki kopya" yalnızca görünür pencere ≤ döngü mesafesi (8 kart × 300px = 2400px)
- * iken boşluksuz kalırdı; ~2400px üstünde (2560/3440 vb.) sağda boşluk açılıyordu.
- * Artık `copies = max(2, ceil(pencereGenişliği / döngüMesafesi) + 1)`: bant sola
- * en fazla bir döngü mesafesi kaydığından (x ∈ (−D, 0]) toplam içerik
- * (copies − 1)·D ≥ pencere olmak zorunda. D = ilk özgün kart ile ikinci kopyanın
- * ilk kartı arasındaki gerçek `getBoundingClientRect().left` farkı; hesap kırpma
- * penceresi/iz boyutu değişince (resize, yönelim, geç yüklenen görsel/yazı tipi)
- * ResizeObserver ile yeniden yapılır. Kopya eklemek/çıkarmak D'yi ve bandın o anki
- * konumunu (x) değiştirmez — duraklatılmış/açık kart yerinde kalır.
- *
- * Birleşim: iz soldan yalnızca kart ARALIĞI kadar (`pl` = gap) boşluk taşır;
- * böylece son kart → ilk kart aralığı diğer tüm aralıklarla birebir aynıdır ve
- * desen tam D periyotludur (gap'ten büyük bir sol dolgu sarma anında sıçrama
- * yaratırdı — bkz. TedarikciPage ReasonsRail).
- *
- * Ekran okuyucu/klavye: yalnızca İLK kopya erişilebilir; diğer kopyalar
- * `aria-hidden` + `tabIndex=-1`. Açık kart `id` ile tutulur, kopyalar arasında
- * aynı id açılır (fare hangi kopyaya girerse girsin). Bu bandın duraklama/açık
- * durumu Neden Delta bandınınkinden BAĞIMSIZDIR (ayrı bileşen, ayrı state/ref).
- */
 function BenefitsRail({
   items,
   pauseLabel,
@@ -606,15 +473,6 @@ export function KariyerPage() {
     <div className="do-site bg-white min-h-screen">
       <SiteHeader />
 
-      {/* HERO — kurumsal olarak sağlanan gerçek fotoğraf (bkz.
-          public/images/kariyer-hero-team.webp, 2000×1349), Unsplash
-          placeholder'ın yerine geçti. Kompozisyonun odağı (birleşen eller)
-          kareye zaten yatay/dikey olarak yakın merkezli — bu yüzden hem
-          masaüstünde (dikey kırpma) hem mobilde (yatay kırpma) tek bir
-          object-position civarı yeterli, İletişim'in köprü fotoğrafındaki
-          gibi keskin bir breakpoint ayrımı gerekmedi. İletişim hero'sundaki
-          gibi opacity-20 soluk yerine tam görünürlük — kurumsal fotoğraf
-          artık gerçek hero görseli, dekoratif placeholder değil. */}
       <section className="relative min-h-[560px] flex items-center text-white overflow-hidden bg-[#0e1016]">
         <div className="absolute inset-0">
           <img
@@ -653,8 +511,6 @@ export function KariyerPage() {
         </div>
       </section>
 
-      {/* KÜLTÜR — light. Sunum tamamen yeniden tasarlandı (bkz. CultureManifesto
-          bileşen yorumu) — 7 ilkenin İÇERİĞİ değişmedi. */}
       <section className="bg-white py-24 md:py-28 overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div ref={reveal} className="do-reveal mb-16 md:mb-20">
@@ -666,7 +522,6 @@ export function KariyerPage() {
         </div>
       </section>
 
-      {/* ÇALIŞAN SESİ — navy */}
       <section className="bg-[#1B3A8F] py-24 text-white">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div ref={reveal} className="do-reveal mb-14">
@@ -693,7 +548,6 @@ export function KariyerPage() {
         </div>
       </section>
 
-      {/* KARİYER PLATFORMLARI — white */}
       <section id="kariyer-platformlari" className="bg-white py-24 scroll-mt-24 sm:scroll-mt-28">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div ref={reveal} className="do-reveal mb-14">
@@ -703,14 +557,7 @@ export function KariyerPage() {
               {t.platforms.desc}
             </p>
           </div>
-          {/* overflow-x-clip: bu iki kartın do-reveal-left/right pre-reveal
-              durumu (opacity:0, translateX(±32px)) rest konumundan taşıyor —
-              içerik hiçbir zaman görünür değil (opacity 0) ama sayfanın
-              scrollWidth'ine katılıp mobilde ~8px yatay taşmaya yol açıyordu.
-              .do-reveal-left/right SİTE GENELİNDE paylaşılan sınıflar (bkz.
-              Hakkımızda/Spart/Anasayfa/İletişim) — bu yüzden fix o paylaşılan
-              CSS'i DEĞİL, yalnızca bu grid'i kapsıyor; animasyonun kendisi
-              (mesafe, süre, masaüstü davranışı) hiç değişmedi. */}
+
           <div className="grid md:grid-cols-2 gap-6 mb-10 overflow-x-clip">
             {JOB_PLATFORMS.map(({ name, url, Icon }, i) => {
               const p = t.platforms.items[i];
@@ -747,10 +594,6 @@ export function KariyerPage() {
         </div>
       </section>
 
-      {/* YAN HAKLAR — tek yönlü, tek bant; sekiz hakkın HER BİRİ kendi
-          görseliyle (public/images/benefits/, bkz. BENEFIT_META notu).
-          Varsayılan görünüm görsel + başlık; açıklama yalnızca
-          hover/focus/tap ile açılıyor. Sekiz gerçek hak aynen korundu. */}
       <section className="relative bg-[#1B3A8F] text-white py-24 overflow-hidden">
         <div className="absolute inset-0 do-grid-bg opacity-25" />
         <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">

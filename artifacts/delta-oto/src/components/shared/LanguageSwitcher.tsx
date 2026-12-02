@@ -4,11 +4,6 @@ import { ChevronDown } from "lucide-react";
 import { useEscapeKey } from "@/hooks/use-motion";
 import { otherLanguageHref, type Lang } from "@/lib/i18n";
 
-// Basit/temiz, satır-içi SVG bayraklar (emoji yok, CDN yok) — 20x14 viewBox,
-// gerçek bayrak en-boy oranına yakın DİKDÖRTGEN kart (Visual Polish Round:
-// eskiden dairesel rozet biçimindeydi, "ucuz/basit" hissi ve gereksiz bir
-// yuvarlaklık taşıyordu — hafif yuvarlatılmış köşeli (rx=1.5) düz bir
-// dikdörtgen daha sade/premium duruyor, gerçek bayrak formuna da daha sadık).
 function TrFlag({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 20 14" className={className} aria-hidden="true">
@@ -44,9 +39,6 @@ const LANGS: { lang: Lang; label: string; Flag: typeof TrFlag; ariaLabel: string
   { lang: "en", label: "EN", Flag: GbFlag, ariaLabel: "English" },
 ];
 
-/** Mobil panel için: iki dili yan yana gösteren sabit segment kontrol —
- * geniş dokunmatik hedef alanı bu bağlamda avantaj, DEĞİŞMEDİ (Desktop
- * Feedback Round yalnızca masaüstü davranışını hedefliyor). */
 function MobileSegmented() {
   const [location] = useLocation();
   return (
@@ -73,13 +65,6 @@ function MobileSegmented() {
   );
 }
 
-/** Masaüstü header için: yalnızca AKTİF dilin bayrağı, metinsiz (ne "TR" ne
- * "EN" yazısı, chevron da yok — sadece bayrak ikonu bir kare buton içinde).
- * Tıklamak, diğer dilin bayrağını (yine metinsiz) içeren dar bir açılır
- * panel gösterir; seçmek doğrudan otherLanguageHref() ile rota-farkındalıklı
- * geçişi korur. Erişilebilirlik metni (aria-label/title) her iki düğmede de
- * korunuyor — yalnızca GÖRSEL etiket kaldırıldı. Dışarı tıklama ve Escape
- * kapatır. */
 function DesktopDropdown() {
   const [location] = useLocation();
   const [open, setOpen] = useState(false);
@@ -106,17 +91,7 @@ function DesktopDropdown() {
 
   return (
     <div ref={rootRef} className="relative shrink-0">
-      {/* Çerçevesiz, dikdörtgen bayrak — eskiden kare+border'lı bir buton
-          içindeki dairesel bayraktı (Visual Polish Round §1): border
-          tamamen kaldırıldı, bayrak artık SPART'ın header'daki muamelesiyle
-          aynı mantıkla ("kutu değil, kendisi") sadece hover'da hafif bir
-          zemin kazanıyor. Header Rebalance Round: bayrak artık tek başına
-          yeterince "tıklanabilir" okunmuyordu (kullanıcı geri bildirimi) —
-          minik, soluk bir chevron eklendi (yalnızca dropdown hissi vermek
-          için, ok bayraktan daha küçük/pasif kalıyor ki sade duruş
-          bozulmasın). Çerçeve/border YİNE eklenmedi — kullanıcı "çerçeve
-          çok basit görünüyorsa kullanma" dedi, dolayısıyla sade zemin
-          değişimi (hover/açık) tek görsel gösterge olarak kalıyor. */}
+
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}

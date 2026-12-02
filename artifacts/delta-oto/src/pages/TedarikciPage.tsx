@@ -15,33 +15,6 @@ import { joinById } from "@/lib/join-by-id";
 import { useDocumentMeta } from "@/hooks/use-document-meta";
 import { useLang, type Lang } from "@/lib/i18n";
 
-// Neden Delta Oto — veri modeli (Turu 6): her kartın YAPISAL alanları burada,
-// dil-bağımsız (id/order/published/image/focalPoint); dile göre değişen METİN
-// (title/desc/alt) content.*.advantages.items içinde AYNI `id` ile anahtarlanan
-// bir SÖZLÜKTE. İkisi `joinById` ile id üzerinden birleşir (bkz.
-// src/lib/join-by-id.ts) — index'e göre eşleme YOK.
-//
-// ESKİ HATA: `REASON_META.filter(published).sort(order).map((m, i) => ({...m,
-// ...t.advantages.items[i]}))` — `i` filtre+sıralama SONRASI konumdur, metin
-// dizisi ise sabit orijinal sıradadır; bir kart gizlenince ya da `order`
-// değişince her kart bir başkasının başlığını/açıklamasını alırdı (id tek
-// başına çözmüyordu, çünkü birleştirmede hiç kullanılmıyordu). Artık görsel,
-// başlık, açıklama, alt metin, sıra ve yayın durumu aynı kaydın id'sine bağlı.
-// `published: false` bir kartı silmeden yayından kaldırır; sıra yalnızca
-// `order` alanıyla belirlenir. Kod hiçbir yerde "7 kart" varsayımı yapmıyor.
-//
-// `image` / `focalPoint` (object-position): kart görseli ve odak noktası.
-// BUGÜN: her kavram için elle çizilmiş, kurumsal/temsili yerel SVG illüstrasyon
-// (Turu 5; gerçek fotoğraf henüz teslim edilmedi — taslak WebP'ler nihai
-// üretim görseli DEĞİL, bu yüzden kullanılmadı). Fotoğraflar bağımsız dosya
-// olarak geldiğinde yalnızca bu iki alan (ve dile göre `alt`) değişir, kod
-// DEĞİŞMEZ. Beklenen eşleşme (klasör: public/images/reasons/):
-//   stok → neden-delta-stok.webp            erisim → neden-delta-erisim.webp
-//   tek-muhatap → neden-delta-tek-muhatap.webp   guven → neden-delta-guven.webp
-//   deneyim → neden-delta-deneyim.webp      urun-cesitliligi → neden-delta-urun-cesitliligi.webp
-//   dijital-kolaylik → neden-delta-dijital-kolaylik.webp
-// (Kariyer "Yan Haklar"ın sekiz lifestyle fotoğrafı ayrı bir açık iştir; bu
-// yedi görselle karıştırılmaz.)
 const REASON_META: { id: string; order: number; published: boolean; image: string; focalPoint: string }[] = [
   { id: "stok", order: 1, published: true, image: "/images/reasons/stok.svg", focalPoint: "50% 50%" },
   { id: "erisim", order: 2, published: true, image: "/images/reasons/erisim.svg", focalPoint: "50% 50%" },
@@ -93,31 +66,14 @@ export const content = {
       allFamiliesTitle: "Tüm Ürün Aileleri",
       close: "Kapat",
     },
-    // İçerik/Görsel Hijyeni Turu: standalone "Kalite Güvencesi" bölümü
-    // (statement/intro/principles) TAMAMEN kaldırıldı — kullanıcı bunu
-    // yapay/fazla-açıklamalı/AI tarafından yazılmış hissi veren, gereksiz
-    // bir bağımsız modül olarak reddetti. Mesajın kendisi (kayıt dışı/sahte
-    // ürüne sıfır tolerans) silinmedi — Operasyon > Sistem ve Kalite'ye
-    // taşındı (bkz. OperasyonPage.tsx capabilities.items[0]), burada tekrar
-    // etmeye gerek yok.
-    //
-    // Neden Delta Oto — Tur 3 Yeniden Kurulum: eski 4 sütunlu eşit-grid
-    // (50+ güven bloğu + 3 madde) TAMAMEN kaldırıldı. Yeni hiyerarşi:
-    // başlık → tek seferlik, ortalanmış "50+ Yıldır / Otomotiv Aftermarket
-    // Deneyimi" güçlü deneyim ifadesi (artık kartların içinde tekrar
-    // etmiyor) → yedi kartlık tek yönlü kayan bant (bkz. NedenDeltaRail).
-    // Metinler bu turun editoryal taslağı — olduğu gibi kullanıldı, yeni
-    // istatistik/sertifika/garanti iddiası eklenmedi.
+
     advantages: {
       eyebrow: "Tedarik Üstünlüğü",
       heading: "Neden Delta Oto Aksamı?",
       trust: { value: "50+", unit: "Yıldır", sub: "Otomotiv Aftermarket Deneyimi" },
       pause: "Duraklat",
       resume: "Devam Et",
-      // `alt`: kart görselinin dile göre alternatif metni. Görsel şu an TEMSİLİ,
-      // soyut bir illüstrasyon — metin bunu açıkça söyler ve Delta Oto'nun
-      // gerçek deposu/personeli/portalı olduğunu ASLA iddia etmez (gerçek
-      // fotoğraflar geldiğinde de "temsili" niteliği korunacak).
+
       items: {
         "stok": { title: "Stok", desc: "Geniş ürün portföyünü destekleyen güçlü stok yapısı.", alt: "Temsili soyut illüstrasyon: düzenli dizilmiş stok kutuları" },
         "erisim": { title: "Erişim", desc: "Global ve yerli üreticilere tek tedarik noktası üzerinden erişim.", alt: "Temsili soyut illüstrasyon: merkezden dışa yayılan bağlantı ağı" },
@@ -205,13 +161,7 @@ function BrandGroup({ label, brands }: { label: string; brands: Brand[] }) {
         <h3 className="text-xl font-black text-white tracking-tight">{label}</h3>
         <div className="flex-1 h-px bg-white/10" />
       </div>
-      {/* Content/UX Pass 01 (§14, sonra Revizyon Turu): masaüstünde satır
-          başına logo yoğunluğu kademeli artırılmıştı (lg 5→xl 6→2xl 7);
-          bu turda gerçek "masaüstü" eşiği olan xl (1280px, header/nav'ın
-          da kullandığı proje-geneli desktop kırılımı) ve üzerinde düz 8
-          sütuna çıkarıldı. lg (1024-1279px, tablet-ish ara bölge) 6'da
-          kaldı — 8 sütun orada kart boyutunu aşırı sıkıştırırdı. Mobil
-          (4) ve sm (3) yoğunluğu DEĞİŞMEDİ. */}
+
       <div className="grid grid-cols-4 sm:grid-cols-3 lg:grid-cols-6 xl:grid-cols-8 2xl:grid-cols-8 gap-2.5 sm:gap-4">
         {brands.map((b) => (
           <BrandLogo key={b.slug} brand={b} size="wall" />
@@ -241,23 +191,6 @@ function CategoryBrandRefs({ category, brands }: { category: ProductCategory; br
   );
 }
 
-// Kategori Gezgini (Category Explorer) — v4: GERÇEK 3 SÜTUNLU SOLDAN SAĞA AKIŞ
-// (Content/UX Pass 01, §15-18). v3 (aile endeksi solda + sağda kategori
-// matrisi/aktif doku ALT ALTA yığılmış) işlevsel olarak doğruydu ama tek bir
-// "FAMILY → SUBCATEGORY → BRANDS" karar akışı hissi vermiyordu — kategori
-// seçimi ile marka sonucu aynı dikey sütunda üst üste duruyordu. v4'te üç
-// aşama artık GERÇEKTEN yan yana, tek bir çerçevenin (rounded-2xl border)
-// içinde üç ayrı sütun: 1) Ürün Ailesi (~23%) 2) Alt Kategori (~27%)
-// 3) Markalar (~50%, görsel olarak baskın kalmaya devam ediyor).
-//
-// Etkileşim mimarisi DEĞİŞMEDİ: hover'a bağlı bir seçim state'i YOK, seçim
-// SADECE tıklamayla değişir (CLICK = commit). Tek doğruluk kaynağı
-// `activeIdx` — `activeFamilyIdx` bundan TÜRETİLİR (find), ayrı bir state
-// olarak tutulmaz. Varsayılan durum: family 01 / o ailenin ilk kategorisi
-// (activeIdx=0) — kategori matrisi ilk render'da zaten dolu gelir. Bir
-// aileye tıklamak o ailenin ilk kategorisini `setActiveIdx` ile commit eder;
-// bu da bir TIKLAMA sonucudur, hover değil. Hover yalnızca ince bir önizleme
-// ipucu (metin/zemin rengi, ince kenarlık) verir — ölçek/sıçrama/parıltı yok.
 function CategoryExplorer({ categories, brands, lang, t }: { categories: ProductCategory[]; brands: Brand[]; lang: Lang; t: (typeof content)["tr"]["categories"] }) {
   const company = useCompany();
   const [activeIdx, setActiveIdx] = useState(0);
@@ -282,10 +215,6 @@ function CategoryExplorer({ categories, brands, lang, t }: { categories: Product
   const cn = (c: ProductCategory) => (lang === "en" ? c.nameEn : c.name);
   const cd = (c: ProductCategory) => (lang === "en" ? c.descriptionEn : c.description);
 
-  // GÖRÜNTÜLENEN sıra: 01-08 aile hiyerarşisiyle TUTARLI, tek bir "display
-  // order". categories.ts'teki PRODUCT_CATEGORIES'in kendi (Excel) satır
-  // sırasına DOKUNULMADI — yalnızca bu bileşen, MACRO_FAMILIES sırasına göre
-  // düzleştirilmiş bir sunum listesi (orderedCategories) türetiyor.
   const categoryByName = new Map(categories.map((c) => [c.key ?? c.name, c]));
   const orderedCategories = MACRO_FAMILIES.flatMap((f) =>
     f.categoryNames
@@ -328,20 +257,9 @@ function CategoryExplorer({ categories, brands, lang, t }: { categories: Product
 
   return (
     <div ref={reveal} className="do-reveal">
-      {/* MASAÜSTÜ — üç sütun TEK bir çerçeve içinde, soldan sağa:
-          1) Ürün Ailesi (~23%, 8 aile her zaman görünür) 2) Alt Kategori
-          (~27%, seçili ailenin kategorileri, dikey liste) 3) Markalar
-          (~50%, seçili kategorinin marka galerisi — görsel olarak baskın).
-          Satırlar yalnızca düz CSS :hover ile kendi rengini değiştirir;
-          seçim SADECE tıklamayla commit edilir. */}
+
       <div className="hidden lg:grid grid-cols-[23%_27%_50%] divide-x divide-slate-200 rounded-2xl border border-slate-200 bg-white overflow-hidden items-stretch">
 
-        {/* SÜTUN 1 — Ürün Ailesi. Kart YOK, dashboard sidebar'ı değil, teknik
-            bir katalog içindekiler sayfası hissi (büyük indeks numarası +
-            ince ayraç + aile adı). Satırlar arasında bilerek `-mt-px` (1px)
-            örtüşme var — bu görsel boşluk yaratmaz, tam tersi bir "hover
-            flicker" hatasını önler: sınır artık kayan-noktalı bir
-            karşılaştırmayla değil, sabit DOM boyama sırasıyla çözülür. */}
         <div className="do-index-list flex flex-col">
           <div className="px-4 pt-4 pb-2 shrink-0">
             <span className="text-[10.5px] font-bold uppercase tracking-[0.15em] text-slate-400">{t.colFamily}</span>
@@ -385,10 +303,6 @@ function CategoryExplorer({ categories, brands, lang, t }: { categories: Product
           </div>
         </div>
 
-        {/* SÜTUN 2 — Alt Kategori. Seçili ailenin kategorileri, tek dikey
-            liste (v3'teki 2 sütunlu matris DEĞİL — artık kendi dar ve
-            adanmış sütunu var). Bir kategoriye tıklamak Sütun 3'ü hemen
-            günceller. */}
         <div key={activeFamily?.label} className="do-fade-up flex flex-col min-w-0">
           <div className="px-4 pt-4 pb-2 shrink-0">
             <span className="text-[10.5px] font-bold uppercase tracking-[0.15em] text-[#1B3A8F] block truncate">{activeFamily?.label}</span>
@@ -436,10 +350,6 @@ function CategoryExplorer({ categories, brands, lang, t }: { categories: Product
           </div>
         </div>
 
-        {/* SÜTUN 3 — Markalar. Modülün ANA odağı: kompakt kategori bilgisi
-            üstte, altında TÜM markalar alfabetik ve tek seferde açık (bkz.
-            CategoryBrandRefs). Diğer iki sütuna göre en geniş (~%50) ve en
-            fazla nefes payına sahip sütun — görsel ağırlık burada. */}
         <div key={active.name} className="do-fade-up p-6 min-w-0">
           <div className="flex items-start justify-between gap-4 mb-5">
             <div className="min-w-0">
@@ -472,11 +382,6 @@ function CategoryExplorer({ categories, brands, lang, t }: { categories: Product
         </div>
       </div>
 
-      {/* MOBİL — kendi modeli: kompakt "01/08" sayaç + önceki/sonraki +
-          "Tüm Aileler" + filtrelenmiş kategori listesi (tıklama = seç + sheet
-          aç) + marka grid'i sheet içinde. Masaüstü 3-sütununun sıkıştırılmış
-          hali DEĞİL — adım adım akış (1. aile, 2. alt kategori, 3. markalar)
-          korunuyor, yatay taşma yok, dokunma alanları geniş. */}
       <div className="lg:hidden">
         <div className="flex items-center gap-2 mb-3">
           <button
@@ -513,8 +418,7 @@ function CategoryExplorer({ categories, brands, lang, t }: { categories: Product
         <div className="text-[11px] font-bold uppercase tracking-[0.15em] text-slate-400 mb-1">
           {t.itemsSuffix(mobileFamily.items.length)}
         </div>
-        {/* Masaüstü endeksiyle aynı editoryal dil: kutulu kart yerine ince
-            ayraçlı liste — geniş dokunma alanı korunur. */}
+
         <div className="divide-y divide-slate-200 border-t border-slate-200">
           {mobileFamily.items.map(({ cat, idx }) => (
             <button
@@ -533,7 +437,6 @@ function CategoryExplorer({ categories, brands, lang, t }: { categories: Product
         </div>
       </div>
 
-      {/* MOBİL "TÜM AİLELER" SHEET */}
       <div
         className={`lg:hidden fixed inset-0 z-[70] transition-opacity duration-300 ${
           mobileFamilySheetOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
@@ -588,7 +491,6 @@ function CategoryExplorer({ categories, brands, lang, t }: { categories: Product
         </div>
       </div>
 
-      {/* MOBİL BOTTOM-SHEET — kategoriye dokununca alttan açılır */}
       <div
         className={`lg:hidden fixed inset-0 z-[70] transition-opacity duration-300 ${
           mobileSheetOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
@@ -655,21 +557,6 @@ function CategoryExplorer({ categories, brands, lang, t }: { categories: Product
 
 type ReasonItem = { id: string; title: string; desc: string; image: string; alt: string; focalPoint: string };
 
-/**
- * Neden Delta Oto — Tek Bant: Kariyer'in Yan Haklar bandıyla AYNI akış/
- * etkileşim MANTIĞI yeniden kullanılıyor (useMeasuredMarquee + hover/focus/
- * tap ile aç/kapa, duraklat-devam et kontrolü) — ama Kariyer'in kendi HR
- * fotoğraf planı/metni KOPYALANMADI (iki bant birbirinden bağımsız). Kart
- * görseli bugün kavrama özgü, temsili bir yerel SVG illüstrasyon
- * (bkz. REASON_META `image` notu); kalın başlık + hover/focus/tap ile
- * açılan kısa açıklama. Kendi bağımsız state'i var (openId/manualPaused
- * burada, Kariyer'inkiyle PAYLAŞILMIYOR) — Kariyer'in mobil kart ölçüleri
- * de dokunulmadı.
- *
- * Turu 6: açık kart artık INDEX değil kart `id`'siyle tutulur (kartlar
- * gizlenir/yeniden sıralanırsa açık kart başka bir kartla karışmaz) ve her
- * kartta `data-reason-id` var (id ↔ görsel/metin bağını doğrulamak için).
- */
 function ReasonCard({
   item,
   isOpen,
@@ -702,18 +589,7 @@ function ReasonCard({
       onClick={onOpen}
       className="group relative shrink-0 w-[172px] h-[172px] sm:w-[260px] sm:h-[200px] lg:w-[300px] lg:h-[220px] rounded-2xl overflow-hidden text-left appearance-none cursor-pointer bg-[#0e1016] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7d9bea] focus-visible:ring-offset-2 focus-visible:ring-offset-white"
     >
-      {/* Kart görseli: kavrama özgü yerel SVG illüstrasyon (bkz. REASON_META
-          `image`/`focalPoint`). Kart boyutu (yukarıdaki w-/h- sınıfları)
-          DEĞİŞMEDİ — döngü ölçümü hâlâ geçerli. object-cover: kartın kendi
-          en-boy oranı breakpoint'e göre değiştiği için (172×172 kare →
-          300×220 geniş) görsel her zaman kutuyu doldurup gerekirse
-          kırpılıyor, hiçbir zaman gerilmiyor/boşluk bırakmıyor; kırpmada
-          hangi bölgenin korunacağını `focalPoint` (object-position) belirler.
-          `alt` dile göre kayıttan gelir ve görselin TEMSİLİ olduğunu söyler;
-          görsel yine de `aria-hidden` — kartın erişilebilir adı başlık +
-          açıklamadır, dekoratif bir görsel ekran okuyucuda tekrar okunmaz.
-          Görsel absolute konumlu olduğu için yüklenmesi düzeni/döngü
-          ölçümünü etkilemez. */}
+
       <img
         src={item.image}
         alt={item.alt}
@@ -722,9 +598,7 @@ function ReasonCard({
         className="absolute inset-0 w-full h-full object-cover"
         style={{ objectPosition: item.focalPoint }}
       />
-      {/* Koyu overlay — metnin illüstrasyonun üstünde her zaman okunur
-          kalması için (açık/kapalı fark etmeksizin), açıkken biraz daha
-          güçleniyor. */}
+
       <div className={`absolute inset-0 bg-[#0e1016] transition-opacity duration-300 ${isOpen ? "opacity-75" : "opacity-60"}`} aria-hidden="true" />
       <div className="absolute inset-0 do-grid-bg opacity-[0.1]" aria-hidden="true" />
       <div className="relative h-full p-5 sm:p-6 flex flex-col justify-center">
@@ -747,30 +621,6 @@ function ReasonCard({
   );
 }
 
-/**
- * Tek yönlü sonsuz bant. Döngü mesafesi VARSAYILMAZ, ÖLÇÜLÜR: `useMeasuredMarquee`
- * ilk özgün kartla ikinci kopyanın ilk kartı arasındaki gerçek piksel
- * mesafesini (getBoundingClientRect) ölçer, ResizeObserver ile yeniden ölçer.
- *
- * Turu 6 — kopya sayısı ölçüme dayalı: eski "tam iki kopya" varsayımı
- * yalnızca görünür pencere ≤ döngü mesafesi (~2240px masaüstü) iken boşluksuz
- * kalırdı; çok geniş bir viewport'ta ya da az kartta sağda boşluk açılırdı.
- * Artık `copies = ceil(pencereGenişliği / döngüMesafesi) + 1` (en az 2) —
- * bant sola en fazla bir döngü mesafesi kaydığından (x ∈ (−D, 0]) toplam içerik
- * (copies − 1)·D ≥ pencere olmak zorunda. Hesap resize'da ve kart sayısı
- * değişince yeniden yapılır; kopya eklemek/çıkarmak ölçülen D'yi değiştirmez.
- *
- * Pürüzsüz birleşim: iz (track) soldan yalnızca kart ARALIĞI kadar (`pl` = gap)
- * boşluk taşır — böylece her kartın önünde bir boşluk vardır ve desen tam
- * D periyotlu olur. (Eski `px-4/6/8` sol dolgusu gap'ten büyüktü: sarma anında
- * önceki kopyanın son kartının 4–12px'lik ucu sol dolgu bölgesinde görünüp bir
- * karede yok oluyordu — "birleşim sıçraması".)
- *
- * Ekran okuyucu: yalnızca İLK kopya erişilebilir (özgün kartlar bir kez
- * okunur); diğer kopyalar `aria-hidden` + `tabIndex=-1` — tab hedefi yok.
- * Azaltılmış hareket: bant hiç hareket etmez, tüm özgün kartlar native yatay
- * kaydırılan statik bir satırdadır.
- */
 function ReasonsRail({
   items,
   pauseLabel,
@@ -888,20 +738,13 @@ export function TedarikciPage() {
   const filteredYerli = catalog.filter(brand => brand.origin === "yerli").filter((b) => b.name.toLowerCase().includes(query));
   const noBrandResults = filteredGlobal.length === 0 && filteredYerli.length === 0;
   const reveal = useReveal();
-  // REASON_META (yapısal: id/order/published/image/focalPoint) + content.*.
-  // advantages.items (dile göre title/desc/alt) `id` üzerinden birleşir —
-  // index eşlemesi YOK (bkz. REASON_META üstündeki not ve src/lib/join-by-id.ts):
-  // `order`'a göre sıralanır, `published: false` olanlar banda hiç gitmez,
-  // her kartın görseli/başlığı/açıklaması hangi konumda olursa olsun aynı
-  // id'den gelir.
+
   const REASONS = joinById(REASON_META, t.advantages.items);
 
   return (
     <div className="do-site bg-white min-h-screen">
       <SiteHeader />
 
-      {/* HERO — mobilde min-h + py kısaltıldı (kategori bölümüne erişim
-          gecikmesin diye); lg+'da (masaüstü) birebir korunuyor. */}
       <section className="relative min-h-[400px] lg:min-h-[560px] flex items-center text-white overflow-hidden bg-[#0e1016]">
         <div className="absolute inset-0">
           <img
@@ -941,8 +784,6 @@ export function TedarikciPage() {
         </div>
       </section>
 
-      {/* MARKA DUVARI — Global Markalar / Yerli Markalar, Excel kaynağına göre
-          net iki gruba ayrılmış, aranabilir/filtrelenebilir tam marka dizini. */}
       <section className="relative bg-[#1B3A8F] py-10 md:py-24 border-b border-white/[0.06] overflow-hidden">
         <div className="absolute inset-0 do-grid-bg opacity-25" />
         <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
@@ -976,7 +817,6 @@ export function TedarikciPage() {
         </div>
       </section>
 
-      {/* KATEGORİLER — light, Excel Ürün Grupları'na göre 23 kategori. */}
       <section className="bg-[#f8fafc] py-10 lg:py-12 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div ref={reveal} className="do-reveal flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 mb-6 lg:mb-7">
@@ -994,27 +834,13 @@ export function TedarikciPage() {
         </div>
       </section>
 
-      {/* NEDEN DELTA OTO — white. Tur 3 Yeniden Kurulum: eski 4 sütunlu
-          eşit-grid (50+ güven bloğu + 3 madde yan yana) TAMAMEN kaldırıldı.
-          Yeni hiyerarşi yukarıdan aşağıya: başlık → tek seferlik, ortalanmış
-          "50+ Yıldır / Otomotiv Aftermarket Deneyimi" güçlü deneyim ifadesi
-          (artık dar bir ilk-sütun kutusuna sıkışmıyor, section'ın tam
-          genişliğini kullanıyor) → yedi kartlık tek yönlü kayan bant (bkz.
-          ReasonsRail — Kariyer'in Yan Haklar bant MANTIĞI yeniden kullanıldı,
-          fotoğraf/metin içeriği değil). "50+" yalnızca burada bir kez
-          geçiyor, kartların hiçbirinde tekrar etmiyor. */}
       <section className="bg-white py-20 md:py-24 overflow-x-clip">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div ref={reveal} className="do-reveal mb-10 md:mb-14 text-center">
             <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#1B3A8F]">{t.advantages.eyebrow}</span>
             <h2 className="text-3xl md:text-4xl font-black text-slate-900 mt-2 tracking-tight">{t.advantages.heading}</h2>
           </div>
-          {/* "50+" baskın vurgu, "Yıldır" ona ORANTILI (em birimiyle ana
-              rakamın font-size'ına bağlı — her breakpoint'te otomatik doğru
-              oran, ayrı sm/md/lg sınıfı tekrarına gerek yok). whitespace-nowrap:
-              320px'te bile ölçümle doğrulandı ("50+ Yıldır" ~221px < 272px
-              kullanılabilir genişlik) — iki sözcük ASLA satır arasında
-              bölünmüyor, "tek anlamsal birim" kısıtı garanti altında. */}
+
           <div ref={reveal} className="do-reveal do-d1 text-center mb-14 md:mb-20">
             <div className="whitespace-nowrap text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tight leading-none">
               <span className="text-[#1B3A8F]">{t.advantages.trust.value}</span>{" "}
@@ -1028,7 +854,6 @@ export function TedarikciPage() {
         <ReasonsRail items={REASONS} pauseLabel={t.advantages.pause} resumeLabel={t.advantages.resume} />
       </section>
 
-      {/* CTA — navy */}
       <section className="relative bg-[#1B3A8F] text-white py-20 overflow-hidden">
         <div className="absolute inset-0 do-grid-bg opacity-20" />
         <div ref={reveal} className="do-reveal max-w-7xl mx-auto px-6 lg:px-8 relative z-10 text-center">

@@ -1,11 +1,5 @@
 import { useLocation } from "wouter";
 
-// Hafif, bağımlılıksız dil sistemi — çeviri kütüphanesi yerine sayfa
-// başına birer `content: Record<Lang, {...}>` objesi kullanılır (bkz.
-// sayfa dosyaları). Dil, URL'den türetilir (Context/Provider gerekmez):
-// `/en` ile başlayan her yol EN, geri kalan her şey TR'dir. Bu; dil
-// durumunun her zaman URL ile birebir tutarlı kalmasını (yenileme, doğrudan
-// link, ileri/geri tuşu dahil) otomatik olarak garantiler.
 export type Lang = "tr" | "en";
 
 export function useLang(): Lang {
@@ -52,10 +46,6 @@ const GUNDEM_DETAIL_PREFIX: Record<Lang, string> = {
   tr: "/hakkimizda/gundem/",
   en: "/en/about/agenda/",
 };
-
-export function gundemAnchor(lang: Lang): string {
-  return lang === "tr" ? "gundem" : "agenda";
-}
 
 export function gundemDetailRoute(slug: string, lang: Lang): string {
   return `${GUNDEM_DETAIL_PREFIX[lang]}${slug}`;

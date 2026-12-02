@@ -1,5 +1,5 @@
 import type { Response } from "express";
-import { db, rateLimitHitsTable, sql, lt } from "@workspace/db";
+import { pool } from "./database";
 
 export interface RateLimitResult {
   allowed: boolean;
@@ -9,26 +9,20 @@ export interface RateLimitResult {
 }
 
 async function cleanupExpired(): Promise<void> {
-  // Fırsatçı temizlik: ayrı bir cron/worker olmadan, süresi dolmuş
-  // satırların birikmesini önler. Küçük bir tablo üzerinde çalıştığı için
-  // (kısa saklama süresi + düşük hacim) her istekte bir kez çalıştırmak ucuz.
-  await db.delete(rateLimitHitsTable).where(lt(rateLimitHitsTable.expiresAt, new Date()));
+  await pool.query("DELETE FROM rate_limit_hits WHERE expires_at < now()");
 }
 
 async function checkRateLimit(identifierHash: string, limit: number, windowMs: number): Promise<RateLimitResult> {
   const windowStart = new Date(Math.floor(Date.now() / windowMs) * windowMs);
   const expiresAt = new Date(windowStart.getTime() + windowMs);
 
-  const [row] = await db
-    .insert(rateLimitHitsTable)
-    .values({ identifierHash, windowStart, expiresAt, requestCount: 1 })
-    .onConflictDoUpdate({
-      target: [rateLimitHitsTable.identifierHash, rateLimitHitsTable.windowStart],
-      set: { requestCount: sql`${rateLimitHitsTable.requestCount} + 1` },
-    })
-    .returning({ requestCount: rateLimitHitsTable.requestCount });
-
-  const requestCount = row?.requestCount ?? 0;
+  const { rows: [row] } = await pool.query(`
+    INSERT INTO rate_limit_hits (identifier_hash, window_start, expires_at)
+    VALUES ($1, $2, $3)
+    ON CONFLICT (identifier_hash, window_start)
+    DO UPDATE SET request_count = rate_limit_hits.request_count + 1
+    RETURNING request_count`, [identifierHash, windowStart, expiresAt]);
+  const requestCount: number = row.request_count;
   const resetSeconds = Math.ceil((expiresAt.getTime() - Date.now()) / 1000);
 
   return {

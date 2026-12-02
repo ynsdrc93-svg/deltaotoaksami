@@ -1,10 +1,3 @@
-// Türkiye'nin 81 ili ve 7 coğrafi bölgesi — resmî, sabit, kamuya açık coğrafya
-// verisi (il trafik/plaka kodu sistemi). Delta Oto'nun satış/temsilci
-// organizasyonuyla İLGİSİ YOKTUR — yalnızca Temsilcilerimiz sayfasındaki
-// haritanın ve il/bölge navigasyonunun coğrafi iskeletidir. Bir ilin hangi
-// temsilciye atandığı bilgisi burada DEĞİL, representatives.ts'te tutulur;
-// bu dosya değiştirilmeden yalnızca representatives.ts güncellenerek gerçek
-// veri eklenebilir.
 export type TurkeyRegion =
   | "Marmara"
   | "Ege"

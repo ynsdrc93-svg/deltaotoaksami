@@ -2,7 +2,7 @@ import { useVisuals } from "@/lib/site-settings";
 import { useCompany, } from "@/lib/site-settings";
 import { useSiteCopy } from "@/lib/site-content";
 import React, { useEffect, useRef, useState } from "react";
-import { Truck, Zap, ChevronRight, ChevronDown, Calendar, ArrowRight } from "lucide-react";
+import { Truck, Zap, ChevronRight, Calendar, ArrowRight } from "lucide-react";
 import { SiteHeader } from "@/components/shared/SiteHeader";
 import { SiteFooter } from "@/components/shared/SiteFooter";
 import { useReveal, useCounter, useSectionProgress } from "../hooks/use-motion";
@@ -40,7 +40,6 @@ type DepotPanel = {
   };
 };
 
-
 export const content = {
   tr: {
     meta: {
@@ -58,12 +57,7 @@ export const content = {
         { target: 81, label: "İl", sub: "Ulusal dağıtım kapsamı" },
       ],
     },
-    // Copy Discipline Turu: "Müşterinize Söz Verebilirsiniz" başlığı ve
-    // "yanınızdayız" / "net ve güvenilir bir taahhüt" / "müşterilerinizi
-    // korumuş olursunuz" gibi satış-dili ifadeler kaldırıldı — kullanıcı
-    // bunları yapay/çocuksu/AI-copy hissi veren fazlalık olarak reddetti.
-    // Aynı operasyonel gerçekler (17.00 kesim, ertesi gün, Cumartesi) sade
-    // B2B diliyle kaldı; hiçbir taahhüt güçlendirilmedi.
+
     delivery: {
       eyebrow: "Teslimat ve Sevkiyat",
       heading: "Siparişiniz Nasıl Ulaşır?",
@@ -115,15 +109,7 @@ export const content = {
         },
       ],
     },
-    // Hard-edit (§21-22): 8 madde → 3. Kalan 5 madde bu sayfada BAŞKA YERDE
-    // (hero/Teslimat/yukarıdaki Operasyon Altyapısı) zaten söylenmişti veya
-    // konu dışıydı (GROUPAUTO ağı ve tek-tedarikçi kolaylığı bu sayfanın
-    // değil, İş Ortaklarımız'ın konusu).
-    // Kalite Mesajı Taşıma Turu: İş Ortaklarımız'daki standalone "Kayıt Dışı
-    // ve Sahte Ürüne Sıfır Tolerans" modülü kaldırıldı — o mesajın MANTIKLI
-    // sahibi burası. "Stok Derinliği & Planlama" (sitede başka yerlerde zaten
-    // ağırlıkla söylenmiş bir gerçek — hero stat, homepage metrics) bu yeni
-    // maddeyle DEĞİŞTİRİLDİ; tek cümlelik özet, eski modülün TÜMÜ taşınmadı.
+
     capabilities: {
       eyebrow: "Lojistik Altyapı",
       heading: "Sistem ve Kalite",
@@ -290,32 +276,6 @@ export function OperasyonPage() {
   const t = useSiteCopy("operations", content)[lang];
   useDocumentMeta(t.meta.title, t.meta.description);
 
-  // Dört adımlık süreç scroll'a bağlı gerçek bir ilerleme izler.
-  // Adım Zamanlaması Turu #4 (canlı inceleme): üç 'reveal' + eşik-ayarı
-  // turundan sonra da 04 "hâlâ fazla geç, modül neredeyse biterken değil
-  // rahat görünürken aktifleşmeli" bulundu. Kök neden eşik dağılımı değildi
-  // — 'reveal'in END hedefi (minVisibleAtEnd, elementin YÜKSEKLİĞİNE göre
-  // bir taban) bu KISA satır için progress=1'de rect.top'ı NEGATİFE
-  // düşürebiliyordu, yani 04 kendi penceresinin sonuna doğru zaten kısmen
-  // kırpılıyordu. 'focus' modu (bkz. use-motion.ts) elementin TEPESİ yerine
-  // MERKEZİNİ izler, giriş/çıkış hedefleri sabit viewport oranları — element
-  // yüksekliğinden bağımsız, satır her zaman viewport'un üst kenarının
-  // İÇİNDE kalır, asla kırpılmaz.
-  //
-  // Adım Zamanlaması Turu #5 (bu tur, canlı ölçüm): kullanıcı 04'ün hem
-  // aktivasyon hem TAMAMLANMA anının daha da öne alınmasını istedi — önceki
-  // turun ÇIKIŞ ucu (%16, neredeyse viewport'un tepesi) 04 tamamlandığında
-  // satırı sticky header'a çok yaklaştırıyordu. GİRİŞ ucuna (%88)
-  // DOKUNULMADI — bu değer "satır gerçekten görünür olmadan animasyon
-  // başlamasın" kısıtını canlı QA ile kanıtlamıştı, büyütmek bu kısıtı riske
-  // atardı (bkz. use-motion.ts'teki hook yorumu). Yalnızca ÇIKIŞ ucu %16→%32
-  // büyütüldü — bu, useSectionProgress'in YENİ (bu modüle özel) üçüncü
-  // parametresiyle veriliyor, hook'un varsayılanı (diğer olası çağıranlar
-  // için) DEĞİŞMEDİ. Sonuç: aynı oransal eşikler (0/0.25/0.5/0.75) artık
-  // daha KISA bir scroll mesafesine yayılıyor → 02/03/04 hepsi daha erken
-  // aktifleşiyor, 04 tamamlandığında satırın referans noktası viewport'un
-  // ~%32'sinde (eskiden ~%16) — sticky header'dan iki kat daha uzak. Önce/
-  // sonra ölçümü görev raporunda.
   const [processRef, processProgress] = useSectionProgress<HTMLDivElement>("focus", [0.88, 0.32]);
   const STEP_THRESHOLDS = [0, 0.25, 0.5, 0.75]
   const activeStep = STEP_THRESHOLDS.filter((t) => processProgress >= t).length - 1
@@ -324,39 +284,6 @@ export function OperasyonPage() {
     <div className="do-site bg-white min-h-screen">
       <SiteHeader />
 
-      {/* HERO — ana sayfayla AYNI gerçek Delta Oto Aksamı tesis fotoğrafı
-          (delta-oto-hero-facility.webp — "delta50" tabelası + 5 kamyonluk
-          filo), eski ayrı depot.jpg kaynağı yerine (Lojistik Sayfası Revizyon
-          Turu). Bu container SABİT min-h-[560px] yükseklikte — ana sayfanın
-          lg+'da tam-ekran yüksekliğinden farklı, bu yüzden object-cover
-          matematiği burada TERS işliyor: konteyner oranı (genişlik/560px)
-          görselin kendi oranından (1920/1081) daha geniş olduğu için TAM
-          GENİŞLİK gösterilip fazlalık DİKEY eksende kırpılıyor. object-
-          position-y, tabela (kaynakta y≈%12-27) VE kamyon filosunun (kaynakta
-          y≈%51-74) ikisini de 560px'lik pencereye sığdıracak şekilde seçildi
-          — bu iki bölge birlikte kaynağın neredeyse tamamını (y≈%9-56)
-          kaplıyor, dar bir sabit-yükseklik konteynerde ikisini birden tutmak
-          çok az boşluk bırakıyor (bkz. görev raporu, görsel doğrulama).
-
-          Hero Görsel Turu bulgusu: yukarıdaki matematik SADECE lg+ (geniş/
-          alçak konteyner) için geçerli — mobilde (dar/uzun konteyner,
-          390×~570) kısıt TERSİNE döner: yükseklik TAM gösterilir (kırpma
-          yok), GENİŞLİK kırpılır — yalnızca kaynağın ~%38'i (≈737px/1920px)
-          görünür kalır. Eski tek object-[50%_28%] değeri bu dar pencereyi
-          yatayda TAM ORTALIYORDU; kaynakta tabela (x≈1150-1700px/1920,
-          PIL ile piksel-hassas ölçüldü) VE kamyon filosu (x≈860-1910px)
-          merkezde değil, SAĞ yarıda kümelenmiş olduğu için "delta50"
-          tabelasının sağ ucu kırpılıyordu (canlı mobil QA'da görüldü).
-          %72 ara denemesi de yetersiz kaldı (tabela hâlâ ~112px kırpılıyordu)
-          — pencere matematiği yeniden hesaplandı (scale=max(390/1920,
-          H/1081), overflow=1920·scale-390, offset=konum%×overflow/scale)
-          ve %83'te tabelanın TAMAMININ pencerede kaldığı doğrulandı
-          (pencere kaynakta ≈994-1730px, tabela 1150-1700px içinde, ~150px
-          sol/30px sağ pay). Bu ödünleşimle filodan 5 kamyonun 3'ü tam,
-          2'si kısmi görünür — tabelanın eksiksiz/net kalması, her kamyonun
-          tam görünmesinden daha öncelikli (marka kimliği). Dikey (%28)
-          mobilde hiç kırpma yapmadığından etkisizdir ama masaüstüyle
-          tutarlılık için korundu. */}
       <section className="relative min-h-[560px] flex items-center text-white overflow-hidden bg-[#0e1016]">
         <div className="absolute inset-0">
           <img
@@ -366,14 +293,7 @@ export function OperasyonPage() {
             height={1081}
             className="w-full h-full object-cover object-[83%_28%] lg:object-[50%_28%] opacity-70"
           />
-          {/* Hero Görsel Turu bulgusu: eski via-50/50% durağı, kısa
-              "ÜÇ MERKEZDEN" başlığının gradyan-metin kuyruğunun (do-hero-line,
-              beyaz→%55 saydam) tam üstüne denk geldiği noktada görselin
-              parlak/açık gri bina duvarıyla çakışıp metni neredeyse görünmez
-              kılıyordu (canlı QA'da ölçüldü/görüldü). Via durağı %65'e
-              çıkarıldı — başlık bölgesi artık tutarlı şekilde korunuyor,
-              delta50 tabelası/kamyon filosu (durağın sağında, %50'den sonra)
-              görünürlüğü DEĞİŞMEDİ. */}
+
           <div className="absolute inset-0 bg-gradient-to-r from-[#0e1016]/90 via-[#0e1016]/65 to-[#0e1016]/12" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0e1016] via-transparent to-transparent" />
         </div>
@@ -386,13 +306,7 @@ export function OperasyonPage() {
             <div className="w-8 h-[2px] bg-[#4d74d6]" />
             <span className="text-[#7d9bea] text-xs font-bold uppercase tracking-[0.3em]">{t.hero.eyebrow}</span>
           </div>
-          {/* Hero Görsel Turu: title[0] artık do-hero-line (beyaz→%55 saydam
-              gradyan) DEĞİL, düz beyaz — kısa ("ÜÇ MERKEZDEN") bir ifade
-              olduğu için gradyanın soluk kuyruğu, görselin bu bölgedeki
-              açık gri bina duvarıyla çakışınca metni neredeyse okunamaz
-              kılıyordu (canlı QA'da tespit edildi). Diğer sayfalardaki
-              do-hero-line kullanımı (uzun/çok satırlı başlıklar, tutarlı
-              koyu zemin) etkilenmedi — bu tek satıra özgü bir düzeltme. */}
+
           <h1 ref={ref} className="do-reveal do-d1 text-4xl sm:text-5xl md:text-6xl lg:text-[72px] font-black leading-[1.05] tracking-[-0.02em] mb-3 lg:mb-6">
             <span className="text-white">{t.hero.title[0]}</span><br />
             <span className="text-white">{t.hero.title[1]}</span><br />
@@ -401,17 +315,7 @@ export function OperasyonPage() {
           <p ref={ref} className="do-reveal do-d2 text-[17px] text-gray-300 leading-[1.6] sm:leading-[1.8] max-w-2xl mb-4 lg:mb-10 font-light">
             {t.hero.body}
           </p>
-          {/* 2x2 (mobil) / 1x4 (sm+) grid — eşit sütun genişliği garantili; eski
-              flex-wrap + min-w yaklaşımı içerik-bağımlı genişlik ürettiği için
-              (ör. "geniş değerler" diğer değerlerden çok daha geniş) mobilde dengesiz
-              satır kırılmasına yol açıyordu. divide-x yalnızca sm+'da (tek satır)
-              devrede — 2 satırlı mobil grid'de divide-x/y birleşimi yanlış
-              kenarlıklara yol açacağından mobilde ayrım salt boşlukla sağlanır.
-              text-center yalnızca mobilde: kısa değerler ("3", "81") solda
-              sıkışık, uzun değerler ("geniş değerler") sütunu dolduruyor gibi
-              görünüp dengesiz hizalanmış hissi veriyordu — ortalamak her
-              kartı içerik uzunluğundan bağımsız eşit görünür kılar. sm+'da
-              (tek satır, divide-x) orijinal sola yaslı düzen korunur. */}
+
           <div ref={ref} className="do-reveal do-d3 grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-3 sm:gap-0 sm:divide-x sm:divide-white/10 border-t border-b border-white/15">
             {t.hero.stats.map(({ target, suffix, value, label, sub }) => (
               <div key={label} className="py-3 sm:px-6 sm:py-5 text-center sm:text-left sm:first:pl-0">
@@ -426,15 +330,6 @@ export function OperasyonPage() {
         </div>
       </section>
 
-      {/* "Altyapı Rakamları" bölümü kaldırıldı (fact-ownership denetimi,
-          §20-22): SKU rakamı yukarıdaki hero stat şeridiyle, WMS aşağıdaki
-          Sistem ve Kalite bölümüyle birebir aynı gerçeği tekrar ediyordu;
-          7/24 B2B erişimi sitede zaten defalarca (footer, İletişim, B2B
-          CTA'ları) söylenmiş, tek başına bir bölümü hak etmeyen küçük bir
-          detaydı. Hero'nun hemen ardından İKİNCİ bir rakam şeridi olması da
-          kendi başına bir tekrar hissi yaratıyordu. */}
-
-      {/* TESLİMAT HIZ GÜVENCESİ — navy */}
       <section className="bg-[#1B3A8F] py-20 text-white">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="mb-14">
@@ -500,29 +395,6 @@ export function OperasyonPage() {
         </div>
       </section>
 
-      {/* SİSTEM VE KALİTE — dark. Hard-edit (§21-22, önceki tur): eskiden 8
-          madde, iki tematik grup altında. Beşi kaldırıldı — üç merkezden
-          dağıtım/17.00/Opar zaten yukarıdaki Operasyon Altyapısı ve Teslimat
-          bölümlerinde söylendi; GROUPAUTO ağı ve tek-tedarikçi kolaylığı bu
-          sayfanın değil İş Ortaklarımız'ın konusuydu. Kalan 3 madde gerçekten
-          operasyonel ve BAŞKA YERDE yok.
-
-          Görsel/UX Düzeltme Turu §4 (canlı incelemede bulunan): eski gevşek
-          3-sütun grid (büyük gap-x/y-10 boşluk + küçük ikon + küçük metin,
-          py-24 dolgu) kullanıcının ekran görüntüsünde "başlık + devasa boş
-          koyu alan" olarak okunuyordu — üç madde ORADAYDI ama kompozisyon
-          onları GÖRÜNÜR biçimde ÇERÇEVELEMİYORDU, boşluk içerikten fazla
-          ağırlık taşıyordu. Çözüm: (1) dolgu sıkılaştırıldı (py-24→py-16/20),
-          (2) üç madde artık border-t/divide-x/border-b ile TEK bir çerçeveli
-          şerit — sınırlar kompozisyona "bunlar üç GERÇEK, sınırlı unsur"
-          diyen bir kapsayıcılık veriyor (site genelinde zaten kullanılan
-          numaralı-liste/divide-x dili, yeni icat edilmiş değil — bkz.
-          TedarikciPage "Neden Delta Oto Aksamı" ve bu sayfanın kendi Operasyon
-          Altyapısı plaka numaraları), (3) ikonlar yerine 01/02/03 numaralı
-          endeks (aynı sebep: mevcut site dili), (4) üç ayrı gecikmeli
-          do-reveal yerine TEK bir kapsayıcı reveal — üç maddenin farklı
-          anlarda yarı-saydam görünüp "bitmemiş" hissi verme riskini
-          (canlı incelemede olası bir etken) ortadan kaldırıyor. */}
       <section className="relative bg-[#0e1016] py-16 md:py-20 text-white overflow-hidden">
         <div className="absolute inset-0 do-grid-bg opacity-40" />
         <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
@@ -542,25 +414,6 @@ export function OperasyonPage() {
         </div>
       </section>
 
-      {/* SİPARİŞ SÜRECİ — navy. Motion dekoratif değil, tasarımın kendisi:
-          processProgress bu bloğun kendi scroll geçişini izler ('focus'
-          modu, [0.88, 0.32] — bkz. use-motion.ts'teki hook yorumu ve
-          yukarıdaki "Adım Zamanlaması Turu #5" notu: modül viewport'a
-          gerçekten girmeden progress 0'da kalır, satırın MERKEZİ viewport'un
-          ~%88'inden ~%32'sine yükselirken 0→1'e ilerler — element
-          yüksekliğinden bağımsız sabit bir viewport oranı olduğundan satır
-          progress=1'de bile her zaman tamamen ekranda kalır, hiçbir adım
-          kendi penceresinin sonunda kırpılmaz), üstteki ince çubuk gerçek
-          zamanlı dolar. Üç durum (§8, "gerçek bir yolculuk hissi"): quiet
-          (henüz sırası gelmedi) → passed (geçildi, okunur/açık kalır, asla
-          solmaz) → current (şu an "buradayız", ayrıca büyütülmüş nokta +
-          numara — hareket eden bir imleç hissi). Boyut/metin İÇERİĞİ
-          DEĞİŞMEZ, sıra animasyon olmadan da tam okunur kalır.
-          prefers-reduced-motion'da hook progress'i 1'e kilitler → activeStep
-          3'e sabitlenir, dört adım da "passed" (current değil) durumunda
-          baştan tam/okunur görünür — sitenin genel reduced-motion geçiş-
-          süresi-sıfırlama kuralı (index.css) transition-colors/transform'u
-          otomatik kapsar. */}
       <section className="relative bg-[#1B3A8F] text-white py-24 overflow-hidden">
         <div className="absolute inset-0 do-grid-bg opacity-25" />
         <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
@@ -606,11 +459,6 @@ export function OperasyonPage() {
             </div>
           </div>
 
-          {/* Kapanış CTA'sı — aynı navy section içinde ama kendi çerçeveli paneliyle net şekilde
-              ayrışan, sayfanın son çağrı anını taşıyan bir alt-blok (bkz. TedarikciPage/SpartPage
-              kapanış CTA deseni; burada ayrı bir navy section açmak yerine sub-block tercih edildi,
-              çünkü bu section zaten navy ve hemen üstündeki bölüm de navy — iki navy section'ı
-              art arda getirmek üstteki "OPERASYONEL GÜÇLER" dark ara-katmanının amacını bozardı). */}
           <div ref={ref} className="do-reveal mt-16 md:mt-20 relative overflow-hidden rounded-2xl border border-white/15 bg-white/[0.06] p-8 sm:p-10 md:p-12">
             <div className="absolute -right-24 -top-24 w-72 h-72 rounded-full bg-[#7d9bea]/10 blur-3xl pointer-events-none" />
             <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">

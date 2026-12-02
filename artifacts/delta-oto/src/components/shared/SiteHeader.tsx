@@ -9,19 +9,12 @@ import { useEscapeKey, useScrolled } from "../../hooks/use-motion";
 import { useLang, routeFor, type Lang } from "@/lib/i18n";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
-// Nav etiketleri: "Tedarikçiler" görünür kullanıcı terminolojisi olarak
-// "İş Ortaklarımız" (nav'da kısaca "Partners"/"İş Ortaklarımız") oldu — route
-// (/tedarikciler) bilinçli olarak DEĞİŞMEDİ, mevcut linkler kırılmasın diye
-// (bkz. lib/i18n.ts routeFor). İç veri adı hâlâ "partners" (RouteKey).
-
 const B2B_LABEL: Record<Lang, string> = { tr: "Parçabul", en: "Parçabul" };
 const MENU_OPEN_LABEL: Record<Lang, string> = { tr: "Menüyü aç", en: "Open menu" };
 const MENU_CLOSE_LABEL: Record<Lang, string> = { tr: "Menüyü kapat", en: "Close menu" };
 
 export function SiteHeader() {
-  // Çift eşik (90 gir / 20 çık): header'ın kendi yükseklik geçişi scroll
-  // pozisyonunu hafifçe kaydırabildiği (scroll anchoring) için tek eşik,
-  // sınırda ileri-geri salınıma (jitter) yol açıyordu — bkz. useScrolled.
+
   const scrolled = useScrolled(90, 20);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [location] = useLocation();
@@ -41,32 +34,6 @@ export function SiteHeader() {
       >
         <div className={`w-full px-6 lg:px-10 xl:px-16 flex items-center justify-between transition-[height] duration-300 ${scrolled ? "h-[59px] sm:h-[68px]" : "h-[88px] sm:h-28"}`}>
 
-          {/* Logo — sabit solda. Mobilde (<sm) ~9-10% küçültüldü + 2px yukarı
-              optik düzeltme (logo hafif alçak duruyordu) — sm ve üzeri (masaüstü)
-              boyut/hizalama birebir korunuyor. Header/Supplier Assets Round:
-              logo "Delta-50Yil-Header-Logo.png" kaynağına güncellendi (trim +
-              küçük kenar boşluğu + webp, sanat değiştirilmedi) — eski
-              delta-oto-logo.webp artık hiçbir yerde referans edilmiyor ama
-              silinmedi. Yeni asset'in kırpılmış en-boy oranı (883:240 ≈
-              3.68:1) eskisinden (963:240 ≈ 4.01:1) biraz daha dar olduğu için
-              aynı yükseklik sınıflarında biraz daha az yatay yer kaplıyor —
-              header taşması riski azaldı, ek bir boyut düzeltmesi gerekmedi.
-
-              Görsel/UX Düzeltme Turu §1: scrolled (küçülmüş) durumda motto
-              satırı ("Dünyanın Parçası 50 Yıldır...") okunmaz hâle geliyordu.
-              Motto'yu CSS ile GİZLEMEK yerine (istenmedi), zaten var olan
-              motto'suz "delta50.yıl" varyantı (delta-oto-logo-classic.webp —
-              SiteFooter'da halihazırda kullanılıyor, aynı marka ailesinden
-              doğrulanmış bir asset, yeniden kırpma/rekonstrüksiyon riski yok)
-              scrolled durumda devreye giriyor. İki görselin doğal en-boy
-              oranı FARKLI (883:240 vs 918:222) — düz bir src değişimi ani bir
-              genişlik sıçraması (CLS) yaratırdı. Çözüm: sarmalayıcının
-              yüksekliği VE genişliği birlikte, her iki görselin KENDİ gerçek
-              oranına göre hesaplanmış hedef piksel değerlerine geçiş yapıyor
-              (aşağıdaki w-[…] değerleri elle hesaplandı — bkz. görev raporu);
-              içerideki iki <img> mutlak konumlu, object-contain ile bu kutuyu
-              hizasını bozmadan dolduruyor ve opacity ile çapraz geçiş yapıyor.
-              Sonuç: pürüzsüz crossfade, sıçrama/jitter/nav kayması yok. */}
           <Link href={routeFor("home", lang)} className="flex items-center shrink-0" aria-label={company.companyName}>
             <span
               className={`relative inline-block shrink-0 transition-[height,width] duration-300 -mt-0.5 sm:mt-0 ${
@@ -92,10 +59,6 @@ export function SiteHeader() {
             </span>
           </Link>
 
-          {/* Sağ grup: nav + dil + Parçabul butonu — Header Rebalance
-              Round: eski gap-3/gap-4 sıkışık duruyordu (kullanıcı geri
-              bildirimi), gap-4/gap-5'e çıkarıldı — daha kurumsal, daha az
-              "yığılmış" bir sağ küme. */}
           <div className="flex items-center gap-4 xl:gap-6 shrink-0">
             <nav className="hidden xl:flex items-center gap-4 2xl:gap-6 text-[13.5px] font-medium tracking-tight text-slate-600">
               {navigation.map(({ key, label }) => {
@@ -124,16 +87,6 @@ export function SiteHeader() {
               <LanguageSwitcher />
             </div>
 
-            {/* Parçabul — Header/Supplier Assets Round: SPART tamamen
-                header'dan kaldırıldı (kullanıcı kararı; SPART footer'da
-                kalmaya devam ediyor). B2B artık paylaşılan bir çerçeve/stack
-                içinde değil, kendi başına duran kompakt bir buton — SPART
-                gittiği için boşta kalan dikey stack alanı da kaldırıldı,
-                buton nav satırıyla aynı hizada tek satır olarak duruyor.
-                Biraz büyütüldü (px-4 h-9, text-[11px]) çünkü artık yalnız
-                başına daha "kasıtlı" görünmesi gerekiyordu — SPART'ın
-                küçük ikinci öğesi olmadan eski 26px yükseklik fazla
-                mütevazı/kayıp kalıyordu. */}
             <a
               href={company.portalUrl}
               target="_blank"
@@ -158,7 +111,6 @@ export function SiteHeader() {
 
         </div>
 
-        {/* Mobile nav panel */}
         <div id="do-site-mobile-nav" className={`do-mobile-panel xl:hidden border-slate-200 ${mobileOpen ? "do-open border-t" : ""}`}>
           <div>
             <nav className="w-full px-6 py-3 flex flex-col">

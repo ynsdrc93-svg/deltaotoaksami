@@ -1,18 +1,5 @@
 import type { Lang } from "@/lib/i18n";
 
-// GÜNDEM — TEK doğruluk kaynağı. Eskiden LandingPage.tsx içinde
-// content.agenda.card1/card2 olarak yaşayan iki gerçek gelişim burada
-// merkezi bir listeye taşındı (Sitewide Editorial/Art Direction Turu, §5-10)
-// — Anasayfa'daki önizleme VE Hakkımızda'daki tam Gündem bölümü artık AYNI
-// veriyi okuyor, kopya içerik yok. Sıra ÖNEMLİDİR: dizi en-yeniden-en-eskiye
-// sıralı tutulur (sort alanı eklemeden index-tabanlı "en son N öğe" seçimini
-// basit tutmak için) — yeni bir gelişim eklenirken dizinin BAŞINA eklenir.
-//
-// sourceType "social" alanı, ileride onaylı bir LinkedIn/Instagram
-// paylaşımı eklenmek istendiğinde kullanılmak üzere MİMARİ olarak
-// destekleniyor (bkz. GundemCard bileşenindeki platform ikonu/harici link
-// dalı) — şu an hiçbir öğe bu türde değil, uydurma bir sosyal medya
-// gönderisi EKLENMEDİ. Yalnızca zaten doğrulanmış iki "article" öğesi var.
 export interface AgendaItem {
   slug: string;
   date: Record<Lang, string>;

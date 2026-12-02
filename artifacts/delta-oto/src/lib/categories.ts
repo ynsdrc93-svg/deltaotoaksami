@@ -4,7 +4,6 @@ import {
 } from "lucide-react";
 import type { Lang } from "@/lib/i18n";
 
-// Ürün Grupları eşleşmeleri, Penbe Karagöynük’ün 19 Kasım 2026 tarihli Excel ekiyle güncellendi.
 export interface ProductCategory {
   name: string;
   key?: string;
@@ -13,12 +12,7 @@ export interface ProductCategory {
   description: string;
   descriptionEn: string;
   brandSlugs: string[];
-  /** Sunum katmanına özel öncelik sıralaması — YALNIZCA brandSlugs içindeki
-   * markaların bir alt kümesi/yeniden sıralaması, yeni bir marka-kategori
-   * ilişkisi eklemez. Not: Tedarikçiler kategori gezgininin marka alanı artık
-   * alfabetik sırayla TÜM markaları tek seferde gösteriyor (expand/collapse
-   * yok), bu yüzden featuredBrandSlugs o ekranda kullanılmıyor; alan ileride
-   * başka bir öne-çıkarma ihtiyacı için veri olarak korunuyor. */
+
   featuredBrandSlugs?: string[];
 }
 
@@ -48,17 +42,6 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
   { name: "Yakıt ve Enjeksiyon", nameEn: "Fuel & Injection", icon: Fuel, description: "Yakıt pompası ve enjeksiyon sisteminde hassas performans parçaları.", descriptionEn: "Precision performance parts for fuel pumps and injection systems.", brandSlugs: ["behr", "borgwarner", "bosch", "delphi", "denso", "era", "febi", "hella", "kale", "mahle", "ngk", "spart", "valeo", "vdo", "opar", "marelli"], featuredBrandSlugs: ["bosch", "delphi", "denso", "vdo", "spart"] },
 ];
 
-// Sunum-katmanı-yalnızca makro aile gruplaması — 23 onaylı Excel kategorisini
-// DEĞİŞTİRMEZ (slug/brandSlugs/featuredBrandSlugs sabit kalır), yalnızca
-// atlas'ta görsel olarak nasıl kümelendiklerini belirler. categoryNames,
-// yukarıdaki PRODUCT_CATEGORIES'teki GÖRÜNTÜLENEN category.name (TR) ile
-// birebir eşleşir — dil-bağımsız arama anahtarıdır, İngilizce sayfalarda da
-// TR adıyla lookup yapılır (nameEn yalnızca GÖRÜNTÜLEME için kullanılır).
-// Sitewide Tutarlılık Turu: eskiden TedarikciPage.tsx içinde yerel/export
-// edilmemiş bir sabitti — categories.ts'in kendi üst-yorumundaki "TEK
-// doğruluk kaynağı" iddiasını tam karşılasın diye (23 kategori + bunların
-// 8 makro aileye grupması artık aynı dosyada) buraya taşındı. Davranış/görsel
-// çıktı DEĞİŞMEDİ, yalnızca verinin yaşadığı yer değişti.
 export const MACRO_FAMILIES: { label: Record<Lang, string>; categoryNames: string[] }[] = [
   { label: { tr: "Motor & Yakıt Sistemleri", en: "Engine & Fuel Systems" }, categoryNames: ["Motor İç Aksamı", "Yakıt ve Enjeksiyon"] },
   { label: { tr: "Güç Aktarımı", en: "Powertrain" }, categoryNames: ["Aks-Transmisyon", "Debriyaj-Volan", "Şanzıman"] },

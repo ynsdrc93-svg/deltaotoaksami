@@ -1,7 +1,7 @@
 import { prepareMedia } from "../lib/media-file";
 import { randomUUID } from "node:crypto";
 import express, { Router } from "express";
-import { pool } from "@workspace/db";
+import { pool } from "../lib/database";
 import { mediaAdmin } from "../lib/media-auth";
 import { siteEditor, siteImageEditor } from "./site-content";
 

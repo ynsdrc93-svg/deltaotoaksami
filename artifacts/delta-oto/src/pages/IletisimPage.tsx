@@ -12,9 +12,6 @@ import { useDocumentMeta } from "@/hooks/use-document-meta";
 import { useReveal } from "@/hooks/use-motion";
 import { useLang, routeFor, type Lang } from "@/lib/i18n";
 
-// Departman kartlarının ikonları veriye değil DİZİN'e (index) bağlı — metin
-// içeriği content.tr/content.en'de, ikon eşlemesi burada sabit (bkz.
-// TedarikciPage.tsx'teki ADVANTAGE_ICONS ile aynı desen).
 const DEPT_ICONS = [Package, Mail];
 
 // Merkez Adres kartındaki satırların ikonları — aynı index-eşleme deseni.
@@ -22,15 +19,6 @@ const ADDRESS_ICONS = [MapPin, Phone, Mail, Globe];
 const contactPhone = { text: GENERAL_CONTACT.phone, href: "tel:+902165266464" };
 const contactEmail = { text: GENERAL_CONTACT.email, href: `mailto:${GENERAL_CONTACT.email}` };
 const portal = { text: "Parçabul", href: "https://b2b.parcabul.com.tr/login.aspx" };
-
-
-// Sayfa Kısaltma Turu: eskiden burada "LOKASYON SIRASI" notuyla belgelenen
-// "Bizi Nerede Bulabilirsiniz" / Operasyon Merkezlerimiz modülü TAMAMEN
-// kaldırıldı (kullanıcı kararı — sayfa çok uzundu, bu modül gereksizdi).
-// Gebze/İzmir/Ümraniye adresleri artık bu sayfada tekrarlanmıyor; aynı bilgi
-// Operasyon sayfasının kendi depo modülünde zaten var. Ana Adres kartı
-// (addressCard, aşağıda) — Ümraniye merkez ofis bilgisini taşıyan asıl genel
-// iletişim bloğu — DOKUNULMADI.
 
 export const content = {
   tr: {
@@ -227,7 +215,6 @@ export function IletisimPage() {
     }
   }
 
-
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const fields = new FormData(event.currentTarget);
@@ -248,45 +235,6 @@ export function IletisimPage() {
     <div className="do-site bg-white min-h-screen">
       <SiteHeader />
 
-      {/* HERO — kurumsal olarak sağlanan, lisansı belirsiz olmayan yeni bir
-          Boğaz Köprüsü fotoğrafı (bkz. public/images/iletisim-hero-bosphorus.webp),
-          eski GitHub-kaynaklı/lisansı doğrulanamayan 935×1400 dikey asset'in
-          yerine geçti. Yeni kaynak 2000×903 YATAY — eski dikey kaynağın
-          object-position mantığı burada geçerli değil, sıfırdan hesaplandı:
-          masaüstünde (container kaynaktan çok daha geniş/kısa) dikey kırpma
-          olur, tam genişlik korunur — object-[center_48%] köprü kulesi +
-          güverte + su şeridini ortada tutar, boş gökyüzünün bir kısmı
-          kırpılır. Mobilde (container kaynaktan çok daha dar/uzun) yatay
-          kırpma olur.
-          Fotoğraf Kalitesi Düzeltme Turu: mobilde eski min-h-[590px], 390px
-          genişlikte 2.21:1 oranlı bu geniş fotoğrafın yalnızca ~%30'unu
-          gösteriyordu — tek bir kule aşırı yakınlaştırılmış/kadraj taşmış
-          gibi duruyordu. min-h düşürüldü (min-h, içerik daha uzunsa hâlâ
-          büyüyebilir — metin hiçbir zaman kırpılmaz); aynı yükseklik/genişlik
-          oranında container kısaldıkça object-cover görüntünün daha GENİŞ bir
-          dilimini gösterir — kule + güverte + iki yakanın silueti artık
-          birlikte okunuyor, çözünürlük hissi de aynı kaynağın daha az
-          büyütülmesiyle toparlanıyor. Genişleyen kadrajla birlikte eski
-          %64 yatay çapa da metnin üzerine kuleyi getiriyordu (okunabilirlik
-          düşüyordu) — %50'ye çekilerek kule kadrajın sağına, metin ise
-          kablo/gökyüzü gibi daha sakin bir zemine oturuyor. sm/lg
-          değerlerine (tablet/masaüstü, zaten iyi kadrajlıydı) dokunulmadı.
-          Fotoğraf Kalitesi Düzeltme Turu #2: min-h/object-position zaten
-          doğruydu — asıl sorun, masaüstünde bile (1920'de object-cover
-          gerçekte YATAYDA hiç kırpma yapmıyor, tam genişlik gösteriliyor)
-          sol taraftaki köprünün UZAK/küçük ayağının okunabilirlik gradyanı
-          altında neredeyse görünmez kalmasıydı — bu da fotoğrafı "tek bir
-          kulenin yakın çekimi" gibi hissettiriyordu, halbuki köprünün tamamı
-          zaten kadrajdaydı. Kaynak dosya (202KB, 2000×903, tek versiyon —
-          git geçmişinde başka/daha yüksek çözünürlüklü bir öncülü yok)
-          quality=95'te yeniden export edilip karşılaştırıldı: yalnızca
-          ~%20 boyut farkı çıktı, yani zaten iyi kalitede kodlanmış —
-          yeniden export'un görünür bir katkısı olmadığından asset
-          değiştirilmedi. Asıl düzeltme: yatay gradyan biraz açıldı
-          (from-90/via-50/to-10, önceden from-100/via-70/to-25) — metin hâlâ
-          tam okunur kalıyor (üç viewport'ta da doğrulandı) ama uzak kule ve
-          şehir silüeti artık seçilebiliyor; "tek kule" hissi yerini
-          köprünün bütününe bırakıyor. */}
       <section className="relative min-h-[440px] sm:min-h-[650px] flex items-center text-white overflow-hidden bg-[#0e1016]">
         <div className="absolute inset-0">
           <img
@@ -332,9 +280,6 @@ export function IletisimPage() {
         </div>
       </section>
 
-      {/* NASIL YARDIMCI OLABİLİRİZ — iki net yol: genel iletişim / temsilci bul.
-          Eski ince "Temsilcilerimiz sayfasına gidin" banner'ının yerine geçti —
-          artık ayrı bir sayfaya değil, aynı sayfa içindeki modalı açıyor. */}
       <section className="bg-white py-16 border-b border-slate-200 overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div ref={reveal} className="do-reveal mb-10 text-center">
@@ -366,7 +311,6 @@ export function IletisimPage() {
         </div>
       </section>
 
-      {/* DEPARTMAN KİŞİ BİLGİLERİ — light */}
       <section id="genel-iletisim" className="scroll-mt-24 bg-[#f8fafc] py-20 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div ref={reveal} className="do-reveal mb-12">
@@ -398,9 +342,6 @@ export function IletisimPage() {
         </div>
       </section>
 
-      {/* FORM + ADRES — light. Lokasyonlar'dan önceye taşındı: footer'dan hemen önceki bölüm
-          proje kuralı gereği navy olmalı, bu da yalnızca burada zaten navy olan Lokasyonlar'ı
-          en sona almakla (bkz. CLAUDE.md §9.2) en az müdahaleyle sağlanıyor. */}
       <section id="iletisim-formu" className="scroll-mt-24 bg-[#f8fafc] py-20 overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 grid lg:grid-cols-5 gap-12 items-start">
 
@@ -409,11 +350,7 @@ export function IletisimPage() {
               <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#1B3A8F]">{t.addressCard.eyebrow}</span>
               <h2 className="text-2xl font-black text-slate-900 mt-2">{t.addressCard.heading}</h2>
             </div>
-            {/* Tek, yoğun özet kart — Departman İletişim'deki ikon-kart ızgarasının bir
-                tekrarı olmasın diye satır bölmeli tek kart olarak tasarlandı. Doğal
-                (zorlanmamış) yükseklik: içerik ne kadar yer kaplıyorsa o kadar —
-                önceki versiyon sağdaki form kartıyla eşit yükseklik için satırlar
-                arasına yapay boşluk ekliyordu, dağınık görünüyordu. */}
+
             <div className="bg-white rounded-2xl border border-slate-200 shadow-sm divide-y divide-slate-100 overflow-hidden">
               {t.addressCard.items.map(({ label, lines }, i) => {
                 const Icon = ADDRESS_ICONS[i];

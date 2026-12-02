@@ -16,23 +16,8 @@ import { type Brand } from "../lib/brands";
 import { useAgenda } from "@/lib/media";
 import { useLang, routeFor, gundemDetailRoute, type Lang } from "../lib/i18n";
 
-// turkey-map-react, LandingPage'in JS entry chunk'ının en büyük tek
-// katkısıydı (bkz. LogisticsMap.tsx üst notu) — bu yüzden ayrı bir dosyaya
-// taşınıp lazy-import edildi. LandingPage kendisi hâlâ eager kalıyor
-// (yalnızca harita alt-bileşeni erteleniyor).
 const LogisticsMap = lazy(() => import("./LogisticsMap").then((m) => ({ default: m.LogisticsMap })));
 
-// Şerit, Tedarikçiler sayfasıyla AYNI kaynağı (CLASSIFIED_BRANDS — Excel'in
-// sınıflandırılmış markaları) kullanır; Excel'de olmayan markalar burada da
-// gösterilmez (bkz. brands.ts UNCLASSIFIED_BRANDS notu). hasVerifiedLogo:false
-// olan markalar gerçek logo yerine tipografik yer tutucuyla akar — bkz.
-// shared/BrandLogo.tsx (size="strip"). 3 satıra, sabit dilim yerine
-// dinamik olarak eşit bölünür; böylece marka sayısı Excel güncellendiğinde
-// satırlar otomatik dengelenir. NOT: "100+ marka" (görünür genel iddia,
-// bkz. content.partners.body) ile buradaki GERÇEK sınıflandırılmış logo
-// sayısı FARKLI kasıtlı şeyler — biri kamuya açık portföy iddiası, diğeri
-// şerit/duvarda gösterilen doğrulanmış logo veri kümesi (bkz. Content/UX
-// Pass 01 görev tanımı §5).
 function CountUp({ target, suffix = "", duration = 1600, className = "", locale }: { target: number; suffix?: string; duration?: number; className?: string; locale?: string }) {
   const [started, setStarted] = useState(false);
   const ref = useRef<HTMLSpanElement>(null);
@@ -46,10 +31,6 @@ function CountUp({ target, suffix = "", duration = 1600, className = "", locale 
   return <span ref={ref} className={className}>{locale ? value.toLocaleString(locale) : value}{suffix}</span>;
 }
 
-
-// Tüm sayfa metni — TR kök/varsayılan dil, EN /en altında. Sayfa bileşenleri
-// tekrarlanmıyor (bkz. görev talimatı §2); bunun yerine tek JSX ağacı bu
-// objeden dile göre okuyor (const t = content[lang]).
 export const content = {
   tr: {
     meta: {
@@ -96,11 +77,7 @@ export const content = {
       titleLine2: "Türkiye Geneli Dağıtım",
       body: "İstanbul ve İzmir depolarımızın her birinden Türkiye’nin 81 iline kargo gönderiyoruz. Gün içi dağıtım bölgelerimizde teslimat, stok durumuna, sipariş saatine ve rotaya göre planlanır.",
       hubs: [{ label: "İstanbul · Dudullu", plate: 34 }, { label: "İzmir · Kemalpaşa", plate: 35 }],
-      // İçerik/Sanat Yönetimi Turu (§36): eskiden 4 kart vardı — "Her İş Günü
-      // Sevkiyat" ve "Türkiye Geneli Dağıtım" bu bölümün kendi başlığı VE
-      // gövde metniyle (üç merkez, Türkiye geneli dağıtım) aynı gerçeği
-      // ÜÇÜNCÜ kez tekrarlıyordu. Yalnızca bu bölümde henüz söylenmemiş, somut
-      // iki kart kaldı: aynı gün sevkiyat koşulu ve stok sorgulama.
+
       cards: [
         { title: "Gün İçi Teslimat", desc: "Gün içi dağıtım bölgelerinde stoktaki ürünleri sipariş saati ve teslimat rotasına göre aynı gün ulaştırıyoruz." },
         { target: 250_000, title: "Aktif SKU", desc: "Parçabul kataloğunda 144.000+ yedek parça grubu SKU’su ve 107.000+ Opar SKU’su bulunuyor." },
@@ -223,55 +200,22 @@ export function LandingPage() {
   const t = useSiteCopy("home", content)[lang];
   useDocumentMeta(t.meta.title, t.meta.description);
   const ref = useReveal();
-  // Anasayfa önizlemesi: en yeni 2 gündem öğesi, Hakkımızda'daki tam Gündem
-  // bölümüyle AYNI kaynaktan (agenda.ts) — kopya içerik yok (bkz. görev
-  // talimatı §6).
+
   const agendaPreview = useAgenda().slice(0, 2);
-  // Çift eşik (90 gir / 20 çık): header'ın kendi yükseklik geçişi scroll
-  // pozisyonunu hafifçe kaydırabildiği (scroll anchoring) için tek eşik,
-  // sınırda ileri-geri salınıma (jitter) yol açıyordu — bkz. useScrolled.
+
   const scrolled = useScrolled(90, 20);
   const progress = useScrollProgress();
   const [mobileOpen, setMobileOpen] = useState(false);
   useEscapeKey(() => setMobileOpen(false), mobileOpen);
 
-  // Mobil marka şeridi dokunma davranışı: bir şeride dokunmak YALNIZCA o
-  // şeridi durdurur (diğer şeritler akmaya devam eder), bir markaya
-  // dokunmak "siteden ayrılıyorsunuz" onayı ister — onaylanana/iptal
-  // edilene kadar o şerit duraklı kalır, kullanıcı kazara siteden ayrılmaz.
-  // Masaüstü hover-duraklatma (CSS, do-brand-ticker:hover) bundan tamamen
-  // bağımsız çalışmaya devam eder — ikisi hiç çakışmaz.
   const [pausedRow, setPausedRow] = useState<number | null>(null);
   const [confirmBrand, setConfirmBrand] = useState<{ brand: Brand; rowIndex: number } | null>(null);
-  // GROUPAUTO/Opar Aktif Durum Turu: tek bir activePanel state'i — hangi
-  // panel "aktif" (beyaz yüzey) olduğunu tutar, aynı anda yalnızca biri.
-  // hover (yalnızca gerçek fare/trackpad — (hover:hover) ile ayrıştırılıyor,
-  // BrandLogo.tsx'teki onNavigateAttempt ile BİREBİR AYNI desen) + klavye
-  // focus otomatik açar/kapar; onClick dokunmatik için YETKİLİ etkileşim —
-  // toggle eder (aynı panele tekrar dokununca kapanır).
-  //
-  // Dokunmatik Çifte-Tetikleme Turu (canlı iPhone 13 dokunma emülasyonu ile
-  // bulundu): (hover:hover) koruması onMouseEnter'ı doğru şekilde engelliyor
-  // AMA bir dokunuş aynı zamanda GERÇEK bir `focus` olayı da üretiyor (bir
-  // düğmeye ilk dokunuş odağı da o düğmeye taşır) — bu, klavye desteği için
-  // KASITLI ve GEREKLİ (focus hover'dan bağımsız çalışmalı). Sorun: focus
-  // paneli AÇIYOR, sonra AYNI dokunuşun ürettiği click de ateşleniyor ve
-  // toggle mantığı ("zaten açıksa kapat") onu HEMEN KAPATIYOR — net sonuç,
-  // bir panelin İLK dokunuşu ters çalışıyordu (açması gerekirken kapanıyordu).
-  // Çözüm: bu dokunuşta focus'un ZATEN açtığını hatırlayan bir ref (id
-  // bazlı Set) — o an açıksa click bunu bir kez atlıyor, sonraki gerçek
-  // dokunuşlar/tıklamalar normal toggle'a devam ediyor.
+
   const [activePartnerPanel, setActivePartnerPanel] = useState<string | null>(null);
   const justFocusedPanelRef = useRef<Set<string>>(new Set());
   const cancelLeaveRef = useRef<HTMLButtonElement>(null);
   useEscapeKey(() => setConfirmBrand(null), confirmBrand !== null);
 
-  // Tedarikçi şeridi (~60 marka logosu) ilk yüklemede hero/font/JS ile
-  // bant genişliği için yarışmasın diye görüntü isteği, kullanıcı bölüme
-  // yaklaşana kadar ertelenir. rootMargin geniş tutuldu (1200px) — kullanıcı
-  // gerçekten şeride ulaştığında logolar zaten hazır olsun. Satır
-  // sarmalayıcılarında sabit h-16 (bkz. JSX) sayesinde bağlama öncesi/sonrası
-  // yükseklik birebir aynı kalır — CLS sıfırda kalır, iskelet/spinner yok.
   const [tickerReady, setTickerReady] = useState(false);
   const tickerRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -285,14 +229,6 @@ export function LandingPage() {
     return () => obs.disconnect();
   }, []);
 
-  // Türkiye haritası (turkey-map-react) entry chunk'ının en büyük tek
-  // katkısıydı (bkz. LogisticsMap.tsx) — aynı ticker deseniyle, kullanıcı
-  // Operasyon & Lojistik bölümüne yaklaşana kadar lazy-chunk indirilmiyor.
-  // Ticker'a göre daha yukarıda olduğu için rootMargin daha dar (800px) ama
-  // yine de kullanıcı gerçekten oraya ulaştığında harita zaten hazır olacak
-  // kadar geniş. aspectRatio (JSX'te), harita/overlay SVG'lerin ortak
-  // viewBox'ıyla ("0 80 1050 585") birebir eşleşiyor — mount öncesi/sonrası
-  // yükseklik aynı kalır, CLS sıfırda kalır.
   const [mapReady, setMapReady] = useState(false);
   const mapSectionRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -313,12 +249,11 @@ export function LandingPage() {
 
   return (
     <div className="do-page min-h-screen bg-white text-slate-900 overflow-x-clip">
-      {/* SCROLL PROGRESS */}
+
       <div className="fixed top-0 left-0 right-0 z-[60] h-[3px] bg-transparent pointer-events-none">
         <div className="h-full bg-gradient-to-r from-[#1B3A8F] via-[#2547B5] to-[#7d9bea]" style={{ width: `${progress * 100}%` }}></div>
       </div>
 
-      {/* TICKER BAR */}
       <div className="bg-[#1B3A8F] py-[5px] overflow-hidden">
         <div className="do-ticker-inner">
           {[...t.tickerItems, ...t.tickerItems].map((item, i) => (
@@ -330,20 +265,12 @@ export function LandingPage() {
         </div>
       </div>
 
-      {/* HEADER (light) */}
       <header
         className="sticky top-0 z-50 transition-all duration-300 bg-white/90 backdrop-blur-md border-b border-slate-200"
         style={{ ...(scrolled ? { background: "rgba(255,255,255,0.98)", borderColor: "rgba(15,23,42,0.1)", boxShadow: "0 4px 24px rgba(15,23,42,0.08)" } : {}) }}
       >
         <div className={`w-full px-6 lg:px-10 xl:px-16 flex items-center justify-between transition-[height] duration-300 ${scrolled ? "h-[59px] sm:h-[68px]" : "h-[88px] sm:h-28"}`}>
-          {/* Logo — sabit solda. Mobilde (<sm) ~9-10% küçültüldü + 2px yukarı
-              optik düzeltme (logo hafif alçak duruyordu) — sm ve üzeri (masaüstü)
-              boyut/hizalama birebir korunuyor. Header/Supplier Assets Round:
-              SiteHeader.tsx ile birebir aynı yeni logo asset'ine (883x240)
-              güncellendi — bkz. o dosyadaki gerekçe yorumu. Görsel/UX
-              Düzeltme Turu §1: scrolled durumda motto'suz delta-oto-logo-
-              classic.webp'e crossfade — bkz. SiteHeader.tsx'teki birebir
-              aynı gerekçe/genişlik hesabı yorumu. */}
+
           <Link href={routeFor("home", lang)} className="flex items-center shrink-0" aria-label={company.companyName}>
             <span
               className={`relative inline-block shrink-0 transition-[height,width] duration-300 -mt-0.5 sm:mt-0 ${
@@ -369,9 +296,6 @@ export function LandingPage() {
             </span>
           </Link>
 
-          {/* Sağ grup: nav + dil + Parçabul butonu — Header Rebalance Round:
-              bkz. SiteHeader.tsx'teki birebir aynı gerekçe, gap-3/gap-4 →
-              gap-4/gap-5. */}
           <div className="flex items-center gap-4 xl:gap-6 shrink-0">
             <nav className="hidden xl:flex items-center gap-4 2xl:gap-6 text-[13.5px] font-medium tracking-tight text-slate-600">
               {navigation.map(({ key, label }) => (
@@ -388,11 +312,6 @@ export function LandingPage() {
               <LanguageSwitcher />
             </div>
 
-            {/* Parçabul — bkz. SiteHeader.tsx'teki birebir aynı desen
-                (Header/Supplier Assets Round): SPART header'dan tamamen
-                kaldırıldı, B2B artık tek başına duran kompakt bir buton
-                (px-4 h-9, text-[11px]) — eski dikey SPART/B2B stack'i
-                gitti. */}
             <a href={company.portalUrl} target="_blank" rel="noopener noreferrer" className="hidden xl:flex items-center justify-center gap-1.5 px-5 h-9 rounded-[4px] bg-[#1B3A8F] hover:bg-[#2547B5] text-white text-[11px] font-bold tracking-[0.03em] transition-colors group whitespace-nowrap shrink-0">
               {t.hero.ctaB2B.toUpperCase()}
               <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
@@ -411,7 +330,6 @@ export function LandingPage() {
           </div>
         </div>
 
-        {/* Mobile nav panel */}
         <div id="do-landing-mobile-nav" className={`do-mobile-panel xl:hidden border-slate-200 ${mobileOpen ? "do-open border-t" : ""}`}>
           <div>
             <nav className="w-full px-6 py-3 flex flex-col">
@@ -461,14 +379,6 @@ export function LandingPage() {
               <span className="text-[#7d9bea] text-xs font-bold uppercase tracking-[0.3em]">{t.hero.eyebrow}</span>
             </div>
 
-            {/* Hero Görsel Turu: titleLine1 artık do-hero-line (beyaz→%55
-                saydam gradyan) DEĞİL, düz beyaz. Mobil kırılımda (dar
-                genişlik, object-[88%_50%] kırpımı) uzun ifade 3 satıra
-                sarınca box-decoration-break:clone HER satıra kendi gradyan
-                kuyruğunu uyguluyor — "OTOMOTİV" ve "AFTERMARKET'İN" kelime
-                sonları, görselin açık gri bina duvarıyla çakışıp neredeyse
-                okunamaz hale geliyordu (canlı mobil QA'da tespit edildi,
-                bkz. Operasyon hero'sundaki birebir aynı kök neden). */}
             <h1
               ref={ref}
               className="do-reveal do-d1 text-[clamp(26px,8vw,34px)] sm:text-5xl md:text-6xl lg:text-[clamp(48px,8.4vh,80px)] font-black leading-[1.05] sm:leading-[1.0] mb-4 lg:mb-6 tracking-[-0.02em] break-words"
@@ -502,7 +412,6 @@ export function LandingPage() {
         </>)}
       </HeroCarousel>
 
-      {/* Rakamlarla Güç */}
       <section className="relative bg-[#f4f6f9] border-y border-slate-200 py-24 md:py-32 overflow-hidden">
         <div className="absolute inset-0 do-grid-bg-light"></div>
         <div className="absolute left-0 top-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#1B3A8F]/40 to-transparent"></div>
@@ -541,20 +450,6 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* İŞ ORTAKLARIMIZ (navy) — 3 şerit, dönüşümlü yönlerde kayan marka logoları.
-          Homepage Logo Reposition Turu: bu bölüm eskiden Operasyon & Lojistik'in
-          ALTINDAYDI (sayfanın çok aşağısında) — kullanıcı talebiyle Power
-          Metrics'in HEMEN ALTINA taşındı, böylece ölçek iddiası (100+ Marka/
-          81 İl/Kuruluş) hemen ardından somut marka kanıtıyla pekişiyor. JSX
-          birebir taşındı — yeniden yazılmadı, kopyalanmadı (eski konumundan
-          tamamen kaldırıldı, tek bir yerde var). IntersectionObserver tabanlı
-          tickerReady lazy-load (rootMargin: 1200px) konumdan bağımsız çalışır
-          — bkz. üstteki hook tanımı — bu taşımayla bozulmadı, yalnızca bölüm
-          artık ilk viewport'a daha yakın olduğu için tetiklenmesi erken olur
-          (beklenen/istenen sonuç, "önce güven sinyali" hedefiyle tutarlı).
-          Eskiden "Tedarikçilerimiz" — görünür terminoloji güncellendi (bkz.
-          görev talimatı §4, §11). Logolar artık orijinal marka renklerinde
-          (grayscale kaldırıldı, bkz. shared/BrandLogo.tsx). */}
       <section className="bg-[#1B3A8F] py-20 md:py-24 overflow-hidden relative">
         <div className="absolute inset-0 do-grid-bg opacity-20"></div>
         <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 mb-14">
@@ -610,17 +505,6 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* STRATEGIC PARTNERSHIP (navy) — GROUPAUTO Türkiye ve Opar BİREBİR eşit
-          boyutta iki editoryal panel: aynı kart çerçevesi, aynı tip ölçeği,
-          aynı boşluk/dolgu, aynı bilgi mimarisi (logo → açıklama → metinsel
-          kimlik satırı, uydurma rakam yok). Her iki logo da artık beyaz-
-          negatif ve doğrudan panelin lacivert zemininde duruyor — kutu/chip/
-          border yok (bkz. ortak h-11 hizalama bandı, görsel çerçeve değil).
-          Opar .ai kaynağından pdftocairo ile çıkarılmış temiz vektör SVG'nin
-          (yalnızca 3 path, rasterize değil) path fill'leri beyaza boyandı.
-          GROUPAUTO Türkiye logosu (gatr.png kaynağından, trim + webp) daha
-          sonraki bir turda sağlandı ve eski International wordmark'ın
-          yerine geçti — bkz. .map() dizisindeki logoSrc. */}
       <section className="py-20 md:py-28 relative overflow-hidden text-white" style={{ background: "linear-gradient(135deg, #1B3A8F 0%, #14275c 100%)" }}>
         <div className="absolute inset-0 do-grid-bg opacity-40"></div>
         <div className="absolute right-0 top-0 w-1/2 h-full bg-gradient-to-l from-white/5 to-transparent pointer-events-none"></div>
@@ -641,31 +525,7 @@ export function LandingPage() {
           </div>
 
           <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
-            {/* GROUPAUTO Türkiye logosu: gatr.png kaynağından (kullanıcı
-                sağladı) — trim edilip küçük bir kenar boşluğuyla webp'e
-                dönüştürüldü, sanat yeniden çizilmedi/bozulmadı. Zaten beyaz-
-                negatif olarak geldiği için doğrudan panelin lacivert
-                zemininde duruyor, Opar'ın beyaz SVG'siyle birebir aynı
-                muamele (kutu/chip/border yok, ortak h-11 hizalama bandı).
 
-                Aktif Durum Turu: her panelin bir activeLogoSrc'si var —
-                dolduysa panel etkileşimli (hover/focus/tap ile beyaz
-                yüzeye geçer, ilgili renkli logo çapraz geçişle görünür).
-                Opar: opar-logo.svg (opar-logo-white.svg ile AYNI path
-                geometrisi, yalnızca dolgu rengi lacivert). GROUPAUTO
-                Türkiye Turu 2 (bu tur): kullanıcı orijinal renkli logoyu
-                sağladı (groupauto-turkiye-logo-color.webp) — mevcut beyaz-
-                negatif wordmarkla (groupauto-turkiye-logo.webp) AYNI
-                kompozisyon (G-simge + GROUPAUTO + Türkiye), rozet değil;
-                en-boy oranı doğrulandı (900:183 ≈ 4.92:1 negatif,
-                2000:408 ≈ 4.90:1 renkli — aynı sanatın farklı çözünürlükte
-                dışa aktarımı, kırpma/oran farkı yok). Artık Opar ile
-                BİREBİR aynı etkileşim MEKANİĞİni kullanıyor (hover/focus/tap
-                machinery ortak) — yalnızca aktif YÜZEY RENGİ marka bazlı
-                ayrıştı: GROUPAUTO aktifte beyaz zemin, Opar aktifte sarı
-                zemin (bg-[#FBBF24], kullanıcı talebi) kullanıyor; lacivert
-                logo/metin renkleri her iki zeminde de yeterli kontrastla
-                okunduğu için değişmedi. */}
             {[
               { id: "groupauto", data: t.partnership.groupauto, logoSrc: "/images/groupauto-turkiye-logo.webp", logoAlt: "GROUPAUTO Türkiye", logoW: 900, logoH: 183, activeLogoSrc: "/images/groupauto-turkiye-logo-color.webp" as string | null, refClass: "do-reveal-left" },
               { id: "opar", data: t.partnership.opar, logoSrc: "/images/opar-logo-white.svg", logoAlt: "Opar", logoW: 849, logoH: 341, activeLogoSrc: "/images/opar-logo.svg" as string | null, refClass: "do-reveal-right" },
@@ -696,17 +556,10 @@ export function LandingPage() {
                     } ${isInteractive ? "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#1B3A8F]" : ""}`}
                   >
                     {!isActive && <div className="do-card-beam"></div>}
-                    {/* Logo çerçevesiz: her iki logo da (GROUPAUTO zaten beyaz-negatif,
-                        Opar artık beyaz-negatif SVG olarak) doğrudan panelin lacivert
-                        zemininde duruyor — kutu/chip/border yok. Ortak h-11 yükseklik
-                        bandı yalnızca hizalama için, görsel bir çerçeve değil. */}
+
                     <div className="relative z-10 flex items-center justify-between gap-4 mb-7">
                       <div className="h-11 flex items-center shrink-0 relative">
-                        {/* Çapraz geçiş: iki görsel de baştan render edilip opacity ile
-                            geçiş yapıyor (src DEĞİŞTİRİLMİYOR) — "logo değişiminde
-                            yükleme parlaması/boş görüntü olmasın" kısıtı için; ikinci
-                            görsel önceden yüklenmemiş olsaydı ilk hover'da bir an boş
-                            kalabilirdi. */}
+
                         <img
                           src={logoSrc}
                           alt={logoAlt}
@@ -728,18 +581,11 @@ export function LandingPage() {
                         {data.eyebrow}
                       </span>
                     </div>
-                    {/* Logo altında marka adı tekrarı kaldırıldı — logo kendisi
-                        kimliği zaten taşıyor (görev talimatı). Açıklama, logo
-                        satırının mb-7 boşluğunun hemen ardından doğal olarak
-                        başlıyor; ayrı bir üst boşluk eklenmedi. */}
+
                     <p className={`relative z-10 text-sm leading-relaxed font-light transition-colors duration-300 ${isActive ? "text-[#1B3A8F]/85" : "text-blue-100/70"}`}>
                       {data.body}
                     </p>
-                    {/* GROUPAUTO Türkiye ve Opar artık aynı biçimde: doğrulanmamış
-                        uluslararası rakamlar yerine sessiz, metinsel bir kimlik
-                        satırı — iki panel arasında birebir aynı bilgi mimarisi,
-                        tam görsel simetri (görev talimatı: "equal content
-                        hierarchy"). */}
+
                     <div className={`relative z-10 mt-6 pt-6 border-t transition-colors duration-300 ${isActive ? (isOpar ? "border-[#1B3A8F]/15" : "border-slate-200") : "border-white/10"}`}>
                       <div className={`text-xs font-black uppercase tracking-[0.2em] transition-colors duration-300 ${isActive ? "text-[#1B3A8F]" : "text-white"}`}>
                         {data.identifier}
@@ -753,7 +599,6 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* OPERATIONS & LOGISTICS (dark) */}
       <section className="relative overflow-hidden bg-[#0e1016] text-white">
         <div className="absolute inset-0 do-grid-bg"></div>
 
@@ -812,7 +657,6 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* Ana sayfada son iki haber, bağlantıda tüm haberler. */}
       <section className="py-20 md:py-28 bg-white">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="mb-14 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
@@ -854,11 +698,7 @@ export function LandingPage() {
                   <p className={`text-slate-500 leading-[1.8] font-light ${isLead ? "text-[15px] max-w-xl" : "text-[14px]"}`}>
                     {item.summary[lang]}
                   </p>
-                  {/* Mobil Okunurluk Turu: dokunmatik cihazda hover hiç
-                      tetiklenmediği için "Devamını Oku" ipucu görünmez
-                      kalıyordu — artık varsayılan görünür, yalnızca GERÇEK
-                      hover destekleyen cihazlarda (fare/trackpad) başlangıçta
-                      soluk kalıp hover'da beliriyor. */}
+
                   <span className="inline-flex items-center gap-1.5 mt-5 text-[13px] font-semibold text-[#1B3A8F] opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 transition-opacity">
                     {t.agenda.readMore} <ArrowRight className="w-3.5 h-3.5" />
                   </span>
@@ -869,7 +709,6 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* CTA BAND (navy) */}
       <section className="relative py-16 md:py-24 bg-[#1B3A8F] overflow-hidden text-white">
         <div className="absolute inset-0 do-grid-bg opacity-30"></div>
         <div className="absolute -right-20 top-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-white/5 blur-3xl pointer-events-none"></div>
@@ -897,9 +736,6 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* "Siteden ayrılıyorsunuz" onayı — yalnızca dokunmatik cihazda, marka
-          şeridindeki bir logoya dokunulduğunda devreye girer (bkz.
-          BrandLogo onNavigateAttempt). Masaüstü tıklaması bunu hiç görmez. */}
       <div
         className={`fixed inset-0 z-[90] flex items-center justify-center p-6 transition-opacity duration-200 ${
           confirmBrand ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"

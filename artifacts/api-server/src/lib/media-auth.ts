@@ -1,7 +1,7 @@
 import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import cookieParser from "cookie-parser";
 import { json, Router, type Request, type Response, type NextFunction } from "express";
-import { pool } from "@workspace/db";
+import { pool } from "./database";
 import { checkMediaLoginRateLimit, setRateLimitHeaders } from "./rate-limit";
 
 const origin = process.env.MEDIA_ADMIN_ORIGIN;

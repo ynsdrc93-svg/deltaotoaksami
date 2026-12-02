@@ -1,7 +1,6 @@
 export interface Representative {
   id: string;
   name: string;
-  channel: string;
   provinces: number[];
   phone: string;
   photoUrl?: string;

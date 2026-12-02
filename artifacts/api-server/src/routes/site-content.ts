@@ -1,9 +1,8 @@
 import { fileURLToPath } from "node:url";
-import { representativeDefaults, representativeFields } from "../lib/representative-defaults";
 import { randomUUID } from "node:crypto";
 import express, { Router } from "express";
 import { prepareMedia } from "../lib/media-file";
-import { pool } from "@workspace/db";
+import { pool } from "../lib/database";
 
 const sections = new Set([
   "home", "about", "partners", "operations", "careers", "contact", "news", "newsArchive", "spart",
@@ -19,19 +18,23 @@ const publicFields = `
   FROM (
     SELECT section, published FROM site_content WHERE section <> 'representatives'
     UNION ALL
-    SELECT 'representatives', $1::jsonb || COALESCE(
+    SELECT 'representatives', COALESCE((
+      SELECT jsonb_object_agg(r.id || '.' || f.key, f.value)
+      FROM representative_defaults r CROSS JOIN LATERAL jsonb_each(r.fields) AS f
+    ), '{}'::jsonb) || COALESCE(
       (SELECT published FROM site_content WHERE section = 'representatives'), '{}'::jsonb)
   ) AS sections CROSS JOIN LATERAL jsonb_each(published) AS field
-  WHERE section NOT IN ('representatives', 'brands') OR (
+  WHERE (section <> 'representatives' OR field.key NOT LIKE '%.channel')
+    AND (section NOT IN ('representatives', 'brands') OR (
     (field.key NOT LIKE 'new.%' OR published -> (split_part(field.key, '.', 1) || '.' ||
        split_part(field.key, '.', 2) || '.record') = 'true'::jsonb)
     AND (published -> (regexp_replace(field.key, '[^.]+$', '') || 'visible') IS DISTINCT FROM 'false'::jsonb
        OR (section = 'brands' AND field.key NOT LIKE 'new.%' AND field.key LIKE '%.visible'))
-  )`;
+  ))`;
 
 siteContent.get("/", async (_req, res) => {
   res.set("Cache-Control", "no-store");
-  const { rows } = await pool.query(`SELECT section, jsonb_object_agg(key, value) AS published FROM (${publicFields}) AS fields GROUP BY section`, [representativeFields]);
+  const { rows } = await pool.query(`SELECT section, jsonb_object_agg(key, value) AS published FROM (${publicFields}) AS fields GROUP BY section`);
   res.json(Object.fromEntries(rows.map(({ section, published }) => [section, published])));
 });
 
@@ -39,8 +42,11 @@ siteEditor.get("/:section", async (req, res) => {
   const { section } = req.params;
   if (!sections.has(section)) { res.sendStatus(404); return; }
   const { rows: [record] } = await pool.query("SELECT draft, published, revision FROM site_content WHERE section = $1", [section]);
+  const defaults = section === "representatives"
+    ? (await pool.query("SELECT COALESCE(jsonb_object_agg(id, fields), '{}'::jsonb) AS value FROM representative_defaults")).rows[0].value
+    : undefined;
   res.json({ ...(record ?? { draft: {}, published: {}, revision: 0 }),
-    ...(section === "representatives" ? { defaults: representativeDefaults } : {}) });
+    ...(defaults ? { defaults } : {}) });
 });
 
 siteEditor.put("/:section", async (req, res) => {
@@ -53,7 +59,7 @@ siteEditor.put("/:section", async (req, res) => {
     return;
   }
   const entries = Object.entries(draft);
-  if (entries.length > 800 || entries.some(([key, value]) =>
+  if (entries.length > 800 || (section === "representatives" && entries.some(([key]) => key.endsWith(".channel"))) || entries.some(([key, value]) =>
     !/^[\p{L}\d_-]+(\.[\p{L}\d_-]+)*$/u.test(key) || key.length > 180 ||
     typeof value !== "boolean" && (typeof value !== "string" || value.length > 12000))) {
     res.status(400).json({ error: "İçerik alanlarını ve uzunluklarını kontrol edin." });
@@ -120,10 +126,10 @@ siteImageEditor.post("/", express.raw({ type: siteImageTypes, limit: "8mb", infl
 siteImages.get("/:id", async (req, res) => {
   if (!imageId.test(req.params.id)) { res.sendStatus(404); return; }
   const { rows: [image] } = await pool.query(`
-    SELECT mime, bytes FROM site_images WHERE id = $2
+    SELECT mime, bytes FROM site_images WHERE id = $1
     AND EXISTS (
-      SELECT 1 FROM (${publicFields}) AS fields WHERE fields.value = to_jsonb($3::text)
-    )`, [representativeFields, req.params.id, `/api/site/images/${req.params.id}`]);
+      SELECT 1 FROM (${publicFields}) AS fields WHERE fields.value = to_jsonb($2::text)
+    )`, [req.params.id, `/api/site/images/${req.params.id}`]);
   if (!image || !siteImageTypes.includes(image.mime)) { res.sendStatus(404); return; }
   res.set({ "Cache-Control": "no-store", "Content-Type": image.mime, "X-Content-Type-Options": "nosniff" }).send(image.bytes);
 });
@@ -133,11 +139,12 @@ export const sitePortraits = Router();
 sitePortraits.get("/:id.webp", async (req, res) => {
   res.set("Cache-Control", "no-store");
   const { id } = req.params;
-  if (!Object.hasOwn(representativeDefaults, id)) { res.sendStatus(404); return; }
-  const { rows } = await pool.query(
-    "SELECT published -> $1 AS visible, published ->> $2 AS replacement FROM site_content WHERE section = 'representatives'",
-    [id + ".visible", id + ".photoUrl"],
-  );
-  if (rows[0]?.visible === false || rows[0]?.replacement) { res.sendStatus(404); return; }
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) { res.sendStatus(404); return; }
+  const { rowCount } = await pool.query(`
+    SELECT 1 FROM representative_defaults r
+    LEFT JOIN site_content s ON s.section = 'representatives'
+    WHERE r.id = $1 AND (s.published -> (r.id || '.visible')) IS DISTINCT FROM 'false'::jsonb
+      AND COALESCE(s.published ->> (r.id || '.photoUrl'), '') = ''`, [id]);
+  if (!rowCount) { res.sendStatus(404); return; }
   res.sendFile(fileURLToPath(new URL("./representative-photos/" + id + ".webp", import.meta.url)));
 });

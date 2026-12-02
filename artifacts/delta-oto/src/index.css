@@ -1,22 +1,5 @@
 @import "tailwindcss";
 
-/* Performans denetimi (Pass 02): Inter artık Google Fonts'tan değil, yerel
- * (self-hosted) iki dosyadan yükleniyor — üçüncü taraf fonts.googleapis.com
- * stylesheet isteği (render-blocking, ~750ms) ve fonts.gstatic.com runtime
- * bağımlılığı tamamen kaldırıldı. Kaynak: @fontsource-variable/inter
- * (SIL Open Font License — Google Fonts'un servis ettiği AYNI font, aynı
- * lisans). Yalnızca gerçekten kullanılan iki unicode alt kümesi tutuldu:
- * latin (temel Latin + noktasız ı, U+0131) ve latin-ext (ğ Ğ ş Ş İ dahil
- * Türkçe karakterler, U+0100-02BA). Kiril/Yunan/Vietnam alt kümeleri siteye
- * hiç uygulanmadığından dahil edilmedi. Değişken (variable) font — tek
- * dosya 100-900 arası TÜM ağırlıkları kapsıyor (sitede fiilen kullanılan
- * 300/400/500/600/700/900 dahil — bkz. grep bulgusu, 800 hiç kullanılmıyor
- * ama variable font'ta bu zaten fark etmiyor, ek maliyeti yok). Yalnızca
- * normal (italic değil) still — Google Fonts URL'i de yalnızca upright
- * ağırlıkları istiyordu (ital ekseni hiç talep edilmemişti), bu yüzden
- * sitedeki 2 "italic" kullanımı ÖNCEDEN de tarayıcının sentetik (faux)
- * eğik render'ıyla gösteriliyordu — gerçek italic dosyası eklemek görsel
- * bir DEĞİŞİKLİK olurdu, bu yüzden bilinçli olarak eklenmedi. */
 @font-face {
   font-family: 'Inter';
   font-style: normal;
@@ -33,22 +16,6 @@
   src: url('/fonts/inter-latin-ext-wght-normal.woff2') format('woff2-variations');
   unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
 }
-/* Performans denetimi (Pass 02) bulgusu: components/ui/ altındaki 55
- * shadcn/ui bileşeninden yalnızca card.tsx gerçekten kullanılıyor
- * (not-found.tsx üzerinden) — diğer 54'ü hiçbir yerden import edilmiyor,
- * yalnızca "temel altyapı" olarak duruyor (bkz. CLAUDE.md §3). Tailwind v4
- * içerik taraması varsayılan olarak TÜM .tsx dosyalarını (kullanılmayanlar
- * dahil) tarayıp class string'lerine göre CSS üretiyordu — bu da tek
- * kullanılmayan bir bileşen kitaplığının ~54 dosyasının class'larını global
- * index.css'e (homepage'in render-blocking kritik yolunda) taşıyordu
- * (~43KB / ~33KB raw, ~%33 CSS küçülmesi ile doğrulandı). Bu iki satır
- * yalnızca TARAMAYI kısıtlıyor — dosyaların kendisine dokunulmadı, hepsi
- * hâlâ diskte ve import edilebilir durumda. Yeni bir shadcn bileşeni
- * kullanılmaya başlanırsa (ör. dialog.tsx), bu satırların altına
- * `@source "./components/ui/dialog.tsx";` gibi bir istisna eklenmeli —
- * aksi halde o bileşenin class'ları sessizce stilsiz kalır. */
-@source not "./components/ui";
-@source "./components/ui/card.tsx";
 
 @layer base {
   * {
@@ -64,13 +31,6 @@
     -moz-osx-font-smoothing: grayscale;
   }
 }
-
-/* ---------------------------------------------------------------------
-   Delta Oto shared design system
-   Originally defined only inside LandingPage.tsx's own <style> tag;
-   centralized here so every page and SiteHeader/SiteFooter can use the
-   same reveal/card/motion language. See CLAUDE.md section 2.
-   ------------------------------------------------------------------- */
 
 .do-page, .do-site { font-family: 'Inter', sans-serif; }
 
@@ -100,16 +60,6 @@
 }
 .do-reveal-right.do-in { opacity: 1; transform: none; }
 
-/* Operasyon Altyapısı "zincirleme sorumluluk" düzeni — soyut node/edge SVG
-   ağ diyagramının YERİNE geçti; o görsel dil ("dots + lines + circles")
-   kullanıcı tarafından anlamsız bulunduğu için tamamen kaldırıldı. Bağlayıcı
-   çizgiler SVG değil, tek bir <div> — do-reveal'daki aynı do-in
-   tetikleyicisiyle (useReveal) büyür, "bağlantı kuruluyor" hissini dekoratif
-   değil, anlamlı bir geçiş olarak taşır. .do-flow-line dikey (mobil, alt alta
-   yığılan düzen); .do-flow-line-h yatay kardeşi — Görsel/UX Düzeltme Turu
-   (§3-4) sonrası masaüstü kompozisyonu dikeyden yataya döndüğünde eklendi
-   (16:9 tek-sahne gereksinimi: bölgesel/merkezi/ulusal bloklar artık alt
-   alta değil yan yana, bağlayıcılar da buna göre yatay büyüyor). */
 .do-flow-line {
   transform: scaleY(0);
   transform-origin: top;
@@ -193,7 +143,6 @@
   margin-bottom: 20px;
 }
 
-/* Backgrounds */
 .do-grid-bg {
   background-image:
     linear-gradient(rgba(255,255,255,0.028) 1px, transparent 1px),
@@ -292,14 +241,6 @@
   animation-iteration-count: infinite;
 }
 
-/* turkey-map-react satır-içi (inline) `cursor: pointer` stilini kendi
-   path'lerine HER ZAMAN basar — hoverable={false} olsa bile (yalnızca
-   tıklama/hover DAVRANIŞINI kapatır, cursor stilini değil). Satır-içi
-   stiller normal CSS kurallarından daha yüksek özgüllüğe sahiptir, bu
-   yüzden yalnızca !important onu geçebilir. Bu kural SADECE ana sayfa
-   lojistik haritasını (.do-map-decorative, bkz. LogisticsMap.tsx) kapsar —
-   RepresentativeFinderModal'daki gerçekten tıklanabilir il seçim haritası
-   bu sınıfı taşımaz ve etkilenmez. */
 .do-map-decorative svg,
 .do-map-decorative path {
   cursor: default !important;
@@ -332,12 +273,6 @@
 .do-brand-ticker { animation: do-ticker 26s linear infinite; display: flex; width: max-content; }
 .do-brand-ticker-reverse { animation: do-ticker-reverse 30s linear infinite; display: flex; width: max-content; }
 
-/* Dur-on-hover SADECE gerçek hover cihazlarında (fare/trackpad) uygulanır.
-   (hover: hover) olmayan dokunmatik cihazlarda bir dokunuş CSS :hover'ı
-   "yapışık" bırakabiliyordu — kullanıcı şeride dokununca animasyon
-   duruyormuş/takılıyormuş gibi hissettiriyordu. Akış mobilde her zaman
-   sürekli/pürüzsüz kalsın diye bu davranış yalnızca hover-capable
-   cihazlara has kılındı. */
 @media (hover: hover) {
   .do-ticker-inner:hover { animation-play-state: paused; }
   .do-brand-ticker:hover, .do-brand-ticker-reverse:hover { animation-play-state: paused; }
@@ -391,13 +326,6 @@
 }
 .do-chip-expand { animation: do-chip-expand 0.2s ease-out both; }
 
-/* Tedarikçiler kategori gezgini — aile endeksi ve alt kategori satırlarında
-   "spotlight" hissi: bir satır hover edilirken KOMŞU satırlar (hover'daki ve
-   kalıcı olarak seçili olan hariç) hafifçe geri çekilir (opacity düşer).
-   Saf CSS :hover + :not(:hover) — hiçbir React state'ine dokunmaz, bu yüzden
-   hover'ın committed seçimi (activeIdx) etkilemesi mimari olarak mümkün
-   değil; yalnızca fare listenin İÇİNDEYKEN geçerlidir, ayrılınca tüm
-   satırlar anında tam opaklığa döner. */
 .do-index-list:hover .do-index-row:not(:hover):not(.do-index-row-active) {
   opacity: 0.55;
 }
@@ -412,11 +340,6 @@
   border-radius: 6px;
 }
 
-/* Yasal sayfalar (KVKK/Gizlilik/Çerez) gövde metni — LegalPageLayout'un
-   children'ı olarak gelen numaralı <section>'ları tek yerden biçimlendirir,
-   üç sayfada da her <h2>/<p>/<ul>'a tekrar tekrar aynı Tailwind sınıflarını
-   yazmak yerine. scroll-margin-top, TOC'taki #çapa linklerinin sticky
-   header'ın altında kalmamasını sağlar (en yüksek header durumu ~112px). */
 .do-legal-prose section {
   scroll-margin-top: 120px;
 }
@@ -469,14 +392,6 @@
   inset: -6px;
 }
 
-/* İnce ama GÖRÜNÜR scrollbar — bağımsız kaydırılan bölgelerin (Hakkımızda
-   kronolojisi) "burada kaydırılabilir" olduğu keşfedilebilsin diye. Renkler
-   koyu zeminde (lacivert) varsayılan; --do-scroll-thumb/-track ile
-   ezilebilir. WebKit/Blink'te ::-webkit-scrollbar kullanılır (iOS Safari
-   dahil kalıcı/görünür çizer); standart scrollbar-width/-color YALNIZCA bu
-   pseudo'yu tanımayan motorlara (Firefox) verilir — Chrome 121+/Safari 18.2+
-   standart özellik görürse ::-webkit-scrollbar stilini yok sayardı.
-   Kaydırma davranışına (overscroll zincirlemesi vb.) dokunmaz. */
 .do-thin-scroll::-webkit-scrollbar { width: 6px; }
 .do-thin-scroll::-webkit-scrollbar-track {
   background: var(--do-scroll-track, rgba(255, 255, 255, 0.1));

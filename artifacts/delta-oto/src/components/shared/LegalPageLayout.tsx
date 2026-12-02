@@ -37,7 +37,6 @@ export function LegalPageLayout({
             {lastUpdatedLabel}
           </p>
 
-
         </div>
       </section>
 

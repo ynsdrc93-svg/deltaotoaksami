@@ -7,11 +7,6 @@ import { ScrollToTop } from "@/components/shared/ScrollToTop";
 import { SiteAnnouncement } from "@/components/shared/SiteAnnouncement";
 import { useLang } from "@/lib/i18n";
 
-// Ana sayfa dışındaki tüm rotalar lazy-load edilir — ilk yüklemede yalnızca
-// LandingPage'in kodu indirilir, ziyaret edilmeyen sayfaların kodu asla
-// istemciye gitmez (bkz. CLAUDE.md performans notları). Named export'lar
-// React.lazy'nin beklediği { default } şekline sarılıyor; not-found zaten
-// default export olduğu için doğrudan kullanılabiliyor.
 const HakkimizdaPage = lazy(() => import("@/pages/HakkimizdaPage").then((m) => ({ default: m.HakkimizdaPage })));
 const GundemDetailPage = lazy(() => import("@/pages/GundemDetailPage").then((m) => ({ default: m.GundemDetailPage })));
 const TedarikciPage = lazy(() => import("@/pages/TedarikciPage").then((m) => ({ default: m.TedarikciPage })));
@@ -27,10 +22,6 @@ const SiteAdminPage = lazy(() => import("@/pages/SiteAdminPage"));
 const MediaAdminPage = lazy(() => import("@/pages/MediaAdminPage"));
 const NotFound = lazy(() => import("@/pages/not-found"));
 
-// Tüm iç sayfalar koyu (#0e1016) bir hero ile açılıyor — Suspense fallback'i
-// aynı renkte, tam yükseklikte, boş/spinnersız bir yüzey: ne beyaz flaş ne de
-// jenerik bir spinner. Sayfa hazır olduğunda içerik bu yüzeyin üstüne akar,
-// CLS'e yol açacak bir sıçrama olmaz.
 function RouteFallback() {
   return <div className="min-h-screen bg-[#0e1016]" aria-hidden="true" />;
 }

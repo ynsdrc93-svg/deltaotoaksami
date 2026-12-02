@@ -3,7 +3,6 @@ import express, { type Express, type ErrorRequestHandler } from "express";
 import pinoHttp from "pino-http";
 import router from "./routes";
 import { logger } from "./lib/logger";
-import type { ApiErrorBody } from "@workspace/api-zod";
 
 const app: Express = express();
 app.disable("x-powered-by");
@@ -72,7 +71,7 @@ const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
     res.status(err.status).json({ error: err.status === 413 ? "Dosya veya istek boyutu sınırı aşıldı." : "İstek biçimi desteklenmiyor." });
     return;
   }
-  const body: ApiErrorBody = { error: "Beklenmeyen bir hata oluştu, lütfen tekrar deneyin." };
+  const body = { error: "Beklenmeyen bir hata oluştu, lütfen tekrar deneyin." };
   res.status(500).json(body);
 };
 app.use(errorHandler);

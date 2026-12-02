@@ -2,7 +2,7 @@ import type { Representative } from "./representatives";
 import { addedCopy, useOverrides, useSiteCopy } from "./site-content";
 
 export const newRepresentative = {
-  name: "", provinces: "", phone: "", email: "", channel: "Aftermarket", side: "",
+  name: "", provinces: "", phone: "", email: "", side: "",
   general: false, photoUrl: "", visible: true,
 };
 
@@ -15,10 +15,10 @@ export function useSiteRepresentatives(): Representative[] {
   const existing = useSiteCopy("representatives", defaults);
   const added = addedCopy(fields, newRepresentative);
   return Object.entries({ ...added, ...existing }).flatMap(([id, member]) => {
-    const { name, provinces, phone, email, channel, side, general, photoUrl, visible } = member;
+    const { name, provinces, phone, email, side, general, photoUrl, visible } = member;
     if (!visible || !name.trim() || !phone.trim() || !email.trim()) return [];
     const plates = new Set(provinces.split(",").map(plate => Number(plate.trim())).filter(plate => Number.isInteger(plate) && plate >= 1 && plate <= 81));
-    return [{ id, name, phone, email, channel, general, photoUrl, provinces: [...plates],
+    return [{ id, name, phone, email, general, photoUrl, provinces: [...plates],
       side: side === "Avrupa" || side === "Anadolu" ? side : undefined }];
   });
 }
