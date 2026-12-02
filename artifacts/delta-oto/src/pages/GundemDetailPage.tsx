@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { mediaApi, toAgenda, type MediaPost } from "@/lib/media";
 import React from "react";
 import { Link, useParams } from "wouter";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { SiteHeader } from "@/components/shared/SiteHeader";
 import { SiteFooter } from "@/components/shared/SiteFooter";
 import { useReveal } from "@/hooks/use-motion";
@@ -99,18 +99,6 @@ export function GundemDetailPage() {
           ))}
 
           <NewsMedia key={item.slug} media={item.media} lang={lang} />
-
-          {item.sourceUrl && (
-            <a
-              href={item.sourceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 mt-8 text-[14px] font-semibold text-[#1B3A8F] hover:text-[#2547B5] transition-colors"
-            >
-              {lang === "tr" ? "Kaynağı Gör" : "View Source"}
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
-          )}
 
           <div className="mt-14 pt-8 border-t border-slate-200">
             <Link href={backHref} className="inline-flex items-center gap-2 text-[13px] font-semibold text-slate-500 hover:text-[#1B3A8F] transition-colors">

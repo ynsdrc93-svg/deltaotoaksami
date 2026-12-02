@@ -24,7 +24,8 @@ const publicFields = `
     ), '{}'::jsonb) || COALESCE(
       (SELECT published FROM site_content WHERE section = 'representatives'), '{}'::jsonb)
   ) AS sections CROSS JOIN LATERAL jsonb_each(published) AS field
-  WHERE (section <> 'representatives' OR field.key NOT LIKE '%.channel')
+  WHERE (section <> 'newsArchive' OR field.key NOT LIKE '%.sourceUrl')
+    AND (section <> 'representatives' OR field.key NOT LIKE '%.channel')
     AND (section NOT IN ('representatives', 'brands') OR (
     (field.key NOT LIKE 'new.%' OR published -> (split_part(field.key, '.', 1) || '.' ||
        split_part(field.key, '.', 2) || '.record') = 'true'::jsonb)

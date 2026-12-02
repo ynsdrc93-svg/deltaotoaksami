@@ -37,7 +37,6 @@ export function toAgenda(post: MediaPost | MediaSummary): AgendaItem {
     body: { tr: body?.tr.split(/\n+/).filter(Boolean) ?? [], en: body?.en.split(/\n+/).filter(Boolean) ?? [] },
     date: { tr: localizedDate("tr-TR"), en: localizedDate("en-GB") },
     category: { tr: "Haber", en: "News" },
-    sourceType: "article",
     featured: false,
   };
 }

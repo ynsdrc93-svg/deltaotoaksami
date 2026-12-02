@@ -13,6 +13,8 @@ Node.js 24, pnpm 10.34.9 ve PostgreSQL 17 ile doğrulandı. Komutları proje kö
    psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -f database/kurulum.sql
    ```
 
+   Mevcut kurulumda haber arşivini eklemek için proje kökünden `psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -f database/0005_news_archive.sql` komutunu çalıştırın. İşlem mevcut kayıtları korur.
+
 3. Bağımlılıkları kurup kaynak kodu derleyin.
 
    ```bash
@@ -33,7 +35,7 @@ Node.js 24, pnpm 10.34.9 ve PostgreSQL 17 ile doğrulandı. Komutları proje kö
 | Konum | İçerik |
 | --- | --- |
 | PostgreSQL başlangıç verisi | Sitede yayımlanan 35 temsilcinin il atamaları, adı ve iş iletişim bilgileri. |
-| PostgreSQL yönetim tabloları | Panel düzenlemeleri, site görselleri, haberler ve haber dosyaları. Oturum ve giriş denemesi tabloları ilk kurulumda boştur. |
+| PostgreSQL yönetim tabloları | Panel düzenlemeleri, site görselleri, haberler ve haber dosyaları. Başlangıç haberlerinin fotoğrafları, video, kapak ve küçük görselleri de PostgreSQL’de saklanır. Kaynak adresleri yalnızca iç arşiv kaydında tutulur. Oturum ve giriş denemesi tabloları ilk kurulumda boştur. |
 | Ön yüz kaynakları | İki dilde sayfalar, yayımlanmış başlangıç haberleri, marka ve ürün grupları. Panelden yapılan değişiklikler PostgreSQL'de saklanır. |
 | Uygulama dosyaları | Kullanılan sayfa görselleri, logolar, yazı tipleri ve API üzerinden sunulan 35 portre. |
 
