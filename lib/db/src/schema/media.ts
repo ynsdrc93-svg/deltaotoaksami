@@ -24,3 +24,15 @@ export const mediaAdminSessionsTable = pgTable("media_admin_sessions", {
   tokenHash: text("token_hash").primaryKey(),
   expiresAt: date("expires_at").notNull(),
 });
+
+export const newsArchivePostsTable = pgTable("news_archive_posts", {
+  slug: text("slug").primaryKey(),
+  sourceUrl: text("source_url"),
+});
+
+export const newsArchiveAssetsTable = pgTable("news_archive_assets", {
+  name: text("name").primaryKey(),
+  postSlug: text("post_slug").notNull().references(() => newsArchivePostsTable.slug),
+  mime: text("mime").notNull(),
+  bytes: bytea("bytes").notNull(),
+});

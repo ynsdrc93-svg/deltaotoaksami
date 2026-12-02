@@ -48,10 +48,25 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
   return <context.Provider value={values}>{children}</context.Provider>;
 }
 
+function newsAssetOverride(original: CopyValue, value: CopyValue) {
+  if (typeof value !== "string") return original;
+  const path = value.replace(/^\/images\/news\//, "/api/news/archive/");
+  return /^\/api\/(?:news\/archive\/[a-z0-9-]+\.(?:webp|mp4)|(?:media\/assets|site\/images)\/[a-f0-9-]{36})$/.test(path) ? path : original;
+}
+
 export function useSiteCopy<T>(section: string, defaults: T): T {
   const overrides = useContext(context)[section];
-  return useMemo(() => !overrides ? defaults : mapCopy(defaults, (path, original) =>
-    Object.hasOwn(overrides, path) ? safeOverride(path, original, overrides[path]) : original) as T, [defaults, overrides]);
+  return useMemo(() => {
+    if (!overrides) return defaults;
+    return mapCopy(defaults, (path, original) => {
+      if (!Object.hasOwn(overrides, path)) return original;
+      const value = overrides[path];
+      if (section === "newsArchive" && /\.media\.\d+\.(src|poster|thumbnail)$/.test(path)) {
+        return newsAssetOverride(original, value);
+      }
+      return safeOverride(path, original, value);
+    }) as T;
+  }, [defaults, overrides, section]);
 }
 
 export function useOverrides(section: string) {

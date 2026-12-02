@@ -1,3 +1,4 @@
+import { serveMedia } from "../lib/serve-media";
 import { hasExpectedSignature } from "../lib/media-file";
 import { randomUUID } from "node:crypto";
 import express, { Router } from "express";
@@ -58,39 +59,11 @@ route.get("/assets/:id", async (req, res) => {
   const visible = "FROM media_assets JOIN media_posts ON slug = post_slug WHERE id = $1 AND published_at IS NOT NULL";
   const { rows: [asset] } = await pool.query(`SELECT mime, octet_length(bytes) AS size ${visible}`, [req.params.id]);
   if (!asset || !assetTypes.has(asset.mime)) { res.sendStatus(404); return; }
-  const size: number = asset.size;
-  const rangeHeader = req.get("range");
-  let start = 0;
-  let end = size - 1;
-  if (rangeHeader) {
-    const match = /^bytes=(\d*)-(\d*)$/.exec(rangeHeader);
-    if (match?.[1]) {
-      start = Number(match[1]);
-      end = match[2] ? Math.min(end, Number(match[2])) : end;
-    } else if (match?.[2]) {
-      start = Math.max(0, size - Number(match[2]));
-    }
-    if (!match || (!match[1] && !match[2]) || start >= size || end < start) {
-      res.status(416).set("Content-Range", `bytes */${size}`).end();
-      return;
-    }
-  }
-  const length = end - start + 1;
-  let bytes: Buffer | undefined;
-  if (req.method !== "HEAD") {
-    const { rows: [chunk] } = await pool.query(`SELECT substring(bytes FROM $2 FOR $3) AS bytes ${visible}`, [req.params.id, start + 1, length]);
-    if (!chunk) { res.sendStatus(404); return; }
-    bytes = chunk.bytes;
-  }
-  res.status(rangeHeader ? 206 : 200).set({
-    "Content-Type": asset.mime,
-    "Content-Length": String(length),
-    "Accept-Ranges": "bytes",
-    "Cache-Control": "no-store",
-    "X-Content-Type-Options": "nosniff",
+  await serveMedia(req, res, asset, async (offset, length) => {
+    const { rows: [chunk] } = await pool.query(
+      `SELECT substring(bytes FROM $2 FOR $3) AS bytes ${visible}`, [req.params.id, offset + 1, length]);
+    return chunk?.bytes;
   });
-  if (rangeHeader) res.set("Content-Range", `bytes ${start}-${end}/${size}`);
-  res.end(bytes);
 });
 
 mediaAdmin.get("/posts", async (_req, res) => {

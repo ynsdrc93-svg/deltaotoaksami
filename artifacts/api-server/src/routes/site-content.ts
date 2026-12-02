@@ -14,7 +14,11 @@ export const siteEditor = Router();
 siteContent.get("/", async (_req, res) => {
   res.set("Cache-Control", "no-cache");
   const { rows } = await pool.query("SELECT section, published FROM site_content WHERE section <> 'spart' AND published <> '{}'::jsonb");
-  res.json(Object.fromEntries(rows.map(({ section, published }) => [section, published])));
+  res.json(Object.fromEntries(rows.map(({ section, published }) => [
+    section, section === "newsArchive"
+      ? Object.fromEntries(Object.entries(published).filter(([key]) => !key.endsWith(".sourceUrl")))
+      : published,
+  ])));
 });
 
 siteEditor.get("/:section", async (req, res) => {
