@@ -1,9 +1,9 @@
-import { useVisuals } from "@/lib/site-settings";
+import { PortalLogo } from "@/components/shared/PortalLogo";
 import { useSiteBrands, useSiteProductGroups } from "@/lib/site-catalog";
 import { useCompany, } from "@/lib/site-settings";
 import { useSiteCopy } from "@/lib/site-content";
 import React, { useEffect, useState } from "react";
-import { ChevronRight, ChevronLeft, ChevronDown, ArrowRight, Check, Search, X, Pause, Play } from "lucide-react";
+import { ChevronRight, ChevronLeft, ChevronDown, Check, Search, X, Pause, Play } from "lucide-react";
 import { SiteHeader } from "@/components/shared/SiteHeader";
 import { SiteFooter } from "@/components/shared/SiteFooter";
 import { BrandLogo } from "@/components/shared/BrandLogo";
@@ -462,10 +462,9 @@ function CategoryExplorer({ categories, brands, lang, t }: { categories: Product
               href={company.portalUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#1B3A8F] hover:text-[#2547B5] transition-colors shrink-0 group"
+              className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white px-3 py-1.5 transition-colors hover:border-[#1B3A8F]/50 focus-visible:outline-offset-2"
             >
-              {t.viewInB2B}
-              <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+              <PortalLogo />
             </a>
           </div>
           <CategoryBrandRefs category={active} brands={brands} />
@@ -639,10 +638,9 @@ function CategoryExplorer({ categories, brands, lang, t }: { categories: Product
                 href={company.portalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[#1B3A8F] hover:text-[#2547B5] transition-colors shrink-0 group"
+                className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white px-3 py-1.5 transition-colors hover:border-[#1B3A8F]/50 focus-visible:outline-offset-2"
               >
-                {t.viewInB2B}
-                <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                <PortalLogo />
               </a>
             </div>
             <CategoryBrandRefs category={active} brands={brands} />
@@ -876,7 +874,6 @@ function ReasonsRail({
 
 export function TedarikciPage() {
   const lang = useLang();
-  const visuals = useVisuals();
   const company = useCompany();
   const t = useSiteCopy("partners", content)[lang];
   useDocumentMeta(t.meta.title, t.meta.description);
@@ -933,12 +930,45 @@ export function TedarikciPage() {
             href={company.portalUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="do-reveal do-d3 do-tap-target inline-flex items-center gap-2.5 bg-[#1B3A8F] hover:bg-[#2547B5] text-white font-semibold px-6 py-2.5 text-[13.5px] rounded-md transition-colors shadow-[0_0_32px_rgba(27,58,143,0.3)] group"
+            className="do-reveal do-d3 inline-flex min-h-11 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white px-3 py-1.5 transition-colors hover:border-[#1B3A8F]/50 focus-visible:outline-offset-2"
           >
-            {t.hero.cta}
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+            <PortalLogo />
           </a>
         </div>
+      </section>
+
+      {/* NEDEN DELTA OTO — white. Tur 3 Yeniden Kurulum: eski 4 sütunlu
+          eşit-grid (50+ güven bloğu + 3 madde yan yana) TAMAMEN kaldırıldı.
+          Yeni hiyerarşi yukarıdan aşağıya: başlık → tek seferlik, ortalanmış
+          "50+ Yıldır / Otomotiv Aftermarket Deneyimi" güçlü deneyim ifadesi
+          (artık dar bir ilk-sütun kutusuna sıkışmıyor, section'ın tam
+          genişliğini kullanıyor) → yedi kartlık tek yönlü kayan bant (bkz.
+          ReasonsRail — Kariyer'in Yan Haklar bant MANTIĞI yeniden kullanıldı,
+          fotoğraf/metin içeriği değil). "50+" yalnızca burada bir kez
+          geçiyor, kartların hiçbirinde tekrar etmiyor. */}
+      <section className="bg-white py-20 md:py-24 overflow-x-clip">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div ref={reveal} className="do-reveal mb-10 md:mb-14 text-center">
+            <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#1B3A8F]">{t.advantages.eyebrow}</span>
+            <h2 className="text-3xl md:text-4xl font-black text-slate-900 mt-2 tracking-tight">{t.advantages.heading}</h2>
+          </div>
+          {/* "50+" baskın vurgu, "Yıldır" ona ORANTILI (em birimiyle ana
+              rakamın font-size'ına bağlı — her breakpoint'te otomatik doğru
+              oran, ayrı sm/md/lg sınıfı tekrarına gerek yok). whitespace-nowrap:
+              320px'te bile ölçümle doğrulandı ("50+ Yıldır" ~221px < 272px
+              kullanılabilir genişlik) — iki sözcük ASLA satır arasında
+              bölünmüyor, "tek anlamsal birim" kısıtı garanti altında. */}
+          <div ref={reveal} className="do-reveal do-d1 text-center mb-14 md:mb-20">
+            <div className="whitespace-nowrap text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tight leading-none">
+              <span className="text-[#1B3A8F]">{t.advantages.trust.value}</span>{" "}
+              <span className="text-slate-900 text-[0.46em]">{t.advantages.trust.unit}</span>
+            </div>
+            <p className="mt-4 sm:mt-5 text-xl sm:text-2xl md:text-3xl font-bold text-slate-700 tracking-tight text-center">
+              {t.advantages.trust.sub}
+            </p>
+          </div>
+        </div>
+        <ReasonsRail items={REASONS} pauseLabel={t.advantages.pause} resumeLabel={t.advantages.resume} />
       </section>
 
       {/* MARKA DUVARI — Global Markalar / Yerli Markalar, Excel kaynağına göre
@@ -994,40 +1024,6 @@ export function TedarikciPage() {
         </div>
       </section>
 
-      {/* NEDEN DELTA OTO — white. Tur 3 Yeniden Kurulum: eski 4 sütunlu
-          eşit-grid (50+ güven bloğu + 3 madde yan yana) TAMAMEN kaldırıldı.
-          Yeni hiyerarşi yukarıdan aşağıya: başlık → tek seferlik, ortalanmış
-          "50+ Yıldır / Otomotiv Aftermarket Deneyimi" güçlü deneyim ifadesi
-          (artık dar bir ilk-sütun kutusuna sıkışmıyor, section'ın tam
-          genişliğini kullanıyor) → yedi kartlık tek yönlü kayan bant (bkz.
-          ReasonsRail — Kariyer'in Yan Haklar bant MANTIĞI yeniden kullanıldı,
-          fotoğraf/metin içeriği değil). "50+" yalnızca burada bir kez
-          geçiyor, kartların hiçbirinde tekrar etmiyor. */}
-      <section className="bg-white py-20 md:py-24 overflow-x-clip">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div ref={reveal} className="do-reveal mb-10 md:mb-14 text-center">
-            <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#1B3A8F]">{t.advantages.eyebrow}</span>
-            <h2 className="text-3xl md:text-4xl font-black text-slate-900 mt-2 tracking-tight">{t.advantages.heading}</h2>
-          </div>
-          {/* "50+" baskın vurgu, "Yıldır" ona ORANTILI (em birimiyle ana
-              rakamın font-size'ına bağlı — her breakpoint'te otomatik doğru
-              oran, ayrı sm/md/lg sınıfı tekrarına gerek yok). whitespace-nowrap:
-              320px'te bile ölçümle doğrulandı ("50+ Yıldır" ~221px < 272px
-              kullanılabilir genişlik) — iki sözcük ASLA satır arasında
-              bölünmüyor, "tek anlamsal birim" kısıtı garanti altında. */}
-          <div ref={reveal} className="do-reveal do-d1 text-center mb-14 md:mb-20">
-            <div className="whitespace-nowrap text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tight leading-none">
-              <span className="text-[#1B3A8F]">{t.advantages.trust.value}</span>{" "}
-              <span className="text-slate-900 text-[0.46em]">{t.advantages.trust.unit}</span>
-            </div>
-            <p className="mt-4 sm:mt-5 text-xl sm:text-2xl md:text-3xl font-bold text-slate-700 tracking-tight text-center">
-              {t.advantages.trust.sub}
-            </p>
-          </div>
-        </div>
-        <ReasonsRail items={REASONS} pauseLabel={t.advantages.pause} resumeLabel={t.advantages.resume} />
-      </section>
-
       {/* CTA — navy */}
       <section className="relative bg-[#1B3A8F] text-white py-20 overflow-hidden">
         <div className="absolute inset-0 do-grid-bg opacity-20" />
@@ -1038,10 +1034,9 @@ export function TedarikciPage() {
             href={company.portalUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="do-tap-target bg-white text-[#1B3A8F] hover:bg-gray-100 active:scale-[0.98] font-bold px-6 py-2.5 text-[13.5px] rounded-md transition-all inline-flex items-center gap-2 shadow-lg group"
+            className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white px-3 py-1.5 transition-colors hover:border-[#1B3A8F]/50 focus-visible:outline-offset-2"
           >
-            <img src={visuals.portalLogo} alt="Parçabul" width={400} height={100} className="h-6 w-auto" />
-            {t.cta.button} <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            <PortalLogo />
           </a>
         </div>
       </section>

@@ -3,8 +3,6 @@ import { useSiteCopy } from "@/lib/site-content";
 import React from "react";
 import {
   ExternalLink,
-  Eye,
-  Target,
   Quote,
   Linkedin,
   ChevronDown,
@@ -683,12 +681,9 @@ export function KariyerPage() {
             {t.hrPurpose.heading}
           </h2>
           <div className="mt-8 grid gap-5 md:grid-cols-2">
-            {([{ key: "vision", Icon: Eye }, { key: "mission", Icon: Target }] as const).map(({ key, Icon }) => (
+            {(["vision", "mission"] as const).map((key) => (
               <article key={key} className="rounded-xl border border-slate-200 bg-white p-6 md:p-8">
-                <div className="flex items-center gap-3 text-[#1B3A8F]">
-                  <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
-                  <h3 className="text-xl font-bold">{t.hrPurpose[key].title}</h3>
-                </div>
+                <h3 className="text-xl font-bold text-[#1B3A8F]">{t.hrPurpose[key].title}</h3>
                 <p className="mt-3 leading-relaxed text-slate-700">{t.hrPurpose[key].desc}</p>
               </article>
             ))}

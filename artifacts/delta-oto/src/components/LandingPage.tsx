@@ -1,3 +1,4 @@
+import { PortalLogo } from "@/components/shared/PortalLogo";
 import { HeroCarousel } from "./HeroCarousel";
 import { useVisuals } from "@/lib/site-settings";
 import { useSiteBrands } from "@/lib/site-catalog";
@@ -94,7 +95,7 @@ export const content = {
       eyebrow: "Lojistik Altyapı",
       titleLine1: "İstanbul ve İzmir’den.",
       titleLine2: "Türkiye Geneli Dağıtım",
-      body: "İstanbul ve İzmir depolarımızın her birinden Türkiye’nin 81 iline kargo gönderiyoruz. Gün içi dağıtım bölgelerimizde teslimat, stok durumuna, sipariş saatine ve rotaya göre planlanır.",
+      body: "İstanbul’daki depolarımızdan ve İzmir Dağıtım Merkezi’nden Türkiye’nin 81 iline kargo gönderiyoruz. Gün içi dağıtım bölgelerimizde teslimat, stok durumuna, sipariş saatine ve rotaya göre planlanır.",
       hubs: [{ label: "İstanbul · Dudullu", plate: 34 }, { label: "İzmir · Kemalpaşa", plate: 35 }],
       // İçerik/Sanat Yönetimi Turu (§36): eskiden 4 kart vardı — "Her İş Günü
       // Sevkiyat" ve "Türkiye Geneli Dağıtım" bu bölümün kendi başlığı VE
@@ -174,7 +175,7 @@ export const content = {
       eyebrow: "Logistics Infrastructure",
       titleLine1: "From İstanbul and İzmir.",
       titleLine2: "Nationwide Distribution",
-      body: "Both our İstanbul and İzmir warehouses dispatch by carrier to all 81 provinces of Türkiye. In areas served by local delivery, timing depends on stock availability, order time and route.",
+      body: "Our İstanbul warehouses and İzmir Distribution Center dispatch by carrier to all 81 provinces of Türkiye. In areas served by local delivery, timing depends on stock availability, order time and route.",
       hubs: [{ label: "İstanbul · Dudullu", plate: 34 }, { label: "İzmir · Kemalpaşa", plate: 35 }],
       cards: [
         { title: "Same-Day Local Delivery", desc: "In-stock orders in our local delivery areas can arrive the same day, depending on order time and route." },
@@ -393,9 +394,8 @@ export function LandingPage() {
                 kaldırıldı, B2B artık tek başına duran kompakt bir buton
                 (px-4 h-9, text-[11px]) — eski dikey SPART/B2B stack'i
                 gitti. */}
-            <a href={company.portalUrl} target="_blank" rel="noopener noreferrer" className="hidden xl:flex items-center justify-center gap-1.5 px-5 h-9 rounded-[4px] bg-[#1B3A8F] hover:bg-[#2547B5] text-white text-[11px] font-bold tracking-[0.03em] transition-colors group whitespace-nowrap shrink-0">
-              {t.hero.ctaB2B.toUpperCase()}
-              <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+            <a href={company.portalUrl} target="_blank" rel="noopener noreferrer" className="hidden xl:flex h-9 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white px-3 py-1.5 transition-colors hover:border-[#1B3A8F]/50 focus-visible:outline-offset-2">
+              <PortalLogo />
             </a>
 
             <button
@@ -437,10 +437,9 @@ export function LandingPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileOpen(false)}
-                className="do-tap-target mt-3 bg-[#1B3A8F] hover:bg-[#2547B5] active:scale-[0.98] text-white text-[13.5px] font-semibold px-6 py-2.5 rounded-md transition-all duration-200 flex items-center justify-center gap-1.5"
+                className="mt-3 flex min-h-11 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white px-3 py-1.5 transition-colors hover:border-[#1B3A8F]/50 focus-visible:outline-offset-2"
               >
-                {t.hero.ctaB2B}
-                <ArrowRight className="w-4 h-4" />
+                <PortalLogo />
               </a>
             </nav>
           </div>
@@ -492,8 +491,8 @@ export function LandingPage() {
                   <ChevronRight className="hidden min-[360px]:block w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </button>
               </Link>
-              <a href={company.portalUrl} target="_blank" rel="noopener noreferrer" className="do-tap-target text-gray-200 hover:text-white active:scale-[0.98] text-[12px] sm:text-[13.5px] font-medium flex items-center gap-2 border border-white/15 hover:border-white/30 px-2.5 sm:px-6 py-2.5 rounded-md transition-all duration-200">
-                {t.hero.ctaB2B}
+              <a href={company.portalUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white px-3 py-1.5 transition-colors hover:border-[#1B3A8F]/50 focus-visible:outline-offset-2">
+                <PortalLogo />
               </a>
               {controls}
             </div>
@@ -883,10 +882,8 @@ export function LandingPage() {
             </p>
           </div>
           <div ref={ref} className="do-reveal do-d2 flex gap-4 shrink-0">
-            <a href={company.portalUrl} target="_blank" rel="noopener noreferrer" className="do-tap-target bg-white text-[#1B3A8F] font-bold px-6 py-2.5 rounded-md hover:bg-gray-100 active:scale-[0.98] transition-colors text-[13.5px] flex items-center gap-2 group">
-              <img src={visuals.portalLogo} alt="" width={400} height={100} className="h-5 w-auto" />
-              {t.hero.ctaB2B}
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+            <a href={company.portalUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white px-3 py-1.5 transition-colors hover:border-[#1B3A8F]/50 focus-visible:outline-offset-2">
+              <PortalLogo />
             </a>
             <Link to={routeFor("contact", lang)}>
               <button className="do-tap-target border border-white/30 hover:border-white/60 active:scale-[0.98] text-white font-medium px-6 py-2.5 rounded-md transition-colors text-[13.5px]">
