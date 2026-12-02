@@ -1,3 +1,4 @@
+import { SPART_WEBSITE_URL } from "@/lib/brands";
 import { Link } from "wouter";
 import { ArrowUpRight, Instagram, Linkedin, Mail, MapPin, Phone, Printer } from "lucide-react";
 import { useLang, routeFor, type Lang, type RouteKey } from "@/lib/i18n";
@@ -103,9 +104,9 @@ export function SiteFooter() {
                 </li>
               ))}
               <li className="pt-1">
-                <Link href={routeFor("spart", lang)} className={`${link} inline-flex`}>
+                <a href={SPART_WEBSITE_URL} className={`${link} inline-flex`}>
                   <img src="/images/spart/logo.webp" alt="SPART Original Replacement" className="h-8 w-auto rounded-sm" />
-                </Link>
+                </a>
               </li>
             </ul>
           </nav>
