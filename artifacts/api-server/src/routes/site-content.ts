@@ -4,7 +4,7 @@ import { hasExpectedSignature } from "../lib/media-file";
 import { pool } from "@workspace/db";
 
 const sections = new Set([
-  "home", "about", "partners", "operations", "careers", "contact", "news", "newsArchive", "spart",
+  "home", "about", "partners", "operations", "careers", "contact", "news", "newsArchive",
   "privacy", "cookies", "kvkk", "navigation", "footer", "company", "representatives",
   "brands", "productGroups", "announcement", "visuals",
 ]);
@@ -13,7 +13,7 @@ export const siteEditor = Router();
 
 siteContent.get("/", async (_req, res) => {
   res.set("Cache-Control", "no-cache");
-  const { rows } = await pool.query("SELECT section, published FROM site_content WHERE published <> '{}'::jsonb");
+  const { rows } = await pool.query("SELECT section, published FROM site_content WHERE section <> 'spart' AND published <> '{}'::jsonb");
   res.json(Object.fromEntries(rows.map(({ section, published }) => [section, published])));
 });
 
@@ -103,7 +103,7 @@ siteImages.get("/:id", async (req, res) => {
     SELECT mime, bytes FROM site_images WHERE id = $1
     AND EXISTS (
       SELECT 1 FROM site_content CROSS JOIN LATERAL jsonb_each_text(published) AS value(field, url)
-      WHERE url = $2
+      WHERE section <> 'spart' AND url = $2
     )`, [req.params.id, `/api/site/images/${req.params.id}`]);
   if (!image || !siteImageTypes.includes(image.mime)) { res.sendStatus(404); return; }
   res.set({ "Cache-Control": "no-cache", "Content-Type": image.mime, "X-Content-Type-Options": "nosniff" }).send(image.bytes);

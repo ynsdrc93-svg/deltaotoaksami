@@ -1,3 +1,5 @@
+export const SPART_WEBSITE_URL = "https://spartauto.replit.app/";
+
 // Excel kaynağı "Kopya Delta Markalar -kategoriler.xlsx" (Sheet: Markalar) —
 // Delta Oto'nun kendi tedarikçi sınıflandırması, Yerli/Global ayrımının
 // TEK doğruluk kaynağı. Bu dosyadaki origin alanı asla tahminle atanmaz.

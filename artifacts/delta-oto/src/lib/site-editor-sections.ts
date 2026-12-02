@@ -11,7 +11,6 @@ export const editorSections = [
   { id: "contact", label: "İletişim Sayfası", load: () => import("@/pages/IletisimPage").then(module => module.content), path: "/iletisim" },
   { id: "news", label: "Haberler Sayfası", load: () => import("@/pages/MedyaPage").then(module => module.newsDefaults), path: "/haberler" },
   { id: "newsArchive", label: "Mevcut Haberler", load: () => import("@/lib/agenda").then(module => module.AGENDA_ITEMS), path: "/haberler" },
-  { id: "spart", label: "SPART", load: () => import("@/pages/SpartPage").then(module => module.spartDefaults), path: "/spart" },
   { id: "privacy", label: "Gizlilik", load: () => import("@/pages/GizlilikPolitikasiPage").then(module => module.content), path: "/gizlilik-politikasi" },
   { id: "cookies", label: "Çerezler", load: () => import("@/pages/CerezPolitikasiPage").then(module => module.content), path: "/cerez-politikasi" },
   { id: "kvkk", label: "İletişim Verileri", load: () => import("@/pages/KvkkAydinlatmaMetniPage").then(module => module.content), path: "/kvkk-aydinlatma-metni" },
@@ -35,7 +34,7 @@ const labels: Record<string, string> = {
   izmirWeekdays: "İzmir Hafta İçi Saatleri", izmirSaturday: "İzmir Cumartesi Saatleri",
   izmirSunday: "İzmir Pazar", provinces: "İller", channel: "Kanal", side: "İstanbul Yakası",
   general: "Genel Satış", visible: "Görünür", photoUrl: "Fotoğraf URL’si", website: "Web Sitesi",
-  homeHeroFacility: "Ana Sayfa Slayt 1", homeHero: "Ana Sayfa Slayt 2", homeHeroGebze: "Ana Sayfa Slayt 3", homeHeroIzmir: "Ana Sayfa Slayt 4", headerLogo: "Menü Logosu", aboutHero: "Hakkımızda Üst Görseli", aboutDepot: "Hakkımızda Depo Görseli", operationsHero: "Operasyon Üst Görseli", careersHero: "Kariyer Üst Görseli", contactHero: "İletişim Üst Görseli", portalLogo: "Parçabul Logosu", spartLogo: "SPART Logosu", spartHero: "SPART Üst Görseli", spartFilters: "SPART Filtre Görseli", market: "Pazar (yerli veya global)", new: "Yeni Kayıt", brands: "Marka Adres Adları", enabled: "Etkin", startsAt: "Başlangıç", endsAt: "Bitiş", message: "Mesaj",
+  homeHeroFacility: "Ana Sayfa Slayt 1", homeHero: "Ana Sayfa Slayt 2", homeHeroGebze: "Ana Sayfa Slayt 3", homeHeroIzmir: "Ana Sayfa Slayt 4", headerLogo: "Menü Logosu", aboutHero: "Hakkımızda Üst Görseli", aboutDepot: "Hakkımızda Depo Görseli", operationsHero: "Operasyon Üst Görseli", careersHero: "Kariyer Üst Görseli", contactHero: "İletişim Üst Görseli", portalLogo: "Parçabul Logosu", spartLogo: "SPART Logosu", market: "Pazar (yerli veya global)", new: "Yeni Kayıt", brands: "Marka Adres Adları", enabled: "Etkin", startsAt: "Başlangıç", endsAt: "Bitiş", message: "Mesaj",
 };
 
 export function fieldLabel(path: string) {

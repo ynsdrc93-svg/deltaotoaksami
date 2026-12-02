@@ -1,5 +1,4 @@
-import { routeFor, useLang } from "@/lib/i18n";
-import type { Brand } from "@/lib/brands";
+import { SPART_WEBSITE_URL, type Brand } from "@/lib/brands";
 
 // Tek reusable marka-logosu bileşeni — Tedarikçiler sayfasının marka duvarı
 // ("wall"), kategori gezgininin marka alanı ("gallery") ve ana sayfa
@@ -95,7 +94,6 @@ export function BrandLogo({
    * Masaüstü/fare tıklaması etkilenmez, her zaman doğrudan siteye gider. */
   onNavigateAttempt?: (brand: Brand, url: string) => void;
 }) {
-  const lang = useLang();
   const style = SIZES[size];
   const isDark = brand.logoBackground === "dark";
   const textColor = isDark ? "text-white" : "text-[#1B3A8F]";
@@ -129,7 +127,7 @@ export function BrandLogo({
 
   if (brand.slug === "spart") {
     return (
-      <a href={routeFor("spart", lang)} target="_blank" rel="noopener noreferrer" title={brand.name} className={cardClass} {...a11yProps}>
+      <a href={SPART_WEBSITE_URL} target="_blank" rel="noopener noreferrer" title={brand.name} className={cardClass} {...a11yProps}>
         {content}
       </a>
     );
