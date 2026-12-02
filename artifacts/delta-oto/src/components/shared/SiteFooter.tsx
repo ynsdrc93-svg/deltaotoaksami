@@ -47,9 +47,7 @@ export function SiteFooter() {
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="grid gap-x-10 gap-y-8 py-9 sm:grid-cols-2 md:grid-cols-[1.2fr_0.85fr_1.05fr] md:py-11 lg:gap-x-16">
           <div>
-            <div className="mb-4 w-60 max-w-full rounded-md bg-white px-3 py-2.5 lg:w-64">
-              <CompanyLogo className="block h-auto w-full" />
-            </div>
+            <CompanyLogo onDark className="mb-4 block h-auto w-60 max-w-full lg:w-64" />
             <ul className="space-y-2.5 text-sm leading-relaxed">
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
