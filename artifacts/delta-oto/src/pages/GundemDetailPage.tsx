@@ -1,3 +1,4 @@
+import { NewsMedia } from "@/components/NewsMedia";
 import React from "react";
 import { Link, useParams } from "wouter";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
@@ -81,6 +82,8 @@ export function GundemDetailPage() {
               {p}
             </p>
           ))}
+
+          <NewsMedia key={item.slug} media={item.media} lang={lang} />
 
           {item.sourceUrl && (
             <a

@@ -1,3 +1,4 @@
+import { NewsCover } from "@/components/NewsMedia";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "wouter";
 import { SiteHeader } from "@/components/shared/SiteHeader";
@@ -30,7 +31,8 @@ export function MedyaPage() {
             {newestFirst(AGENDA_ITEMS).map(item => (
               <li key={item.slug}>
                 <Link href={gundemDetailRoute(item.slug, lang)} className="group flex items-start justify-between gap-5 py-6 focus-visible:outline-[#1B3A8F]">
-                  <div>
+                  <NewsCover media={item.media} />
+                  <div className="min-w-0 flex-1">
                     <p className="text-xs font-bold uppercase tracking-wider text-[#1B3A8F]">{item.date[lang]} · {item.category[lang]}</p>
                     <h2 className="mt-2 text-xl font-bold text-slate-900 group-hover:text-[#1B3A8F] md:text-2xl">{item.title[lang]}</h2>
                     <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">{item.summary[lang]}</p>
