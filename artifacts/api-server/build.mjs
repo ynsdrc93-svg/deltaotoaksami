@@ -1,3 +1,4 @@
+import { buildNewsArchive } from "./news-archive/build.mjs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -118,6 +119,7 @@ globalThis.__dirname = __bannerPath.dirname(globalThis.__filename);
     `,
     },
   });
+  await buildNewsArchive(path.join(distDir, "news-archive.sqlite"));
 }
 
 buildAll().catch((err) => {

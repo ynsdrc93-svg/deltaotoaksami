@@ -19,9 +19,6 @@ export interface AgendaItem {
   title: Record<Lang, string>;
   summary: Record<Lang, string>;
   body: Record<Lang, string[]>;
-  sourceType: "article" | "social";
-  sourceUrl?: string;
-  platform?: "linkedin" | "instagram";
   featured: boolean;
 }
 
@@ -47,7 +44,6 @@ export const AGENDA_ITEMS: AgendaItem[] = [
         "The Opar Aegean Regional Dealership process began in April 2026. The dealership supports our İzmir-based regional distribution network.",
       ],
     },
-    sourceType: "article",
     featured: true,
   },
   {
@@ -71,15 +67,13 @@ export const AGENDA_ITEMS: AgendaItem[] = [
         "Automotive aftermarket representatives gathered for the GROUPAUTO International Congress in Dubai on 7–9 October 2025. GROUPAUTO Türkiye held one-to-one meetings with international spare parts manufacturers during the event.",
       ],
     },
-    sourceType: "article",
-    sourceUrl: "https://www.linkedin.com/posts/group-auto-turkey_g%C3%BCc%C3%BCm%C3%BCzberaberli%C4%9Fimizbirliktegelece%C4%9Fe-drivingtotomorrow-activity-7382805092355190784-uePD",
     featured: false,
   },
   {
     slug: "oss-slimstock-tedarik-zinciri-paneli",
     media: [
-      { kind: "image", src: "/images/news/oss-slimstock-1.webp", thumbnail: "/images/news/oss-slimstock-1-thumb.webp", width: 1224, height: 1530, alt: { tr: "Yelken etkinliğinde katılımcılar ve tekneler", en: "Participants and boats at the sailing event" } },
-      { kind: "image", src: "/images/news/oss-slimstock-2.webp", thumbnail: "/images/news/oss-slimstock-2-thumb.webp", width: 1224, height: 1530, alt: { tr: "OSS ve Slimstock buluşmasından ekip ve etkinlik fotoğrafları", en: "Team and event photos from the OSS and Slimstock meeting" } },
+      { kind: "image", src: "/api/news/archive/oss-slimstock-1.webp", thumbnail: "/api/news/archive/oss-slimstock-1-thumb.webp", width: 1224, height: 1530, alt: { tr: "Yelken etkinliğinde katılımcılar ve tekneler", en: "Participants and boats at the sailing event" } },
+      { kind: "image", src: "/api/news/archive/oss-slimstock-2.webp", thumbnail: "/api/news/archive/oss-slimstock-2-thumb.webp", width: 1224, height: 1530, alt: { tr: "OSS ve Slimstock buluşmasından ekip ve etkinlik fotoğrafları", en: "Team and event photos from the OSS and Slimstock meeting" } },
     ],
     sortDate: "2026-09-22",
     date: { tr: "22 Eylül 2026", en: "22 September 2026" },
@@ -87,14 +81,12 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     title: { tr: "OSS ve Slimstock buluşmasında yedek parça tedarik zinciri", en: "The aftermarket supply chain at the OSS and Slimstock event" },
     summary: { tr: "Genel Müdürümüz Barbaros Talha Akyıldız, Moda Deniz Kulübü’nde otomotiv satış sonrası sektörünün tedarik zincirini değerlendirdi.", en: "Our General Manager, Barbaros Talha Akyıldız, discussed the automotive aftermarket supply chain at Moda Deniz Kulübü." },
     body: { tr: ["Genel Müdürümüz Barbaros Talha Akyıldız, Moda Deniz Kulübü’nde otomotiv satış sonrası sektörünün tedarik zincirini değerlendirdi.", "OSS Derneği ve Slimstock, 18 Eylül’de üçüncü yelken buluşmasını düzenledi. Yelken eğitiminin ardından Prof. Dr. Mehmet Tanyaş’ın yönettiği panelde, tedarik zincirindeki belirsizliklerin yedek parça sektörüne etkisi ele alındı."], en: ["Our General Manager, Barbaros Talha Akyıldız, discussed the automotive aftermarket supply chain at Moda Deniz Kulübü.", "OSS and Slimstock held their third sailing event on 18 September. After the sailing programme, a panel moderated by Prof. Mehmet Tanyaş explored how supply chain uncertainty affects the spare parts sector."] },
-    sourceType: "article",
-    sourceUrl: "https://tr.linkedin.com/posts/delta-oto-aksam%C4%B1-san-ve-tic-a-%C5%9F_oss-slimstock-katk%C4%B1lar%C4%B1yla-3-yelken-etkinli%C4%9Fi-activity-7508153950580211713-TR0U",
     featured: false,
   },
   {
     slug: "bilstein-group-corteco-satis-toplantisi",
     media: [
-      { kind: "video", src: "/images/news/bilstein-corteco.mp4", poster: "/images/news/bilstein-corteco-kapak.webp", thumbnail: "/images/news/bilstein-corteco-kapak-thumb.webp", alt: { tr: "bilstein group Türkiye ve Corteco ile satış toplantısından görüntüler", en: "Highlights from the sales meeting with bilstein group Türkiye and Corteco" } },
+      { kind: "video", src: "/api/news/archive/bilstein-corteco.mp4", poster: "/api/news/archive/bilstein-corteco-kapak.webp", thumbnail: "/api/news/archive/bilstein-corteco-kapak-thumb.webp", alt: { tr: "bilstein group Türkiye ve Corteco ile satış toplantısından görüntüler", en: "Highlights from the sales meeting with bilstein group Türkiye and Corteco" } },
     ],
     sortDate: "2025-11-17",
     date: { tr: "17 Kasım 2025", en: "17 November 2025" },
@@ -102,16 +94,14 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     title: { tr: "bilstein group Türkiye ve Corteco ile satış toplantısı", en: "Sales meeting with bilstein group Türkiye and Corteco" },
     summary: { tr: "Satış ekibimiz, bilstein group Türkiye ve Corteco’nun katkılarıyla The Grand Tarabya’da bir araya geldi.", en: "Our sales team met at The Grand Tarabya with the support of bilstein group Türkiye and Corteco." },
     body: { tr: ["Satış ekibimiz, bilstein group Türkiye ve Corteco’nun katkılarıyla The Grand Tarabya’da bir araya geldi.", "Toplantıda önceki dönemde belirlenen hedeflerin sahadaki sonuçlarını değerlendirdik ve gelecek dönem için satış önceliklerimizi belirledik."], en: ["Our sales team met at The Grand Tarabya with the support of bilstein group Türkiye and Corteco.", "We reviewed field results against the targets set at the previous meeting and agreed on sales priorities for the next period."] },
-    sourceType: "article",
-    sourceUrl: "https://tr.linkedin.com/posts/delta-oto-aksam%C4%B1-san-ve-tic-a-%C5%9F_bu-ayki-sat%C4%B1%C5%9F-toplant%C4%B1m%C4%B1z%C4%B1-de%C4%9Ferli-tedarik%C3%A7ilerimiz-activity-7396106943666208768-5PWF",
     featured: false,
   },
   {
     slug: "groupauto-turkiye-30-tedarikciyle-birebir",
     media: [
-      { kind: "image", src: "/images/news/groupauto-tedarikci-1.webp", thumbnail: "/images/news/groupauto-tedarikci-1-thumb.webp", width: 1224, height: 1530, alt: { tr: "GROUPAUTO buluşmasında katılımcılar ve sahne sunumları", en: "Attendees and stage presentations at the GROUPAUTO event" } },
-      { kind: "image", src: "/images/news/groupauto-tedarikci-2.webp", thumbnail: "/images/news/groupauto-tedarikci-2-thumb.webp", width: 1224, height: 1530, alt: { tr: "İş ortakları ve tedarikçiler toplantı masalarında", en: "Business partners and suppliers in their meetings" } },
-      { kind: "image", src: "/images/news/groupauto-tedarikci-3.webp", thumbnail: "/images/news/groupauto-tedarikci-3-thumb.webp", width: 1224, height: 1530, alt: { tr: "Etkinlik akşamından sahne ve grup fotoğrafları", en: "Stage and group photographs from the evening event" } },
+      { kind: "image", src: "/api/news/archive/groupauto-tedarikci-1.webp", thumbnail: "/api/news/archive/groupauto-tedarikci-1-thumb.webp", width: 1224, height: 1530, alt: { tr: "GROUPAUTO buluşmasında katılımcılar ve sahne sunumları", en: "Attendees and stage presentations at the GROUPAUTO event" } },
+      { kind: "image", src: "/api/news/archive/groupauto-tedarikci-2.webp", thumbnail: "/api/news/archive/groupauto-tedarikci-2-thumb.webp", width: 1224, height: 1530, alt: { tr: "İş ortakları ve tedarikçiler toplantı masalarında", en: "Business partners and suppliers in their meetings" } },
+      { kind: "image", src: "/api/news/archive/groupauto-tedarikci-3.webp", thumbnail: "/api/news/archive/groupauto-tedarikci-3-thumb.webp", width: 1224, height: 1530, alt: { tr: "Etkinlik akşamından sahne ve grup fotoğrafları", en: "Stage and group photographs from the evening event" } },
     ],
     sortDate: "2025-10-31",
     date: { tr: "31 Ekim 2025", en: "31 October 2025" },
@@ -119,16 +109,14 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     title: { tr: "GROUPAUTO Türkiye buluşmasında 30 tedarikçiyle birebir görüştük", en: "One-to-one meetings with 30 suppliers at GROUPAUTO Türkiye" },
     summary: { tr: "GROUPAUTO Türkiye İş Ortakları Toplantısı’nda ekibimiz, GROUPAUTO International onaylı 30 tedarikçiyle bir araya geldi.", en: "At the GROUPAUTO Türkiye Business Partners Meeting, our team met with 30 suppliers approved by GROUPAUTO International." },
     body: { tr: ["GROUPAUTO Türkiye İş Ortakları Toplantısı’nda ekibimiz, GROUPAUTO International onaylı 30 tedarikçiyle bir araya geldi.", "Birebir görüşmelerde mevcut çalışmalarımızı ele aldık ve yeni iş birliği fırsatlarını değerlendirdik. Etkinliğin programında M. Serdar Kuzuloğlu’nun dijital dönüşüm üzerine konuşması da yer aldı."], en: ["At the GROUPAUTO Türkiye Business Partners Meeting, our team met with 30 suppliers approved by GROUPAUTO International.", "The meetings gave us time to discuss ongoing work and explore new opportunities together. The programme also included a talk by M. Serdar Kuzuloğlu on digital transformation."] },
-    sourceType: "article",
-    sourceUrl: "https://tr.linkedin.com/posts/delta-oto-aksam%C4%B1-san-ve-tic-a-%C5%9F_groupauto-t%C3%BCrkiye-i%CC%87%C5%9F-ortaklar%C4%B1-o2o-tedarik%C3%A7i-activity-7389999806154260481-K9Xb",
     featured: false,
   },
   {
     slug: "sapanca-groupauto-is-ortaklari-bulusmasi",
     media: [
-      { kind: "image", src: "/images/news/sapanca-1.webp", thumbnail: "/images/news/sapanca-1-thumb.webp", width: 800, height: 533, alt: { tr: "Sapanca’da GROUPAUTO panosu önünde katılımcılar", en: "Participants in front of the GROUPAUTO backdrop in Sapanca" } },
-      { kind: "image", src: "/images/news/sapanca-2.webp", thumbnail: "/images/news/sapanca-2-thumb.webp", width: 800, height: 533, alt: { tr: "Sapanca buluşmasında yuvarlak masa görüşmesi", en: "Roundtable discussion at the Sapanca meeting" } },
-      { kind: "image", src: "/images/news/sapanca-3.webp", thumbnail: "/images/news/sapanca-3-thumb.webp", width: 800, height: 533, alt: { tr: "Sapanca’da genel toplantı salonu ve katılımcılar", en: "The plenary meeting room and participants in Sapanca" } },
+      { kind: "image", src: "/api/news/archive/sapanca-1.webp", thumbnail: "/api/news/archive/sapanca-1-thumb.webp", width: 800, height: 533, alt: { tr: "Sapanca’da GROUPAUTO panosu önünde katılımcılar", en: "Participants in front of the GROUPAUTO backdrop in Sapanca" } },
+      { kind: "image", src: "/api/news/archive/sapanca-2.webp", thumbnail: "/api/news/archive/sapanca-2-thumb.webp", width: 800, height: 533, alt: { tr: "Sapanca buluşmasında yuvarlak masa görüşmesi", en: "Roundtable discussion at the Sapanca meeting" } },
+      { kind: "image", src: "/api/news/archive/sapanca-3.webp", thumbnail: "/api/news/archive/sapanca-3-thumb.webp", width: 800, height: 533, alt: { tr: "Sapanca’da genel toplantı salonu ve katılımcılar", en: "The plenary meeting room and participants in Sapanca" } },
     ],
     sortDate: "2024-02-26",
     date: { tr: "26 Şubat 2024", en: "26 February 2024" },
@@ -136,8 +124,6 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     title: { tr: "Sapanca’da GROUPAUTO Türkiye iş ortaklarıyla buluştuk", en: "Meeting GROUPAUTO Türkiye business partners in Sapanca" },
     summary: { tr: "22–23 Şubat’ta NG Sapanca’da düzenlenen GROUPAUTO Türkiye İş Ortakları Toplantısı’na katıldık.", en: "We joined GROUPAUTO Türkiye’s Business Partners Meeting at NG Sapanca on 22–23 February." },
     body: { tr: ["22–23 Şubat’ta NG Sapanca’da düzenlenen GROUPAUTO Türkiye İş Ortakları Toplantısı’na katıldık.", "İlk gün altı stratejik tedarikçinin sunumlarını dinledik. İki günlük program boyunca etkinliğe katılan tüm tedarikçilerle birebir görüştük."], en: ["We joined GROUPAUTO Türkiye’s Business Partners Meeting at NG Sapanca on 22–23 February.", "On the first day we heard presentations from six strategic suppliers. Over the two days, our team held individual meetings with every supplier taking part."] },
-    sourceType: "article",
-    sourceUrl: "https://tr.linkedin.com/posts/delta-oto-aksam%C4%B1-san-ve-tic-a-%C5%9F_deltaotoyedekparca-groupautoturkiye-groupauto-activity-7167813319469346816-_jFd",
     featured: false,
   },
 ];
