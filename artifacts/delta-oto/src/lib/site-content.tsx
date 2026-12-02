@@ -6,7 +6,7 @@ export type SiteContent = Record<string, Overrides>;
 export type CopyField = { path: string; original: CopyValue };
 
 const context = createContext<SiteContent>({});
-const ignored = new Set(["slug", "id", "key", "plate", "icon", "Icon", "logoFormat", "hasVerifiedLogo", "origin", "sourceType", "platform"]);
+const ignored = new Set(["slug", "id", "key", "plate", "icon", "Icon", "logoFormat", "hasVerifiedLogo", "origin", "sourceType", "platform", "kind"]);
 const safeSegment = /^[\p{L}\d_-]+$/u;
 
 function mapCopy(value: unknown, visit: (path: string, value: CopyValue) => CopyValue, path = ""): unknown {

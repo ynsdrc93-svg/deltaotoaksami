@@ -14,7 +14,7 @@ export type MediaPost = {
   updatedAt: string;
   assets?: MediaAsset[];
 };
-export type MediaSummary = Pick<MediaPost, "slug" | "publishedAt"> & { content: Omit<MediaContent, "body"> };
+export type MediaSummary = Pick<MediaPost, "slug" | "publishedAt"> & { content: Omit<MediaContent, "body">; cover?: MediaAsset | null };
 
 export const mediaApi = "/api/media";
 
@@ -26,6 +26,11 @@ export function toAgenda(post: MediaPost | MediaSummary): AgendaItem {
   const body = "body" in post.content ? post.content.body : undefined;
   return {
     slug: post.slug,
+    media: ("assets" in post ? post.assets : "cover" in post && post.cover ? [post.cover] : [])?.map(asset => ({
+      kind: asset.mime.startsWith("video/") ? "video" : "image",
+      src: `${mediaApi}/assets/${encodeURIComponent(asset.id)}`,
+      alt: { tr: asset.altTr, en: asset.altEn },
+    })),
     sortDate: post.publishedAt ?? "",
     title: post.content.title,
     summary: post.content.summary,

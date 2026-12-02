@@ -293,7 +293,7 @@ export function LandingPage() {
               <LanguageSwitcher />
             </div>
 
-            <a href={company.portalUrl} target="_blank" rel="noopener noreferrer" className="hidden xl:flex h-9 shrink-0 items-center justify-center rounded-md border-2 border-[#1B3A8F] bg-white px-3 py-1.5 transition-colors hover:border-[#102763] hover:bg-[#F3F6FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B3A8F]">
+            <a href={company.portalUrl} target="_blank" rel="noopener noreferrer" className="portal-hover hidden xl:flex h-9 shrink-0 items-center justify-center rounded-md border-2 border-[#1B3A8F] bg-white px-3 py-1.5 transition-colors hover:border-[#102763] hover:bg-[#F3F6FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B3A8F]">
               <PortalLogo />
             </a>
 

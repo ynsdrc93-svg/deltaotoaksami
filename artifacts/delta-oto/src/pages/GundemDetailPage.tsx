@@ -1,3 +1,4 @@
+import { NewsMedia } from "@/components/NewsMedia";
 import { useSiteCopy } from "@/lib/site-content";
 import { useEffect, useState } from "react";
 import { mediaApi, toAgenda, type MediaPost } from "@/lib/media";
@@ -97,21 +98,7 @@ export function GundemDetailPage() {
             </p>
           ))}
 
-          {remote?.assets && remote.assets.length > 0 && (
-            <div className="mt-10 grid gap-5" aria-label={lang === "tr" ? "Fotoğraf ve videolar" : "Photos and videos"}>
-              {remote.assets.map(asset => {
-                const url = `${mediaApi}/assets/${asset.id}`;
-                const label = lang === "tr" ? asset.altTr : asset.altEn;
-                return asset.mime.startsWith("video/") ? (
-                  <video key={asset.id} className="w-full rounded-lg bg-black" controls playsInline preload="metadata" aria-label={label}>
-                    <source src={url} type={asset.mime} />
-                  </video>
-                ) : (
-                  <img key={asset.id} src={url} alt={label} loading="lazy" className="w-full rounded-lg bg-slate-100" />
-                );
-              })}
-            </div>
-          )}
+          <NewsMedia key={item.slug} media={item.media} lang={lang} />
 
           {item.sourceUrl && (
             <a

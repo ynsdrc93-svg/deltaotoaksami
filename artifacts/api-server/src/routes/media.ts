@@ -34,7 +34,10 @@ const assetColumns = `id, mime, alt_tr AS "altTr", alt_en AS "altEn"`;
 
 route.get("/posts", async (_req, res) => {
   res.set("Cache-Control", "no-store");
-  const { rows } = await pool.query(`SELECT slug, content - 'body' AS content, published_at AS "publishedAt"
+  const { rows } = await pool.query(`SELECT slug, content - 'body' AS content, published_at AS "publishedAt",
+      (SELECT jsonb_build_object('id', id, 'mime', mime, 'altTr', alt_tr, 'altEn', alt_en)
+       FROM media_assets WHERE post_slug = media_posts.slug AND mime LIKE 'image/%'
+       ORDER BY created_at, id LIMIT 1) AS cover
     FROM media_posts WHERE published_at IS NOT NULL ORDER BY published_at DESC, slug`);
   res.json(rows);
 });

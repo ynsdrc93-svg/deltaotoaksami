@@ -189,7 +189,7 @@ export default function MediaAdminPage() {
                       </li>)}
                     </ul>
                     <form onSubmit={upload} className="space-y-3">
-                      <p className="text-sm text-slate-600">JPEG, PNG veya WebP en fazla 8 MB. MP4 veya WebM en fazla 40 MB.</p>
+                      <p className="text-sm text-slate-600">JPEG, PNG veya WebP en fazla 8 MB. MP4 veya WebM en fazla 40 MB. İlk fotoğraf haber listesinde kapak olarak görünür.</p>
                       <label className="block space-y-1">Dosya
                         <input className={field} type="file" name="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" required />
                       </label>
