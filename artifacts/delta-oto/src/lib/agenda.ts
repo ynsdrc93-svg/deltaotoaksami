@@ -1,6 +1,17 @@
 import type { Lang } from "@/lib/i18n";
 
+export interface AgendaMedia {
+  kind: "image" | "video";
+  src: string;
+  alt: Record<Lang, string>;
+  poster?: string;
+  thumbnail?: string;
+  width?: number;
+  height?: number;
+}
+
 export interface AgendaItem {
+  media?: AgendaMedia[];
   slug: string;
   sortDate: string;
   date: Record<Lang, string>;
@@ -66,6 +77,10 @@ export const AGENDA_ITEMS: AgendaItem[] = [
   },
   {
     slug: "oss-slimstock-tedarik-zinciri-paneli",
+    media: [
+      { kind: "image", src: "/images/news/oss-slimstock-1.webp", thumbnail: "/images/news/oss-slimstock-1-thumb.webp", width: 1224, height: 1530, alt: { tr: "Yelken etkinliğinde katılımcılar ve tekneler", en: "Participants and boats at the sailing event" } },
+      { kind: "image", src: "/images/news/oss-slimstock-2.webp", thumbnail: "/images/news/oss-slimstock-2-thumb.webp", width: 1224, height: 1530, alt: { tr: "OSS ve Slimstock buluşmasından ekip ve etkinlik fotoğrafları", en: "Team and event photos from the OSS and Slimstock meeting" } },
+    ],
     sortDate: "2026-09-22",
     date: { tr: "22 Eylül 2026", en: "22 September 2026" },
     category: { tr: "Sektör Buluşması", en: "Industry Event" },
@@ -78,6 +93,9 @@ export const AGENDA_ITEMS: AgendaItem[] = [
   },
   {
     slug: "bilstein-group-corteco-satis-toplantisi",
+    media: [
+      { kind: "video", src: "/images/news/bilstein-corteco.mp4", poster: "/images/news/bilstein-corteco-kapak.webp", thumbnail: "/images/news/bilstein-corteco-kapak-thumb.webp", alt: { tr: "bilstein group Türkiye ve Corteco ile satış toplantısından görüntüler", en: "Highlights from the sales meeting with bilstein group Türkiye and Corteco" } },
+    ],
     sortDate: "2025-11-17",
     date: { tr: "17 Kasım 2025", en: "17 November 2025" },
     category: { tr: "Satış Toplantısı", en: "Sales Meeting" },
@@ -90,6 +108,11 @@ export const AGENDA_ITEMS: AgendaItem[] = [
   },
   {
     slug: "groupauto-turkiye-30-tedarikciyle-birebir",
+    media: [
+      { kind: "image", src: "/images/news/groupauto-tedarikci-1.webp", thumbnail: "/images/news/groupauto-tedarikci-1-thumb.webp", width: 1224, height: 1530, alt: { tr: "GROUPAUTO buluşmasında katılımcılar ve sahne sunumları", en: "Attendees and stage presentations at the GROUPAUTO event" } },
+      { kind: "image", src: "/images/news/groupauto-tedarikci-2.webp", thumbnail: "/images/news/groupauto-tedarikci-2-thumb.webp", width: 1224, height: 1530, alt: { tr: "İş ortakları ve tedarikçiler toplantı masalarında", en: "Business partners and suppliers in their meetings" } },
+      { kind: "image", src: "/images/news/groupauto-tedarikci-3.webp", thumbnail: "/images/news/groupauto-tedarikci-3-thumb.webp", width: 1224, height: 1530, alt: { tr: "Etkinlik akşamından sahne ve grup fotoğrafları", en: "Stage and group photographs from the evening event" } },
+    ],
     sortDate: "2025-10-31",
     date: { tr: "31 Ekim 2025", en: "31 October 2025" },
     category: { tr: "Tedarikçi Buluşması", en: "Supplier Meeting" },
@@ -102,6 +125,11 @@ export const AGENDA_ITEMS: AgendaItem[] = [
   },
   {
     slug: "sapanca-groupauto-is-ortaklari-bulusmasi",
+    media: [
+      { kind: "image", src: "/images/news/sapanca-1.webp", thumbnail: "/images/news/sapanca-1-thumb.webp", width: 800, height: 533, alt: { tr: "Sapanca’da GROUPAUTO panosu önünde katılımcılar", en: "Participants in front of the GROUPAUTO backdrop in Sapanca" } },
+      { kind: "image", src: "/images/news/sapanca-2.webp", thumbnail: "/images/news/sapanca-2-thumb.webp", width: 800, height: 533, alt: { tr: "Sapanca buluşmasında yuvarlak masa görüşmesi", en: "Roundtable discussion at the Sapanca meeting" } },
+      { kind: "image", src: "/images/news/sapanca-3.webp", thumbnail: "/images/news/sapanca-3-thumb.webp", width: 800, height: 533, alt: { tr: "Sapanca’da genel toplantı salonu ve katılımcılar", en: "The plenary meeting room and participants in Sapanca" } },
+    ],
     sortDate: "2024-02-26",
     date: { tr: "26 Şubat 2024", en: "26 February 2024" },
     category: { tr: "İş Ortakları", en: "Business Partners" },

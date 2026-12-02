@@ -57,7 +57,7 @@ export function HeroCarousel({ lang, sources = slideSources, children }: {
         </button>
       ))}
       <button type="button" aria-label={paused ? (tr ? "Slaytları oynat" : "Play slideshow") : (tr ? "Slaytları duraklat" : "Pause slideshow")}
-        onClick={() => setPaused(!paused)} className="h-11 w-7 sm:w-11 inline-grid place-items-center text-white rounded-full hover:bg-white/15">
+        onClick={() => setPaused(!paused)} className="news-play h-11 w-7 sm:w-11 inline-grid place-items-center text-white rounded-full hover:bg-white/15">
         {paused ? <Play size={15} /> : <Pause size={15} />}
       </button>
     </div>
