@@ -43,7 +43,7 @@ function immutableAssetCachePlugin() {
     name: "delta-oto-immutable-asset-cache",
     configurePreviewServer(server: { middlewares: { use: (fn: (req: any, res: any, next: () => void) => void) => void } }) {
       server.middlewares.use((req, res, next) => {
-        if (req.url?.includes("/assets/")) {
+        if (/^assets\/[A-Za-z0-9_.-]+-[A-Za-z0-9_-]{8,}\.(?:js|css)$/.test((req.url ?? "").split("?")[0].slice(1))) {
           res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
         }
         next();
@@ -52,12 +52,29 @@ function immutableAssetCachePlugin() {
   };
 }
 
+const allowedHosts = [process.env.REPLIT_DEV_DOMAIN, ...(process.env.REPLIT_DOMAINS ?? "").split(",")]
+  .filter((host): host is string => Boolean(host));
+
 export default defineConfig({
   base: basePath,
   plugins: [
+    {
+      name: "delta-production-document-policy",
+      apply: "build",
+      transformIndexHtml() {
+        return [{
+          tag: "meta",
+          attrs: {
+            "http-equiv": "Content-Security-Policy",
+            content: "default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self'; form-action 'self' mailto:",
+          },
+          injectTo: "head-prepend" as const,
+        }];
+      },
+    },
     react(),
     tailwindcss(),
-    runtimeErrorOverlay(),
+    ...(process.env.NODE_ENV === "production" ? [] : [runtimeErrorOverlay()]),
     immutableAssetCachePlugin(),
     ...(process.env.NODE_ENV !== "production" &&
     process.env.REPL_ID !== undefined
@@ -89,7 +106,7 @@ export default defineConfig({
     port,
     strictPort: true,
     host: "0.0.0.0",
-    allowedHosts: true,
+    allowedHosts,
     fs: {
       strict: true,
     },
@@ -103,6 +120,6 @@ export default defineConfig({
   preview: {
     port,
     host: "0.0.0.0",
-    allowedHosts: true,
+    allowedHosts,
   },
 });

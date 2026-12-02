@@ -11,7 +11,7 @@ tags:
   - name: health
     description: Health operations
   - name: contact
-    description: Public contact form
+    description: Retired contact endpoint
 paths:
   /healthz:
     get:
@@ -30,29 +30,12 @@ paths:
     post:
       operationId: submitContactForm
       tags: [contact]
-      summary: Submit contact form
-      description: Delta Oto web sitesindeki iletişim formu gönderimini kaydeder
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/ContactSubmissionInput"
+      deprecated: true
+      summary: Retired contact endpoint
+      description: İletişim sayfası kullanıcının e-posta uygulamasını açar. Bu uç nokta gönderi kabul etmez.
       responses:
-        "201":
-          description: Kaydedildi
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ContactSubmissionResult"
-        "400":
-          description: Geçersiz istek
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ApiErrorBody"
-        "429":
-          description: Çok fazla istek
+        "410":
+          description: Form API'si kullanım dışı
           content:
             application/json:
               schema:
