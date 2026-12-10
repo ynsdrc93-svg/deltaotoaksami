@@ -1,7 +1,6 @@
 import React from "react";
 import {
   ExternalLink,
-  Quote,
   Linkedin,
   ChevronDown,
   Pause,
@@ -97,12 +96,12 @@ const content = {
     },
     testimonials: {
       eyebrow: "Çalışan Deneyimi",
-      heading: "Delta Oto Aksamı'da Olmak",
+      heading: "Delta’da Çalışmak",
       desc: "Farklı departmanlardan çalışanların Delta Oto Aksamı deneyimi.",
       items: [
-        { quote: "Delta Oto Aksamı'da geçen yıllar, sektörün derinliklerini keşfetmemi sağladı. Hem ürün bilgisi hem de ticari ilişki yönetimi açısından kendimi buraya borçluyum.", name: "Satış & Müşteri Yönetimi", yrs: "9 Yıl" },
-        { quote: "Lojistik ve tedarik zinciri alanında sıfırdan öğrenmek için doğru adres. Ekip olarak hedeflerimizi paylaşıyor, başarıyı birlikte inşa ediyoruz.", name: "Operasyon & Planlama", yrs: "5 Yıl" },
-        { quote: "Ürün portföyünü yönetmek; hem teknik hem de stratejik yetkinlik gerektiriyor. Delta Oto Aksamı bu ikisini bir arada geliştirme fırsatı sunuyor.", name: "Ürün & Portföy Yönetimi", yrs: "7 Yıl" },
+        { quote: "Delta’da geçen yıllar, sektörün derinliklerini keşfetmemi sağladı. Hem ürün bilgisi hem de ticari ilişki yönetimi açısından kendimi buraya borçluyum.", direct: true, name: "Cafer Kantekin", role: "Satış ve Müşteri Yönetimi", yrs: "25 yıl deneyim", photo: "/images/representatives/cafer-kantekin.webp" },
+        { quote: "Lojistik ve tedarik zinciri alanında sıfırdan öğrenmek için doğru adres. Ekip olarak hedeflerimizi paylaşıyor, başarıyı birlikte inşa ediyoruz.", direct: true, name: "Burak Büyükdeniz Çolpan", role: "Depo Müdürü · Operasyon ve Planlama", yrs: "Delta’da 3 yıl", photo: "/images/burak-buyukdeniz-colpan.webp" },
+        { quote: "Müşterilerinin aradığı parçayı doğru referansla eşleştirir ve tekliften teslimata kadar siparişi takip eder.", direct: false, name: "Olgun Özdemir", role: "Satış", yrs: "12 yıl deneyim", photo: "/images/representatives/olgun-ozdemir.webp" },
       ],
       expSuffix: "Deneyim",
     },
@@ -179,9 +178,9 @@ const content = {
       heading: "Working at Delta Oto Aksamı",
       desc: "Employees from different departments share their experience at Delta Oto Aksamı.",
       items: [
-        { quote: "My years at Delta Oto Aksamı have let me explore the depths of this industry. I owe much of what I know about both product knowledge and managing commercial relationships to my time here.", name: "Sales & Account Management", yrs: "9 Years" },
-        { quote: "This is the right place to learn logistics and supply chain from the ground up. We share our goals as a team and build success together.", name: "Operations & Planning", yrs: "5 Years" },
-        { quote: "Managing the product portfolio takes both technical know-how and strategic thinking. Delta Oto Aksamı gives you the chance to build both at once.", name: "Product & Portfolio Management", yrs: "7 Years" },
+        { quote: "My years at Delta Oto Aksamı have let me explore the depths of this industry. I owe much of what I know about both product knowledge and managing commercial relationships to my time here.", direct: true, name: "Cafer Kantekin", role: "Sales & Account Management", yrs: "25 years of experience", photo: "/images/representatives/cafer-kantekin.webp" },
+        { quote: "This is the right place to learn logistics and supply chain from the ground up. We share our goals as a team and build success together.", direct: true, name: "Burak Büyükdeniz Çolpan", role: "Warehouse Manager · Operations & Planning", yrs: "3 years at Delta", photo: "/images/burak-buyukdeniz-colpan.webp" },
+        { quote: "Olgun helps customers identify the right part and follows their orders from quotation through delivery.", direct: false, name: "Olgun Özdemir", role: "Sales", yrs: "12 years of experience", photo: "/images/representatives/olgun-ozdemir.webp" },
       ],
       expSuffix: "of Experience",
     },
@@ -702,7 +701,7 @@ export function KariyerPage() {
       </section>
 
       {/* ÇALIŞAN SESİ — navy */}
-      <section className="bg-[#1B3A8F] py-24 text-white">
+      <section id="calisan-deneyimi" className="scroll-mt-28 bg-[#1B3A8F] py-24 text-white">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div ref={reveal} className="do-reveal mb-14">
             <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#7d9bea]">{t.testimonials.eyebrow}</span>
@@ -716,12 +715,19 @@ export function KariyerPage() {
                 ref={reveal}
                 className={`do-reveal do-d${(i % 4) + 1} bg-white/[0.08] border border-white/[0.12] rounded-xl p-8 hover:bg-white/[0.14] transition-colors flex flex-col`}
               >
-                <Quote className="w-5 h-5 text-[#7d9bea] mb-5 shrink-0" />
-                <p className="text-white/75 text-[14px] leading-[1.85] flex-1 italic">"{item.quote}"</p>
-                <div className="mt-6 pt-5 border-t border-white/10">
-                  <div className="text-[13px] font-bold text-white">{item.name}</div>
-                  <div className="text-[12px] text-blue-100 mt-0.5">{item.yrs} {t.testimonials.expSuffix}</div>
+                <div className="flex items-center gap-4">
+                  <div className="h-24 w-20 shrink-0 overflow-hidden rounded-lg bg-slate-200">
+                    <img src={item.photo} alt={item.name} width="80" height="96" loading="lazy" className={`h-full w-full origin-top object-cover object-top ${item.photo.includes("/representatives/") ? "scale-[1.22]" : ""}`} />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold leading-tight">{item.name}</h3>
+                    <p className="mt-1 text-sm text-blue-100">{item.role}</p>
+                    <p className="mt-2 text-xs font-bold text-white">{item.yrs}</p>
+                  </div>
                 </div>
+                <p className="mt-5 border-t border-white/20 pt-4 text-[14px] leading-relaxed text-blue-50">
+                  {item.direct ? `“${item.quote}”` : item.quote}
+                </p>
               </div>
             ))}
           </div>

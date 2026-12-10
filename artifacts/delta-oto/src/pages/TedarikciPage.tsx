@@ -4,7 +4,7 @@ import { ChevronRight, ChevronLeft, ChevronDown, Check, Search, X, Pause, Play }
 import { SiteHeader } from "@/components/shared/SiteHeader";
 import { SiteFooter } from "@/components/shared/SiteFooter";
 import { BrandLogo } from "@/components/shared/BrandLogo";
-import { CLASSIFIED_BRANDS, GLOBAL_BRANDS, YERLI_BRANDS, type Brand } from "@/lib/brands";
+import { CLASSIFIED_BRANDS, GLOBAL_BRANDS, YERLI_BRANDS, SPART_WEBSITE_URL, type Brand } from "@/lib/brands";
 import { PRODUCT_CATEGORIES, MACRO_FAMILIES, type ProductCategory } from "@/lib/categories";
 import { useEscapeKey, useReveal, usePrefersReducedMotion } from "@/hooks/use-motion";
 import { useMeasuredMarquee } from "@/hooks/use-measured-marquee";
@@ -28,25 +28,14 @@ import { useLang, type Lang } from "@/lib/i18n";
 // `order` alanıyla belirlenir. Kod hiçbir yerde "7 kart" varsayımı yapmıyor.
 //
 // `image` / `focalPoint` (object-position): kart görseli ve odak noktası.
-// BUGÜN: her kavram için elle çizilmiş, kurumsal/temsili yerel SVG illüstrasyon
-// (Turu 5; gerçek fotoğraf henüz teslim edilmedi — taslak WebP'ler nihai
-// üretim görseli DEĞİL, bu yüzden kullanılmadı). Fotoğraflar bağımsız dosya
-// olarak geldiğinde yalnızca bu iki alan (ve dile göre `alt`) değişir, kod
-// DEĞİŞMEZ. Beklenen eşleşme (klasör: public/images/reasons/):
-//   stok → neden-delta-stok.webp            erisim → neden-delta-erisim.webp
-//   tek-muhatap → neden-delta-tek-muhatap.webp   guven → neden-delta-guven.webp
-//   deneyim → neden-delta-deneyim.webp      urun-cesitliligi → neden-delta-urun-cesitliligi.webp
-//   dijital-kolaylik → neden-delta-dijital-kolaylik.webp
-// (Kariyer "Yan Haklar"ın sekiz lifestyle fotoğrafı ayrı bir açık iştir; bu
-// yedi görselle karıştırılmaz.)
 const REASON_META: { id: string; order: number; published: boolean; image: string; focalPoint: string }[] = [
-  { id: "stok", order: 1, published: true, image: "/images/reasons/stok.svg", focalPoint: "50% 50%" },
-  { id: "erisim", order: 2, published: true, image: "/images/reasons/erisim.svg", focalPoint: "50% 50%" },
-  { id: "tek-muhatap", order: 3, published: true, image: "/images/reasons/tek-muhatap.svg", focalPoint: "50% 50%" },
-  { id: "guven", order: 4, published: true, image: "/images/reasons/guven.svg", focalPoint: "50% 50%" },
-  { id: "deneyim", order: 5, published: true, image: "/images/reasons/deneyim.svg", focalPoint: "50% 50%" },
-  { id: "urun-cesitliligi", order: 6, published: true, image: "/images/reasons/urun-cesitliligi.svg", focalPoint: "50% 50%" },
-  { id: "dijital-kolaylik", order: 7, published: true, image: "/images/reasons/dijital-kolaylik.svg", focalPoint: "50% 50%" },
+  { id: "stok", order: 1, published: true, image: "/images/operations-gebze-interior.webp", focalPoint: "50% 50%" },
+  { id: "erisim", order: 2, published: true, image: "/images/reasons/erisim.webp", focalPoint: "50% 50%" },
+  { id: "tek-muhatap", order: 3, published: true, image: "/images/reasons/tek-muhatap.webp", focalPoint: "50% 50%" },
+  { id: "guven", order: 4, published: true, image: "/images/reasons/guven.webp", focalPoint: "50% 50%" },
+  { id: "deneyim", order: 5, published: true, image: "/images/hero-aftermarket-selection.webp", focalPoint: "50% 50%" },
+  { id: "urun-cesitliligi", order: 6, published: true, image: "/images/hero-aftermarket-parts.webp", focalPoint: "50% 50%" },
+  { id: "dijital-kolaylik", order: 7, published: true, image: "/images/reasons/dijital-kolaylik.webp", focalPoint: "50% 50%" },
 ];
 
 type ReasonCopy = { title: string; desc: string; alt: string };
@@ -116,13 +105,13 @@ const content = {
       // gerçek deposu/personeli/portalı olduğunu ASLA iddia etmez (gerçek
       // fotoğraflar geldiğinde de "temsili" niteliği korunacak).
       items: {
-        "stok": { title: "Stok", desc: "Geniş ürün portföyünü destekleyen güçlü stok yapısı.", alt: "Temsili soyut illüstrasyon: düzenli dizilmiş stok kutuları" },
-        "erisim": { title: "Erişim", desc: "Global ve yerli üreticilere tek tedarik noktası üzerinden erişim.", alt: "Temsili soyut illüstrasyon: merkezden dışa yayılan bağlantı ağı" },
-        "tek-muhatap": { title: "Tek Muhatap", desc: "Tedarik sürecinde tek iletişim noktası.", alt: "Temsili soyut illüstrasyon: dağınık noktaların tek merkezde birleşmesi" },
-        "guven": { title: "Güven", desc: "Açık iletişim ve uzun vadeli iş ortaklığı odağı.", alt: "Temsili soyut illüstrasyon: iç içe geçen iki halka" },
-        "deneyim": { title: "Deneyim", desc: "Ürün ve pazar bilgisini bir araya getiren sektörel birikim.", alt: "Temsili soyut illüstrasyon: ortak merkezli, genişleyen halkalar" },
-        "urun-cesitliligi": { title: "Ürün Çeşitliliği", desc: "Farklı parça ihtiyaçlarını buluşturan kapsamlı ürün kategorileri.", alt: "Temsili soyut illüstrasyon: farklı boyut ve biçimlerde geometrik şekiller" },
-        "dijital-kolaylik": { title: "Dijital Kolaylık", desc: "Parçabul’dan stok, fiyat ve sipariş işlemlerine erişim.", alt: "Temsili soyut illüstrasyon: ekran çerçevesi, sütun grafik ve durum noktaları" },
+        "stok": { title: "Stok", desc: "Geniş ürün portföyünü destekleyen güçlü stok yapısı.", alt: "" },
+        "erisim": { title: "Erişim", desc: "Global ve yerli üreticilere tek tedarik noktası üzerinden erişim.", alt: "" },
+        "tek-muhatap": { title: "Tek Muhatap", desc: "Tedarik sürecinde tek iletişim noktası.", alt: "" },
+        "guven": { title: "Güven", desc: "Açık iletişim ve uzun vadeli iş ortaklığı odağı.", alt: "" },
+        "deneyim": { title: "Deneyim", desc: "Ürün ve pazar bilgisini bir araya getiren sektörel birikim.", alt: "" },
+        "urun-cesitliligi": { title: "Ürün Çeşitliliği", desc: "Farklı parça ihtiyaçlarını buluşturan kapsamlı ürün kategorileri.", alt: "" },
+        "dijital-kolaylik": { title: "Dijital Kolaylık", desc: "Parçabul’dan stok, fiyat ve sipariş işlemlerine erişim.", alt: "" },
       } as Record<string, ReasonCopy>,
     },
     cta: {
@@ -176,13 +165,13 @@ const content = {
       pause: "Pause",
       resume: "Resume",
       items: {
-        "stok": { title: "Stock", desc: "Strong stock depth supporting a broad product portfolio.", alt: "Representative abstract illustration: neatly arranged stock boxes" },
-        "erisim": { title: "Access", desc: "Access to global and domestic manufacturers through a single supply point.", alt: "Representative abstract illustration: a network radiating outward from a central hub" },
-        "tek-muhatap": { title: "One Point of Contact", desc: "A single point of contact throughout the supply process.", alt: "Representative abstract illustration: scattered points converging on a single hub" },
-        "guven": { title: "Trust", desc: "A focus on open communication and long-term business partnership.", alt: "Representative abstract illustration: two interlocking rings" },
-        "deneyim": { title: "Experience", desc: "Industry expertise that brings together product and market knowledge.", alt: "Representative abstract illustration: expanding concentric rings" },
-        "urun-cesitliligi": { title: "Product Range", desc: "Comprehensive product categories covering diverse parts needs.", alt: "Representative abstract illustration: geometric shapes of varied sizes and forms" },
-        "dijital-kolaylik": { title: "Digital Convenience", desc: "Stock, pricing and order access through Parçabul.", alt: "Representative abstract illustration: a screen frame, bar chart and status dots" },
+        "stok": { title: "Stock", desc: "Strong stock depth supporting a broad product portfolio.", alt: "" },
+        "erisim": { title: "Access", desc: "Access to global and domestic manufacturers through a single supply point.", alt: "" },
+        "tek-muhatap": { title: "One Point of Contact", desc: "A single point of contact throughout the supply process.", alt: "" },
+        "guven": { title: "Trust", desc: "A focus on open communication and long-term business partnership.", alt: "" },
+        "deneyim": { title: "Experience", desc: "Industry expertise that brings together product and market knowledge.", alt: "" },
+        "urun-cesitliligi": { title: "Product Range", desc: "Comprehensive product categories covering diverse parts needs.", alt: "" },
+        "dijital-kolaylik": { title: "Digital Convenience", desc: "Stock, pricing and order access through Parçabul.", alt: "" },
       } as Record<string, ReasonCopy>,
     },
     cta: {
@@ -696,18 +685,6 @@ function ReasonCard({
       onClick={onOpen}
       className="group relative shrink-0 w-[172px] h-[172px] sm:w-[260px] sm:h-[200px] lg:w-[300px] lg:h-[220px] rounded-2xl overflow-hidden text-left appearance-none cursor-pointer bg-[#0e1016] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7d9bea] focus-visible:ring-offset-2 focus-visible:ring-offset-white"
     >
-      {/* Kart görseli: kavrama özgü yerel SVG illüstrasyon (bkz. REASON_META
-          `image`/`focalPoint`). Kart boyutu (yukarıdaki w-/h- sınıfları)
-          DEĞİŞMEDİ — döngü ölçümü hâlâ geçerli. object-cover: kartın kendi
-          en-boy oranı breakpoint'e göre değiştiği için (172×172 kare →
-          300×220 geniş) görsel her zaman kutuyu doldurup gerekirse
-          kırpılıyor, hiçbir zaman gerilmiyor/boşluk bırakmıyor; kırpmada
-          hangi bölgenin korunacağını `focalPoint` (object-position) belirler.
-          `alt` dile göre kayıttan gelir ve görselin TEMSİLİ olduğunu söyler;
-          görsel yine de `aria-hidden` — kartın erişilebilir adı başlık +
-          açıklamadır, dekoratif bir görsel ekran okuyucuda tekrar okunmaz.
-          Görsel absolute konumlu olduğu için yüklenmesi düzeni/döngü
-          ölçümünü etkilemez. */}
       <img
         src={item.image}
         alt={item.alt}
@@ -716,12 +693,8 @@ function ReasonCard({
         className="absolute inset-0 w-full h-full object-cover"
         style={{ objectPosition: item.focalPoint }}
       />
-      {/* Koyu overlay — metnin illüstrasyonun üstünde her zaman okunur
-          kalması için (açık/kapalı fark etmeksizin), açıkken biraz daha
-          güçleniyor. */}
-      <div className={`absolute inset-0 bg-[#0e1016] transition-opacity duration-300 ${isOpen ? "opacity-75" : "opacity-60"}`} aria-hidden="true" />
-      <div className="absolute inset-0 do-grid-bg opacity-[0.1]" aria-hidden="true" />
-      <div className="relative h-full p-5 sm:p-6 flex flex-col justify-center">
+      <div aria-hidden="true" className={`absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent transition-opacity ${isOpen ? "opacity-100" : "opacity-90"}`} />
+      <div className="relative h-full p-5 sm:p-6 flex flex-col justify-end">
         <h3
           className={`text-white font-black text-[17px] sm:text-[19px] lg:text-[21px] leading-snug transition-transform duration-300 ease-out ${
             isOpen ? "-translate-y-1" : ""
@@ -874,8 +847,9 @@ export function TedarikciPage() {
   useDocumentMeta(t.meta.title, t.meta.description);
   const [brandSearch, setBrandSearch] = useState("");
   const query = brandSearch.trim().toLowerCase();
-  const filteredGlobal = GLOBAL_BRANDS.filter((b) => b.name.toLowerCase().includes(query));
-  const filteredYerli = YERLI_BRANDS.filter((b) => b.name.toLowerCase().includes(query));
+  const supplierMatches = (b: Brand) => b.slug !== "spart" && b.slug !== "opar" && b.name.toLowerCase().includes(query);
+  const filteredGlobal = GLOBAL_BRANDS.filter(supplierMatches);
+  const filteredYerli = YERLI_BRANDS.filter(supplierMatches);
   const noBrandResults = filteredGlobal.length === 0 && filteredYerli.length === 0;
   const reveal = useReveal();
   // REASON_META (yapısal: id/order/published/image/focalPoint) + content.*.
@@ -930,6 +904,13 @@ export function TedarikciPage() {
         </div>
       </section>
 
+      <nav aria-label={lang === "tr" ? "İş Ortaklarımız bölümleri" : "Partner sections"} className="border-b border-slate-200">
+        <div className="mx-auto flex max-w-7xl flex-wrap gap-x-8 gap-y-3 px-6 py-4 text-sm font-semibold text-[#1B3A8F] lg:px-8">
+          <a href="#neden-delta">{t.advantages.heading}</a>
+          <a href="#orijinal-parca">{lang === "tr" ? "Orijinal Parça Dağıtımı" : "Original Parts Distribution"}</a>
+          <a href="#tedarikci-markalar">{lang === "tr" ? "Tedarikçi Markalarımız" : "Supplier Brands"}</a>
+        </div>
+      </nav>
       {/* NEDEN DELTA OTO — white. Tur 3 Yeniden Kurulum: eski 4 sütunlu
           eşit-grid (50+ güven bloğu + 3 madde yan yana) TAMAMEN kaldırıldı.
           Yeni hiyerarşi yukarıdan aşağıya: başlık → tek seferlik, ortalanmış
@@ -939,7 +920,7 @@ export function TedarikciPage() {
           ReasonsRail — Kariyer'in Yan Haklar bant MANTIĞI yeniden kullanıldı,
           fotoğraf/metin içeriği değil). "50+" yalnızca burada bir kez
           geçiyor, kartların hiçbirinde tekrar etmiyor. */}
-      <section className="bg-white py-20 md:py-24 overflow-x-clip">
+      <section id="neden-delta" className="scroll-mt-28 bg-white py-20 md:py-24 overflow-x-clip">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div ref={reveal} className="do-reveal mb-10 md:mb-14 text-center">
             <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#1B3A8F]">{t.advantages.eyebrow}</span>
@@ -966,13 +947,34 @@ export function TedarikciPage() {
 
       {/* MARKA DUVARI — Global Markalar / Yerli Markalar, Excel kaynağına göre
           net iki gruba ayrılmış, aranabilir/filtrelenebilir tam marka dizini. */}
-      <section className="relative bg-[#1B3A8F] py-10 md:py-24 border-b border-white/[0.06] overflow-hidden">
+      <section id="orijinal-parca" className="scroll-mt-28 border-y border-slate-200 bg-slate-50">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-6 py-12 md:grid-cols-2 lg:px-8">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[.2em] text-[#1B3A8F]">{lang === "tr" ? "Orijinal Parça Dağıtımı" : "Original Parts Distribution"}</p>
+            <h2 className="my-4 text-3xl font-black tracking-tight md:text-4xl">{lang === "tr" ? "OPAR Ege Bölge Bayiliği" : "OPAR Aegean Regional Dealership"}</h2>
+            <p className="max-w-md text-slate-600">{lang === "tr" ? "OPAR yedek parçalarını Kemalpaşa’daki İzmir Dağıtım Merkezimizden Ege Bölgesi’ne ulaştırıyoruz." : "We supply OPAR parts across the Aegean region from our İzmir Distribution Center in Kemalpaşa."}</p>
+            <img className="mt-6 h-9 w-auto" src="/images/opar-logo.svg" alt="OPAR" />
+          </div>
+          <img src="/images/operations-izmir-interior.webp" alt={lang === "tr" ? "İzmir Dağıtım Merkezi" : "İzmir Distribution Center"} className="aspect-[2/1] w-full rounded-xl object-cover" loading="lazy" />
+        </div>
+        {import.meta.env.VITE_PREVIEW_STELLANTIS === "1" && (
+          <div className="mx-auto max-w-7xl px-6 pb-10 lg:px-8">
+            <div className="border-l-2 border-[#1B3A8F] pl-5">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#1B3A8F]">{lang === "tr" ? "Planlanan operasyon · Ege Bölgesi" : "Planned operation · Aegean region"}</p>
+              <h3 className="mt-2 text-2xl font-bold">{lang === "tr" ? "Stellantis orijinal yedek parçaları" : "Stellantis original parts"}</h3>
+              <p className="mt-2 text-sm text-slate-600">{lang === "tr" ? "İzmir Dağıtım Merkezimizde yeni dağıtım operasyonu için hazırlıklarımız sürüyor." : "Preparations for the new distribution operation are under way at our İzmir Distribution Center."}</p>
+            </div>
+          </div>
+        )}
+        <div className="border-t border-slate-200 bg-white"><a href={SPART_WEBSITE_URL} className="mx-auto flex max-w-7xl flex-wrap items-center gap-5 px-6 py-5 text-sm font-bold lg:px-8"><img src="/images/spart/logo.webp" alt="SPART" className="h-9 w-auto" />{lang === "tr" ? "Kendi yedek parça markamızı keşfedin ↗" : "Explore our own spare parts brand ↗"}</a></div>
+      </section>
+      <section id="tedarikci-markalar" className="scroll-mt-28 relative bg-[#1B3A8F] py-10 md:py-24 border-b border-white/[0.06] overflow-hidden">
         <div className="absolute inset-0 do-grid-bg opacity-25" />
         <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
           <div ref={reveal} className="do-reveal mb-8 lg:mb-14 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
             <div>
               <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#7d9bea]">{t.brandWall.eyebrow}</span>
-              <h2 className="text-3xl md:text-4xl font-black text-white tracking-tight mt-2">{t.brandWall.heading(CLASSIFIED_BRANDS.length)}</h2>
+              <h2 className="text-3xl md:text-4xl font-black text-white tracking-tight mt-2">{lang === "tr" ? "Tedarikçi Markalarımız" : "Supplier Brands"}</h2>
               <p className="text-white/45 text-[14px] max-w-xl mt-3 leading-relaxed">{t.brandWall.desc}</p>
             </div>
             <div className="relative w-full lg:w-72 shrink-0">
