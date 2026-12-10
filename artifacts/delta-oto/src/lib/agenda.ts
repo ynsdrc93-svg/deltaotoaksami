@@ -24,6 +24,70 @@ export interface AgendaItem {
 
 export const AGENDA_ITEMS: AgendaItem[] = [
   {
+    "slug": "izmir-dagitim-merkezi-ziyareti",
+    "sortDate": "2026-12-10",
+    "date": {
+      "tr": "10 Aralık 2026",
+      "en": "10 December 2026"
+    },
+    "category": {
+      "tr": "Şirket Haberleri",
+      "en": "Company News"
+    },
+    "title": {
+      "tr": "İzmir Dağıtım Merkezimizde buluştuk",
+      "en": "A visit to our İzmir Distribution Center"
+    },
+    "summary": {
+      "tr": "Kemalpaşa’daki dağıtım merkezimizde misafirlerimizi ağırladık ve depo alanını birlikte gezdik.",
+      "en": "We welcomed visitors to our distribution center in Kemalpaşa for a tour of the warehouse."
+    },
+    "body": {
+      "tr": [
+        "Ziyarette misafirlerimizle yedek parçaların depolandığı raf alanlarını gezdik. İzmir Dağıtım Merkezimizin girişinde ve depo içinde çekilen grup fotoğrafları ile birlikte yediğimiz yemekten bir kareyi paylaşıyoruz."
+      ],
+      "en": [
+        "Our visitors toured the aisles where we store spare parts. The gallery brings together group photographs from the entrance and the warehouse floor, along with a moment from our shared meal."
+      ]
+    },
+    "featured": false,
+    "media": [
+      {
+        "kind": "image",
+        "src": "/api/news/archive/izmir-ziyaret-cephe.webp",
+        "thumbnail": "/api/news/archive/izmir-ziyaret-cephe-thumb.webp",
+        "width": 1440,
+        "height": 810,
+        "alt": {
+          "tr": "Katılımcılar İzmir Dağıtım Merkezi girişinde",
+          "en": "Visitors at the entrance to the İzmir Distribution Center"
+        }
+      },
+      {
+        "kind": "image",
+        "src": "/api/news/archive/izmir-ziyaret-depo.webp",
+        "thumbnail": "/api/news/archive/izmir-ziyaret-depo-thumb.webp",
+        "width": 1440,
+        "height": 1080,
+        "alt": {
+          "tr": "Kemalpaşa’da depo rafları önünde grup fotoğrafı",
+          "en": "The group in front of the warehouse racks in Kemalpaşa"
+        }
+      },
+      {
+        "kind": "image",
+        "src": "/api/news/archive/izmir-ziyaret-yemek.webp",
+        "thumbnail": "/api/news/archive/izmir-ziyaret-yemek-thumb.webp",
+        "width": 1440,
+        "height": 810,
+        "alt": {
+          "tr": "Ziyaret programındaki yemekten bir kare",
+          "en": "Guests gathered for a meal during the visit"
+        }
+      }
+    ]
+  },
+  {
     slug: "opar-ege-bolge-bayiligi",
     sortDate: "2026-04",
     date: { tr: "Nisan 2026", en: "April 2026" },
