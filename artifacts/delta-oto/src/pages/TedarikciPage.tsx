@@ -33,8 +33,8 @@ const REASON_META: { id: string; order: number; published: boolean; image: strin
   { id: "erisim", order: 2, published: true, image: "/images/reasons/erisim.webp", focalPoint: "50% 50%" },
   { id: "tek-muhatap", order: 3, published: true, image: "/images/reasons/tek-muhatap.webp", focalPoint: "50% 50%" },
   { id: "guven", order: 4, published: true, image: "/images/reasons/guven.webp", focalPoint: "50% 50%" },
-  { id: "deneyim", order: 5, published: true, image: "/images/hero-aftermarket-selection.webp", focalPoint: "50% 50%" },
-  { id: "urun-cesitliligi", order: 6, published: true, image: "/images/hero-aftermarket-parts.webp", focalPoint: "50% 50%" },
+  { id: "deneyim", order: 5, published: true, image: "/images/reasons/deneyim.webp", focalPoint: "50% 50%" },
+  { id: "urun-cesitliligi", order: 6, published: true, image: "/images/reasons/urun-cesitliligi.webp", focalPoint: "50% 50%" },
   { id: "dijital-kolaylik", order: 7, published: true, image: "/images/reasons/dijital-kolaylik.webp", focalPoint: "50% 50%" },
 ];
 
@@ -106,11 +106,11 @@ const content = {
       // fotoğraflar geldiğinde de "temsili" niteliği korunacak).
       items: {
         "stok": { title: "Stok", desc: "Geniş ürün portföyünü destekleyen güçlü stok yapısı.", alt: "" },
-        "erisim": { title: "Erişim", desc: "Global ve yerli üreticilere tek tedarik noktası üzerinden erişim.", alt: "" },
+        "erisim": { title: "Markalara Erişim", desc: "Yerli ve uluslararası markaların parçalarına Delta üzerinden ulaşın.", alt: "" },
         "tek-muhatap": { title: "Tek Muhatap", desc: "Tedarik sürecinde tek iletişim noktası.", alt: "" },
-        "guven": { title: "Güven", desc: "Açık iletişim ve uzun vadeli iş ortaklığı odağı.", alt: "" },
-        "deneyim": { title: "Deneyim", desc: "Ürün ve pazar bilgisini bir araya getiren sektörel birikim.", alt: "" },
-        "urun-cesitliligi": { title: "Ürün Çeşitliliği", desc: "Farklı parça ihtiyaçlarını buluşturan kapsamlı ürün kategorileri.", alt: "" },
+        "guven": { title: "Güven", desc: "Parça referansından sevkiyata, siparişin her adımında doğruluğa verdiğimiz önem.", alt: "" },
+        "deneyim": { title: "Deneyim", desc: "1976’dan bu yana kuşaktan kuşağa aktarılan yedek parça bilgisi.", alt: "" },
+        "urun-cesitliligi": { title: "Ürün Çeşitliliği", desc: "Frenden süspansiyona, filtreden aydınlatmaya uzanan ürün yelpazesi.", alt: "" },
         "dijital-kolaylik": { title: "Dijital Kolaylık", desc: "Parçabul’dan stok, fiyat ve sipariş işlemlerine erişim.", alt: "" },
       } as Record<string, ReasonCopy>,
     },
@@ -166,11 +166,11 @@ const content = {
       resume: "Resume",
       items: {
         "stok": { title: "Stock", desc: "Strong stock depth supporting a broad product portfolio.", alt: "" },
-        "erisim": { title: "Access", desc: "Access to global and domestic manufacturers through a single supply point.", alt: "" },
+        "erisim": { title: "Access to Brands", desc: "Access to global and domestic manufacturers through a single supply point.", alt: "" },
         "tek-muhatap": { title: "One Point of Contact", desc: "A single point of contact throughout the supply process.", alt: "" },
-        "guven": { title: "Trust", desc: "A focus on open communication and long-term business partnership.", alt: "" },
-        "deneyim": { title: "Experience", desc: "Industry expertise that brings together product and market knowledge.", alt: "" },
-        "urun-cesitliligi": { title: "Product Range", desc: "Comprehensive product categories covering diverse parts needs.", alt: "" },
+        "guven": { title: "Trust", desc: "Attention to order accuracy, from the part reference through to dispatch.", alt: "" },
+        "deneyim": { title: "Experience", desc: "Spare parts expertise passed from one generation to the next since 1976.", alt: "" },
+        "urun-cesitliligi": { title: "Product Range", desc: "From braking and suspension to filters and lighting.", alt: "" },
         "dijital-kolaylik": { title: "Digital Convenience", desc: "Stock, pricing and order access through Parçabul.", alt: "" },
       } as Record<string, ReasonCopy>,
     },
@@ -907,7 +907,7 @@ export function TedarikciPage() {
       <nav aria-label={lang === "tr" ? "İş Ortaklarımız bölümleri" : "Partner sections"} className="border-b border-slate-200">
         <div className="mx-auto flex max-w-7xl flex-wrap gap-x-8 gap-y-3 px-6 py-4 text-sm font-semibold text-[#1B3A8F] lg:px-8">
           <a href="#neden-delta">{t.advantages.heading}</a>
-          <a href="#orijinal-parca">{lang === "tr" ? "Orijinal Parça Dağıtımı" : "Original Parts Distribution"}</a>
+          <a href="#orijinal-parca">{lang === "tr" ? "Bölge Bayiliği" : "Regional Dealership"}</a>
           <a href="#tedarikci-markalar">{lang === "tr" ? "Tedarikçi Markalarımız" : "Supplier Brands"}</a>
         </div>
       </nav>
