@@ -60,7 +60,7 @@ export function gundemDetailRoute(slug: string, lang: Lang): string {
 }
 
 export type PartnerProfileId = "opar" | "distrigo";
-export function partnerProfileRoute(id: PartnerProfileId, lang: Lang) {
+export function partnerProfileRoute(id: PartnerProfileId | "groupauto", lang: Lang) {
   return routeFor("partners", lang) + "/" + id;
 }
 
@@ -79,7 +79,7 @@ export function otherLanguageHref(currentPath: string): string {
       return gundemDetailRoute(slug, lang === "en" ? "tr" : "en");
     }
   }
-  for (const id of ["opar", "distrigo"] as const) {
+  for (const id of ["opar", "distrigo", "groupauto"] as const) {
     if(currentPath === partnerProfileRoute(id,isEn ? "en" : "tr")) return partnerProfileRoute(id,targetLang);
   }
   for (const key of Object.keys(ROUTES) as RouteKey[]) {

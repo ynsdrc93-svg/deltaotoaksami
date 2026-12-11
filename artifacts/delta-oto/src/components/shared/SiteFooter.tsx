@@ -110,10 +110,10 @@ export function SiteFooter() {
           <div className="sm:col-span-2 md:col-span-1">
             <h4 className={heading}>{T.membershipsHeading[lang]}</h4>
             <ul className="divide-y divide-white/10 text-sm leading-snug">
-              <li className={membershipRow}>
+              <li><a href={partnerProfileRoute("groupauto",lang)} className={`${link} ${membershipRow}`}>
                 <img src="/images/groupauto-turkiye-badge.webp" alt="" width={400} height={199}
                   className="h-8 w-auto rounded-sm" />
-                <span>{T.groupautoMember[lang]}</span>
+                <span>{T.groupautoMember[lang]}</span></a>
               </li>
               <li><a href={partnerProfileRoute("opar",lang)} className={`${link} ${membershipRow}`}>
                 <img src="/images/opar-logo-white.svg" alt="" width={849} height={341}
@@ -122,7 +122,8 @@ export function SiteFooter() {
               </li>
               <li>
                 <a href={partnerProfileRoute("distrigo",lang)} className={`${link} ${membershipRow}`}>
-                  {lang === "tr" ? "Stellantis Orijinal Parça Dağıtımı" : "Stellantis Genuine Parts Distribution"}
+                  <img src="/images/distrigo-wordmark.svg" alt="DISTRIGO" width={588} height={172} className="distrigo-reverse h-auto w-[75px] shrink-0"/>
+                  <span>{lang === "tr" ? "Stellantis Ege Bölge Bayiliği" : "Stellantis Aegean Regional Dealership"}</span>
                 </a>
               </li>
               <li>

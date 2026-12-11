@@ -1,3 +1,4 @@
+import { groupNetwork } from "@/lib/home-partnerships";
 import { PortalLogo } from "@/components/shared/PortalLogo";
 import React from "react";
 import { Link } from "wouter";
@@ -123,7 +124,7 @@ const content = {
         "umraniye": { label: "Ümraniye’ye Taşınma", desc: "Şirket, Ağustos 2018’de Ümraniye lokasyonuna taşındı." },
         "tls-depo": { label: "TLS Depo", desc: "TLS Depo, 2023 yılında lojistik yapılanmasına katıldı." },
         "opar-aegean": { label: "OPAR Ege Bölge Bayiliği", desc: "Nisan 2026’da OPAR Ege Bölge Bayiliği süreci başladı." },
-        "stellantis-aegean": { label: "Stellantis Ege Bölge Bayiliği", desc: "Ocak 2027 dönemi için Stellantis orijinal yedek parçalarının Ege bölge bayiliğini aldık. Bölgedeki bayilik merkezimiz İzmir, Kemalpaşa’da." },
+        "stellantis-aegean": { label: "Stellantis Ege Bölge Bayiliği", desc: "Ocak 2027’de Stellantis orijinal yedek parçalarının Ege bölge bayiliğini aldık." },
       } as Record<string, MilestoneCopy>,
     },
     values: {
@@ -145,8 +146,7 @@ const content = {
       eyebrow: "Türkiye Ağı",
       heading: "GROUPAUTO Türkiye Üyeliği",
       body: "Delta Oto Aksamı, GROUPAUTO Türkiye’nin iş ortaklarından biridir. Aşağıdaki rakamlar GROUPAUTO Türkiye’nin yurt içindeki ağını gösterir.",
-      stats: [["31", "İş Ortağı"], ["67", "Tedarikçi"], ["148", "Dağıtım Noktası"]] as [string, string][],
-      exploreLink: "Marka Portföyümüzü İnceleyin",
+      exploreLink: "GROUPAUTO Türkiye üyeliğimiz",
       benefitsHeading: "İş Ortaklarına Sağlanan Destek",
       benefits: [
         { t: "Ortak satın alma", d: "Merkezi satın alma ve tedarikçi anlaşmaları, iş ortaklarının satın alma gücünü bir araya getirir." },
@@ -205,7 +205,7 @@ const content = {
         "umraniye": { label: "Move to Ümraniye", desc: "The company moved to its Ümraniye location in August 2018." },
         "tls-depo": { label: "TLS Warehouse", desc: "TLS Warehouse joined the logistics network in 2023." },
         "opar-aegean": { label: "Opar Aegean Regional Dealership", desc: "The OPAR Aegean Regional Dealership process began in April 2026." },
-        "stellantis-aegean": { label: "Stellantis Aegean Regional Dealership", desc: "We secured the Aegean regional dealership for Stellantis genuine parts for January 2027. Our regional base is in Kemalpaşa, İzmir." },
+        "stellantis-aegean": { label: "Stellantis Aegean Regional Dealership", desc: "In January 2027, we became the Aegean regional dealer for Stellantis genuine parts." },
       } as Record<string, MilestoneCopy>,
     },
     values: {
@@ -227,8 +227,7 @@ const content = {
       eyebrow: "Network in Türkiye",
       heading: "GROUPAUTO Türkiye Membership",
       body: "Delta Oto Aksamı is a GROUPAUTO Türkiye business partner. These figures describe GROUPAUTO Türkiye’s network across the country.",
-      stats: [["31", "Business Partners"], ["67", "Suppliers"], ["148", "Distribution Points"]] as [string, string][],
-      exploreLink: "Explore Our Brand Portfolio",
+      exploreLink: "Our GROUPAUTO Türkiye membership",
       benefitsHeading: "Support for business partners",
       benefits: [
         { t: "Joint purchasing", d: "Central purchasing and supplier agreements bring together the purchasing power of business partners." },
@@ -857,14 +856,14 @@ export function HakkimizdaPage() {
                 {t.groupauto.body}
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 mb-10">
-                {t.groupauto.stats.map(([n, l]) => (
-                  <div key={l} className="bg-white/[0.06] border border-white/[0.1] rounded-xl p-5 text-center">
+                {groupNetwork.map(({value:n, label}) => (
+                  <div key={n} className="bg-white/[0.06] border border-white/[0.1] rounded-xl p-5 text-center">
                     <div className="text-2xl font-black text-white mb-1">{n}</div>
-                    <div className="text-[11px] text-gray-400 uppercase tracking-wide">{l}</div>
+                    <div className="text-[11px] text-gray-400 uppercase tracking-wide">{label[lang]}</div>
                   </div>
                 ))}
               </div>
-              <Link href={routeFor("partners", lang)} className="inline-flex items-center gap-2 text-[#a9c0ff] text-[14px] font-semibold hover:text-white transition-colors group">
+              <Link href={routeFor("partners", lang)+"/groupauto"} className="inline-flex items-center gap-2 text-[#a9c0ff] text-[14px] font-semibold hover:text-white transition-colors group">
                 {t.groupauto.exploreLink} <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>

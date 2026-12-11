@@ -192,7 +192,8 @@ export function IletisimPage() {
 
   useEffect(() => {
     function openFromLink() {
-      if (window.location.hash === "#temsilci") setRepModalOpen(true);
+      if (window.location.hash === "#izmir-satis-ekibi") { setInitialProvince(35); setRepModalOpen(true); }
+      else if (window.location.hash === "#temsilci") { setInitialProvince(null); setRepModalOpen(true); }
     }
     openFromLink();
     window.addEventListener("hashchange", openFromLink);
@@ -202,7 +203,7 @@ export function IletisimPage() {
   function closeRepresentatives() {
     setRepModalOpen(false);
     setInitialProvince(null);
-    if (window.location.hash === "#temsilci") {
+    if (["#temsilci", "#izmir-satis-ekibi"].includes(window.location.hash)) {
       window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
     }
   }

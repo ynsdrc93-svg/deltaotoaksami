@@ -63,7 +63,7 @@ function App() {
           <Route path="/haberler" component={MedyaPage} />
           <Route path="/medya"><Redirect to="/haberler" replace /></Route>
           <Route path="/en/news" component={MedyaPage} />
-          {["/tedarikciler/opar", "/tedarikciler/distrigo", "/en/partners/opar", "/en/partners/distrigo"].map(path=><Route key={path} path={path} component={PartnerHistoryPage} />)}
+          {["/tedarikciler/groupauto", "/en/partners/groupauto", "/tedarikciler/opar", "/tedarikciler/distrigo", "/en/partners/opar", "/en/partners/distrigo"].map(path=><Route key={path} path={path} component={PartnerHistoryPage} />)}
           <Route path="/tedarikciler" component={TedarikciPage} />
           <Route path="/en/partners" component={TedarikciPage} />
           <Route path="/operasyon" component={OperasyonPage} />

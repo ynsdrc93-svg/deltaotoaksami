@@ -1,4 +1,3 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useLocation } from "wouter";
 import { SiteHeader } from "@/components/shared/SiteHeader";
 import { SiteFooter } from "@/components/shared/SiteFooter";
@@ -6,54 +5,49 @@ import { useDocumentMeta } from "@/hooks/use-document-meta";
 import { routeFor, useLang } from "@/lib/i18n";
 import { PARTS_PARTNERSHIPS } from "@/lib/parts-partnerships";
 import { historyProfiles } from "@/lib/partner-history";
+import { groupNetwork } from "@/lib/home-partnerships";
 
 export default function PartnerHistoryPage() {
-  const [path] = useLocation();
-  const lang = useLang(), tr = lang === "tr";
-  const id = path.replace(/\/+$/, "").endsWith("/opar") ? "opar" : "distrigo";
-  const brand = PARTS_PARTNERSHIPS.find(b => b.id === id)!;
-  const profile = historyProfiles[id];
-  const back = routeFor("partners",lang) + "#orijinal-parca";
-  useDocumentMeta(brand.name + " | " + brand.identity[lang] + " | Delta Oto Aksamı", profile.intro[lang]);
-  return <><SiteHeader/><main className="bg-white text-slate-900">
-    <section className="border-b border-slate-200 bg-[#f5f7fb]">
-      <div className="mx-auto max-w-7xl px-6 pb-12 pt-6 md:px-8 md:pb-16 md:pt-8">
-        <nav aria-label={tr ? "Sayfa yolu" : "Breadcrumb"} className="mb-8 flex items-center gap-2 text-sm text-slate-600">
-          <a href={back} className="inline-flex items-center gap-2 hover:text-[#1b3a8f]"><ArrowLeft size={15} aria-hidden="true"/>{tr?"İş Ortaklarımız":"Partners"}</a>
-          <span aria-hidden="true">/</span><span aria-current="page" className="font-semibold text-slate-900">{brand.name}</span>
-        </nav>
-        <div className="grid items-center gap-7 md:grid-cols-[1.5fr_1fr] md:gap-16">
-          <div><p className="mb-3 text-xs font-bold uppercase tracking-[.18em] text-[#1b3a8f]">{tr?"OES · Orijinal Yedek Parça":"OES · Genuine Parts"}</p>
-            <h1 className="text-4xl font-black leading-none tracking-tight md:text-6xl">{brand.name}</h1>
-            <p className="mb-4 mt-3 text-lg font-semibold text-slate-800 md:text-2xl">{brand.identity[lang]}</p>
-            <p className="max-w-2xl leading-relaxed text-slate-600">{profile.intro[lang]}</p>
-          </div>
-          <div className="grid min-h-28 place-items-center rounded-2xl border border-slate-200 bg-white p-7 md:min-h-48">
-            <img src={brand.logo} alt={brand.name} className="h-auto max-h-12 w-auto max-w-[78%] object-contain md:max-h-16"/>
-          </div>
+  const [path] = useLocation(), lang = useLang(), tr = lang === "tr";
+  const id = path.replace(/\/+$/,"").split("/").pop();
+  const group = id === "groupauto", dist = id === "distrigo";
+  const brand = group ? null : PARTS_PARTNERSHIPS[dist ? 1 : 0];
+  const history = brand ? historyProfiles[brand.id] : null;
+  const name = brand?.name ?? "GROUPAUTO Türkiye";
+  const title = group ? (tr?"Bağımsız dağıtıcıların satın alma ağı":"Purchasing network for independent distributors")
+    : dist ? (tr?"Stellantis Ege Bölge Bayiliği":"Stellantis Aegean regional dealership")
+    : (tr?"Ege Bölge Bayiliği":"Aegean regional dealership");
+  const intro = brand?.detail[lang] ?? (tr?"Delta Oto Aksamı, GROUPAUTO Türkiye’nin 31 iş ortağından biridir. Grup, bağımsız yedek parça dağıtıcılarının satın alma gücünü bir araya getirir.":"Delta Oto Aksamı is one of GROUPAUTO Türkiye’s 31 business partners. The group pools the purchasing power of independent parts distributors.");
+  const photo = group ? "groupauto-sapanca-toplantisi.webp" : dist ? "operations-izmir-facade.webp" : "operations-izmir-interior.webp";
+  const caption = group ? (tr?"GROUPAUTO Türkiye İş Ortakları Toplantısı · Sapanca, 2024":"GROUPAUTO Türkiye Business Partners Meeting · Sapanca, 2024")
+    : (tr?"İzmir Dağıtım Merkezi · Kemalpaşa":"İzmir Distribution Center · Kemalpaşa");
+  useDocumentMeta(name+" | "+title+" | Delta Oto Aksamı",intro);
+  return <><SiteHeader/><main className="partnership-profile">
+    <div className="profile-container">
+      <nav className="profile-nav" aria-label={tr?"Sayfa yolu":"Breadcrumb"}>
+        <a href={group ? routeFor("home",lang)+"#ortakliklar" : routeFor("partners",lang)+"#orijinal-parca"}>{group ? (tr?"Üyelikler ve bayilikler":"Memberships and dealerships") : (tr?"İş Ortaklarımız":"Our Partners")}</a>
+      </nav>
+      <section className="profile-cover">
+        <div>
+          <img className="profile-mark" data-brand={id} src={brand?.logo??"/images/groupauto-turkiye-logo-color.webp"} alt={name}/>
+          <h1>{title}</h1><p>{intro}</p>
+          {brand && <a className="profile-contact" href={routeFor("contact",lang)+"#izmir-satis-ekibi"}>{tr?"İzmir ekibine ulaşın":"Contact the İzmir team"}</a>}
         </div>
-      </div>
-    </section>
-    <div className="mx-auto grid max-w-7xl gap-10 px-6 py-12 md:grid-cols-[1.45fr_1fr] md:items-start md:gap-14 md:px-8 md:py-16">
-      <section aria-labelledby="history-title">
-        <h2 id="history-title" className="mb-8 text-2xl font-black tracking-tight md:text-3xl">{id==="opar" ? (tr?"OPAR’ın tarihçesi":"OPAR’s history") : (tr?"DISTRIGO ağının gelişimi":"How the DISTRIGO network developed")}</h2>
-        <ol>{profile.events.map((e,i)=><li key={e.year} className="grid grid-cols-[4rem_1fr] gap-3 sm:grid-cols-[5.25rem_1fr]">
-          <span className="pt-0.5 text-base font-bold tabular-nums text-[#1b3a8f]">{e.year}</span>
-          <div className={"relative pl-5 "+(i===profile.events.length-1?"":"border-l border-slate-200 pb-7")}>
-            <span aria-hidden="true" className="absolute -left-[4px] top-2 size-2 rounded-full bg-[#1b3a8f]"/>
-            <h3 className="text-base font-bold sm:text-lg">{e.title[lang]}</h3><p className="mt-1.5 text-sm leading-relaxed text-slate-600">{e.body[lang]}</p>
-          </div>
-        </li>)}</ol>
+        <figure><img src={"/images/"+photo} alt={caption}/><figcaption>{caption}</figcaption></figure>
       </section>
-      <aside className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
-
-        <div className="p-5 md:p-7"><p className="mb-2 text-xs font-bold uppercase tracking-[.15em] text-[#1b3a8f]">{tr?"İzmir Dağıtım Merkezi":"İzmir Distribution Center"}</p>
-          <h2 className="mb-3 text-xl font-black tracking-tight md:text-2xl">{tr?"Delta’da "+brand.name:brand.name+" at Delta"}</h2>
-          <p className="text-sm leading-relaxed text-slate-600">{brand.detail[lang]}</p>
-          <a href={routeFor("contact",lang)+"#izmir-dagitim-merkezi"} className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-md bg-[#1b3a8f] px-4 text-sm font-semibold text-white hover:bg-[#12285f]">{tr?"İzmir ekibine ulaşın":"Contact our İzmir team"}<ArrowRight size={15} aria-hidden="true"/></a>
-          <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 border-t border-slate-200 pt-4">{[{label:tr?"Web sitesi":"Website",url:profile.website},...profile.links].map(l=><a key={l.url} href={l.url} className="inline-flex items-center gap-1 text-sm font-medium text-[#1b3a8f] hover:underline" target="_blank" rel="noopener noreferrer">{l.label}<ArrowUpRight size={14} aria-hidden="true"/></a>)}</div>
-        </div>
-      </aside>
+      {group ? <section className="profile-information">
+        <h2>{tr?"Türkiye ağı":"The Turkish network"}</h2>
+        <dl className="network-stats">{groupNetwork.map(s=><div key={s.value}><dt>{s.label[lang]}</dt><dd>{s.value}</dd></div>)}</dl>
+        <p>{tr?"GROUPAUTO Türkiye, GROUPAUTO International’ın kurucu ortaklarından biridir. Delta bu uluslararası grupta Türkiye ağı üzerinden yer alır.":"GROUPAUTO Türkiye is a founding shareholder of GROUPAUTO International. Delta participates in the international group through its Turkish network."}</p>
+        <a href="https://www.groupauto.com.tr/" target="_blank" rel="noopener noreferrer">{tr?"GROUPAUTO Türkiye web sitesi":"GROUPAUTO Türkiye website"}</a>
+      </section> : history && <section className="profile-information">
+        <h2>{tr?(dist?"DISTRIGO ağı":"OPAR hakkında"):(dist?"The DISTRIGO network":"About OPAR")}</h2>
+        <p>{history.intro[lang]}</p>
+        <div className="profile-links">{[{label:tr?"Web sitesi":"Website",url:history.website},...history.links].map(l=><a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer">{l.label}</a>)}</div>
+        <details className="profile-history"><summary>{tr?"Tarihçe":"History"}</summary>
+          <ol>{history.events.map(e=><li key={e.year}><span>{e.year}</span><div><h3>{e.title[lang]}</h3><p>{e.body[lang]}</p></div></li>)}</ol>
+        </details>
+      </section>}
     </div>
   </main><SiteFooter/></>;
 }

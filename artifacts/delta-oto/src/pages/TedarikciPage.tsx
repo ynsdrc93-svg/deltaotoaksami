@@ -2,28 +2,26 @@ import { ArrowUpRight } from "lucide-react";
 import { partnerProfileRoute } from "@/lib/i18n";
 import { PARTS_PARTNERSHIPS } from "@/lib/parts-partnerships";
 import { PortalLogo } from "@/components/shared/PortalLogo";
-import React, { useEffect, useState } from "react";
-import { ChevronRight, ChevronLeft, ChevronDown, Check, Search, X, Pause, Play } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ChevronRight, ChevronLeft, ChevronDown, Check, Search, X } from "lucide-react";
 import { SiteHeader } from "@/components/shared/SiteHeader";
 import { SiteFooter } from "@/components/shared/SiteFooter";
 import { BrandLogo } from "@/components/shared/BrandLogo";
 import { CLASSIFIED_BRANDS, GLOBAL_BRANDS, YERLI_BRANDS, SPART_WEBSITE_URL, type Brand } from "@/lib/brands";
 import { PRODUCT_CATEGORIES, MACRO_FAMILIES, type ProductCategory } from "@/lib/categories";
-import { useEscapeKey, useReveal, usePrefersReducedMotion } from "@/hooks/use-motion";
-import { useMeasuredMarquee } from "@/hooks/use-measured-marquee";
+import { useEscapeKey, useReveal } from "@/hooks/use-motion";
 import { joinById } from "@/lib/join-by-id";
 import { useDocumentMeta } from "@/hooks/use-document-meta";
 import { useLang, type Lang } from "@/lib/i18n";
 
 // Keep the order and artwork independent of the language-specific copy.
 const REASON_META = [
-  { id: "tek-muhatap", order: 1, published: true, image: "/images/reasons/tedarikci-logolari.webp", focalPoint: "center" },
-  { id: "stok", order: 2, published: true, image: "/images/operations-dudullu-warehouse.webp", focalPoint: "50% 60%" },
-  { id: "guven", order: 3, published: true, image: "/images/reasons/ticari-is-birligi.webp", focalPoint: "50% 53%" },
-  { id: "urun-cesitliligi", order: 4, published: true, image: "/images/reasons/arac-ve-parcalari.webp", focalPoint: "center" },
-  { id: "dijital-kolaylik", order: 5, published: true, image: "/images/parcabul-logo.png", focalPoint: "center" },
+  {id:"brands", order:1, published:true, image:"/images/reasons/tedarikci-logolari.webp"},
+  {id:"supply", order:2, published:true, image:"/images/operations-delta-van.webp"},
+  {id:"range", order:3, published:true, image:"/images/reasons/arac-ve-parcalari.webp"},
+  {id:"relations", order:4, published:true, image:"/images/reasons/ticari-is-birligi.webp"},
+  {id:"ordering", order:5, published:true, image:"/images/parcabul-logo.png"},
 ];
-
 type ReasonCopy = { title: string; desc: string; alt: string };
 
 const content = {
@@ -74,17 +72,13 @@ const content = {
     // etmeye gerek yok.
     //
     advantages: {
-      eyebrow: "Tedarik Üstünlüğü",
-      heading: "Neden Delta Oto Aksamı?",
-      trust: { value: "50+", unit: "Yıldır", sub: "Otomotiv Aftermarket Deneyimi" },
-      pause: "Duraklat",
-      resume: "Devam Et",
+      eyebrow: "Tedarik üstünlüğü", heading: "Neden Delta Oto Aksamı?", years: "yıl", sub: "Yedek parça dağıtımında",
       items: {
-        "stok": { title: "Stok", desc: "Stoktaki parçaları Parçabul’da görebilirsiniz.", alt: "" },
-        "tek-muhatap": { title: "100’den fazla markaya Delta ile ulaşın", desc: "Farklı markalardan yedek parça alırken tek muhatabınız Delta.", alt: "" },
-        "guven": { title: "Güven", desc: "Sipariş öncesinde fiyat ve stok bilgisini paylaşır, teslimatla ilgili sorularınızı yanıtlarız.", alt: "" },
-        "urun-cesitliligi": { title: "Ürün Çeşitliliği", desc: "Frenden süspansiyona, filtreden aydınlatmaya uzanan ürün yelpazesi.", alt: "" },
-        "dijital-kolaylik": { title: "Dijital Sipariş", desc: "Parçabul’da stok ve fiyatı görün, siparişinizi verin.", alt: "" },
+        brands: { title: "Çok markalı tedarik", desc: "Bosch, Valeo ve MAHLE dahil 100’ü aşkın markanın yedek parçalarını tek tedarikçiden alabilirsiniz.", alt: "Delta portföyündeki yedek parça markaları" },
+        supply: { title: "Türkiye geneli dağıtım", desc: "Dudullu, Gebze ve Kemalpaşa’daki depolarımızdan Türkiye’nin 81 iline parça gönderiyoruz.", alt: "Delta sevkiyat aracı yükleme alanında" },
+        range: { title: "Bakım ve onarım parçaları", desc: "Binek ve hafif ticari araçlar için fren diskinden amortisöre, radyatörden filtreye farklı ürün gruplarını bir arada sunuyoruz.", alt: "Aracın yanında sökülmüş fren diski, amortisör ve radyatör" },
+        relations: { title: "Bayi ilişkileri", desc: "Parça seçiminde ve sipariş takibinde bölgenizden sorumlu Delta satış ekibiyle doğrudan görüşebilirsiniz.", alt: "İki iş ortağı el sıkışırken" },
+        ordering: { title: "Stok, fiyat ve sipariş", desc: "Parçabul’da parçanın stok durumunu ve fiyatını kontrol edip siparişinizi verebilirsiniz.", alt: "Parçabul" },
       } as Record<string, ReasonCopy>,
     },
     cta: {
@@ -131,17 +125,13 @@ const content = {
       close: "Close",
     },
     advantages: {
-      eyebrow: "Supply Advantage",
-      heading: "Why Delta Oto Aksamı?",
-      trust: { value: "50+", unit: "Years", sub: "Automotive Aftermarket Experience" },
-      pause: "Pause",
-      resume: "Resume",
+      eyebrow: "Parts supply", heading: "Why Delta Oto Aksamı?", years: "years", sub: "in parts distribution",
       items: {
-        "stok": { title: "Stock", desc: "Check which parts are in stock through Parçabul.", alt: "" },
-        "tek-muhatap": { title: "Access 100+ brands through Delta", desc: "Delta is your single point of contact for parts from different brands.", alt: "" },
-        "guven": { title: "Trust", desc: "We share prices and availability before you order and answer your questions about delivery.", alt: "" },
-        "urun-cesitliligi": { title: "Product Range", desc: "From braking and suspension to filters and lighting.", alt: "" },
-        "dijital-kolaylik": { title: "Online Ordering", desc: "Check stock and prices and place your order on Parçabul.", alt: "" },
+        brands: { title: "Multibrand supply", desc: "Source parts from over 100 brands, including Bosch, Valeo and MAHLE, through a single supplier.", alt: "Parts brands in the Delta portfolio" },
+        supply: { title: "Nationwide distribution", desc: "Our warehouses in Dudullu, Gebze and Kemalpaşa dispatch parts to all 81 provinces of Türkiye.", alt: "Delta delivery vehicle at the loading bay" },
+        range: { title: "Service and repair parts", desc: "Our range for passenger cars and light commercial vehicles includes brake discs, shock absorbers, radiators and filters.", alt: "Brake disc, shock absorber and radiator beside a vehicle" },
+        relations: { title: "Dealer support", desc: "Talk directly to your regional Delta sales team when choosing a part or following up on an order.", alt: "Two business partners shaking hands" },
+        ordering: { title: "Stock, prices and orders", desc: "Check availability and pricing on Parçabul before placing your order.", alt: "Parçabul" },
       } as Record<string, ReasonCopy>,
     },
     cta: {
@@ -605,182 +595,6 @@ function CategoryExplorer({ categories, brands, lang, t }: { categories: Product
   );
 }
 
-type ReasonItem = { id: string; title: string; desc: string; image: string; alt: string; focalPoint: string };
-
-function ReasonCard({
-  item,
-  isOpen,
-  accessible,
-  onOpen,
-  onClose,
-  onFocusOpen,
-  setRef,
-}: {
-  item: ReasonItem;
-  isOpen: boolean;
-  accessible: boolean;
-  onOpen: () => void;
-  onClose: () => void;
-  onFocusOpen?: () => void;
-  setRef?: (el: HTMLButtonElement | null) => void;
-}) {
-  const artClass = item.id === "tek-muhatap" ? "reason-logos" :
-    item.id === "dijital-kolaylik" ? "reason-parcabul" : "reason-photo";
-  return (
-    <button
-      type="button"
-      ref={setRef}
-      data-reason-id={item.id}
-      data-open={isOpen || undefined}
-      tabIndex={accessible ? 0 : -1}
-      aria-hidden={accessible ? undefined : true}
-      aria-expanded={accessible ? isOpen : undefined}
-      onMouseEnter={onOpen}
-      onMouseLeave={onClose}
-      onFocus={accessible ? onFocusOpen : undefined}
-      onBlur={accessible ? onClose : undefined}
-      onClick={onOpen}
-      className="reason-card"
-      aria-label={[item.title, item.desc].join(". ")}
-    >
-      <span className="reason-art" aria-hidden="true">
-        <img className={artClass} src={item.image} alt="" loading="lazy" draggable={false} style={{objectPosition: item.focalPoint}}/>
-      </span>
-      <span className="reason-caption">
-        <span className="reason-title"><span>{item.title}</span><ChevronDown aria-hidden="true" size={17}/></span>
-        <span className="reason-detail"><span>{item.desc}</span></span>
-      </span>
-    </button>
-  );
-}
-
-/**
- * Tek yönlü sonsuz bant. Döngü mesafesi VARSAYILMAZ, ÖLÇÜLÜR: `useMeasuredMarquee`
- * ilk özgün kartla ikinci kopyanın ilk kartı arasındaki gerçek piksel
- * mesafesini (getBoundingClientRect) ölçer, ResizeObserver ile yeniden ölçer.
- *
- * Turu 6 — kopya sayısı ölçüme dayalı: eski "tam iki kopya" varsayımı
- * yalnızca görünür pencere ≤ döngü mesafesi (~2240px masaüstü) iken boşluksuz
- * kalırdı; çok geniş bir viewport'ta ya da az kartta sağda boşluk açılırdı.
- * Artık `copies = ceil(pencereGenişliği / döngüMesafesi) + 1` (en az 2) —
- * bant sola en fazla bir döngü mesafesi kaydığından (x ∈ (−D, 0]) toplam içerik
- * (copies − 1)·D ≥ pencere olmak zorunda. Hesap resize'da ve kart sayısı
- * değişince yeniden yapılır; kopya eklemek/çıkarmak ölçülen D'yi değiştirmez.
- *
- * Pürüzsüz birleşim: iz (track) soldan yalnızca kart ARALIĞI kadar (`pl` = gap)
- * boşluk taşır — böylece her kartın önünde bir boşluk vardır ve desen tam
- * D periyotlu olur. (Eski `px-4/6/8` sol dolgusu gap'ten büyüktü: sarma anında
- * önceki kopyanın son kartının 4–12px'lik ucu sol dolgu bölgesinde görünüp bir
- * karede yok oluyordu — "birleşim sıçraması".)
- *
- * Ekran okuyucu: yalnızca İLK kopya erişilebilir (özgün kartlar bir kez
- * okunur); diğer kopyalar `aria-hidden` + `tabIndex=-1` — tab hedefi yok.
- * Azaltılmış hareket: bant hiç hareket etmez, tüm özgün kartlar native yatay
- * kaydırılan statik bir satırdadır.
- */
-function ReasonsRail({
-  items,
-  pauseLabel,
-  resumeLabel,
-}: {
-  items: ReasonItem[];
-  pauseLabel: string;
-  resumeLabel: string;
-}) {
-  const reducedMotion = usePrefersReducedMotion();
-  const count = items.length;
-  const { cropRef, trackRef, setItemRef, setSeqBStart, setPaused, focusItemIntoView } = useMeasuredMarquee(count, 38);
-  const [openId, setOpenId] = React.useState<string | null>(null);
-  const [manualPaused, setManualPaused] = React.useState(false);
-  const [copies, setCopies] = React.useState(2);
-  const firstA = React.useRef<HTMLElement | null>(null);
-  const firstB = React.useRef<HTMLElement | null>(null);
-
-  React.useEffect(() => {
-    setPaused(manualPaused || openId !== null);
-  }, [manualPaused, openId, setPaused]);
-
-  // Kanca (hook) ilk özgün kartı ve ikinci kopyanın ilk kartını kendi ölçümü
-  // için tutuyor; aynı iki öğeyi kopya-sayısı hesabı için de burada tutuyoruz.
-  const setFirstA = React.useCallback((el: HTMLElement | null) => { firstA.current = el; setItemRef[0]?.(el); }, [setItemRef]);
-  const setFirstB = React.useCallback((el: HTMLElement | null) => { firstB.current = el; setSeqBStart(el); }, [setSeqBStart]);
-
-  React.useLayoutEffect(() => {
-    const crop = cropRef.current;
-    if (!crop || reducedMotion) return;
-    const update = () => {
-      const a = firstA.current;
-      const b = firstB.current;
-      if (!a || !b) return;
-      const loop = b.getBoundingClientRect().left - a.getBoundingClientRect().left;
-      const view = crop.clientWidth;
-      if (loop > 0 && view > 0) setCopies(Math.max(2, Math.ceil(view / loop) + 1));
-    };
-    update();
-    if (typeof ResizeObserver === "undefined") return;
-    const ro = new ResizeObserver(update);
-    ro.observe(crop);
-    if (trackRef.current) ro.observe(trackRef.current);
-    return () => ro.disconnect();
-  }, [count, reducedMotion, cropRef, trackRef]);
-
-  const close = (id: string) => setOpenId((cur) => (cur === id ? null : cur));
-
-  if (reducedMotion) {
-    return (
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="flex gap-3 sm:gap-5 overflow-x-auto pb-2 -mx-1 px-1">
-          {items.map((item) => (
-            <ReasonCard
-              key={item.id}
-              item={item}
-              isOpen={openId === item.id}
-              accessible
-              onOpen={() => setOpenId(item.id)}
-              onClose={() => close(item.id)}
-              onFocusOpen={() => setOpenId(item.id)}
-            />
-          ))}
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div>
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 mb-6 flex justify-end">
-        <button
-          type="button"
-          onClick={() => setManualPaused((p) => !p)}
-          aria-pressed={manualPaused}
-          className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.15em] text-[#1B3A8F] hover:text-[#2547B5] transition-colors rounded-full border border-slate-200 hover:border-[#1B3A8F]/30 px-4 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B3A8F] focus-visible:ring-offset-2"
-        >
-          {manualPaused ? <Play className="w-3.5 h-3.5" strokeWidth={2} /> : <Pause className="w-3.5 h-3.5" strokeWidth={2} />}
-          {manualPaused ? resumeLabel : pauseLabel}
-        </button>
-      </div>
-      <div ref={cropRef} className="overflow-hidden">
-        <div ref={trackRef} className="flex gap-3 sm:gap-5 pl-3 sm:pl-5 w-max">
-          {Array.from({ length: copies }, (_, c) =>
-            items.map((item, i) => (
-              <ReasonCard
-                key={`${c}-${item.id}`}
-                item={item}
-                isOpen={openId === item.id}
-                accessible={c === 0}
-                setRef={c === 0 ? (i === 0 ? setFirstA : setItemRef[i]) : c === 1 && i === 0 ? setFirstB : undefined}
-                onOpen={() => setOpenId(item.id)}
-                onClose={() => close(item.id)}
-                onFocusOpen={c === 0 ? () => { setOpenId(item.id); focusItemIntoView(i); } : undefined}
-              />
-            )),
-          )}
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export function TedarikciPage() {
   const lang = useLang();
   const t = content[lang];
@@ -799,12 +613,6 @@ export function TedarikciPage() {
   const filteredYerli = YERLI_BRANDS.filter(supplierMatches);
   const noBrandResults = filteredGlobal.length === 0 && filteredYerli.length === 0;
   const reveal = useReveal();
-  // REASON_META (yapısal: id/order/published/image/focalPoint) + content.*.
-  // advantages.items (dile göre title/desc/alt) `id` üzerinden birleşir —
-  // index eşlemesi YOK (bkz. REASON_META üstündeki not ve src/lib/join-by-id.ts):
-  // `order`'a göre sıralanır, `published: false` olanlar banda hiç gitmez,
-  // her kartın görseli/başlığı/açıklaması hangi konumda olursa olsun aynı
-  // id'den gelir.
   const REASONS = joinById(REASON_META, t.advantages.items);
 
   return (
@@ -852,38 +660,19 @@ export function TedarikciPage() {
       </section>
 
 
-      {/* NEDEN DELTA OTO — white. Tur 3 Yeniden Kurulum: eski 4 sütunlu
-          eşit-grid (50+ güven bloğu + 3 madde yan yana) TAMAMEN kaldırıldı.
-          Yeni hiyerarşi yukarıdan aşağıya: başlık → tek seferlik, ortalanmış
-          "50+ Yıldır / Otomotiv Aftermarket Deneyimi" güçlü deneyim ifadesi
-          (artık dar bir ilk-sütun kutusuna sıkışmıyor, section'ın tam
-          genişliğini kullanıyor) → yedi kartlık tek yönlü kayan bant (bkz.
-          ReasonsRail — Kariyer'in Yan Haklar bant MANTIĞI yeniden kullanıldı,
-          fotoğraf/metin içeriği değil). "50+" yalnızca burada bir kez
-          geçiyor, kartların hiçbirinde tekrar etmiyor. */}
-      <section id="neden-delta" className="scroll-mt-28 bg-white py-20 md:py-24 overflow-x-clip">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div ref={reveal} className="do-reveal mb-10 md:mb-14 text-center">
-            <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#1B3A8F]">{t.advantages.eyebrow}</span>
-            <h2 className="text-3xl md:text-4xl font-black text-slate-900 mt-2 tracking-tight">{t.advantages.heading}</h2>
-          </div>
-          {/* "50+" baskın vurgu, "Yıldır" ona ORANTILI (em birimiyle ana
-              rakamın font-size'ına bağlı — her breakpoint'te otomatik doğru
-              oran, ayrı sm/md/lg sınıfı tekrarına gerek yok). whitespace-nowrap:
-              320px'te bile ölçümle doğrulandı ("50+ Yıldır" ~221px < 272px
-              kullanılabilir genişlik) — iki sözcük ASLA satır arasında
-              bölünmüyor, "tek anlamsal birim" kısıtı garanti altında. */}
-          <div ref={reveal} className="do-reveal do-d1 text-center mb-14 md:mb-20">
-            <div className="whitespace-nowrap text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tight leading-none">
-              <span className="text-[#1B3A8F]">{t.advantages.trust.value}</span>{" "}
-              <span className="text-slate-900 text-[0.46em]">{t.advantages.trust.unit}</span>
-            </div>
-            <p className="mt-4 sm:mt-5 text-xl sm:text-2xl md:text-3xl font-bold text-slate-700 tracking-tight text-center">
-              {t.advantages.trust.sub}
-            </p>
+      <section id="neden-delta" className="supply-story" aria-labelledby="supply-title">
+        <div className="supply-wrap">
+          <header className="supply-head">
+            <div><p>{t.advantages.eyebrow}</p><h2 id="supply-title">{t.advantages.heading}</h2></div>
+            <div className="supply-years"><strong>50+ {t.advantages.years}</strong><span>{t.advantages.sub}</span></div>
+          </header>
+          <div className="supply-grid">
+            {REASONS.map(card=><article key={card.id} data-topic={card.id}>
+              <div className="supply-image"><img src={card.image} alt={card.alt} loading="lazy" decoding="async"/></div>
+              <div className="supply-text"><h3>{card.title}</h3><p>{card.desc}</p></div>
+            </article>)}
           </div>
         </div>
-        <ReasonsRail items={REASONS} pauseLabel={t.advantages.pause} resumeLabel={t.advantages.resume} />
       </section>
 
       <section id="orijinal-parca" aria-labelledby="oes-heading" className="scroll-mt-28 border-y border-slate-200 bg-[#f5f7fb]">

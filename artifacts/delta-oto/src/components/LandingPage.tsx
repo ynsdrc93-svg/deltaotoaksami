@@ -1,4 +1,4 @@
-import { PARTS_PARTNERSHIPS } from "@/lib/parts-partnerships";
+import { homePartnerships } from "@/lib/home-partnerships";
 import { CompanyLogo } from "@/components/shared/CompanyLogo";
 import { PortalLogo } from "@/components/shared/PortalLogo";
 import { HeroCarousel } from "./HeroCarousel";
@@ -87,12 +87,7 @@ const content = {
       founded: "Kuruluş",
       body: "1976'dan bu yana otomotiv yedek parça dağıtımında istikrarlı güç.",
     },
-    partnership: {
-      heading: "Üyelik ve dağıtım ortaklıklarımız",
-      membership: "Uluslararası Grup Üyeliği",
-      groupauto: "GROUPAUTO Türkiye üyesi olarak otomotiv satış sonrası pazarındaki uluslararası satın alma grubunda yer alıyoruz.",
-      details: "Orijinal parça dağıtımımızı inceleyin",
-    },
+    partnership: { heading: "Üyeliklerimiz ve bayiliklerimiz" },
     logistics: {
       eyebrow: "Lojistik Altyapı",
       titleLine1: "İstanbul ve İzmir’den.",
@@ -150,12 +145,7 @@ const content = {
       founded: "Established",
       body: "A steady force in automotive spare parts distribution since 1976.",
     },
-    partnership: {
-      heading: "Our membership and distribution partnerships",
-      membership: "International Group Membership",
-      groupauto: "Through GROUPAUTO Türkiye, we are part of an international purchasing group serving the automotive aftermarket.",
-      details: "Explore genuine parts distribution",
-    },
+    partnership: { heading: "Memberships and regional dealerships" },
     logistics: {
       eyebrow: "Logistics Infrastructure",
       titleLine1: "From İstanbul and İzmir.",
@@ -192,6 +182,11 @@ export function LandingPage() {
   const lang = useLang();
   const t = content[lang];
   useDocumentMeta(t.meta.title, t.meta.description);
+  useEffect(() => {
+    if (window.location.hash !== "#ortakliklar") return;
+    const frame = requestAnimationFrame(() => document.getElementById("ortakliklar")?.scrollIntoView({ behavior: "instant" }));
+    return () => cancelAnimationFrame(frame);
+  }, [lang]);
   const ref = useReveal();
   // Anasayfa önizlemesi: en yeni 2 gündem öğesi, Hakkımızda'daki tam Gündem
   // bölümüyle AYNI kaynaktan (agenda.ts) — kopya içerik yok (bkz. görev
@@ -514,30 +509,17 @@ export function LandingPage() {
         </div>
       </section>
 
-      <section id="ortakliklar" aria-labelledby="partnership-heading" className="relative isolate overflow-hidden bg-[#142e71] py-14 text-white md:py-20">
+      <section id="ortakliklar" aria-labelledby="partnership-heading" className="scroll-mt-20 relative isolate overflow-hidden bg-[#142e71] py-14 text-white md:py-20">
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-br from-[#203e88] via-[#193676] to-[#0b1e49]" />
         <div aria-hidden="true" className="do-grid-bg absolute inset-0 -z-10 opacity-30" />
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 md:mb-10">
-            <h2 id="partnership-heading" className="max-w-2xl text-3xl font-black tracking-tight md:text-4xl">{t.partnership.heading}</h2>
-            <a href={routeFor("partners", lang) + "#orijinal-parca"} className="group inline-flex items-center gap-2 py-1 text-sm font-semibold text-blue-50 underline decoration-blue-300/55 underline-offset-4 focus-visible:outline-white">
-              {t.partnership.details}<ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-1" />
-            </a>
-          </div>
-          <div className="grid overflow-hidden rounded-2xl bg-white text-slate-900 md:grid-cols-3 md:divide-x md:divide-slate-200">
-            {[
-              { name: "GROUPAUTO Türkiye", logo: "/images/groupauto-turkiye-logo-color.webp", imageClass: "h-auto w-48 max-w-full", title: t.partnership.membership, copy: t.partnership.groupauto, href: routeFor("about", lang) + "#groupauto" },
-              ...PARTS_PARTNERSHIPS.map(p => ({ name: p.name, logo: p.logo, imageClass: p.imageClass, title: p.identity[lang], copy: p.home[lang], href: partnerProfileRoute(p.id, lang) })),
-            ].map(card => (
-              <a key={card.name} href={card.href} className="group relative flex flex-col border-b border-slate-200 px-6 py-6 transition-colors last:border-b-0 hover:bg-[#f3f6fc] focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#1B3A8F] md:border-b-0 md:px-7 lg:px-8 lg:py-8">
-                <div className="mb-4 flex h-14 items-center md:mb-6 md:h-16">
-                  <img src={card.logo} alt={card.name} loading="lazy" className={card.imageClass + " max-h-full object-contain"} />
-                </div>
-                <div className="flex items-baseline justify-between gap-2">
-                  <h3 className="text-lg font-bold leading-snug text-[#122959]">{card.title}</h3>
-                  <ChevronRight aria-hidden="true" className="size-4 shrink-0 self-center text-[#375595] transition-transform group-hover:translate-x-1" />
-                </div>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{card.copy}</p>
+          <h2 id="partnership-heading" className="mb-7 text-3xl font-black tracking-tight md:mb-9 md:text-4xl">{t.partnership.heading}</h2>
+          <div className="membership-grid">
+            {homePartnerships.map(card => (
+              <a key={card.id} className="membership-card" data-brand={card.id} href={partnerProfileRoute(card.id, lang)}>
+                <img className="membership-logo" src={card.negative} alt={card.name} loading="lazy"/>
+                <h3>{card.role[lang]}</h3>
+                <span className="membership-copy"><span>{card.summary[lang]}</span><span>{card.rollover[lang]}</span></span>
               </a>
             ))}
           </div>
