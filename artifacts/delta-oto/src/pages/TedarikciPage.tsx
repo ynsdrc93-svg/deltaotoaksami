@@ -1,3 +1,4 @@
+import { PartnerAdvantages } from "@/components/PartnerAdvantages";
 import { ArrowUpRight } from "lucide-react";
 import { partnerProfileRoute } from "@/lib/i18n";
 import { PARTS_PARTNERSHIPS } from "@/lib/parts-partnerships";
@@ -16,13 +17,14 @@ import { useLang, type Lang } from "@/lib/i18n";
 
 // Keep the order and artwork independent of the language-specific copy.
 const REASON_META = [
-  {id:"brands", order:1, published:true, image:"/images/reasons/tedarikci-logolari.webp"},
-  {id:"supply", order:2, published:true, image:"/images/operations-delta-van.webp"},
-  {id:"range", order:3, published:true, image:"/images/reasons/arac-ve-parcalari.webp"},
-  {id:"relations", order:4, published:true, image:"/images/reasons/ticari-is-birligi.webp"},
-  {id:"ordering", order:5, published:true, image:"/images/parcabul-logo.png"},
+  {id:"range",order:1,published:true,image:"/images/reasons/urun-yelpazesi.webp"},
+  {id:"brands",order:2,published:true,image:"/images/reasons/tedarikci-logolari.webp"},
+  {id:"stock",order:3,published:true,image:"/images/operations-gebze-interior.webp"},
+  {id:"relations",order:4,published:true,image:"/images/reasons/ticari-is-birligi.webp"},
+  {id:"ordering",order:5,published:true,image:"/images/reasons/dijital-kolaylik.webp"},
+  {id:"supply",order:6,published:true,image:"/images/operations-delta-van.webp"},
 ];
-type ReasonCopy = { title: string; desc: string; alt: string };
+type ReasonCopy = { title: string; desc: string };
 
 const content = {
   tr: {
@@ -71,16 +73,14 @@ const content = {
     // taşındı (bkz. OperasyonPage.tsx capabilities.items[0]), burada tekrar
     // etmeye gerek yok.
     //
-    advantages: {
-      eyebrow: "Tedarik üstünlüğü", heading: "Neden Delta Oto Aksamı?", years: "yıl", sub: "Yedek parça dağıtımında",
-      items: {
-        brands: { title: "Çok markalı tedarik", desc: "Bosch, Valeo ve MAHLE dahil 100’ü aşkın markanın yedek parçalarını tek tedarikçiden alabilirsiniz.", alt: "Delta portföyündeki yedek parça markaları" },
-        supply: { title: "Türkiye geneli dağıtım", desc: "Dudullu, Gebze ve Kemalpaşa’daki depolarımızdan Türkiye’nin 81 iline parça gönderiyoruz.", alt: "Delta sevkiyat aracı yükleme alanında" },
-        range: { title: "Bakım ve onarım parçaları", desc: "Binek ve hafif ticari araçlar için fren diskinden amortisöre, radyatörden filtreye farklı ürün gruplarını bir arada sunuyoruz.", alt: "Aracın yanında sökülmüş fren diski, amortisör ve radyatör" },
-        relations: { title: "Bayi ilişkileri", desc: "Parça seçiminde ve sipariş takibinde bölgenizden sorumlu Delta satış ekibiyle doğrudan görüşebilirsiniz.", alt: "İki iş ortağı el sıkışırken" },
-        ordering: { title: "Stok, fiyat ve sipariş", desc: "Parçabul’da parçanın stok durumunu ve fiyatını kontrol edip siparişinizi verebilirsiniz.", alt: "Parçabul" },
-      } as Record<string, ReasonCopy>,
-    },
+    advantages: { items: {
+        range: {title:"Ürün çeşitliliği",desc:"Binek ve hafif ticari araçların fren, süspansiyon, filtre ve aydınlatma parçalarını bir arada sunuyoruz."},
+        brands: {title:"Marka seçeneği",desc:"Bosch, Valeo ve MAHLE dâhil 100’ü aşkın markanın parçalarını Delta’dan alabilirsiniz."},
+        stock: {title:"Stok",desc:"Portföyümüzde 250.000’den fazla aktif ürün kodu var. Aradığınız parçanın stok durumunu Parçabul’da görebilirsiniz."},
+        relations: {title:"Bayi desteği",desc:"Parça seçimi ve sipariş takibi için bölgenize bakan satış temsilcisiyle doğrudan görüşebilirsiniz."},
+        ordering: {title:"Dijital sipariş",desc:"Parçabul’da ürün koduyla arama yapabilir, stok ve fiyatı görüp sipariş verebilirsiniz."},
+        supply: {title:"Dağıtım",desc:"İstanbul, Gebze ve İzmir’deki depolarımızdan Türkiye’nin 81 iline yedek parça gönderiyoruz."},
+    } as Record<string, ReasonCopy> },
     cta: {
       heading: "Yedek Parça Siparişi",
       body: "Parçabul’da yedek parça arayabilir, stok ve fiyat bilgilerini görebilirsiniz.",
@@ -124,16 +124,14 @@ const content = {
       allFamiliesTitle: "All Product Families",
       close: "Close",
     },
-    advantages: {
-      eyebrow: "Parts supply", heading: "Why Delta Oto Aksamı?", years: "years", sub: "in parts distribution",
-      items: {
-        brands: { title: "Multibrand supply", desc: "Source parts from over 100 brands, including Bosch, Valeo and MAHLE, through a single supplier.", alt: "Parts brands in the Delta portfolio" },
-        supply: { title: "Nationwide distribution", desc: "Our warehouses in Dudullu, Gebze and Kemalpaşa dispatch parts to all 81 provinces of Türkiye.", alt: "Delta delivery vehicle at the loading bay" },
-        range: { title: "Service and repair parts", desc: "Our range for passenger cars and light commercial vehicles includes brake discs, shock absorbers, radiators and filters.", alt: "Brake disc, shock absorber and radiator beside a vehicle" },
-        relations: { title: "Dealer support", desc: "Talk directly to your regional Delta sales team when choosing a part or following up on an order.", alt: "Two business partners shaking hands" },
-        ordering: { title: "Stock, prices and orders", desc: "Check availability and pricing on Parçabul before placing your order.", alt: "Parçabul" },
-      } as Record<string, ReasonCopy>,
-    },
+    advantages: { items: {
+        range: {title:"Parts range",desc:"We supply brakes, suspension, filters and lighting for passenger cars and light commercial vehicles."},
+        brands: {title:"Choice of brands",desc:"Source parts from over 100 brands through Delta, including Bosch, Valeo and MAHLE."},
+        stock: {title:"Stock",desc:"Our catalogue covers over 250,000 active part numbers. Check availability for a specific part on Parçabul."},
+        relations: {title:"Dealer support",desc:"Contact your regional sales representative for help choosing a part or following up on an order."},
+        ordering: {title:"Online ordering",desc:"Search by part number on Parçabul, check availability and pricing, and place your order."},
+        supply: {title:"Distribution",desc:"Our warehouses in İstanbul, Gebze and İzmir dispatch parts to all 81 provinces of Türkiye."},
+    } as Record<string, ReasonCopy> },
     cta: {
       heading: "Order Spare Parts",
       body: "Search for parts and check availability and prices on Parçabul.",
@@ -660,20 +658,7 @@ export function TedarikciPage() {
       </section>
 
 
-      <section id="neden-delta" className="supply-story" aria-labelledby="supply-title">
-        <div className="supply-wrap">
-          <header className="supply-head">
-            <div><p>{t.advantages.eyebrow}</p><h2 id="supply-title">{t.advantages.heading}</h2></div>
-            <div className="supply-years"><strong>50+ {t.advantages.years}</strong><span>{t.advantages.sub}</span></div>
-          </header>
-          <div className="supply-grid">
-            {REASONS.map(card=><article key={card.id} data-topic={card.id}>
-              <div className="supply-image"><img src={card.image} alt={card.alt} loading="lazy" decoding="async"/></div>
-              <div className="supply-text"><h3>{card.title}</h3><p>{card.desc}</p></div>
-            </article>)}
-          </div>
-        </div>
-      </section>
+      <PartnerAdvantages items={REASONS} lang={lang}/>
 
       <section id="orijinal-parca" aria-labelledby="oes-heading" className="scroll-mt-28 border-y border-slate-200 bg-[#f5f7fb]">
         <div className="mx-auto max-w-7xl px-6 py-14 md:py-20 lg:px-8">

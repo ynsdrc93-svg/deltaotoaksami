@@ -517,7 +517,10 @@ export function LandingPage() {
           <div className="membership-grid">
             {homePartnerships.map(card => (
               <a key={card.id} className="membership-card" data-brand={card.id} href={partnerProfileRoute(card.id, lang)}>
-                <img className="membership-logo" src={card.negative} alt={card.name} loading="lazy"/>
+                <span className="membership-logos">
+                  <img className="membership-logo negative" src={card.negative} alt={card.name} loading="lazy"/>
+                  <img className="membership-logo positive" src={card.positive} alt="" aria-hidden="true" loading="lazy"/>
+                </span>
                 <h3>{card.role[lang]}</h3>
                 <span className="membership-copy"><span>{card.summary[lang]}</span><span>{card.rollover[lang]}</span></span>
               </a>

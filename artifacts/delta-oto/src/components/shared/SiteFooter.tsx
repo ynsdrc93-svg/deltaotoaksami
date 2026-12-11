@@ -2,7 +2,7 @@ import { partnerProfileRoute } from "@/lib/i18n";
 import { CompanyLogo } from "@/components/shared/CompanyLogo";
 import { SPART_WEBSITE_URL } from "@/lib/brands";
 import { Link } from "wouter";
-import { ArrowUpRight, Instagram, Linkedin, Mail, MapPin, Phone, Printer } from "lucide-react";
+import { Instagram, Linkedin, Mail, MapPin, Phone, Printer } from "lucide-react";
 import { useLang, routeFor, type Lang, type RouteKey } from "@/lib/i18n";
 
 const HQ_ADDRESS = "Barbaros Caddesi Beyit Sokak No:17, Yukarı Dudullu, Ümraniye, İstanbul";
@@ -127,8 +127,8 @@ export function SiteFooter() {
                 </a>
               </li>
               <li>
-                <a href="https://oss.org.tr/tr/uyeler/uyeler" className={`${link} ${membershipRow}`}>
-                  <ArrowUpRight className="ml-5 size-4 text-slate-400" aria-hidden="true" />
+                <a href={lang==="tr"?"https://www.oss.org.tr/tr/uyeler/uyeler":"https://www.oss.org.tr/en/members"} target="_blank" rel="noopener noreferrer" className={`${link} ${membershipRow}`}>
+                  <img src="/images/oss-dernegi.png" alt="" width={256} height={256} loading="lazy" className="h-12 w-12 object-contain" />
                   <span>{T.ossMember[lang]}</span>
                 </a>
               </li>

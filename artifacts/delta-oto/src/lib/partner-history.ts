@@ -24,7 +24,7 @@ export const historyProfiles: Record<PartnerProfileId, {intro: Copy; website: st
   },
   distrigo: {
     intro: text("Servisler DISTRIGO üzerinden Stellantis markalarının orijinal parçalarını ve farklı araç markaları için bakım ve onarım parçalarını tedarik eder.","DISTRIGO is Stellantis’s parts distribution network for automotive repairers. It gives workshops access to vehicle manufacturers’ genuine parts and to maintenance and repair parts for multiple makes."),
-    website: dist, links: [],
+    website: dist, links: [{label:"YouTube",url:"https://www.youtube.com/channel/UCoDKALhEYd-hQ8XmhilX6SA"}],
     events: [
       item("2016",text("DISTRIGO’nun kuruluşu","DISTRIGO launches"),text("Groupe PSA, çok markalı yedek parça dağıtımını DISTRIGO adı altında topladı. İlk uygulama Fransa, Belçika ve Lüksemburg’da başladı.","Groupe PSA introduced DISTRIGO as its multibrand parts distribution brand, starting in France, Belgium and Luxembourg."),psa+"psa-is-unveiling-distrigo-its-multi-brand-parts-distribution-brand"),
       item("2019",text("Servisler için dijital katalog","A digital catalogue for repairers"),text("DISTRIGO, servislerin farklı markaların parçalarını tek katalogda arayıp sipariş edebildiği Service Box Multi-Brand’i kullanıma sundu.","DISTRIGO rolled out Service Box Multi-Brand so repairers could look up and order parts for different makes in one online catalogue."),psa+"distrigo-rolls-out-service-box-multi-brand-its-new-online-multi-brand-spare-parts-catalogue"),
