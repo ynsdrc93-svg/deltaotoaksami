@@ -124,6 +124,11 @@ export function BrandLogo({
   const cardClass = isDark ? style.dark : style.light;
   const a11yProps = hidden ? { "aria-hidden": true, tabIndex: -1 } : {};
 
+  if (size === "strip") {
+    if (!brand.website) return <span className={cardClass} {...a11yProps}>{content}</span>;
+    return <a href={brand.website} target="_blank" rel="noopener noreferrer" title={brand.name}
+      className={cardClass + " focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"} {...a11yProps}>{content}</a>;
+  }
   if (brand.slug === "spart") {
     return (
       <a href={SPART_WEBSITE_URL} target="_blank" rel="noopener noreferrer" title={brand.name} className={cardClass} {...a11yProps}>
@@ -135,6 +140,6 @@ export function BrandLogo({
     return <Link href={partnerProfileRoute("opar",lang)} className={cardClass} {...a11yProps}>{content}</Link>;
   }
   return <button type="button" aria-haspopup="dialog" title={brand.name}
-    className={cardClass + " cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#86a7e5]" + (size === "strip" ? "" : " w-full")}
+    className={cardClass + " cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#86a7e5] w-full"}
     {...a11yProps} onClick={e=>openSupplier(brand,e.currentTarget)}>{content}</button>;
 }

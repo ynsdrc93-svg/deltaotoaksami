@@ -15,9 +15,6 @@ export const PARTS_PARTNERSHIPS = [
       tr: "OPAR Ege Bölge Bayisi olarak Fiat araçlar için yedek parçaları Kemalpaşa’daki İzmir Dağıtım Merkezimizden müşterilerimize ulaştırıyoruz.",
       en: "As OPAR’s Aegean regional dealer, we supply spare parts for Fiat vehicles from our İzmir Distribution Center in Kemalpaşa.",
     },
-    photo: "/images/operations-izmir-interior.webp",
-    alt: { tr: "İzmir Dağıtım Merkezi’nde Delta ve OPAR bayraklarının bulunduğu depo koridoru", en: "A warehouse aisle with Delta and OPAR banners at the İzmir Distribution Center" },
-    caption: { tr: "İzmir Dağıtım Merkezi · Kemalpaşa", en: "İzmir Distribution Center · Kemalpaşa" },
   },
   {
     id: "distrigo",
@@ -33,8 +30,5 @@ export const PARTS_PARTNERSHIPS = [
       tr: "Ege Bölgesi’nde Stellantis markalarının orijinal yedek parçalarını dağıtıyoruz. Siparişleri Kemalpaşa’daki İzmir Dağıtım Merkezimizden sevk ediyoruz.",
       en: "We supply genuine parts for Stellantis brands across the Aegean region. Orders ship from our İzmir Distribution Center in Kemalpaşa.",
     },
-    photo: "/images/izmir-distrigo-bayrak-uygulamasi.webp",
-    alt: { tr: "Depo rafları önünde Delta ve DISTRIGO bayraklarının temsili yerleşimi", en: "Illustration of the Delta and DISTRIGO banners in a warehouse aisle" },
-    caption: { tr: "Ege Bölgesi’ne orijinal yedek parça dağıtımı", en: "Genuine parts distribution in the Aegean region" },
   },
 ] as const;

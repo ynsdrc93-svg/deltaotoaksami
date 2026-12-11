@@ -541,5 +541,52 @@
   .portal-hover:hover { transform: scale(1.05); }
 }
 
-.supplier-profile-open :is(.do-brand-ticker,.do-brand-ticker-reverse),
 :is(.do-brand-ticker,.do-brand-ticker-reverse):focus-within { animation-play-state: paused !important; }
+
+/* The collage is regenerated from the same approved logos as the brand directory. */
+[data-reason-id="erisim"] {background:#112654; width:clamp(14rem,31vw,22rem);border:1px solid #dbe2ef}
+[data-reason-id="erisim"] .supplier-sheet {position:absolute;inset:0 0 29%;background:white;display:grid;align-items:center;padding:.35rem .55rem}
+[data-reason-id="erisim"] .supplier-sheet img {width:100%;height:100%;min-height:0;object-fit:contain}
+[data-reason-id="erisim"] > div:last-child {height:auto;position:absolute;bottom:0;left:0;right:0;padding:.8rem 1.05rem;background:#112654}
+@media(min-width:640px){[data-reason-id="erisim"] > div:last-child{padding:1rem 1.35rem}}
+.supplier-dialog {position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(32rem,calc(100% - 1.25rem));max-width:none;max-height:90dvh;overflow-y:auto;overscroll-behavior:contain;border:1px solid #dbe2ec;border-radius:1rem;padding:0;background:white;color:#14243c;box-shadow:0 22px 75px #091c3e30}
+.supplier-dialog::backdrop {background:rgb(11 25 48/.66);backdrop-filter:blur(3px)}
+.supplier-dialog-head {display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.4rem 1.4rem .95rem}
+.supplier-dialog-head img {display:block;max-width:60%;width:auto;height:auto;max-height:3.4rem;object-fit:contain}
+.supplier-dialog-head img.on-dark {padding:.4rem .7rem;border-radius:.35rem;background:#11213a}
+.supplier-close {width:2.5rem;height:2.5rem;align-self:flex-start;flex:none;display:grid;place-items:center;border-radius:50%;background:#f1f4f8;color:#263950;cursor:pointer}
+.supplier-close:hover {background:#e3e9f3}
+.supplier-dialog-body {padding:0 1.4rem 1.2rem}
+.supplier-dialog-body>p {font-size:1rem;line-height:1.6;color:#38495f;margin:0}
+.supplier-groups {margin-top:1.1rem;border-top:1px solid #e2e8f0}
+.supplier-groups summary {display:flex;gap:.4rem;align-items:center;min-height:2.5rem;list-style:none;font-weight:600;font-size:.875rem;color:#172d50;cursor:pointer}
+.supplier-groups summary::-webkit-details-marker {display:none}
+.supplier-group-count {font-size:.75rem;color:#57677b}
+.supplier-groups summary svg {margin-left:auto}
+.supplier-groups[open] summary svg {transform:rotate(180deg)}
+.supplier-groups ul {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.2rem;row-gap:.4rem;margin:.2rem 0 .5rem;padding:0;list-style:none;color:#41536a;font-size:.82rem;line-height:1.45}
+.supplier-groups li {border-left:2px solid #dbe3f3;padding-left:.55rem;overflow-wrap:anywhere}
+.supplier-groups li a {display:inline-flex;align-items:center;gap:.25rem;text-decoration:underline}
+.supplier-dialog-foot {padding:1rem 1.4rem 1.1rem;background:#f6f8fb;border-top:1px solid #e0e6ef}
+.supplier-actions,.supplier-socials {display:flex;align-items:center;flex-wrap:nowrap;gap:.45rem}
+.supplier-actions a {display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:2.65rem;border-radius:.45rem;color:#20385c}
+.supplier-actions a:hover {background:#e6edf8}
+.supplier-actions .supplier-portal {border:1px solid #8198be;background:white;padding:0 .65rem}
+.supplier-actions .supplier-portal img {width:4.45rem;height:auto}
+.supplier-website {gap:.25rem;padding:0 .45rem;font-size:.875rem;font-weight:650;white-space:nowrap}
+.supplier-socials {margin-left:auto;gap:.12rem}
+.supplier-socials a {width:2.3rem}
+.supplier-dialog-foot p {margin:.6rem 0 0;color:#526278;font-size:.76rem;line-height:1.5}
+.supplier-dialog :is(a,button,summary):focus-visible {outline:2px solid #315aa8;outline-offset:2px}
+@media(max-width:400px){
+  .supplier-dialog-head{padding:1.1rem .9rem .75rem}
+  .supplier-dialog-body{padding:0 .9rem .7rem}
+  .supplier-dialog-foot{padding:.8rem .65rem}
+  .supplier-actions{gap:.2rem}
+  .supplier-website{padding:0 .2rem;font-size:.8rem}
+  .supplier-website svg{width:.72rem}
+  .supplier-socials{gap:0}
+  .supplier-socials a{width:1.85rem}
+  .supplier-actions .supplier-portal{padding:0 .38rem}
+  .supplier-actions .supplier-portal img{width:3.8rem}
+}

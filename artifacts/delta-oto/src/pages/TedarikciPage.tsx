@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import { partnerProfileRoute } from "@/lib/i18n";
 import { PARTS_PARTNERSHIPS } from "@/lib/parts-partnerships";
 import { PortalLogo } from "@/components/shared/PortalLogo";
@@ -32,7 +33,7 @@ import { useLang, type Lang } from "@/lib/i18n";
 // `image` / `focalPoint` (object-position): kart görseli ve odak noktası.
 const REASON_META: { id: string; order: number; published: boolean; image: string; focalPoint: string }[] = [
   { id: "stok", order: 1, published: true, image: "/images/operations-gebze-interior.webp", focalPoint: "50% 50%" },
-  { id: "erisim", order: 2, published: true, image: "/images/reasons/erisim.webp", focalPoint: "50% 50%" },
+  { id: "erisim", order: 2, published: true, image: "/images/reasons/tedarikci-logolari.webp", focalPoint: "50% 50%" },
   { id: "tek-muhatap", order: 3, published: true, image: "/images/reasons/tek-muhatap.webp", focalPoint: "50% 50%" },
   { id: "guven", order: 4, published: true, image: "/images/reasons/guven.webp", focalPoint: "50% 50%" },
   { id: "deneyim", order: 5, published: true, image: "/images/reasons/deneyim.webp", focalPoint: "50% 50%" },
@@ -46,12 +47,12 @@ const content = {
   tr: {
     meta: {
       title: "İş Ortaklarımız — 100+ Marka, Tek Çatı | Delta Oto Aksamı",
-      description: "Delta Oto Aksamı’nın Ege Bölgesi’ndeki orijinal parça dağıtımı, yedek parça markaları ve ürün grupları.",
+      description: "Delta Oto Aksamı’nın orijinal parça dağıtım kanalları, yedek parça markaları ve ürün grupları.",
     },
     hero: {
       eyebrow: "Ürün Portföyü · 100+ Marka",
       title: ["GLOBAL KALİTE,", "TEK ÇATI"],
-      body: "Ege Bölgesi’ndeki orijinal parça dağıtımımızı ve bağımsız yenileme pazarında sunduğumuz markaları inceleyin.",
+      body: "Orijinal parça dağıtım kanallarımızı ve bağımsız yenileme pazarında sunduğumuz markaları inceleyin.",
       cta: "Parçabul",
     },
     brandWall: {
@@ -108,7 +109,7 @@ const content = {
       // fotoğraflar geldiğinde de "temsili" niteliği korunacak).
       items: {
         "stok": { title: "Stok", desc: "Geniş ürün portföyünü destekleyen güçlü stok yapısı.", alt: "" },
-        "erisim": { title: "100+ Yedek Parça Markası", desc: "Bosch, Valeo, Kale ve Rapro dahil 100’ü aşkın markanın yedek parçalarını sunuyoruz.", alt: "" },
+        "erisim": { title: "100+ Yedek Parça Markası", desc: "Binek ve hafif ticari araçlar için 100’ü aşkın markanın parçalarını tedarik ediyoruz.", alt: "" },
         "tek-muhatap": { title: "Tek Muhatap", desc: "Tedarik sürecinde tek iletişim noktası.", alt: "" },
         "guven": { title: "Güven", desc: "Parça referansından sevkiyata, siparişin her adımında doğruluğa verdiğimiz önem.", alt: "" },
         "deneyim": { title: "Deneyim", desc: "1976’dan beri edindiğimiz parça bilgisiyle aracınıza uygun referansı bulmanıza yardımcı oluyoruz.", alt: "" },
@@ -125,12 +126,12 @@ const content = {
   en: {
     meta: {
       title: "Our Partners — 100+ Brands, One Roof | Delta Oto Aksamı",
-      description: "Explore Delta’s genuine parts distribution in the Aegean region, aftermarket brands and product groups.",
+      description: "Explore Delta’s genuine parts distribution channels, aftermarket brands and product groups.",
     },
     hero: {
       eyebrow: "Product Portfolio · 100+ Brands",
       title: ["GLOBAL QUALITY,", "ONE ROOF"],
-      body: "Explore our genuine parts distribution in the Aegean region and the brands we supply to the independent aftermarket.",
+      body: "Explore our genuine parts distribution channels and the brands we supply to the independent aftermarket.",
       cta: "Parçabul",
     },
     brandWall: {
@@ -168,7 +169,7 @@ const content = {
       resume: "Resume",
       items: {
         "stok": { title: "Stock", desc: "Strong stock depth supporting a broad product portfolio.", alt: "" },
-        "erisim": { title: "100+ Parts Brands", desc: "We supply parts from over 100 brands, including Bosch, Valeo, Kale and Rapro.", alt: "" },
+        "erisim": { title: "100+ Parts Brands", desc: "We supply parts from more than 100 brands for passenger cars and light commercial vehicles.", alt: "" },
         "tek-muhatap": { title: "One Point of Contact", desc: "A single point of contact throughout the supply process.", alt: "" },
         "guven": { title: "Trust", desc: "Attention to order accuracy, from the part reference through to dispatch.", alt: "" },
         "deneyim": { title: "Experience", desc: "We draw on parts knowledge built up since 1976 to help identify the right reference for your vehicle.", alt: "" },
@@ -677,6 +678,7 @@ function ReasonCard({
       type="button"
       ref={setRef}
       data-reason-id={item.id}
+      data-open={isOpen || undefined}
       tabIndex={accessible ? 0 : -1}
       aria-hidden={accessible ? undefined : true}
       aria-expanded={accessible ? isOpen : undefined}
@@ -687,6 +689,7 @@ function ReasonCard({
       onClick={onOpen}
       className="group relative shrink-0 w-[172px] h-[172px] sm:w-[260px] sm:h-[200px] lg:w-[300px] lg:h-[220px] rounded-2xl overflow-hidden text-left appearance-none cursor-pointer bg-[#0e1016] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7d9bea] focus-visible:ring-offset-2 focus-visible:ring-offset-white"
     >
+      {item.id === "erisim" ? <div className="supplier-sheet"><img src={item.image} alt="" loading="lazy" draggable={false}/></div> : <>
       <img
         src={item.image}
         alt={item.alt}
@@ -696,6 +699,7 @@ function ReasonCard({
         style={{ objectPosition: item.focalPoint }}
       />
       <div aria-hidden="true" className={`absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent transition-opacity ${isOpen ? "opacity-100" : "opacity-90"}`} />
+      </>}
       <div className="relative h-full p-5 sm:p-6 flex flex-col justify-end">
         <h3
           className={`text-white font-black text-[17px] sm:text-[19px] lg:text-[21px] leading-snug transition-transform duration-300 ease-out ${
@@ -913,14 +917,7 @@ export function TedarikciPage() {
         </div>
       </section>
 
-      <nav aria-label={lang === "tr" ? "İş Ortaklarımız bölümleri" : "Partner sections"} className="border-b border-slate-200">
-        <div className="mx-auto flex max-w-7xl flex-wrap gap-x-8 gap-y-3 px-6 py-4 text-sm font-semibold text-[#1B3A8F] lg:px-8">
-          <a href="#neden-delta">{t.advantages.heading}</a>
-          <a href="#orijinal-parca">{lang === "tr" ? "Bölgesel Parça Dağıtımı · OES" : "Regional Parts Distribution · OES"}</a>
-          <a href="#tedarikci-markalar">{lang === "tr" ? "Yedek Parça Markalarımız" : "Our Parts Brands"}</a>
-          <a href="#spart">{lang === "tr" ? "Markamız SPART" : "Our Brand SPART"}</a>
-        </div>
-      </nav>
+
       {/* NEDEN DELTA OTO — white. Tur 3 Yeniden Kurulum: eski 4 sütunlu
           eşit-grid (50+ güven bloğu + 3 madde yan yana) TAMAMEN kaldırıldı.
           Yeni hiyerarşi yukarıdan aşağıya: başlık → tek seferlik, ortalanmış
@@ -955,29 +952,19 @@ export function TedarikciPage() {
         <ReasonsRail items={REASONS} pauseLabel={t.advantages.pause} resumeLabel={t.advantages.resume} />
       </section>
 
-      <section id="orijinal-parca" aria-labelledby="oes-heading" className="scroll-mt-28 border-y border-slate-200 bg-[#f6f8fb]">
-        <div className="mx-auto max-w-7xl px-6 py-12 md:py-16 lg:px-8">
-          <div className="mb-7 md:mb-9">
-            <p className="mb-2 text-xs font-bold uppercase tracking-[.24em] text-[#1B3A8F]">{lang === "tr" ? "OES · Ege Bölgesi" : "OES · Aegean Region"}</p>
-            <h2 id="oes-heading" className="text-3xl font-black tracking-tight text-slate-900 md:text-4xl">{lang === "tr" ? "Ege Bölgesi’nde Yedek Parça Dağıtımı" : "Spare Parts Distribution in the Aegean Region"}</h2>
-          </div>
-          <div className="grid gap-5 md:grid-cols-2">
-            {PARTS_PARTNERSHIPS.map(p => (
-              <article key={p.id} id={p.id} className="scroll-mt-28 overflow-hidden rounded-2xl border border-slate-200 bg-white">
-                <a href={partnerProfileRoute(p.id,lang)} className="group block h-full focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#1b3a8f]">
-                <figure>
-                  <img src={p.photo} alt={p.alt[lang]} loading="lazy" className="aspect-[3/2] w-full object-cover" />
-                  <figcaption className="px-5 pt-3 text-xs text-slate-600 sm:px-7">{p.caption[lang]}</figcaption>
-                </figure>
-                <div className="px-5 pb-6 pt-5 sm:px-7">
-                  <img src={p.logo} alt={p.name} loading="lazy" className="mb-4 h-8 w-auto max-w-full object-contain" />
-                  <h3 className="text-xl font-bold leading-snug tracking-tight text-[#11264f]">{p.identity[lang]}</h3>
-                  <p className="mt-2 max-w-prose text-sm leading-relaxed text-slate-600">{p.detail[lang]}</p>
-                  <span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#1b3a8f] group-hover:underline">{lang==="tr" ? p.name+" hakkında" : "About "+p.name}<span aria-hidden="true">→</span></span>
-                </div>
-                </a>
-              </article>
-            ))}
+      <section id="orijinal-parca" aria-labelledby="oes-heading" className="scroll-mt-28 border-y border-slate-200 bg-[#f5f7fb]">
+        <div className="mx-auto max-w-7xl px-6 py-14 md:py-20 lg:px-8">
+          <p className="mb-2 text-xs font-bold uppercase tracking-[.2em] text-[#1b3a8f]">OES</p>
+          <h2 id="oes-heading" className="text-3xl font-black tracking-tight text-slate-950 md:text-4xl">{lang==="tr"?"Orijinal Yedek Parça":"Genuine Parts"}</h2>
+          <p className="mb-8 mt-3 max-w-2xl leading-relaxed text-slate-600">{lang==="tr"?"OES, araç üreticilerinin satış sonrası parça tedarik kanalını ifade eder. Delta’da bu kanaldaki iş ortaklarımız OPAR ve DISTRIGO’dur.":"OES refers to the vehicle manufacturers’ aftersales parts supply channel. Delta works with OPAR and DISTRIGO in this channel."}</p>
+          <div className="grid gap-4 md:grid-cols-2 md:gap-6">
+            {PARTS_PARTNERSHIPS.map(p=><article id={p.id} key={p.id} className="scroll-mt-28">
+              <a href={partnerProfileRoute(p.id,lang)} className="group flex h-full flex-col rounded-xl border border-slate-200 bg-white px-6 pb-5 pt-6 transition hover:border-[#93a8d1] hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1b3a8f] sm:px-8 sm:pt-8">
+                <div className="mb-5 flex h-12 items-center sm:mb-7"><img src={p.logo} alt={p.name} className="h-auto max-h-10 w-auto max-w-[11rem] object-contain"/></div>
+                <h3 className="mb-5 text-lg font-semibold leading-snug tracking-tight text-slate-900">{p.identity[lang]}</h3>
+                <span className="mt-auto flex items-center justify-between border-t border-slate-200 pt-3 text-sm font-semibold text-[#1b3a8f]">{lang==="tr"?p.name+" hakkında":"About "+p.name}<ArrowUpRight aria-hidden="true" size={17}/></span>
+              </a>
+            </article>)}
           </div>
         </div>
       </section>

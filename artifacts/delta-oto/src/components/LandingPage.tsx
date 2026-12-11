@@ -32,7 +32,7 @@ const LogisticsMap = lazy(() => import("./LogisticsMap").then((m) => ({ default:
 // sayısı FARKLI kasıtlı şeyler — biri kamuya açık portföy iddiası, diğeri
 // şerit/duvarda gösterilen doğrulanmış logo veri kümesi (bkz. Content/UX
 // Pass 01 görev tanımı §5).
-const STRIP_BRANDS = CLASSIFIED_BRANDS.filter(({ slug }) => slug !== "opar" && slug !== "spart");
+const STRIP_BRANDS = CLASSIFIED_BRANDS.filter(({ slug, website }) => slug !== "opar" && slug !== "spart" && Boolean(website));
 const STRIP_ROWS = 3;
 const STRIP_CHUNK = Math.ceil(STRIP_BRANDS.length / STRIP_ROWS);
 const BRAND_STRIPS = Array.from({ length: STRIP_ROWS }, (_, i) =>
@@ -91,7 +91,7 @@ const content = {
       heading: "Üyelik ve dağıtım ortaklıklarımız",
       membership: "Uluslararası Grup Üyeliği",
       groupauto: "GROUPAUTO Türkiye üyesi olarak otomotiv satış sonrası pazarındaki uluslararası satın alma grubunda yer alıyoruz.",
-      details: "Ege’deki parça dağıtımımızı inceleyin",
+      details: "Orijinal parça dağıtımımızı inceleyin",
     },
     logistics: {
       eyebrow: "Lojistik Altyapı",
@@ -154,7 +154,7 @@ const content = {
       heading: "Our membership and distribution partnerships",
       membership: "International Group Membership",
       groupauto: "Through GROUPAUTO Türkiye, we are part of an international purchasing group serving the automotive aftermarket.",
-      details: "Explore parts distribution in the Aegean region",
+      details: "Explore genuine parts distribution",
     },
     logistics: {
       eyebrow: "Logistics Infrastructure",
