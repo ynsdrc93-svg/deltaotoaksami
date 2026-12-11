@@ -185,7 +185,7 @@ export function IletisimPage() {
   useDocumentMeta(t.meta.title, t.meta.description);
   const [emailDraftOpened, setEmailDraftOpened] = useState(false);
   const [subjectValue, setSubjectValue] = useState("");
-  const oparSubject = lang === "tr" ? "Opar / İzmir Bölge Satış" : "Opar / İzmir Regional Sales";
+  const regionalSalesSubject = lang === "tr" ? "OPAR ve Stellantis / İzmir Bölge Satış" : "OPAR and Stellantis / İzmir Regional Sales";
   const [repModalOpen, setRepModalOpen] = useState(false);
   const [initialProvince, setInitialProvince] = useState<number | null>(null);
   const reveal = useReveal();
@@ -424,6 +424,7 @@ export function IletisimPage() {
               <a href={izmirDirections} target="_blank" rel="noopener noreferrer" className="font-medium text-[#1B3A8F] underline underline-offset-4">
                 {izmirAddress}
               </a>
+              <p className="mt-2">{lang === "tr" ? "OPAR ve Stellantis Ege bölge bayilikleri için İzmir satış ekibimize ulaşabilirsiniz." : "Contact our İzmir sales team for our OPAR and Stellantis dealerships in the Aegean region."}</p>
               <dl className="mt-3 space-y-1 text-sm">
                 <dt className="font-semibold text-slate-900">{lang === "tr" ? "Çalışma saatleri" : "Opening hours"}</dt>
                 <dd>{lang === "tr" ? "Pazartesi–Cuma" : "Monday–Friday"} 08:30–18:00</dd>
@@ -481,9 +482,9 @@ export function IletisimPage() {
                   onChange={(event) => setSubjectValue(event.target.value)}
                   className="w-full border border-slate-200 rounded-lg px-4 py-3 text-[14px] text-slate-900 focus:outline-none focus:border-[#1B3A8F]"
                 />
-                <button type="button" onClick={() => setSubjectValue(oparSubject)}
+                <button type="button" onClick={() => setSubjectValue(regionalSalesSubject)}
                   className="mt-2 rounded-md border border-slate-200 px-2.5 py-1.5 text-xs font-semibold text-[#1B3A8F] hover:bg-slate-50">
-                  {oparSubject}
+                  {regionalSalesSubject}
                 </button>
               </div>
               <div className="mt-5">

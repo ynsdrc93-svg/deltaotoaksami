@@ -106,10 +106,10 @@ const content = {
       // fotoğraflar geldiğinde de "temsili" niteliği korunacak).
       items: {
         "stok": { title: "Stok", desc: "Geniş ürün portföyünü destekleyen güçlü stok yapısı.", alt: "" },
-        "erisim": { title: "Markalara Erişim", desc: "Yerli ve uluslararası markaların parçalarına Delta üzerinden ulaşın.", alt: "" },
+        "erisim": { title: "100+ Yedek Parça Markası", desc: "Bosch, Valeo, Kale ve Rapro dahil 100’ü aşkın markanın yedek parçalarını sunuyoruz.", alt: "" },
         "tek-muhatap": { title: "Tek Muhatap", desc: "Tedarik sürecinde tek iletişim noktası.", alt: "" },
         "guven": { title: "Güven", desc: "Parça referansından sevkiyata, siparişin her adımında doğruluğa verdiğimiz önem.", alt: "" },
-        "deneyim": { title: "Deneyim", desc: "1976’dan bu yana kuşaktan kuşağa aktarılan yedek parça bilgisi.", alt: "" },
+        "deneyim": { title: "Deneyim", desc: "1976’dan beri edindiğimiz parça bilgisiyle aracınıza uygun referansı bulmanıza yardımcı oluyoruz.", alt: "" },
         "urun-cesitliligi": { title: "Ürün Çeşitliliği", desc: "Frenden süspansiyona, filtreden aydınlatmaya uzanan ürün yelpazesi.", alt: "" },
         "dijital-kolaylik": { title: "Dijital Kolaylık", desc: "Parçabul’dan stok, fiyat ve sipariş işlemlerine erişim.", alt: "" },
       } as Record<string, ReasonCopy>,
@@ -166,10 +166,10 @@ const content = {
       resume: "Resume",
       items: {
         "stok": { title: "Stock", desc: "Strong stock depth supporting a broad product portfolio.", alt: "" },
-        "erisim": { title: "Access to Brands", desc: "Access to global and domestic manufacturers through a single supply point.", alt: "" },
+        "erisim": { title: "100+ Parts Brands", desc: "We supply parts from over 100 brands, including Bosch, Valeo, Kale and Rapro.", alt: "" },
         "tek-muhatap": { title: "One Point of Contact", desc: "A single point of contact throughout the supply process.", alt: "" },
         "guven": { title: "Trust", desc: "Attention to order accuracy, from the part reference through to dispatch.", alt: "" },
-        "deneyim": { title: "Experience", desc: "Spare parts expertise passed from one generation to the next since 1976.", alt: "" },
+        "deneyim": { title: "Experience", desc: "We draw on parts knowledge built up since 1976 to help identify the right reference for your vehicle.", alt: "" },
         "urun-cesitliligi": { title: "Product Range", desc: "From braking and suspension to filters and lighting.", alt: "" },
         "dijital-kolaylik": { title: "Digital Convenience", desc: "Stock, pricing and order access through Parçabul.", alt: "" },
       } as Record<string, ReasonCopy>,
@@ -845,6 +845,13 @@ export function TedarikciPage() {
   const lang = useLang();
   const t = content[lang];
   useDocumentMeta(t.meta.title, t.meta.description);
+  // The page is lazy-loaded, so the anchor can appear after native hash navigation.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    const frame = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: "instant" }));
+    return () => cancelAnimationFrame(frame);
+  }, [lang]);
   const [brandSearch, setBrandSearch] = useState("");
   const query = brandSearch.trim().toLowerCase();
   const supplierMatches = (b: Brand) => b.slug !== "spart" && b.slug !== "opar" && b.name.toLowerCase().includes(query);
@@ -907,7 +914,7 @@ export function TedarikciPage() {
       <nav aria-label={lang === "tr" ? "İş Ortaklarımız bölümleri" : "Partner sections"} className="border-b border-slate-200">
         <div className="mx-auto flex max-w-7xl flex-wrap gap-x-8 gap-y-3 px-6 py-4 text-sm font-semibold text-[#1B3A8F] lg:px-8">
           <a href="#neden-delta">{t.advantages.heading}</a>
-          <a href="#orijinal-parca">{lang === "tr" ? "Bölge Bayiliği" : "Regional Dealership"}</a>
+          <a href="#orijinal-parca">{lang === "tr" ? "Bölge Bayilikleri" : "Regional Dealerships"}</a>
           <a href="#tedarikci-markalar">{lang === "tr" ? "Tedarikçi Markalarımız" : "Supplier Brands"}</a>
         </div>
       </nav>
@@ -950,22 +957,24 @@ export function TedarikciPage() {
       <section id="orijinal-parca" className="scroll-mt-28 border-y border-slate-200 bg-slate-50">
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-6 py-12 md:grid-cols-2 lg:px-8">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[.2em] text-[#1B3A8F]">{lang === "tr" ? "Orijinal Parça Dağıtımı" : "Original Parts Distribution"}</p>
-            <h2 className="my-4 text-3xl font-black tracking-tight md:text-4xl">{lang === "tr" ? "OPAR Ege Bölge Bayiliği" : "OPAR Aegean Regional Dealership"}</h2>
-            <p className="max-w-md text-slate-600">{lang === "tr" ? "OPAR yedek parçalarını Kemalpaşa’daki İzmir Dağıtım Merkezimizden Ege Bölgesi’ne ulaştırıyoruz." : "We supply OPAR parts across the Aegean region from our İzmir Distribution Center in Kemalpaşa."}</p>
-            <img className="mt-6 h-9 w-auto" src="/images/opar-logo.svg" alt="OPAR" />
+            <p className="text-xs font-bold uppercase tracking-[.2em] text-[#1B3A8F]">{lang === "tr" ? "Orijinal Yedek Parça" : "Genuine Parts"}</p>
+            <h2 className="my-4 text-3xl font-black tracking-tight md:text-4xl">{lang === "tr" ? "Ege Bölge Bayiliklerimiz" : "Our Aegean Regional Dealerships"}</h2>
+            <div className="space-y-5">
+              <div>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <h3 className="text-xl font-bold text-slate-900">{lang === "tr" ? "OPAR Ege Bölge Bayiliği" : "OPAR Aegean Regional Dealership"}</h3>
+                  <img src="/images/opar-logo.svg" alt="" className="h-5 w-auto" />
+                </div>
+                <p className="mt-1 text-slate-600">{lang === "tr" ? "OPAR yedek parçalarını Kemalpaşa’daki İzmir Dağıtım Merkezimizden Ege Bölgesi’ne ulaştırıyoruz." : "We supply OPAR parts across the Aegean region from our İzmir Distribution Center in Kemalpaşa."}</p>
+              </div>
+              <div className="border-t border-slate-200 pt-5">
+                <h3 className="text-xl font-bold text-slate-900">{lang === "tr" ? "Stellantis Ege Bölge Bayiliği" : "Stellantis Aegean Regional Dealership"}</h3>
+                <p className="mt-1 text-slate-600">{lang === "tr" ? "Stellantis orijinal yedek parçalarının Ege bölge bayisiyiz. Bölgedeki müşterilerimizin satış ve sipariş taleplerini İzmir ekibimiz karşılıyor." : "We are the Aegean regional dealer for Stellantis genuine parts. Our İzmir team handles sales enquiries and orders from customers in the region."}</p>
+              </div>
+            </div>
           </div>
           <img src="/images/operations-izmir-interior.webp" alt={lang === "tr" ? "İzmir Dağıtım Merkezi" : "İzmir Distribution Center"} className="aspect-[2/1] w-full rounded-xl object-cover" loading="lazy" />
         </div>
-        {import.meta.env.VITE_PREVIEW_STELLANTIS === "1" && (
-          <div className="mx-auto max-w-7xl px-6 pb-10 lg:px-8">
-            <div className="border-l-2 border-[#1B3A8F] pl-5">
-              <p className="text-xs font-bold uppercase tracking-widest text-[#1B3A8F]">{lang === "tr" ? "Planlanan operasyon · Ege Bölgesi" : "Planned operation · Aegean region"}</p>
-              <h3 className="mt-2 text-2xl font-bold">{lang === "tr" ? "Stellantis orijinal yedek parçaları" : "Stellantis original parts"}</h3>
-              <p className="mt-2 text-sm text-slate-600">{lang === "tr" ? "İzmir Dağıtım Merkezimizde yeni dağıtım operasyonu için hazırlıklarımız sürüyor." : "Preparations for the new distribution operation are under way at our İzmir Distribution Center."}</p>
-            </div>
-          </div>
-        )}
         <div className="border-t border-slate-200 bg-white"><a href={SPART_WEBSITE_URL} className="mx-auto flex max-w-7xl flex-wrap items-center gap-5 px-6 py-5 text-sm font-bold lg:px-8"><img src="/images/spart/logo.webp" alt="SPART" className="h-9 w-auto" />{lang === "tr" ? "Kendi yedek parça markamızı keşfedin ↗" : "Explore our own spare parts brand ↗"}</a></div>
       </section>
       <section id="tedarikci-markalar" className="scroll-mt-28 relative bg-[#1B3A8F] py-10 md:py-24 border-b border-white/[0.06] overflow-hidden">

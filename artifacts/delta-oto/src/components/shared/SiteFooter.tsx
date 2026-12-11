@@ -120,6 +120,11 @@ export function SiteFooter() {
                 <span>{T.oparMember[lang]}</span>
               </li>
               <li>
+                <a href={routeFor("partners", lang) + "#orijinal-parca"} className={`${link} ${membershipRow}`}>
+                  {lang === "tr" ? "Stellantis Ege Bölge Bayiliği" : "Stellantis Aegean Regional Dealership"}
+                </a>
+              </li>
+              <li>
                 <a href="https://oss.org.tr/tr/uyeler/uyeler" className={`${link} ${membershipRow}`}>
                   <ArrowUpRight className="ml-5 size-4 text-slate-400" aria-hidden="true" />
                   <span>{T.ossMember[lang]}</span>

@@ -99,11 +99,11 @@ const content = {
       heading: "Delta’da Çalışmak",
       desc: "Farklı departmanlardan çalışanların Delta Oto Aksamı deneyimi.",
       items: [
-        { quote: "Delta’da geçen yıllar, sektörün derinliklerini keşfetmemi sağladı. Hem ürün bilgisi hem de ticari ilişki yönetimi açısından kendimi buraya borçluyum.", direct: true, name: "Cafer Kantekin", role: "Satış ve Müşteri Yönetimi", years: 25, photo: "/images/representatives/cafer-kantekin.webp" },
-        { quote: "Lojistik ve tedarik zinciri alanında sıfırdan öğrenmek için doğru adres. Ekip olarak hedeflerimizi paylaşıyor, başarıyı birlikte inşa ediyoruz.", direct: true, name: "Burak Büyükdeniz Çolpan", role: "Depo Müdürü · Operasyon ve Planlama", years: 3, photo: "/images/burak-buyukdeniz-colpan.webp" },
-        { quote: "Müşterilerinin aradığı parçayı doğru referansla eşleştirir ve tekliften teslimata kadar siparişi takip eder.", direct: false, name: "Olgun Özdemir", role: "Satış", years: 12, photo: "/images/representatives/olgun-ozdemir.webp" },
+        { quote: "Delta’da geçen yıllar, sektörün derinliklerini keşfetmemi sağladı. Hem ürün bilgisi hem de ticari ilişki yönetimi açısından kendimi buraya borçluyum.", name: "Cafer Kantekin", role: "Satış ve Müşteri Yönetimi", years: 25, photo: "/images/representatives/cafer-kantekin.webp" },
+        { quote: "Sabah ilk iş, hangi siparişlerin önce çıkacağına ekiple bakıyoruz. Araca yüklemeden önce kolileri sevk listesiyle karşılaştırıyoruz.", name: "Burak Büyükdeniz Çolpan", role: "Lojistik Operasyon", years: 3, photo: "/images/burak-buyukdeniz-colpan.webp" },
+        { quote: "Müşterim bir parça sorduğunda önce araç bilgisini ve parça numarasını kontrol ediyorum. Stoktaki seçenekleri ve fiyatlarını birlikte değerlendiriyoruz. Siparişi yola çıktığında da kendisine haber veriyorum.", name: "Olgun Özdemir", role: "Satış", years: 12, photo: "/images/representatives/olgun-ozdemir.webp" },
       ],
-      experienceLabel: (years: number) => `${years} yıl deneyim`,
+      tenureLabel: (years: number) => `${years} yıldır Delta’da`,
     },
     platforms: {
       eyebrow: "Açık Pozisyonlar",
@@ -178,11 +178,11 @@ const content = {
       heading: "Working at Delta Oto Aksamı",
       desc: "Employees from different departments share their experience at Delta Oto Aksamı.",
       items: [
-        { quote: "My years at Delta Oto Aksamı have let me explore the depths of this industry. I owe much of what I know about both product knowledge and managing commercial relationships to my time here.", direct: true, name: "Cafer Kantekin", role: "Sales & Account Management", years: 25, photo: "/images/representatives/cafer-kantekin.webp" },
-        { quote: "This is the right place to learn logistics and supply chain from the ground up. We share our goals as a team and build success together.", direct: true, name: "Burak Büyükdeniz Çolpan", role: "Warehouse Manager · Operations & Planning", years: 3, photo: "/images/burak-buyukdeniz-colpan.webp" },
-        { quote: "Olgun helps customers identify the right part and follows their orders from quotation through delivery.", direct: false, name: "Olgun Özdemir", role: "Sales", years: 12, photo: "/images/representatives/olgun-ozdemir.webp" },
+        { quote: "My years at Delta Oto Aksamı have let me explore the depths of this industry. I owe much of what I know about both product knowledge and managing commercial relationships to my time here.", name: "Cafer Kantekin", role: "Sales & Account Management", years: 25, photo: "/images/representatives/cafer-kantekin.webp" },
+        { quote: "Each morning we go over which orders need to leave first. Before loading the van, we check the cartons against the dispatch list.", name: "Burak Büyükdeniz Çolpan", role: "Logistics Operations", years: 3, photo: "/images/burak-buyukdeniz-colpan.webp" },
+        { quote: "When a customer asks for a part, I check the vehicle details and part number first. We go through the available options and prices together. Once their order is on its way, I let them know.", name: "Olgun Özdemir", role: "Sales", years: 12, photo: "/images/representatives/olgun-ozdemir.webp" },
       ],
-      experienceLabel: (years: number) => `${years} years of experience`,
+      tenureLabel: (years: number) => `${years} years at Delta`,
     },
     platforms: {
       eyebrow: "Open Positions",
@@ -708,12 +708,12 @@ export function KariyerPage() {
             <h2 className="text-3xl md:text-4xl font-black mt-2 tracking-tight">{t.testimonials.heading}</h2>
             <p className="text-white/60 mt-3 max-w-xl text-[15px]">{t.testimonials.desc}</p>
           </div>
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid gap-6 lg:grid-cols-3">
             {t.testimonials.items.map((item, i) => (
               <div
                 key={item.name}
                 ref={reveal}
-                className={`do-reveal do-d${(i % 4) + 1} bg-white/[0.08] border border-white/[0.12] rounded-xl p-8 hover:bg-white/[0.14] transition-colors flex flex-col`}
+                className={`do-reveal do-d${(i % 4) + 1} bg-white/[0.08] border border-white/[0.12] rounded-xl p-5 sm:p-6 xl:p-8 hover:bg-white/[0.14] transition-colors flex flex-col`}
               >
                 <div className="flex items-center gap-4">
                   <div className="h-24 w-20 shrink-0 overflow-hidden rounded-lg bg-slate-200">
@@ -722,11 +722,11 @@ export function KariyerPage() {
                   <div>
                     <h3 className="text-lg font-bold leading-tight">{item.name}</h3>
                     <p className="mt-1 text-sm text-blue-100">{item.role}</p>
-                    <p className="mt-2 text-xs font-bold text-white">{t.testimonials.experienceLabel(item.years)}</p>
+                    <p className="mt-2 text-xs font-bold text-white">{t.testimonials.tenureLabel(item.years)}</p>
                   </div>
                 </div>
                 <p className="mt-5 border-t border-white/20 pt-4 text-[14px] leading-relaxed text-blue-50">
-                  {item.direct ? `“${item.quote}”` : item.quote}
+                  “{item.quote}”
                 </p>
               </div>
             ))}

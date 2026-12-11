@@ -62,6 +62,7 @@ const MILESTONE_META = [
   { id: "tls-depo", order: 3, published: true, year: "2023" },
   { id: "opar-aegean", order: 4, published: true, year: "2026" },
   { id: "anniversary-50", order: 5, published: true, year: "2026" },
+  { id: "stellantis-aegean", order: 6, published: true, year: "2027" },
 ];
 
 type FactCopy = { label: string; sub: string };
@@ -121,7 +122,8 @@ const content = {
         "anniversary-50": { label: "50. Kuruluş Yılı", desc: "Delta Oto Aksamı, otomotiv yedek parça dağıtımında 50. yılını kutladı." },
         "umraniye": { label: "Ümraniye’ye Taşınma", desc: "Şirket, Ağustos 2018’de Ümraniye lokasyonuna taşındı." },
         "tls-depo": { label: "TLS Depo", desc: "TLS Depo, 2023 yılında lojistik yapılanmasına katıldı." },
-        "opar-aegean": { label: "Opar Ege Bölge Bayiliği", desc: "Nisan 2026’da Opar Ege Bölge Bayiliği süreci başladı." },
+        "opar-aegean": { label: "OPAR Ege Bölge Bayiliği", desc: "Nisan 2026’da OPAR Ege Bölge Bayiliği süreci başladı." },
+        "stellantis-aegean": { label: "Stellantis Ege Bölge Bayiliği", desc: "Ocak 2027 dönemi için Stellantis orijinal yedek parçalarının Ege bölge bayiliğini aldık. Bölgedeki bayilik merkezimiz İzmir, Kemalpaşa’da." },
       } as Record<string, MilestoneCopy>,
     },
     values: {
@@ -202,7 +204,8 @@ const content = {
         "anniversary-50": { label: "50th Anniversary", desc: "Delta Oto Aksamı marked 50 years in automotive spare parts distribution." },
         "umraniye": { label: "Move to Ümraniye", desc: "The company moved to its Ümraniye location in August 2018." },
         "tls-depo": { label: "TLS Warehouse", desc: "TLS Warehouse joined the logistics network in 2023." },
-        "opar-aegean": { label: "Opar Aegean Regional Dealership", desc: "The Opar Aegean Regional Dealership process began in April 2026." },
+        "opar-aegean": { label: "Opar Aegean Regional Dealership", desc: "The OPAR Aegean Regional Dealership process began in April 2026." },
+        "stellantis-aegean": { label: "Stellantis Aegean Regional Dealership", desc: "We secured the Aegean regional dealership for Stellantis genuine parts for January 2027. Our regional base is in Kemalpaşa, İzmir." },
       } as Record<string, MilestoneCopy>,
     },
     values: {

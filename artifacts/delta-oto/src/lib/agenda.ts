@@ -24,6 +24,19 @@ export interface AgendaItem {
 
 export const AGENDA_ITEMS: AgendaItem[] = [
   {
+    slug: "stellantis-ege-bolge-bayiligi",
+    sortDate: "2026-12-11",
+    date: { tr: "11 Aralık 2026", en: "11 December 2026" },
+    category: { tr: "Şirket Haberleri", en: "Company News" },
+    title: { tr: "Stellantis orijinal yedek parçalarının Ege bölge bayiliğini aldık", en: "Delta secures the Stellantis genuine parts dealership for the Aegean region" },
+    summary: { tr: "Ocak 2027 dönemi için aldığımız bayiliğin merkezi İzmir’in Kemalpaşa ilçesinde.", en: "Our regional dealership for January 2027 is based in Kemalpaşa, İzmir." },
+    body: {
+      tr: ["OPAR’ın ardından Stellantis orijinal yedek parçalarının da Ege bölge bayiliğini aldık. Ocak 2027 itibarıyla geçerli olan bayiliğimizin merkezi Kemalpaşa’da. Parça ve sipariş talepleri için İzmir satış ekibimize ulaşabilirsiniz."],
+      en: ["Alongside OPAR, we have secured the Aegean regional dealership for Stellantis genuine parts, effective January 2027. The dealership is based in Kemalpaşa. Customers can contact our İzmir sales team with parts and order enquiries."],
+    },
+    featured: false,
+  },
+  {
     "slug": "izmir-dagitim-merkezi-ziyareti",
     "sortDate": "2026-12-10",
     "date": {

@@ -89,7 +89,7 @@ const content = {
             interiorPosition: "50% 50%",
           },
         },
-        { title: "İzmir Dağıtım Merkezi", caption: "Kemalpaşa’dan Türkiye geneline kargo sevkiyatı.", image: "/images/operations-izmir-facade.webp", position: "58% 50%",
+        { title: "İzmir Dağıtım Merkezi", caption: "OPAR ve Stellantis Ege bölge bayiliklerinin dağıtım merkezi.", image: "/images/operations-izmir-facade.webp", position: "58% 50%",
           gallery: {
             exteriorLabel: "Dış cephe",
             interiorLabel: "Depo içi",
@@ -192,7 +192,7 @@ const content = {
             interiorPosition: "50% 50%",
           },
         },
-        { title: "İzmir Distribution Center", caption: "Nationwide carrier dispatch from Kemalpaşa.", image: "/images/operations-izmir-facade.webp", position: "58% 50%",
+        { title: "İzmir Distribution Center", caption: "Distribution center for our OPAR and Stellantis Aegean regional dealerships.", image: "/images/operations-izmir-facade.webp", position: "58% 50%",
           gallery: {
             exteriorLabel: "Exterior",
             interiorLabel: "Interior",
@@ -431,12 +431,15 @@ export function OperasyonPage() {
       {/* TESLİMAT HIZ GÜVENCESİ — navy */}
       <section className="bg-[#1B3A8F] py-20 text-white">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="mb-14">
-            <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#7d9bea] block mb-3">{t.delivery.eyebrow}</span>
-            <h2 className="text-4xl md:text-5xl font-black tracking-tight mb-5 leading-[1.1]">{t.delivery.heading}</h2>
-            <p className="text-white/65 leading-[1.85] text-[15.5px] max-w-2xl">
-              {t.delivery.body}
-            </p>
+          <div className="mb-12 grid items-center gap-7 md:grid-cols-2">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#7d9bea] block mb-3">{t.delivery.eyebrow}</span>
+              <h2 className="text-4xl md:text-5xl font-black tracking-tight mb-5 leading-[1.1]">{t.delivery.heading}</h2>
+              <p className="text-white/65 leading-[1.85] text-[15.5px] max-w-2xl">
+                {t.delivery.body}
+              </p>
+            </div>
+            <img src="/images/operations-delta-van.webp" alt={lang === "tr" ? "Delta logolu dağıtım aracına yüklenen yedek parça kolileri, temsili görsel" : "Illustration of boxed parts loaded into a Delta-branded delivery van"} className="aspect-[16/9] w-full rounded-xl object-cover" loading="lazy" width="1200" height="675" />
           </div>
           <div className="grid md:grid-cols-3 lg:grid-cols-4 gap-5">
             {t.delivery.cards.map(({ title, highlight, desc, featured }: { title: string; highlight: string; desc: string; featured: boolean }) => {

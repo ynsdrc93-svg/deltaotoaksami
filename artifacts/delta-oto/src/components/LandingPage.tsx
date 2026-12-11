@@ -69,7 +69,7 @@ const content = {
       title: "Delta Oto Aksamı — Otomotiv Yedek Parça Distribütörü | Kuruluş 1976",
       description: "Delta Oto Aksamı, 1976'dan bu yana 100+ marka ile Türkiye genelinde binek ve hafif ticari araç yedek parça dağıtımı, geniş ürün portföyü ve güçlü lojistik altyapısı sunar. Groupauto üyesi, 81 il dağıtım ağı.",
     },
-    tickerItems: ["100+ Marka", "81 İl Dağıtım", "Kuruluş 1976", "GROUPAUTO Üyesi", "Opar Ege Bölge Bayiliği", "Ümraniye Merkez", "Binek & Hafif Ticari", "İstanbul · Gebze · İzmir", "250.000+ Aktif SKU"],
+    tickerItems: ["100+ Marka", "81 İl Dağıtım", "Kuruluş 1976", "GROUPAUTO Üyesi", "OPAR ve Stellantis Ege Bölge Bayilikleri", "Ümraniye Merkez", "Binek & Hafif Ticari", "İstanbul · Gebze · İzmir", "250.000+ Aktif SKU"],
     hero: {
       eyebrow: "Kuruluş 1976 · Delta Oto Aksamı",
       titleLine1: "50+ YILDIR OTOMOTİV AFTERMARKET'İN",
@@ -89,7 +89,7 @@ const content = {
     partnership: {
       eyebrow: "Stratejik İş Birlikleri",
       headline: "Güçlü Bağlantılar. Yerel Uzmanlık.",
-      intro: "Delta Oto Aksamı; GROUPAUTO Türkiye yapılanması ve Opar Ege Bölge Bayiliği ile güçlü iş birliklerini, stok ve dağıtım kabiliyetiyle Türkiye pazarında somut değere dönüştürür.",
+      intro: "GROUPAUTO Türkiye üyesiyiz. İzmir Dağıtım Merkezimiz, OPAR ve Stellantis orijinal yedek parçaları için Ege bölge bayiliklerimizin merkezi.",
       groupauto: {
         eyebrow: "Global Ağ",
         title: "GROUPAUTO Türkiye",
@@ -99,8 +99,8 @@ const content = {
       opar: {
         eyebrow: "Bölgesel Ortaklık",
         title: "Opar",
-        body: "Delta Oto Aksamı’nın Opar Ege Bölge Bayiliği; bölgesel stok gücü, düzenli sevkiyat yapısı ve yaygın saha organizasyonu ile desteklenir. İzmir merkezli operasyon yapımız sayesinde Ege Bölgesi'nde süreklilik, erişilebilirlik ve güçlü bayi desteği sağlanır.",
-        identifier: "Ege Bölge Bayiliği",
+        body: "OPAR ve Stellantis orijinal yedek parçaları için Ege bölge bayisiyiz. Parça ve sipariş taleplerinizi Kemalpaşa’daki İzmir satış ekibimize iletebilirsiniz.",
+        identifier: "Ege Bölge Bayilikleri",
       },
     },
     logistics: {
@@ -149,7 +149,7 @@ const content = {
       title: "Delta Oto Aksamı — Automotive Aftermarket Parts Distributor | Est. 1976",
       description: "Since 1976, Delta Oto Aksamı has supplied 100+ brands of passenger and light commercial vehicle aftermarket parts across Türkiye, backed by a broad product portfolio and strong logistics infrastructure. GROUPAUTO member, distribution to 81 provinces.",
     },
-    tickerItems: ["100+ Brands", "81 Provinces", "Est. 1976", "GROUPAUTO Member", "Opar Aegean Dealership", "Ümraniye HQ", "Passenger & Light Commercial", "Istanbul · Gebze · Izmir", "250,000+ Active SKUs"],
+    tickerItems: ["100+ Brands", "81 Provinces", "Est. 1976", "GROUPAUTO Member", "OPAR and Stellantis Aegean Dealerships", "Ümraniye HQ", "Passenger & Light Commercial", "Istanbul · Gebze · Izmir", "250,000+ Active SKUs"],
     hero: {
       eyebrow: "Established 1976 · Delta Oto Aksamı",
       titleLine1: "50+ YEARS OF AUTOMOTIVE AFTERMARKET'S",
@@ -169,7 +169,7 @@ const content = {
     partnership: {
       eyebrow: "Strategic Partnerships",
       headline: "Strong Connections. Local Expertise.",
-      intro: "Through its position within the GROUPAUTO Türkiye structure and Opar Aegean Regional Dealership, Delta Oto Aksamı combines strong partnerships with deep inventory and nationwide distribution capabilities.",
+      intro: "We are a member of GROUPAUTO Türkiye. Our İzmir Distribution Center is the base for our OPAR and Stellantis genuine parts dealerships in the Aegean region.",
       groupauto: {
         eyebrow: "Global Network",
         title: "GROUPAUTO Türkiye",
@@ -179,8 +179,8 @@ const content = {
       opar: {
         eyebrow: "Regional Partnership",
         title: "Opar",
-        body: "Delta Oto Aksamı's Opar Aegean Regional Dealership is backed by strong regional inventory, a consistent dispatch structure and wide-reaching field organization. Our İzmir-based operations deliver continuity, accessibility and strong dealer support across the Aegean Region.",
-        identifier: "Aegean Regional Dealership",
+        body: "We are the Aegean regional dealer for OPAR and Stellantis genuine parts. For parts and orders, contact our İzmir sales team in Kemalpaşa.",
+        identifier: "Aegean Regional Dealerships",
       },
     },
     logistics: {
@@ -610,6 +610,9 @@ export function LandingPage() {
             <p ref={ref} className="do-reveal do-d2 text-[17px] text-blue-100/80 leading-[1.8] font-light">
               {t.partnership.intro}
             </p>
+            <a href={routeFor("partners", lang) + "#orijinal-parca"} className="mt-4 inline-flex text-sm font-semibold text-white underline underline-offset-4">
+              {lang === "tr" ? "Ege bölge bayiliklerimizi inceleyin" : "Explore our Aegean regional dealerships"}
+            </a>
           </div>
 
           <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
@@ -673,28 +676,31 @@ export function LandingPage() {
                         zemininde duruyor — kutu/chip/border yok. Ortak h-11 yükseklik
                         bandı yalnızca hizalama için, görsel bir çerçeve değil. */}
                     <div className="relative z-10 flex items-center justify-between gap-4 mb-7">
-                      <div className="h-11 flex items-center shrink-0 relative">
-                        {/* Çapraz geçiş: iki görsel de baştan render edilip opacity ile
-                            geçiş yapıyor (src DEĞİŞTİRİLMİYOR) — "logo değişiminde
-                            yükleme parlaması/boş görüntü olmasın" kısıtı için; ikinci
-                            görsel önceden yüklenmemiş olsaydı ilk hover'da bir an boş
-                            kalabilirdi. */}
-                        <img
-                          src={logoSrc}
-                          alt={logoAlt}
-                          width={logoW}
-                          height={logoH}
-                          className={`do-partner-logo h-11 w-auto object-contain transition-opacity duration-300 ${isActive ? "opacity-0" : "opacity-100"}`}
-                        />
-                        {activeLogoSrc && (
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                        <div className="h-11 flex items-center shrink-0 relative">
+                          {/* Çapraz geçiş: iki görsel de baştan render edilip opacity ile
+                              geçiş yapıyor (src DEĞİŞTİRİLMİYOR) — "logo değişiminde
+                              yükleme parlaması/boş görüntü olmasın" kısıtı için; ikinci
+                              görsel önceden yüklenmemiş olsaydı ilk hover'da bir an boş
+                              kalabilirdi. */}
                           <img
-                            src={activeLogoSrc}
+                            src={logoSrc}
                             alt={logoAlt}
                             width={logoW}
                             height={logoH}
-                            className={`do-partner-logo absolute inset-0 h-11 w-auto object-contain transition-opacity duration-300 ${isActive ? "opacity-100" : "opacity-0"}`}
+                            className={`do-partner-logo h-11 w-auto object-contain transition-opacity duration-300 ${isActive ? "opacity-0" : "opacity-100"}`}
                           />
-                        )}
+                          {activeLogoSrc && (
+                            <img
+                              src={activeLogoSrc}
+                              alt={logoAlt}
+                              width={logoW}
+                              height={logoH}
+                              className={`do-partner-logo absolute inset-0 h-11 w-auto object-contain transition-opacity duration-300 ${isActive ? "opacity-100" : "opacity-0"}`}
+                            />
+                          )}
+                        </div>
+                        {isOpar && <span className={`border-l pl-3 text-base font-bold ${isActive ? "border-[#1B3A8F]/25 text-[#1B3A8F]" : "border-white/35 text-white"}`}>Stellantis</span>}
                       </div>
                       <span className={`text-[10px] font-black tracking-[0.25em] uppercase text-right transition-colors duration-300 ${isActive ? (isOpar ? "text-[#1B3A8F]/70" : "text-slate-500") : "text-blue-200/50"}`}>
                         {data.eyebrow}
