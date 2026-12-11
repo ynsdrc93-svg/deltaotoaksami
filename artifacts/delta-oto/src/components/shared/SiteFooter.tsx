@@ -120,8 +120,8 @@ export function SiteFooter() {
                 <span>{T.oparMember[lang]}</span>
               </li>
               <li>
-                <a href={routeFor("partners", lang) + "#orijinal-parca"} className={`${link} ${membershipRow}`}>
-                  {lang === "tr" ? "Stellantis Ege Bölge Bayiliği" : "Stellantis Aegean Regional Dealership"}
+                <a href={routeFor("partners", lang) + "#distrigo"} className={`${link} ${membershipRow}`}>
+                  {lang === "tr" ? "Stellantis Orijinal Parça Dağıtımı" : "Stellantis Genuine Parts Distribution"}
                 </a>
               </li>
               <li>

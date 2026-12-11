@@ -524,6 +524,11 @@ function MilestoneTimeline({ t }: { t: (typeof content)["tr"]["timeline"] }) {
 
 export function HakkimizdaPage() {
   const lang = useLang();
+  React.useEffect(() => {
+    if (window.location.hash !== "#groupauto") return;
+    const frame = requestAnimationFrame(() => document.getElementById("groupauto")?.scrollIntoView({ behavior: "instant" }));
+    return () => cancelAnimationFrame(frame);
+  }, [lang]);
   const t = content[lang];
   useDocumentMeta(t.meta.title, t.meta.description);
 
@@ -803,7 +808,7 @@ export function HakkimizdaPage() {
           (Eski not: önceki dönemde burada çok silik bir depo görseli vardı;
           kaldırılmıştı, grid doku korunuyor.) */}
       <section
-        className="relative isolate bg-[#061440] text-white py-24 overflow-hidden"
+        id="groupauto" className="relative isolate scroll-mt-28 bg-[#061440] text-white py-24 overflow-hidden"
         style={{ background: "linear-gradient(118deg, #050f35 0%, #07205f 34%, #0a3786 68%, #0b4aa0 100%)" }}
       >
         <div

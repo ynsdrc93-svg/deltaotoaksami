@@ -1,3 +1,4 @@
+import { PARTS_PARTNERSHIPS } from "@/lib/parts-partnerships";
 import { CompanyLogo } from "@/components/shared/CompanyLogo";
 import { PortalLogo } from "@/components/shared/PortalLogo";
 import { HeroCarousel } from "./HeroCarousel";
@@ -31,7 +32,7 @@ const LogisticsMap = lazy(() => import("./LogisticsMap").then((m) => ({ default:
 // sayısı FARKLI kasıtlı şeyler — biri kamuya açık portföy iddiası, diğeri
 // şerit/duvarda gösterilen doğrulanmış logo veri kümesi (bkz. Content/UX
 // Pass 01 görev tanımı §5).
-const STRIP_BRANDS = CLASSIFIED_BRANDS;
+const STRIP_BRANDS = CLASSIFIED_BRANDS.filter(({ slug }) => slug !== "opar" && slug !== "spart");
 const STRIP_ROWS = 3;
 const STRIP_CHUNK = Math.ceil(STRIP_BRANDS.length / STRIP_ROWS);
 const BRAND_STRIPS = Array.from({ length: STRIP_ROWS }, (_, i) =>
@@ -69,7 +70,7 @@ const content = {
       title: "Delta Oto Aksamı — Otomotiv Yedek Parça Distribütörü | Kuruluş 1976",
       description: "Delta Oto Aksamı, 1976'dan bu yana 100+ marka ile Türkiye genelinde binek ve hafif ticari araç yedek parça dağıtımı, geniş ürün portföyü ve güçlü lojistik altyapısı sunar. Groupauto üyesi, 81 il dağıtım ağı.",
     },
-    tickerItems: ["100+ Marka", "81 İl Dağıtım", "Kuruluş 1976", "GROUPAUTO Üyesi", "OPAR ve Stellantis Ege Bölge Bayilikleri", "Ümraniye Merkez", "Binek & Hafif Ticari", "İstanbul · Gebze · İzmir", "250.000+ Aktif SKU"],
+    tickerItems: ["100+ Marka", "81 İl Dağıtım", "Kuruluş 1976", "GROUPAUTO Üyesi", "OPAR Ege Bölge Bayiliği", "Stellantis Orijinal Parça Dağıtımı", "Ümraniye Merkez", "Binek & Hafif Ticari", "İstanbul · Gebze · İzmir", "250.000+ Aktif SKU"],
     hero: {
       eyebrow: "Kuruluş 1976 · Delta Oto Aksamı",
       titleLine1: "50+ YILDIR OTOMOTİV AFTERMARKET'İN",
@@ -87,21 +88,10 @@ const content = {
       body: "1976'dan bu yana otomotiv yedek parça dağıtımında istikrarlı güç.",
     },
     partnership: {
-      eyebrow: "Stratejik İş Birlikleri",
-      headline: "Güçlü Bağlantılar. Yerel Uzmanlık.",
-      intro: "GROUPAUTO Türkiye üyesiyiz. İzmir Dağıtım Merkezimiz, OPAR ve Stellantis orijinal yedek parçaları için Ege bölge bayiliklerimizin merkezi.",
-      groupauto: {
-        eyebrow: "Global Ağ",
-        title: "GROUPAUTO Türkiye",
-        body: "Delta Oto Aksamı, GROUPAUTO Türkiye yapılanması içerisinde güçlü iş ortaklıkları ve yaygın tedarik ağıyla konumlanır. Bu yapı; satış sonrası pazar dinamiklerine hızlı uyum, güçlü marka erişimi ve sektörel iş birliği açısından önemli bir avantaj sağlar.",
-        identifier: "GROUPAUTO Türkiye Üyeliği",
-      },
-      opar: {
-        eyebrow: "Bölgesel Ortaklık",
-        title: "Opar",
-        body: "OPAR ve Stellantis orijinal yedek parçaları için Ege bölge bayisiyiz. Parça ve sipariş taleplerinizi Kemalpaşa’daki İzmir satış ekibimize iletebilirsiniz.",
-        identifier: "Ege Bölge Bayilikleri",
-      },
+      heading: "Üyelik ve dağıtım ortaklıklarımız",
+      membership: "Uluslararası Grup Üyeliği",
+      groupauto: "GROUPAUTO Türkiye üyesi olarak otomotiv satış sonrası pazarındaki uluslararası satın alma grubunda yer alıyoruz.",
+      details: "Orijinal parça dağıtımını inceleyin",
     },
     logistics: {
       eyebrow: "Lojistik Altyapı",
@@ -121,9 +111,9 @@ const content = {
     },
     partners: {
       eyebrow: "Yerli ve Global Marka Portföyü",
-      title: "İş Ortaklarımız",
+      title: "Yedek Parça Markalarımız",
       body: "Global ve yerli üreticilerden oluşan 100+ markalık portföyümüz, güçlü stok yapımız ve yaygın dağıtım operasyonumuzla Türkiye genelinde müşterilerimizle buluşuyor.",
-      cta: "Tüm iş ortaklarımızı inceleyin",
+      cta: "Markaları inceleyin",
     },
     agenda: {
       title: "Haberler",
@@ -149,7 +139,7 @@ const content = {
       title: "Delta Oto Aksamı — Automotive Aftermarket Parts Distributor | Est. 1976",
       description: "Since 1976, Delta Oto Aksamı has supplied 100+ brands of passenger and light commercial vehicle aftermarket parts across Türkiye, backed by a broad product portfolio and strong logistics infrastructure. GROUPAUTO member, distribution to 81 provinces.",
     },
-    tickerItems: ["100+ Brands", "81 Provinces", "Est. 1976", "GROUPAUTO Member", "OPAR and Stellantis Aegean Dealerships", "Ümraniye HQ", "Passenger & Light Commercial", "Istanbul · Gebze · Izmir", "250,000+ Active SKUs"],
+    tickerItems: ["100+ Brands", "81 Provinces", "Est. 1976", "GROUPAUTO Member", "OPAR Aegean Regional Dealership", "Stellantis Genuine Parts Distribution", "Ümraniye HQ", "Passenger & Light Commercial", "Istanbul · Gebze · Izmir", "250,000+ Active SKUs"],
     hero: {
       eyebrow: "Established 1976 · Delta Oto Aksamı",
       titleLine1: "50+ YEARS OF AUTOMOTIVE AFTERMARKET'S",
@@ -167,21 +157,10 @@ const content = {
       body: "A steady force in automotive spare parts distribution since 1976.",
     },
     partnership: {
-      eyebrow: "Strategic Partnerships",
-      headline: "Strong Connections. Local Expertise.",
-      intro: "We are a member of GROUPAUTO Türkiye. Our İzmir Distribution Center is the base for our OPAR and Stellantis genuine parts dealerships in the Aegean region.",
-      groupauto: {
-        eyebrow: "Global Network",
-        title: "GROUPAUTO Türkiye",
-        body: "Delta Oto Aksamı is positioned within the GROUPAUTO Türkiye structure through strong business partnerships and a wide-reaching supply network. This gives us a real edge — fast adaptation to aftermarket dynamics, strong brand access and close industry collaboration.",
-        identifier: "GROUPAUTO Türkiye Membership",
-      },
-      opar: {
-        eyebrow: "Regional Partnership",
-        title: "Opar",
-        body: "We are the Aegean regional dealer for OPAR and Stellantis genuine parts. For parts and orders, contact our İzmir sales team in Kemalpaşa.",
-        identifier: "Aegean Regional Dealerships",
-      },
+      heading: "Our membership and distribution partnerships",
+      membership: "International Group Membership",
+      groupauto: "Through GROUPAUTO Türkiye, we are part of an international purchasing group serving the automotive aftermarket.",
+      details: "Explore genuine parts distribution",
     },
     logistics: {
       eyebrow: "Logistics Infrastructure",
@@ -196,9 +175,9 @@ const content = {
     },
     partners: {
       eyebrow: "Local and Global Brand Portfolio",
-      title: "Our Partners",
+      title: "Our Parts Brands",
       body: "Our portfolio of more than 100 global and local brands is supported by strong inventory and nationwide distribution capabilities.",
-      cta: "View all our partners",
+      cta: "Browse all brands",
     },
     agenda: {
       title: "News",
@@ -246,26 +225,6 @@ export function LandingPage() {
   // bağımsız çalışmaya devam eder — ikisi hiç çakışmaz.
   const [pausedRow, setPausedRow] = useState<number | null>(null);
   const [confirmBrand, setConfirmBrand] = useState<{ brand: Brand; rowIndex: number } | null>(null);
-  // GROUPAUTO/Opar Aktif Durum Turu: tek bir activePanel state'i — hangi
-  // panel "aktif" (beyaz yüzey) olduğunu tutar, aynı anda yalnızca biri.
-  // hover (yalnızca gerçek fare/trackpad — (hover:hover) ile ayrıştırılıyor,
-  // BrandLogo.tsx'teki onNavigateAttempt ile BİREBİR AYNI desen) + klavye
-  // focus otomatik açar/kapar; onClick dokunmatik için YETKİLİ etkileşim —
-  // toggle eder (aynı panele tekrar dokununca kapanır).
-  //
-  // Dokunmatik Çifte-Tetikleme Turu (canlı iPhone 13 dokunma emülasyonu ile
-  // bulundu): (hover:hover) koruması onMouseEnter'ı doğru şekilde engelliyor
-  // AMA bir dokunuş aynı zamanda GERÇEK bir `focus` olayı da üretiyor (bir
-  // düğmeye ilk dokunuş odağı da o düğmeye taşır) — bu, klavye desteği için
-  // KASITLI ve GEREKLİ (focus hover'dan bağımsız çalışmalı). Sorun: focus
-  // paneli AÇIYOR, sonra AYNI dokunuşun ürettiği click de ateşleniyor ve
-  // toggle mantığı ("zaten açıksa kapat") onu HEMEN KAPATIYOR — net sonuç,
-  // bir panelin İLK dokunuşu ters çalışıyordu (açması gerekirken kapanıyordu).
-  // Çözüm: bu dokunuşta focus'un ZATEN açtığını hatırlayan bir ref (id
-  // bazlı Set) — o an açıksa click bunu bir kez atlıyor, sonraki gerçek
-  // dokunuşlar/tıklamalar normal toggle'a devam ediyor.
-  const [activePartnerPanel, setActivePartnerPanel] = useState<string | null>(null);
-  const justFocusedPanelRef = useRef<Set<string>>(new Set());
   const cancelLeaveRef = useRef<HTMLButtonElement>(null);
   useEscapeKey(() => setConfirmBrand(null), confirmBrand !== null);
 
@@ -575,158 +534,39 @@ export function LandingPage() {
         </div>
 
         <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 mt-12 text-center">
-          <Link href={routeFor("partners", lang)} className="inline-flex items-center gap-2 text-white font-semibold text-sm hover:text-[#7d9bea] transition-colors group">
+          <a href={routeFor("partners", lang) + "#tedarikci-markalar"} className="inline-flex items-center gap-2 text-white font-semibold text-sm hover:text-[#7d9bea] transition-colors group">
             {t.partners.cta}
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </Link>
+          </a>
         </div>
       </section>
 
-      {/* STRATEGIC PARTNERSHIP (navy) — GROUPAUTO Türkiye ve Opar BİREBİR eşit
-          boyutta iki editoryal panel: aynı kart çerçevesi, aynı tip ölçeği,
-          aynı boşluk/dolgu, aynı bilgi mimarisi (logo → açıklama → metinsel
-          kimlik satırı, uydurma rakam yok). Her iki logo da artık beyaz-
-          negatif ve doğrudan panelin lacivert zemininde duruyor — kutu/chip/
-          border yok (bkz. ortak h-11 hizalama bandı, görsel çerçeve değil).
-          Opar .ai kaynağından pdftocairo ile çıkarılmış temiz vektör SVG'nin
-          (yalnızca 3 path, rasterize değil) path fill'leri beyaza boyandı.
-          GROUPAUTO Türkiye logosu (gatr.png kaynağından, trim + webp) daha
-          sonraki bir turda sağlandı ve eski International wordmark'ın
-          yerine geçti — bkz. .map() dizisindeki logoSrc. */}
-      <section className="py-20 md:py-28 relative overflow-hidden text-white" style={{ background: "linear-gradient(135deg, #1B3A8F 0%, #14275c 100%)" }}>
-        <div className="absolute inset-0 do-grid-bg opacity-40"></div>
-        <div className="absolute right-0 top-0 w-1/2 h-full bg-gradient-to-l from-white/5 to-transparent pointer-events-none"></div>
-        <div className="do-beam do-beam-delay"></div>
-
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-          <div className="max-w-2xl mb-12 md:mb-16">
-            <p ref={ref} className="do-reveal text-blue-200 text-xs font-bold uppercase tracking-[0.3em] mb-5 flex items-center gap-3">
-              <span className="w-8 h-[2px] bg-blue-300 inline-block"></span>
-              {t.partnership.eyebrow}
-            </p>
-            <h2 ref={ref} className="do-reveal do-d1 do-accent-line-light text-4xl md:text-5xl font-black text-white mb-6 tracking-tight leading-[1.1]">
-              {t.partnership.headline}
-            </h2>
-            <p ref={ref} className="do-reveal do-d2 text-[17px] text-blue-100/80 leading-[1.8] font-light">
-              {t.partnership.intro}
-            </p>
-            <a href={routeFor("partners", lang) + "#orijinal-parca"} className="mt-4 inline-flex text-sm font-semibold text-white underline underline-offset-4">
-              {lang === "tr" ? "Ege bölge bayiliklerimizi inceleyin" : "Explore our Aegean regional dealerships"}
+      <section id="ortakliklar" aria-labelledby="partnership-heading" className="relative isolate overflow-hidden bg-[#142e71] py-14 text-white md:py-20">
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-br from-[#203e88] via-[#193676] to-[#0b1e49]" />
+        <div aria-hidden="true" className="do-grid-bg absolute inset-0 -z-10 opacity-30" />
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 md:mb-10">
+            <h2 id="partnership-heading" className="max-w-2xl text-3xl font-black tracking-tight md:text-4xl">{t.partnership.heading}</h2>
+            <a href={routeFor("partners", lang) + "#orijinal-parca"} className="group inline-flex items-center gap-2 py-1 text-sm font-semibold text-blue-50 underline decoration-blue-300/55 underline-offset-4 focus-visible:outline-white">
+              {t.partnership.details}<ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-1" />
             </a>
           </div>
-
-          <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
-            {/* GROUPAUTO Türkiye logosu: gatr.png kaynağından (kullanıcı
-                sağladı) — trim edilip küçük bir kenar boşluğuyla webp'e
-                dönüştürüldü, sanat yeniden çizilmedi/bozulmadı. Zaten beyaz-
-                negatif olarak geldiği için doğrudan panelin lacivert
-                zemininde duruyor, Opar'ın beyaz SVG'siyle birebir aynı
-                muamele (kutu/chip/border yok, ortak h-11 hizalama bandı).
-
-                Aktif Durum Turu: her panelin bir activeLogoSrc'si var —
-                dolduysa panel etkileşimli (hover/focus/tap ile beyaz
-                yüzeye geçer, ilgili renkli logo çapraz geçişle görünür).
-                Opar: opar-logo.svg (opar-logo-white.svg ile AYNI path
-                geometrisi, yalnızca dolgu rengi lacivert). GROUPAUTO
-                Türkiye Turu 2 (bu tur): kullanıcı orijinal renkli logoyu
-                sağladı (groupauto-turkiye-logo-color.webp) — mevcut beyaz-
-                negatif wordmarkla (groupauto-turkiye-logo.webp) AYNI
-                kompozisyon (G-simge + GROUPAUTO + Türkiye), rozet değil;
-                en-boy oranı doğrulandı (900:183 ≈ 4.92:1 negatif,
-                2000:408 ≈ 4.90:1 renkli — aynı sanatın farklı çözünürlükte
-                dışa aktarımı, kırpma/oran farkı yok). Artık Opar ile
-                BİREBİR aynı etkileşim MEKANİĞİni kullanıyor (hover/focus/tap
-                machinery ortak) — yalnızca aktif YÜZEY RENGİ marka bazlı
-                ayrıştı: GROUPAUTO aktifte beyaz zemin, Opar aktifte sarı
-                zemin (bg-[#FBBF24], kullanıcı talebi) kullanıyor; lacivert
-                logo/metin renkleri her iki zeminde de yeterli kontrastla
-                okunduğu için değişmedi. */}
+          <div className="grid overflow-hidden rounded-2xl bg-white text-slate-900 md:grid-cols-3 md:divide-x md:divide-slate-200">
             {[
-              { id: "groupauto", data: t.partnership.groupauto, logoSrc: "/images/groupauto-turkiye-logo.webp", logoAlt: "GROUPAUTO Türkiye", logoW: 900, logoH: 183, activeLogoSrc: "/images/groupauto-turkiye-logo-color.webp" as string | null, refClass: "do-reveal-left" },
-              { id: "opar", data: t.partnership.opar, logoSrc: "/images/opar-logo-white.svg", logoAlt: "Opar", logoW: 849, logoH: 341, activeLogoSrc: "/images/opar-logo.svg" as string | null, refClass: "do-reveal-right" },
-            ].map(({ id, data, logoSrc, logoAlt, logoW, logoH, activeLogoSrc, refClass }) => {
-              const isInteractive = !!activeLogoSrc;
-              const isActive = isInteractive && activePartnerPanel === id;
-              const isOpar = id === "opar";
-              const Tag = isInteractive ? "button" : "div";
-              return (
-                <div key={data.title} ref={ref} className={`${refClass} relative`}>
-                  <Tag
-                    type={isInteractive ? "button" : undefined}
-                    aria-pressed={isInteractive ? isActive : undefined}
-                    onMouseEnter={isInteractive ? () => { if (window.matchMedia("(hover: hover)").matches) setActivePartnerPanel(id); } : undefined}
-                    onMouseLeave={isInteractive ? () => { if (window.matchMedia("(hover: hover)").matches) setActivePartnerPanel((c) => (c === id ? null : c)); } : undefined}
-                    onFocus={isInteractive ? () => { justFocusedPanelRef.current.add(id); setActivePartnerPanel(id); } : undefined}
-                    onBlur={isInteractive ? () => { justFocusedPanelRef.current.delete(id); setActivePartnerPanel((c) => (c === id ? null : c)); } : undefined}
-                    onClick={isInteractive ? () => {
-                      if (justFocusedPanelRef.current.has(id)) { justFocusedPanelRef.current.delete(id); return; }
-                      setActivePartnerPanel((c) => (c === id ? null : id));
-                    } : undefined}
-                    className={`do-partner-panel relative rounded-xl overflow-hidden group p-8 flex flex-col w-full text-left transition-colors duration-300 ${
-                      isActive
-                        ? isOpar
-                          ? "bg-[#FBBF24] border border-transparent shadow-xl shadow-black/20"
-                          : "bg-white border border-transparent shadow-xl shadow-black/20"
-                        : "border border-white/15 bg-white/[0.06] backdrop-blur-sm"
-                    } ${isInteractive ? "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#1B3A8F]" : ""}`}
-                  >
-                    {!isActive && <div className="do-card-beam"></div>}
-                    {/* Logo çerçevesiz: her iki logo da (GROUPAUTO zaten beyaz-negatif,
-                        Opar artık beyaz-negatif SVG olarak) doğrudan panelin lacivert
-                        zemininde duruyor — kutu/chip/border yok. Ortak h-11 yükseklik
-                        bandı yalnızca hizalama için, görsel bir çerçeve değil. */}
-                    <div className="relative z-10 flex items-center justify-between gap-4 mb-7">
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                        <div className="h-11 flex items-center shrink-0 relative">
-                          {/* Çapraz geçiş: iki görsel de baştan render edilip opacity ile
-                              geçiş yapıyor (src DEĞİŞTİRİLMİYOR) — "logo değişiminde
-                              yükleme parlaması/boş görüntü olmasın" kısıtı için; ikinci
-                              görsel önceden yüklenmemiş olsaydı ilk hover'da bir an boş
-                              kalabilirdi. */}
-                          <img
-                            src={logoSrc}
-                            alt={logoAlt}
-                            width={logoW}
-                            height={logoH}
-                            className={`do-partner-logo h-11 w-auto object-contain transition-opacity duration-300 ${isActive ? "opacity-0" : "opacity-100"}`}
-                          />
-                          {activeLogoSrc && (
-                            <img
-                              src={activeLogoSrc}
-                              alt={logoAlt}
-                              width={logoW}
-                              height={logoH}
-                              className={`do-partner-logo absolute inset-0 h-11 w-auto object-contain transition-opacity duration-300 ${isActive ? "opacity-100" : "opacity-0"}`}
-                            />
-                          )}
-                        </div>
-                        {isOpar && <span className={`border-l pl-3 text-base font-bold ${isActive ? "border-[#1B3A8F]/25 text-[#1B3A8F]" : "border-white/35 text-white"}`}>Stellantis</span>}
-                      </div>
-                      <span className={`text-[10px] font-black tracking-[0.25em] uppercase text-right transition-colors duration-300 ${isActive ? (isOpar ? "text-[#1B3A8F]/70" : "text-slate-500") : "text-blue-200/50"}`}>
-                        {data.eyebrow}
-                      </span>
-                    </div>
-                    {/* Logo altında marka adı tekrarı kaldırıldı — logo kendisi
-                        kimliği zaten taşıyor (görev talimatı). Açıklama, logo
-                        satırının mb-7 boşluğunun hemen ardından doğal olarak
-                        başlıyor; ayrı bir üst boşluk eklenmedi. */}
-                    <p className={`relative z-10 text-sm leading-relaxed font-light transition-colors duration-300 ${isActive ? "text-[#1B3A8F]/85" : "text-blue-100/70"}`}>
-                      {data.body}
-                    </p>
-                    {/* GROUPAUTO Türkiye ve Opar artık aynı biçimde: doğrulanmamış
-                        uluslararası rakamlar yerine sessiz, metinsel bir kimlik
-                        satırı — iki panel arasında birebir aynı bilgi mimarisi,
-                        tam görsel simetri (görev talimatı: "equal content
-                        hierarchy"). */}
-                    <div className={`relative z-10 mt-6 pt-6 border-t transition-colors duration-300 ${isActive ? (isOpar ? "border-[#1B3A8F]/15" : "border-slate-200") : "border-white/10"}`}>
-                      <div className={`text-xs font-black uppercase tracking-[0.2em] transition-colors duration-300 ${isActive ? "text-[#1B3A8F]" : "text-white"}`}>
-                        {data.identifier}
-                      </div>
-                    </div>
-                  </Tag>
+              { name: "GROUPAUTO Türkiye", logo: "/images/groupauto-turkiye-logo-color.webp", imageClass: "h-auto w-48 max-w-full", title: t.partnership.membership, copy: t.partnership.groupauto, href: routeFor("about", lang) + "#groupauto" },
+              ...PARTS_PARTNERSHIPS.map(p => ({ name: p.name, logo: p.logo, imageClass: p.imageClass, title: p.role[lang], copy: p.home[lang], href: routeFor("partners", lang) + "#" + p.id })),
+            ].map(card => (
+              <a key={card.name} href={card.href} className="group relative flex flex-col border-b border-slate-200 px-6 py-6 transition-colors last:border-b-0 hover:bg-[#f3f6fc] focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#1B3A8F] md:border-b-0 md:px-7 lg:px-8 lg:py-8">
+                <div className="mb-4 flex h-14 items-center md:mb-6 md:h-16">
+                  <img src={card.logo} alt={card.name} loading="lazy" className={card.imageClass + " max-h-full object-contain"} />
                 </div>
-              );
-            })}
+                <div className="flex items-baseline justify-between gap-2">
+                  <h3 className="text-lg font-bold leading-snug text-[#122959]">{card.title}</h3>
+                  <ChevronRight aria-hidden="true" className="size-4 shrink-0 self-center text-[#375595] transition-transform group-hover:translate-x-1" />
+                </div>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{card.copy}</p>
+              </a>
+            ))}
           </div>
         </div>
       </section>
