@@ -15,30 +15,13 @@ import { joinById } from "@/lib/join-by-id";
 import { useDocumentMeta } from "@/hooks/use-document-meta";
 import { useLang, type Lang } from "@/lib/i18n";
 
-// Neden Delta Oto — veri modeli (Turu 6): her kartın YAPISAL alanları burada,
-// dil-bağımsız (id/order/published/image/focalPoint); dile göre değişen METİN
-// (title/desc/alt) content.*.advantages.items içinde AYNI `id` ile anahtarlanan
-// bir SÖZLÜKTE. İkisi `joinById` ile id üzerinden birleşir (bkz.
-// src/lib/join-by-id.ts) — index'e göre eşleme YOK.
-//
-// ESKİ HATA: `REASON_META.filter(published).sort(order).map((m, i) => ({...m,
-// ...t.advantages.items[i]}))` — `i` filtre+sıralama SONRASI konumdur, metin
-// dizisi ise sabit orijinal sıradadır; bir kart gizlenince ya da `order`
-// değişince her kart bir başkasının başlığını/açıklamasını alırdı (id tek
-// başına çözmüyordu, çünkü birleştirmede hiç kullanılmıyordu). Artık görsel,
-// başlık, açıklama, alt metin, sıra ve yayın durumu aynı kaydın id'sine bağlı.
-// `published: false` bir kartı silmeden yayından kaldırır; sıra yalnızca
-// `order` alanıyla belirlenir. Kod hiçbir yerde "7 kart" varsayımı yapmıyor.
-//
-// `image` / `focalPoint` (object-position): kart görseli ve odak noktası.
-const REASON_META: { id: string; order: number; published: boolean; image: string; focalPoint: string }[] = [
-  { id: "stok", order: 1, published: true, image: "/images/operations-dudullu-warehouse.webp", focalPoint: "50% 50%" },
-  { id: "erisim", order: 2, published: true, image: "/images/reasons/tedarikci-logolari.webp", focalPoint: "50% 50%" },
-  { id: "tek-muhatap", order: 3, published: true, image: "/images/representatives/olgun-ozdemir.webp", focalPoint: "50% 50%" },
-  { id: "guven", order: 4, published: true, image: "/images/reasons/fren-seti-ambalaj.webp", focalPoint: "50% 50%" },
-  { id: "deneyim", order: 5, published: true, image: "/images/representatives/cafer-kantekin.webp", focalPoint: "50% 50%" },
-  { id: "urun-cesitliligi", order: 6, published: true, image: "/images/reasons/arac-ve-parcalari.webp", focalPoint: "50% 50%" },
-  { id: "dijital-kolaylik", order: 7, published: true, image: "/images/parcabul-logo.png", focalPoint: "50% 50%" },
+// Keep the order and artwork independent of the language-specific copy.
+const REASON_META = [
+  { id: "tek-muhatap", order: 1, published: true, image: "/images/reasons/tedarikci-logolari.webp", focalPoint: "center" },
+  { id: "stok", order: 2, published: true, image: "/images/operations-dudullu-warehouse.webp", focalPoint: "50% 60%" },
+  { id: "guven", order: 3, published: true, image: "/images/reasons/ticari-is-birligi.webp", focalPoint: "50% 53%" },
+  { id: "urun-cesitliligi", order: 4, published: true, image: "/images/reasons/arac-ve-parcalari.webp", focalPoint: "center" },
+  { id: "dijital-kolaylik", order: 5, published: true, image: "/images/parcabul-logo.png", focalPoint: "center" },
 ];
 
 type ReasonCopy = { title: string; desc: string; alt: string };
@@ -90,37 +73,23 @@ const content = {
     // taşındı (bkz. OperasyonPage.tsx capabilities.items[0]), burada tekrar
     // etmeye gerek yok.
     //
-    // Neden Delta Oto — Tur 3 Yeniden Kurulum: eski 4 sütunlu eşit-grid
-    // (50+ güven bloğu + 3 madde) TAMAMEN kaldırıldı. Yeni hiyerarşi:
-    // başlık → tek seferlik, ortalanmış "50+ Yıldır / Otomotiv Aftermarket
-    // Deneyimi" güçlü deneyim ifadesi (artık kartların içinde tekrar
-    // etmiyor) → yedi kartlık tek yönlü kayan bant (bkz. NedenDeltaRail).
-    // Metinler bu turun editoryal taslağı — olduğu gibi kullanıldı, yeni
-    // istatistik/sertifika/garanti iddiası eklenmedi.
     advantages: {
       eyebrow: "Tedarik Üstünlüğü",
       heading: "Neden Delta Oto Aksamı?",
       trust: { value: "50+", unit: "Yıldır", sub: "Otomotiv Aftermarket Deneyimi" },
       pause: "Duraklat",
       resume: "Devam Et",
-      // `alt`: kart görselinin dile göre alternatif metni. Görsel şu an TEMSİLİ,
-      // soyut bir illüstrasyon — metin bunu açıkça söyler ve Delta Oto'nun
-      // gerçek deposu/personeli/portalı olduğunu ASLA iddia etmez (gerçek
-      // fotoğraflar geldiğinde de "temsili" niteliği korunacak).
       items: {
         "stok": { title: "Stok", desc: "Stoktaki parçaları Parçabul’da görebilirsiniz.", alt: "" },
-        "erisim": { title: "100+ Yedek Parça Markası", desc: "Binek ve hafif ticari araçlar için 100’ü aşkın markanın parçalarını tedarik ediyoruz.", alt: "" },
-        "tek-muhatap": { title: "Tek Muhatap", desc: "Parça ararken de siparişinizi takip ederken de satış temsilcinizle görüşebilirsiniz.", alt: "" },
-        "guven": { title: "Güven", desc: "Parçanın siparişle eşleşmesini ve sevkiyat için uygun şekilde paketlenmesini önemsiyoruz.", alt: "" },
-        "deneyim": { title: "Deneyim", desc: "1976’dan beri edindiğimiz parça bilgisiyle aracınıza uygun referansı bulmanıza yardımcı oluyoruz.", alt: "" },
+        "tek-muhatap": { title: "100’den fazla markaya Delta ile ulaşın", desc: "Farklı markalardan yedek parça alırken tek muhatabınız Delta.", alt: "" },
+        "guven": { title: "Güven", desc: "Sipariş öncesinde fiyat ve stok bilgisini paylaşır, teslimatla ilgili sorularınızı yanıtlarız.", alt: "" },
         "urun-cesitliligi": { title: "Ürün Çeşitliliği", desc: "Frenden süspansiyona, filtreden aydınlatmaya uzanan ürün yelpazesi.", alt: "" },
-        "dijital-kolaylik": { title: "Dijital Kolaylık", desc: "Parçabul’dan stok, fiyat ve sipariş işlemlerine erişim.", alt: "" },
+        "dijital-kolaylik": { title: "Dijital Sipariş", desc: "Parçabul’da stok ve fiyatı görün, siparişinizi verin.", alt: "" },
       } as Record<string, ReasonCopy>,
     },
     cta: {
-      heading: "Bayi Portalına Giriş",
-      body: "Anlık stok durumu, fiyat listesi ve sipariş yönetimi; Parçabul üzerinden 7/24 erişilebilir.",
-      button: "Portala Giriş Yapın",
+      heading: "Yedek Parça Siparişi",
+      body: "Parçabul’da yedek parça arayabilir, stok ve fiyat bilgilerini görebilirsiniz.",
     },
   },
   en: {
@@ -169,18 +138,15 @@ const content = {
       resume: "Resume",
       items: {
         "stok": { title: "Stock", desc: "Check which parts are in stock through Parçabul.", alt: "" },
-        "erisim": { title: "100+ Parts Brands", desc: "We supply parts from more than 100 brands for passenger cars and light commercial vehicles.", alt: "" },
-        "tek-muhatap": { title: "One Point of Contact", desc: "Speak to your sales representative when looking for a part or following up on an order.", alt: "" },
-        "guven": { title: "Trust", desc: "We pay attention to matching the part to the order and packing it for transport.", alt: "" },
-        "deneyim": { title: "Experience", desc: "We draw on parts knowledge built up since 1976 to help identify the right reference for your vehicle.", alt: "" },
+        "tek-muhatap": { title: "Access 100+ brands through Delta", desc: "Delta is your single point of contact for parts from different brands.", alt: "" },
+        "guven": { title: "Trust", desc: "We share prices and availability before you order and answer your questions about delivery.", alt: "" },
         "urun-cesitliligi": { title: "Product Range", desc: "From braking and suspension to filters and lighting.", alt: "" },
-        "dijital-kolaylik": { title: "Digital Convenience", desc: "Stock, pricing and order access through Parçabul.", alt: "" },
+        "dijital-kolaylik": { title: "Online Ordering", desc: "Check stock and prices and place your order on Parçabul.", alt: "" },
       } as Record<string, ReasonCopy>,
     },
     cta: {
-      heading: "Dealer Portal Login",
-      body: "Real-time stock availability, price lists and order management are accessible around the clock through Parçabul.",
-      button: "Go to Portal",
+      heading: "Order Spare Parts",
+      body: "Search for parts and check availability and prices on Parçabul.",
     },
   },
 } satisfies Record<Lang, any>;
@@ -658,12 +624,8 @@ function ReasonCard({
   onFocusOpen?: () => void;
   setRef?: (el: HTMLButtonElement | null) => void;
 }) {
-  const lang = useLang();
-  const tr = lang === "tr";
-  const person = item.id === "deneyim" ? { name: "Cafer Kantekin", detail: tr ? "25 yıldır Delta’da" : "25 years at Delta" } :
-    item.id === "tek-muhatap" ? { name: "Olgun Özdemir", detail: tr ? "Satış temsilcisi" : "Sales representative" } : null;
-  const digital = item.id === "dijital-kolaylik";
-  const photoLabel = person ? person.name + ", " + person.detail : digital ? "Parçabul" : undefined;
+  const artClass = item.id === "tek-muhatap" ? "reason-logos" :
+    item.id === "dijital-kolaylik" ? "reason-parcabul" : "reason-photo";
   return (
     <button
       type="button"
@@ -679,17 +641,10 @@ function ReasonCard({
       onBlur={accessible ? onClose : undefined}
       onClick={onOpen}
       className="reason-card"
-      aria-label={[item.title, photoLabel, item.desc].filter(Boolean).join(". ")}
+      aria-label={[item.title, item.desc].join(". ")}
     >
       <span className="reason-art" aria-hidden="true">
-        {person ? <>
-          <img className="reason-person" src={item.image} alt="" draggable={false} loading="lazy"/>
-          <span className="reason-person-label"><strong>{person.name}</strong><small>{person.detail}</small></span>
-        </> : digital ? <span className="reason-portal-art">
-          <span className="reason-portal-label">{tr ? "Bayi portalı" : "Dealer portal"}</span>
-          <img src={item.image} alt="" draggable={false} loading="lazy"/>
-          <span className="reason-portal-fn">{tr ? "Parça arama · Stok ve fiyat" : "Parts search · Stock and prices"}</span>
-        </span> : <img className={item.id === "erisim" ? "reason-logos" : "reason-photo"} src={item.image} alt="" loading="lazy" draggable={false} style={{objectPosition: item.focalPoint}}/>}
+        <img className={artClass} src={item.image} alt="" loading="lazy" draggable={false} style={{objectPosition: item.focalPoint}}/>
       </span>
       <span className="reason-caption">
         <span className="reason-title"><span>{item.title}</span><ChevronDown aria-hidden="true" size={17}/></span>

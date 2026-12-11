@@ -122,7 +122,7 @@ const content = {
     },
     cta: {
       title: "Yedek Parça Siparişleriniz için Parçabul",
-      body: "Portalımız üzerinden yedek parça siparişi verebilir, stok ve fiyat bilgilerine ulaşabilirsiniz.",
+      body: "Parçabul’da yedek parça siparişi verebilir, stok ve fiyat bilgilerini görebilirsiniz.",
       contact: "İletişim",
     },
     menuOpen: "Menüyü aç",
@@ -180,7 +180,7 @@ const content = {
     },
     cta: {
       title: "Order Spare Parts in Parçabul",
-      body: "Place spare parts orders and access stock and pricing information through our portal.",
+      body: "Order spare parts and check stock and prices on Parçabul.",
       contact: "Contact",
     },
     menuOpen: "Open menu",

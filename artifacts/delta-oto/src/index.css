@@ -549,20 +549,9 @@
 .reason-art{position:absolute;inset:0 0 3.55rem;display:flex;overflow:hidden;background:#fafbfc}
 .reason-art .reason-photo{display:block;width:100%;height:100%;object-fit:cover}
 .reason-art .reason-logos{width:100%;height:100%;object-fit:contain;padding:.35rem .5rem;background:white}
-.reason-card[data-reason-id="erisim"]{width:clamp(16rem,30vw,22rem)}
-.reason-card[data-reason-id="stok"] .reason-photo{object-position:50% 60%!important}
-.reason-card[data-reason-id="deneyim"] .reason-art,.reason-card[data-reason-id="tek-muhatap"] .reason-art{background:#e8eef3}
-.reason-person{width:56%;height:100%;object-fit:cover;object-position:50% 24%}
-.reason-person-label{align-self:center;display:flex;flex:1;flex-direction:column;gap:.4rem;padding:.55rem .7rem .55rem .85rem}
-.reason-person-label strong{max-width:8ch;font-size:clamp(1.1rem,2vw,1.42rem);line-height:1.12;font-weight:750;letter-spacing:-.035em}
-.reason-person-label small{font-size:.75rem;line-height:1.35;color:#445870}
-.reason-card[data-reason-id="tek-muhatap"] .reason-art{flex-direction:row-reverse;background:#f3f5f8}
-.reason-card[data-reason-id="tek-muhatap"] .reason-person-label{padding-left:1.1rem}
-.reason-card[data-reason-id="dijital-kolaylik"] .reason-art{align-items:center;justify-content:center;background:#f5f7fa}
-.reason-portal-art{display:flex;flex-direction:column;align-items:flex-start;gap:.7rem;background:white;border:1px solid #dfe4ec;padding:1rem 1.15rem;border-radius:.45rem;width:85%}
-.reason-portal-label{font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#556a83}
-.reason-portal-art img{width:8.5rem;max-width:100%;height:auto}
-.reason-portal-fn{font-size:.7rem;color:#42536b}
+.reason-card[data-reason-id="tek-muhatap"]{width:clamp(16rem,30vw,22rem)}
+.reason-card[data-reason-id="dijital-kolaylik"] .reason-art{align-items:center;justify-content:center;background:white}
+.reason-parcabul{display:block;width:64%;max-width:13rem;height:auto;object-fit:contain}
 .reason-caption{position:absolute;inset:auto 0 0;background:white;padding:0 1rem;border-top:1px solid #e0e6ee}
 .reason-title{display:flex;align-items:center;justify-content:space-between;gap:.35rem;min-height:3.55rem;font-size:clamp(.98rem,1.6vw,1.19rem);line-height:1.14;font-weight:750;letter-spacing:-.025em}
 .reason-title svg{color:#5a7194;flex:none;transition:transform .15s ease}
@@ -580,38 +569,41 @@
 .supplier-close:hover {background:#e3e9f3}
 .supplier-dialog-body {padding:0 1.4rem 1.2rem}
 .supplier-dialog-body>p {font-size:1rem;line-height:1.6;color:#38495f;margin:0}
-.supplier-groups {margin-top:1.1rem;border-top:1px solid #e2e8f0}
-.supplier-groups summary {display:flex;gap:.4rem;align-items:center;min-height:2.5rem;list-style:none;font-weight:600;font-size:.875rem;color:#172d50;cursor:pointer}
-.supplier-groups summary::-webkit-details-marker {display:none}
-.supplier-group-count {font-size:.75rem;color:#57677b}
-.supplier-groups summary svg {margin-left:auto}
-.supplier-groups[open] summary svg {transform:rotate(180deg)}
-.supplier-groups ul {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.2rem;row-gap:.4rem;margin:.2rem 0 .5rem;padding:0;list-style:none;color:#41536a;font-size:.82rem;line-height:1.45}
-.supplier-groups li {border-left:2px solid #dbe3f3;padding-left:.55rem;overflow-wrap:anywhere}
-.supplier-groups li a {display:inline-flex;align-items:center;gap:.25rem;text-decoration:underline}
-.supplier-dialog-foot {padding:1rem 1.4rem 1.1rem;background:#f6f8fb;border-top:1px solid #e0e6ef}
+.supplier-products{margin-top:.65rem;border-top:1px solid #d9e2ef;padding-top:.85rem}
+.supplier-products-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.supplier-group-toggle,.supplier-products-label{font-size:.9rem;font-weight:650;color:#162d4c}
+.supplier-group-toggle{display:inline-flex;min-height:2.75rem;align-items:center;gap:.4rem;cursor:pointer;text-align:left}
+.supplier-group-count{color:#57677b;font-size:.76rem}
+.supplier-group-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+.supplier-products .supplier-portal{display:inline-flex;flex:none;align-items:center;justify-content:center;min-height:2.75rem;padding:0 .78rem;border:2px solid #1b3a8f;border-radius:.4rem;background:#fff}
+.supplier-products .supplier-portal:is(:hover,:focus-visible){border-color:#102963;background:#f1f5fc}
+.supplier-products .supplier-portal img{width:5rem;height:auto}
+.supplier-group-list:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.2rem;row-gap:.4rem;margin:.7rem 0 .1rem;padding:0;list-style:none;color:#41536a;font-size:.82rem;line-height:1.45}
+.supplier-group-list[hidden]{display:none}
+.supplier-group-list li{border-left:2px solid #dbe3f3;padding-left:.55rem;overflow-wrap:anywhere}
+.supplier-group-list li a{display:inline-flex;align-items:center;gap:.25rem;text-decoration:underline}
 .supplier-actions,.supplier-socials {display:flex;align-items:center;flex-wrap:nowrap;gap:.45rem}
 .supplier-actions a {display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:2.65rem;border-radius:.45rem;color:#20385c}
 .supplier-actions a:hover {background:#e6edf8}
-.supplier-actions .supplier-portal {border:1px solid #8198be;background:white;padding:0 .65rem}
-.supplier-actions .supplier-portal img {width:4.45rem;height:auto}
+
+
 .supplier-website {gap:.25rem;padding:0 .45rem;font-size:.875rem;font-weight:650;white-space:nowrap}
 .supplier-socials {gap:.12rem}
 .supplier-actions {margin-top:.4rem}
 .supplier-actions .supplier-website {padding-left:0;color:#193a84;text-decoration:underline;text-underline-offset:.24em;text-decoration-color:#a8b8d1}
-.supplier-actions .supplier-portal {margin-left:auto}
+
 .supplier-socials a {width:2.3rem}
-.supplier-dialog-foot p {margin:0;color:#526278;font-size:.76rem;line-height:1.5}
+
 .supplier-dialog :is(a,button,summary):focus-visible {outline:2px solid #315aa8;outline-offset:2px}
 @media(max-width:400px){
   .supplier-dialog-head{padding:1.1rem .9rem .75rem}
   .supplier-dialog-body{padding:0 .9rem .7rem}
-  .supplier-dialog-foot{padding:.8rem .65rem}
+
   .supplier-actions{gap:.2rem}
   .supplier-website{padding:0 .2rem;font-size:.8rem}
   .supplier-website svg{width:.72rem}
   .supplier-socials{gap:0}
   .supplier-socials a{width:1.85rem}
-  .supplier-actions .supplier-portal{padding:0 .38rem}
-  .supplier-actions .supplier-portal img{width:3.8rem}
+
+
 }
