@@ -32,13 +32,13 @@ import { useLang, type Lang } from "@/lib/i18n";
 //
 // `image` / `focalPoint` (object-position): kart görseli ve odak noktası.
 const REASON_META: { id: string; order: number; published: boolean; image: string; focalPoint: string }[] = [
-  { id: "stok", order: 1, published: true, image: "/images/operations-gebze-interior.webp", focalPoint: "50% 50%" },
+  { id: "stok", order: 1, published: true, image: "/images/operations-dudullu-warehouse.webp", focalPoint: "50% 50%" },
   { id: "erisim", order: 2, published: true, image: "/images/reasons/tedarikci-logolari.webp", focalPoint: "50% 50%" },
-  { id: "tek-muhatap", order: 3, published: true, image: "/images/reasons/tek-muhatap.webp", focalPoint: "50% 50%" },
-  { id: "guven", order: 4, published: true, image: "/images/reasons/guven.webp", focalPoint: "50% 50%" },
-  { id: "deneyim", order: 5, published: true, image: "/images/reasons/deneyim.webp", focalPoint: "50% 50%" },
-  { id: "urun-cesitliligi", order: 6, published: true, image: "/images/reasons/urun-cesitliligi.webp", focalPoint: "50% 50%" },
-  { id: "dijital-kolaylik", order: 7, published: true, image: "/images/reasons/dijital-kolaylik.webp", focalPoint: "50% 50%" },
+  { id: "tek-muhatap", order: 3, published: true, image: "/images/representatives/olgun-ozdemir.webp", focalPoint: "50% 50%" },
+  { id: "guven", order: 4, published: true, image: "/images/reasons/fren-seti-ambalaj.webp", focalPoint: "50% 50%" },
+  { id: "deneyim", order: 5, published: true, image: "/images/representatives/cafer-kantekin.webp", focalPoint: "50% 50%" },
+  { id: "urun-cesitliligi", order: 6, published: true, image: "/images/reasons/arac-ve-parcalari.webp", focalPoint: "50% 50%" },
+  { id: "dijital-kolaylik", order: 7, published: true, image: "/images/parcabul-logo.png", focalPoint: "50% 50%" },
 ];
 
 type ReasonCopy = { title: string; desc: string; alt: string };
@@ -108,10 +108,10 @@ const content = {
       // gerçek deposu/personeli/portalı olduğunu ASLA iddia etmez (gerçek
       // fotoğraflar geldiğinde de "temsili" niteliği korunacak).
       items: {
-        "stok": { title: "Stok", desc: "Geniş ürün portföyünü destekleyen güçlü stok yapısı.", alt: "" },
+        "stok": { title: "Stok", desc: "Stoktaki parçaları Parçabul’da görebilirsiniz.", alt: "" },
         "erisim": { title: "100+ Yedek Parça Markası", desc: "Binek ve hafif ticari araçlar için 100’ü aşkın markanın parçalarını tedarik ediyoruz.", alt: "" },
-        "tek-muhatap": { title: "Tek Muhatap", desc: "Tedarik sürecinde tek iletişim noktası.", alt: "" },
-        "guven": { title: "Güven", desc: "Parça referansından sevkiyata, siparişin her adımında doğruluğa verdiğimiz önem.", alt: "" },
+        "tek-muhatap": { title: "Tek Muhatap", desc: "Parça ararken de siparişinizi takip ederken de satış temsilcinizle görüşebilirsiniz.", alt: "" },
+        "guven": { title: "Güven", desc: "Parçanın siparişle eşleşmesini ve sevkiyat için uygun şekilde paketlenmesini önemsiyoruz.", alt: "" },
         "deneyim": { title: "Deneyim", desc: "1976’dan beri edindiğimiz parça bilgisiyle aracınıza uygun referansı bulmanıza yardımcı oluyoruz.", alt: "" },
         "urun-cesitliligi": { title: "Ürün Çeşitliliği", desc: "Frenden süspansiyona, filtreden aydınlatmaya uzanan ürün yelpazesi.", alt: "" },
         "dijital-kolaylik": { title: "Dijital Kolaylık", desc: "Parçabul’dan stok, fiyat ve sipariş işlemlerine erişim.", alt: "" },
@@ -168,10 +168,10 @@ const content = {
       pause: "Pause",
       resume: "Resume",
       items: {
-        "stok": { title: "Stock", desc: "Strong stock depth supporting a broad product portfolio.", alt: "" },
+        "stok": { title: "Stock", desc: "Check which parts are in stock through Parçabul.", alt: "" },
         "erisim": { title: "100+ Parts Brands", desc: "We supply parts from more than 100 brands for passenger cars and light commercial vehicles.", alt: "" },
-        "tek-muhatap": { title: "One Point of Contact", desc: "A single point of contact throughout the supply process.", alt: "" },
-        "guven": { title: "Trust", desc: "Attention to order accuracy, from the part reference through to dispatch.", alt: "" },
+        "tek-muhatap": { title: "One Point of Contact", desc: "Speak to your sales representative when looking for a part or following up on an order.", alt: "" },
+        "guven": { title: "Trust", desc: "We pay attention to matching the part to the order and packing it for transport.", alt: "" },
         "deneyim": { title: "Experience", desc: "We draw on parts knowledge built up since 1976 to help identify the right reference for your vehicle.", alt: "" },
         "urun-cesitliligi": { title: "Product Range", desc: "From braking and suspension to filters and lighting.", alt: "" },
         "dijital-kolaylik": { title: "Digital Convenience", desc: "Stock, pricing and order access through Parçabul.", alt: "" },
@@ -641,21 +641,6 @@ function CategoryExplorer({ categories, brands, lang, t }: { categories: Product
 
 type ReasonItem = { id: string; title: string; desc: string; image: string; alt: string; focalPoint: string };
 
-/**
- * Neden Delta Oto — Tek Bant: Kariyer'in Yan Haklar bandıyla AYNI akış/
- * etkileşim MANTIĞI yeniden kullanılıyor (useMeasuredMarquee + hover/focus/
- * tap ile aç/kapa, duraklat-devam et kontrolü) — ama Kariyer'in kendi HR
- * fotoğraf planı/metni KOPYALANMADI (iki bant birbirinden bağımsız). Kart
- * görseli bugün kavrama özgü, temsili bir yerel SVG illüstrasyon
- * (bkz. REASON_META `image` notu); kalın başlık + hover/focus/tap ile
- * açılan kısa açıklama. Kendi bağımsız state'i var (openId/manualPaused
- * burada, Kariyer'inkiyle PAYLAŞILMIYOR) — Kariyer'in mobil kart ölçüleri
- * de dokunulmadı.
- *
- * Turu 6: açık kart artık INDEX değil kart `id`'siyle tutulur (kartlar
- * gizlenir/yeniden sıralanırsa açık kart başka bir kartla karışmaz) ve her
- * kartta `data-reason-id` var (id ↔ görsel/metin bağını doğrulamak için).
- */
 function ReasonCard({
   item,
   isOpen,
@@ -673,6 +658,12 @@ function ReasonCard({
   onFocusOpen?: () => void;
   setRef?: (el: HTMLButtonElement | null) => void;
 }) {
+  const lang = useLang();
+  const tr = lang === "tr";
+  const person = item.id === "deneyim" ? { name: "Cafer Kantekin", detail: tr ? "25 yıldır Delta’da" : "25 years at Delta" } :
+    item.id === "tek-muhatap" ? { name: "Olgun Özdemir", detail: tr ? "Satış temsilcisi" : "Sales representative" } : null;
+  const digital = item.id === "dijital-kolaylik";
+  const photoLabel = person ? person.name + ", " + person.detail : digital ? "Parçabul" : undefined;
   return (
     <button
       type="button"
@@ -687,35 +678,23 @@ function ReasonCard({
       onFocus={accessible ? onFocusOpen : undefined}
       onBlur={accessible ? onClose : undefined}
       onClick={onOpen}
-      className="group relative shrink-0 w-[172px] h-[172px] sm:w-[260px] sm:h-[200px] lg:w-[300px] lg:h-[220px] rounded-2xl overflow-hidden text-left appearance-none cursor-pointer bg-[#0e1016] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7d9bea] focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+      className="reason-card"
+      aria-label={[item.title, photoLabel, item.desc].filter(Boolean).join(". ")}
     >
-      {item.id === "erisim" ? <div className="supplier-sheet"><img src={item.image} alt="" loading="lazy" draggable={false}/></div> : <>
-      <img
-        src={item.image}
-        alt={item.alt}
-        aria-hidden="true"
-        draggable={false}
-        className="absolute inset-0 w-full h-full object-cover"
-        style={{ objectPosition: item.focalPoint }}
-      />
-      <div aria-hidden="true" className={`absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent transition-opacity ${isOpen ? "opacity-100" : "opacity-90"}`} />
-      </>}
-      <div className="relative h-full p-5 sm:p-6 flex flex-col justify-end">
-        <h3
-          className={`text-white font-black text-[17px] sm:text-[19px] lg:text-[21px] leading-snug transition-transform duration-300 ease-out ${
-            isOpen ? "-translate-y-1" : ""
-          }`}
-        >
-          {item.title}
-        </h3>
-        <div
-          className={`grid transition-[grid-template-rows] duration-300 ease-out ${
-            isOpen ? "grid-rows-[1fr] mt-2.5" : "grid-rows-[0fr] mt-0"
-          }`}
-        >
-          <p className="overflow-hidden text-white/75 text-[12.5px] sm:text-[13px] leading-relaxed">{item.desc}</p>
-        </div>
-      </div>
+      <span className="reason-art" aria-hidden="true">
+        {person ? <>
+          <img className="reason-person" src={item.image} alt="" draggable={false} loading="lazy"/>
+          <span className="reason-person-label"><strong>{person.name}</strong><small>{person.detail}</small></span>
+        </> : digital ? <span className="reason-portal-art">
+          <span className="reason-portal-label">{tr ? "Bayi portalı" : "Dealer portal"}</span>
+          <img src={item.image} alt="" draggable={false} loading="lazy"/>
+          <span className="reason-portal-fn">{tr ? "Parça arama · Stok ve fiyat" : "Parts search · Stock and prices"}</span>
+        </span> : <img className={item.id === "erisim" ? "reason-logos" : "reason-photo"} src={item.image} alt="" loading="lazy" draggable={false} style={{objectPosition: item.focalPoint}}/>}
+      </span>
+      <span className="reason-caption">
+        <span className="reason-title"><span>{item.title}</span><ChevronDown aria-hidden="true" size={17}/></span>
+        <span className="reason-detail"><span>{item.desc}</span></span>
+      </span>
     </button>
   );
 }

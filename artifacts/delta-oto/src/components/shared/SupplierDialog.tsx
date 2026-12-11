@@ -43,6 +43,14 @@ export default function SupplierDialog({ brand, trigger, onClose }: { brand: Bra
       </div>
       <div className="supplier-dialog-body">
         <p id="supplier-profile-description">{supplierDescriptions[brand.slug]?.[lang]}</p>
+        <div className="supplier-actions">
+          {brand.website && <a href={brand.website} className="supplier-website" target="_blank" rel="noopener noreferrer">{tr?"Web sitesi":"Website"}<ArrowUpRight size={14} aria-hidden="true"/></a>}
+          {channels.length>0 && <div className="supplier-socials">{channels.map(({label,href})=>{
+            const Icon = socialIcons[label as keyof typeof socialIcons] || LinkIcon;
+            return <a key={href} href={href} target="_blank" rel="noopener noreferrer" title={label} aria-label={brand.name+" · "+label}><Icon size={16} aria-hidden="true"/></a>;
+          })}</div>}
+          <a href={catalog} className="supplier-portal" target="_blank" rel="noopener noreferrer" title={portalLabel} aria-label={portalLabel}><PortalLogo/></a>
+        </div>
         {categories.length>0 && <details className="supplier-groups">
           <summary><span>{tr?"Ürün grupları":"Product groups"}</span><span className="supplier-group-count">{categories.length}</span><ChevronDown aria-hidden="true" size={16}/></summary>
           <ul>{categories.map(c=>{
@@ -52,14 +60,6 @@ export default function SupplierDialog({ brand, trigger, onClose }: { brand: Bra
         </details>}
       </div>
       <footer className="supplier-dialog-foot">
-        <div className="supplier-actions">
-          <a href={catalog} className="supplier-portal" target="_blank" rel="noopener noreferrer" title={portalLabel} aria-label={portalLabel}><PortalLogo/></a>
-          {brand.website && <a href={brand.website} className="supplier-website" target="_blank" rel="noopener noreferrer">{tr?"Web sitesi":"Website"}<ArrowUpRight size={14} aria-hidden="true"/></a>}
-          {channels.length>0 && <div className="supplier-socials">{channels.map(({label,href})=>{
-            const Icon = socialIcons[label as keyof typeof socialIcons] || LinkIcon;
-            return <a key={href} href={href} target="_blank" rel="noopener noreferrer" title={label} aria-label={brand.name+" · "+label}><Icon size={16} aria-hidden="true"/></a>;
-          })}</div>}
-        </div>
         <p>{tr?"Stok ve fiyat bilgileri için Parçabul’a bayi hesabınızla giriş yapın.":"Sign in to Parçabul with your dealer account for stock and prices."}</p>
       </footer>
     </dialog>, document.body);
