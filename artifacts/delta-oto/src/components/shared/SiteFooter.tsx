@@ -1,3 +1,4 @@
+import { partnerProfileRoute } from "@/lib/i18n";
 import { CompanyLogo } from "@/components/shared/CompanyLogo";
 import { SPART_WEBSITE_URL } from "@/lib/brands";
 import { Link } from "wouter";
@@ -114,13 +115,13 @@ export function SiteFooter() {
                   className="h-8 w-auto rounded-sm" />
                 <span>{T.groupautoMember[lang]}</span>
               </li>
-              <li className={membershipRow}>
+              <li><a href={partnerProfileRoute("opar",lang)} className={`${link} ${membershipRow}`}>
                 <img src="/images/opar-logo-white.svg" alt="" width={849} height={341}
                   className="h-6 w-auto" />
-                <span>{T.oparMember[lang]}</span>
+                <span>{T.oparMember[lang]}</span></a>
               </li>
               <li>
-                <a href={routeFor("partners", lang) + "#distrigo"} className={`${link} ${membershipRow}`}>
+                <a href={partnerProfileRoute("distrigo",lang)} className={`${link} ${membershipRow}`}>
                   {lang === "tr" ? "Stellantis Orijinal Parça Dağıtımı" : "Stellantis Genuine Parts Distribution"}
                 </a>
               </li>

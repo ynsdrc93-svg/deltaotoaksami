@@ -76,20 +76,8 @@ export interface Brand {
 // için logoBackground:"dark" bayrağının kaldırılması (önceki turdan) hâlâ
 // geçerli — revize PDF'teki bu markaların artwork'ü de açık zeminde tam
 // okunaklı.
-// Website Doğrulama Turu: aşağıdaki linkler yalnızca WebSearch ile bağımsız
-// doğrulanmış resmi marka/üretici siteleridir — hiçbiri tahmin/ezber URL
-// değil. İki kategori KASITLI OLARAK linksiz bırakıldı: (1) arama sonucunda
-// hiçbir net resmi domain bulunamayanlar (Beru, ERA Benelux [ağ erişimi
-// engellendi], Frendi, IOTO, Taifun), (2) "yerli" sınıflandırılan markalarla
-// AYNI isimde ama muhtemelen FARKLI bir işletmeye ait olduğu tespit edilen
-// sonuçlar — Optima (uluslararası "OPTIMA Batteries" markasıyla isim
-// çakışması, ama Excel'de "yerli" sınıflandırılmış — aynı şirket olduğu
-// doğrulanamadı) ve Üçel (bulunan "ucelotomotiv.com.tr" bir PERAKENDE zinciri
-// profiline sahip — İstanbul'da çok şubeli satış/servis noktaları; Delta'nın
-// tedarikçi duvarındaki bir ÜRETİCİ markasıyla aynı şirket olduğu
-// doğrulanamadı). Yanlış
-// marka için yanlış siteye link vermektense hiç link vermemek tercih edildi.
-//
+// Bağlantı, katalogdaki markanın kurumsal kimliği doğrulandığında eklenir.
+// Örneğin yerli Optima ile OPTIMA Batteries aynı marka olarak değerlendirilmez.
 // Resmi Logo Düzeltmesi (Taifun + Üçel): (1) Üçel'in eski görseli YANLIŞTI —
 // kullanıcının sağladığı resmi dosya (ucelkaucuk.com/assets/images/
 // ucel-logo-new-2.png, 1600×400 şeffaf PNG: altın amblem + petrol yeşili
@@ -102,10 +90,10 @@ export interface Brand {
 // yeniden çizilmedi, renkler PDF'in dolgularıyla birebir (#343434 / #C71B1B /
 // #E7BD10). İki logonun webp'i scripts/optimize-images.mjs'te KAYIPSIZ
 // (lossless) üretilir — düz renkli resmi logoların renkleri bozulmasın diye.
-// Taifun/Üçel için website hâlâ doğrulanmış değil → linksiz.
+// Üçel, iOTO ve ERA Benelux için doğrulanan kurumsal adresler aşağıda yer alır.
 export const CLASSIFIED_BRANDS: Brand[] = [
   { slug: "behr", name: "Behr", website: "https://www.mahle-aftermarket.com/eu/en/corporate-info/our-brands/", origin: "global", hasVerifiedLogo: true, logoFormat: "webp" },
-  { slug: "beru", name: "Beru", origin: "global", hasVerifiedLogo: true, logoFormat: "webp", logoScale: 1.1 },
+  { slug: "beru", name: "Beru", website: "https://www.borgwarner.com/aftermarket/ignition-technologies", origin: "global", hasVerifiedLogo: true, logoFormat: "webp", logoScale: 1.1 },
   { slug: "blueprint", name: "Blue Print", website: "https://www.blue-print.com/", origin: "global", hasVerifiedLogo: true, logoFormat: "webp", logoScale: 1.15 },
   { slug: "borgwarner", name: "BorgWarner", website: "https://www.borgwarner.com/aftermarket", origin: "global", hasVerifiedLogo: true, logoFormat: "webp", logoScale: 1.15 },
   { slug: "bosch", name: "Bosch", website: "https://www.boschaftermarket.com/", origin: "global", hasVerifiedLogo: true, logoFormat: "webp" },
@@ -119,7 +107,7 @@ export const CLASSIFIED_BRANDS: Brand[] = [
   { slug: "denso", name: "Denso", website: "https://www.denso.com/tr/tr/", origin: "global", hasVerifiedLogo: true, logoFormat: "webp" },
   { slug: "dolz", name: "Dolz", website: "https://www.idolz.com/en/", origin: "global", hasVerifiedLogo: true, logoFormat: "webp" },
   { slug: "elring", name: "Elring", website: "https://www.elring.us/", origin: "global", hasVerifiedLogo: true, logoFormat: "webp", logoScale: 1.3 },
-  { slug: "era", name: "ERA Benelux", origin: "global", hasVerifiedLogo: true, logoFormat: "webp" },
+  { slug: "era", name: "ERA Benelux", website: "https://www.erabenelux.be/", origin: "global", hasVerifiedLogo: true, logoFormat: "webp" },
   { slug: "fag", name: "FAG", website: "https://vehiclelifetimesolutions.schaeffler.com.tr/tr/catalog", origin: "global", hasVerifiedLogo: true, logoFormat: "webp" },
   { slug: "febi", name: "febi bilstein", website: "https://www.febi.com/", origin: "global", hasVerifiedLogo: true, logoFormat: "webp", logoScale: 1.1 },
   { slug: "ferodo", name: "Ferodo", website: "https://www.ferodo.com/", origin: "global", hasVerifiedLogo: true, logoFormat: "webp", logoScale: 1.1 },
@@ -132,7 +120,7 @@ export const CLASSIFIED_BRANDS: Brand[] = [
   { slug: "hella", name: "Hella", website: "https://www.hella.com/hella-si/en/Aftermarket-245.html", origin: "global", hasVerifiedLogo: true, logoFormat: "webp" },
   { slug: "henkel", name: "Henkel", website: "https://www.henkel-adhesives.com/us/en/industries/automotive/automotive-aftermarket.html", origin: "global", hasVerifiedLogo: true, logoFormat: "webp" },
   { slug: "ina", name: "INA", website: "https://vehiclelifetimesolutions.schaeffler.com.tr/tr/catalog", origin: "global", hasVerifiedLogo: true, logoFormat: "webp", logoScale: 1.3 },
-  { slug: "ioto", name: "IOTO", origin: "yerli", hasVerifiedLogo: true, logoFormat: "webp" },
+  { slug: "ioto", name: "IOTO", website: "https://www.intermobil.com.tr/markalarimiz/ioto/", origin: "yerli", hasVerifiedLogo: true, logoFormat: "webp" },
   { slug: "kale", name: "Kale", website: "https://www.kaleoto.com.tr/", origin: "yerli", hasVerifiedLogo: true, logoFormat: "webp" },
   { slug: "kingpiston", name: "King Piston", website: "https://www.kingpistons.com/", origin: "yerli", hasVerifiedLogo: true, logoFormat: "webp" },
   { slug: "lemforder", name: "Lemförder", website: "https://aftermarket.zf.com/en/aftermarket-portal/our-brands/lemfoerder/", origin: "global", hasVerifiedLogo: true, logoFormat: "webp", logoScale: 1.1 },
@@ -147,7 +135,7 @@ export const CLASSIFIED_BRANDS: Brand[] = [
   { slug: "osram", name: "Osram", website: "https://www.osram.com/am/", origin: "global", hasVerifiedLogo: true, logoFormat: "webp" },
   { slug: "purflux", name: "Purflux Group", website: "https://purfluxgroup.com/", origin: "global", hasVerifiedLogo: true, logoFormat: "webp" },
   { slug: "rapro", name: "Rapro", website: "https://rapro.com.tr/en", origin: "yerli", hasVerifiedLogo: true, logoFormat: "webp" },
-  { slug: "sachs", name: "Sachs", website: "https://sachsbrand.com/", origin: "global", hasVerifiedLogo: true, logoFormat: "webp" },
+  { slug: "sachs", name: "Sachs", website: "https://aftermarket.zf.com/en/aftermarket-portal/our-brands/sachs/", origin: "global", hasVerifiedLogo: true, logoFormat: "webp" },
   { slug: "segautomotive", name: "SEG Automotive", website: "https://www.seg-automotive.com/", origin: "global", hasVerifiedLogo: true, logoFormat: "webp" },
   { slug: "silbak", name: "Silbak", website: "https://www.silbak.com/en", origin: "yerli", hasVerifiedLogo: true, logoFormat: "webp" },
   { slug: "skf", name: "SKF", website: "https://vehicleaftermarket.skf.com/", origin: "global", hasVerifiedLogo: true, logoFormat: "webp" },
@@ -157,7 +145,7 @@ export const CLASSIFIED_BRANDS: Brand[] = [
   { slug: "taifun", name: "Taifun", origin: "yerli", hasVerifiedLogo: true, logoFormat: "webp" },
   { slug: "teknorot", name: "Teknorot", website: "https://www.teknorot.com/en/", origin: "yerli", hasVerifiedLogo: true, logoFormat: "webp" },
   { slug: "trw", name: "TRW", website: "https://aftermarket.zf.com/en/aftermarket-portal/our-brands/trw/", origin: "global", hasVerifiedLogo: true, logoFormat: "webp" },
-  { slug: "ucel", name: "Üçel", origin: "yerli", hasVerifiedLogo: true, logoFormat: "webp" },
+  { slug: "ucel", name: "Üçel", website: "https://www.ucelkaucuk.com/", origin: "yerli", hasVerifiedLogo: true, logoFormat: "webp" },
   { slug: "ufifilters", name: "UFI Filters", website: "https://www.ufi-aftermarket.com/", origin: "global", hasVerifiedLogo: true, logoFormat: "webp", logoScale: 1.08 },
   { slug: "valeo", name: "Valeo", website: "https://www.valeoservice.com.tr/tr", origin: "global", hasVerifiedLogo: true, logoFormat: "webp" },
   { slug: "vdo", name: "VDO", website: "https://www.vdo.com/en-en/", origin: "global", hasVerifiedLogo: true, logoFormat: "webp" },

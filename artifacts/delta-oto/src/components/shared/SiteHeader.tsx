@@ -56,7 +56,7 @@ export function SiteHeader() {
             <nav className="hidden xl:flex items-center gap-4 2xl:gap-6 text-[13.5px] font-medium tracking-tight text-slate-600">
               {NAV.map(({ key, label }) => {
                 const href = routeFor(key, lang);
-                const isActive = location === href;
+                const isActive = location === href || (key === "partners" && location.startsWith(href + "/"));
                 return (
                   <div key={key} className="group/contact relative">
 <Link
@@ -119,7 +119,7 @@ export function SiteHeader() {
             <nav className="w-full px-6 py-3 flex flex-col">
               {NAV.map(({ key, label }) => {
                 const href = routeFor(key, lang);
-                const isActive = location === href;
+                const isActive = location === href || (key === "partners" && location.startsWith(href + "/"));
                 return (
                   <div key={key} className="flex flex-col">
 <Link

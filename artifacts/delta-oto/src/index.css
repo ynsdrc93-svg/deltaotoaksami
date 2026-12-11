@@ -540,3 +540,6 @@
   .news-play:hover { transform: scale(1.1); }
   .portal-hover:hover { transform: scale(1.05); }
 }
+
+.supplier-profile-open :is(.do-brand-ticker,.do-brand-ticker-reverse),
+:is(.do-brand-ticker,.do-brand-ticker-reverse):focus-within { animation-play-state: paused !important; }

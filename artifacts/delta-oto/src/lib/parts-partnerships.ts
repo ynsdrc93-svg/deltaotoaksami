@@ -35,6 +35,6 @@ export const PARTS_PARTNERSHIPS = [
     },
     photo: "/images/izmir-distrigo-bayrak-uygulamasi.webp",
     alt: { tr: "Depo rafları önünde Delta ve DISTRIGO bayraklarının temsili yerleşimi", en: "Illustration of the Delta and DISTRIGO banners in a warehouse aisle" },
-    caption: { tr: "Delta ve DISTRIGO · Temsili bayrak uygulaması", en: "Delta and DISTRIGO · Banner mockup" },
+    caption: { tr: "Ege Bölgesi’ne orijinal yedek parça dağıtımı", en: "Genuine parts distribution in the Aegean region" },
   },
 ] as const;

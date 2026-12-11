@@ -1,3 +1,4 @@
+import { partnerProfileRoute } from "@/lib/i18n";
 import { PARTS_PARTNERSHIPS } from "@/lib/parts-partnerships";
 import { PortalLogo } from "@/components/shared/PortalLogo";
 import React, { useEffect, useState } from "react";
@@ -56,7 +57,7 @@ const content = {
     brandWall: {
       eyebrow: "Bağımsız Yenileme Pazarı · IAM",
       heading: (n: number) => `${n} Markanın Tek Çatısı`,
-      desc: "Binek ve hafif ticari araçlar için tedarik ettiğimiz yerli ve uluslararası markaları inceleyin.",
+      desc: "Marka hakkında bilgi almak ve Delta’daki ürün gruplarını görmek için logosuna tıklayın.",
       searchPlaceholder: "Marka ara...",
       searchLabel: "Marka ara",
       noResults: (q: string) => `"${q}" ile eşleşen marka bulunamadı.`,
@@ -135,7 +136,7 @@ const content = {
     brandWall: {
       eyebrow: "Independent Aftermarket · IAM",
       heading: (n: number) => `${n} Brands Under One Roof`,
-      desc: "Explore the local and international brands we supply for passenger cars and light commercial vehicles.",
+      desc: "Select a logo to learn about the brand and explore its product groups at Delta.",
       searchPlaceholder: "Search brands...",
       searchLabel: "Search brands",
       noResults: (q: string) => `No brands match "${q}".`,
@@ -963,6 +964,7 @@ export function TedarikciPage() {
           <div className="grid gap-5 md:grid-cols-2">
             {PARTS_PARTNERSHIPS.map(p => (
               <article key={p.id} id={p.id} className="scroll-mt-28 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+                <a href={partnerProfileRoute(p.id,lang)} className="group block h-full focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#1b3a8f]">
                 <figure>
                   <img src={p.photo} alt={p.alt[lang]} loading="lazy" className="aspect-[3/2] w-full object-cover" />
                   <figcaption className="px-5 pt-3 text-xs text-slate-600 sm:px-7">{p.caption[lang]}</figcaption>
@@ -971,7 +973,9 @@ export function TedarikciPage() {
                   <img src={p.logo} alt={p.name} loading="lazy" className="mb-4 h-8 w-auto max-w-full object-contain" />
                   <h3 className="text-xl font-bold leading-snug tracking-tight text-[#11264f]">{p.identity[lang]}</h3>
                   <p className="mt-2 max-w-prose text-sm leading-relaxed text-slate-600">{p.detail[lang]}</p>
+                  <span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#1b3a8f] group-hover:underline">{lang==="tr" ? p.name+" hakkında" : "About "+p.name}<span aria-hidden="true">→</span></span>
                 </div>
+                </a>
               </article>
             ))}
           </div>

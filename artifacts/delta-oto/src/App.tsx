@@ -1,6 +1,7 @@
 import { SPART_WEBSITE_URL } from "@/lib/brands";
 import { lazy, Suspense, useEffect } from "react";
 import { Switch, Route, Redirect } from "wouter";
+import { SupplierProfiles } from "@/components/shared/SupplierProfiles";
 import { LandingPage } from "@/components/LandingPage";
 import { ScrollToTopButton } from "@/components/shared/ScrollToTopButton";
 import { ScrollToTop } from "@/components/shared/ScrollToTop";
@@ -14,6 +15,7 @@ import { useLang } from "@/lib/i18n";
 // default export olduğu için doğrudan kullanılabiliyor.
 const HakkimizdaPage = lazy(() => import("@/pages/HakkimizdaPage").then((m) => ({ default: m.HakkimizdaPage })));
 const GundemDetailPage = lazy(() => import("@/pages/GundemDetailPage").then((m) => ({ default: m.GundemDetailPage })));
+const PartnerHistoryPage = lazy(() => import("@/pages/PartnerHistoryPage"));
 const TedarikciPage = lazy(() => import("@/pages/TedarikciPage").then((m) => ({ default: m.TedarikciPage })));
 const OperasyonPage = lazy(() => import("@/pages/OperasyonPage").then((m) => ({ default: m.OperasyonPage })));
 const KariyerPage = lazy(() => import("@/pages/KariyerPage").then((m) => ({ default: m.KariyerPage })));
@@ -48,7 +50,7 @@ function App() {
   }, [lang]);
 
   return (
-    <>
+    <SupplierProfiles>
       <ScrollToTop />
       <Suspense fallback={<RouteFallback />}>
         <Switch>
@@ -61,6 +63,7 @@ function App() {
           <Route path="/haberler" component={MedyaPage} />
           <Route path="/medya"><Redirect to="/haberler" replace /></Route>
           <Route path="/en/news" component={MedyaPage} />
+          {["/tedarikciler/opar", "/tedarikciler/distrigo", "/en/partners/opar", "/en/partners/distrigo"].map(path=><Route key={path} path={path} component={PartnerHistoryPage} />)}
           <Route path="/tedarikciler" component={TedarikciPage} />
           <Route path="/en/partners" component={TedarikciPage} />
           <Route path="/operasyon" component={OperasyonPage} />
@@ -84,7 +87,7 @@ function App() {
       </Suspense>
       <SiteAnnouncement lang={lang} />
       <ScrollToTopButton />
-    </>
+    </SupplierProfiles>
   );
 }
 

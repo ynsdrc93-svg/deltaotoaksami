@@ -419,7 +419,7 @@ export function IletisimPage() {
                 );
               })}
             </div>
-            <div className="mt-5 rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-700">
+            <div id="izmir-dagitim-merkezi" className="scroll-mt-28 mt-5 rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-700">
               <h3 className="mb-2 font-bold text-slate-900">{lang === "tr" ? "İzmir Dağıtım Merkezi" : "İzmir Distribution Center"}</h3>
               <a href={izmirDirections} target="_blank" rel="noopener noreferrer" className="font-medium text-[#1B3A8F] underline underline-offset-4">
                 {izmirAddress}

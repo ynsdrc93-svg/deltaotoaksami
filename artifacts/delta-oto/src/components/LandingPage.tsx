@@ -11,9 +11,9 @@ import { useDocumentMeta } from "../hooks/use-document-meta";
 import { SiteFooter } from "./shared/SiteFooter";
 import { BrandLogo } from "./shared/BrandLogo";
 import { LanguageSwitcher } from "./shared/LanguageSwitcher";
-import { CLASSIFIED_BRANDS, type Brand } from "../lib/brands";
+import { CLASSIFIED_BRANDS } from "../lib/brands";
 import { latestAgendaItems } from "../lib/agenda";
-import { useLang, routeFor, gundemDetailRoute, type Lang, type RouteKey } from "../lib/i18n";
+import { useLang, routeFor, partnerProfileRoute, gundemDetailRoute, type Lang, type RouteKey } from "../lib/i18n";
 
 // turkey-map-react, LandingPage'in JS entry chunk'ının en büyük tek
 // katkısıydı (bkz. LogisticsMap.tsx üst notu) — bu yüzden ayrı bir dosyaya
@@ -125,12 +125,6 @@ const content = {
       body: "Portalımız üzerinden yedek parça siparişi verebilir, stok ve fiyat bilgilerine ulaşabilirsiniz.",
       contact: "İletişim",
     },
-    leaveModal: {
-      title: "Siteden ayrılıyorsunuz",
-      body: (name: string) => `${name} için Delta Oto Aksamı sitesinden ayrılıp markanın resmi web sitesine yönlendirileceksiniz.`,
-      cancel: "İptal",
-      continue: "Devam Et",
-    },
     menuOpen: "Menüyü aç",
     menuClose: "Menüyü kapat",
   },
@@ -189,12 +183,6 @@ const content = {
       body: "Place spare parts orders and access stock and pricing information through our portal.",
       contact: "Contact",
     },
-    leaveModal: {
-      title: "You're leaving this site",
-      body: (name: string) => `You'll be redirected from the Delta Oto Aksamı site to ${name}'s official website.`,
-      cancel: "Cancel",
-      continue: "Continue",
-    },
     menuOpen: "Open menu",
     menuClose: "Close menu",
   },
@@ -217,16 +205,7 @@ export function LandingPage() {
   const [mobileOpen, setMobileOpen] = useState(false);
   useEscapeKey(() => setMobileOpen(false), mobileOpen);
 
-  // Mobil marka şeridi dokunma davranışı: bir şeride dokunmak YALNIZCA o
-  // şeridi durdurur (diğer şeritler akmaya devam eder), bir markaya
-  // dokunmak "siteden ayrılıyorsunuz" onayı ister — onaylanana/iptal
-  // edilene kadar o şerit duraklı kalır, kullanıcı kazara siteden ayrılmaz.
-  // Masaüstü hover-duraklatma (CSS, do-brand-ticker:hover) bundan tamamen
-  // bağımsız çalışmaya devam eder — ikisi hiç çakışmaz.
   const [pausedRow, setPausedRow] = useState<number | null>(null);
-  const [confirmBrand, setConfirmBrand] = useState<{ brand: Brand; rowIndex: number } | null>(null);
-  const cancelLeaveRef = useRef<HTMLButtonElement>(null);
-  useEscapeKey(() => setConfirmBrand(null), confirmBrand !== null);
 
   // Tedarikçi şeridi (~60 marka logosu) ilk yüklemede hero/font/JS ile
   // bant genişliği için yarışmasın diye görüntü isteği, kullanıcı bölüme
@@ -267,11 +246,6 @@ export function LandingPage() {
     obs.observe(el);
     return () => obs.disconnect();
   }, []);
-  useEffect(() => {
-    document.body.style.overflow = confirmBrand ? "hidden" : "";
-    if (confirmBrand) cancelLeaveRef.current?.focus();
-    return () => { document.body.style.overflow = ""; };
-  }, [confirmBrand]);
 
   return (
     <div className="do-page min-h-screen bg-white text-slate-900 overflow-x-clip">
@@ -513,7 +487,7 @@ export function LandingPage() {
               {tickerReady && (
                 <div
                   className={rowIndex === 1 ? "do-brand-ticker" : "do-brand-ticker-reverse"}
-                  style={{ animationPlayState: pausedRow === rowIndex || confirmBrand?.rowIndex === rowIndex ? "paused" : undefined }}
+                  style={{ animationPlayState: pausedRow === rowIndex ? "paused" : undefined }}
                 >
                   {[...strip, ...strip].map((b, i) => {
                     const isDuplicate = i >= strip.length;
@@ -523,7 +497,6 @@ export function LandingPage() {
                         brand={b}
                         size="strip"
                         hidden={isDuplicate}
-                        onNavigateAttempt={(brand) => setConfirmBrand({ brand, rowIndex })}
                       />
                     );
                   })}
@@ -554,7 +527,7 @@ export function LandingPage() {
           <div className="grid overflow-hidden rounded-2xl bg-white text-slate-900 md:grid-cols-3 md:divide-x md:divide-slate-200">
             {[
               { name: "GROUPAUTO Türkiye", logo: "/images/groupauto-turkiye-logo-color.webp", imageClass: "h-auto w-48 max-w-full", title: t.partnership.membership, copy: t.partnership.groupauto, href: routeFor("about", lang) + "#groupauto" },
-              ...PARTS_PARTNERSHIPS.map(p => ({ name: p.name, logo: p.logo, imageClass: p.imageClass, title: p.identity[lang], copy: p.home[lang], href: routeFor("partners", lang) + "#" + p.id })),
+              ...PARTS_PARTNERSHIPS.map(p => ({ name: p.name, logo: p.logo, imageClass: p.imageClass, title: p.identity[lang], copy: p.home[lang], href: partnerProfileRoute(p.id, lang) })),
             ].map(card => (
               <a key={card.name} href={card.href} className="group relative flex flex-col border-b border-slate-200 px-6 py-6 transition-colors last:border-b-0 hover:bg-[#f3f6fc] focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#1B3A8F] md:border-b-0 md:px-7 lg:px-8 lg:py-8">
                 <div className="mb-4 flex h-14 items-center md:mb-6 md:h-16">
@@ -712,53 +685,6 @@ export function LandingPage() {
           </div>
         </div>
       </section>
-
-      {/* "Siteden ayrılıyorsunuz" onayı — yalnızca dokunmatik cihazda, marka
-          şeridindeki bir logoya dokunulduğunda devreye girer (bkz.
-          BrandLogo onNavigateAttempt). Masaüstü tıklaması bunu hiç görmez. */}
-      <div
-        className={`fixed inset-0 z-[90] flex items-center justify-center p-6 transition-opacity duration-200 ${
-          confirmBrand ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-        }`}
-        aria-hidden={!confirmBrand}
-      >
-        <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setConfirmBrand(null)} />
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={t.leaveModal.title}
-          className={`relative bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 transition-all duration-200 ${
-            confirmBrand ? "translate-y-0 scale-100" : "translate-y-2 scale-95"
-          }`}
-        >
-          <h3 className="text-lg font-black text-slate-900 mb-2">{t.leaveModal.title}</h3>
-          <p className="text-slate-500 text-[13.5px] leading-relaxed mb-6">
-            {confirmBrand ? t.leaveModal.body(confirmBrand.brand.name) : ""}
-          </p>
-          <div className="flex gap-3">
-            <button
-              ref={cancelLeaveRef}
-              type="button"
-              onClick={() => setConfirmBrand(null)}
-              className="flex-1 border border-slate-200 text-slate-600 font-semibold text-[13.5px] px-4 py-3 rounded-md hover:bg-slate-50 transition-colors"
-            >
-              {t.leaveModal.cancel}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                if (confirmBrand?.brand.website) {
-                  window.open(confirmBrand.brand.website, "_blank", "noopener,noreferrer");
-                }
-                setConfirmBrand(null);
-              }}
-              className="flex-1 bg-[#1B3A8F] hover:bg-[#2547B5] text-white font-semibold text-[13.5px] px-4 py-3 rounded-md transition-colors"
-            >
-              {t.leaveModal.continue}
-            </button>
-          </div>
-        </div>
-      </div>
 
       <SiteFooter />
     </div>

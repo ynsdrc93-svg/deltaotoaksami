@@ -1,3 +1,6 @@
+import { useOpenSupplier } from "./SupplierProfiles";
+import { Link } from "wouter";
+import { useLang, partnerProfileRoute } from "@/lib/i18n";
 import { SPART_WEBSITE_URL, type Brand } from "@/lib/brands";
 
 // Tek reusable marka-logosu bileşeni — Tedarikçiler sayfasının marka duvarı
@@ -82,18 +85,14 @@ export function BrandLogo({
   brand,
   size = "wall",
   hidden,
-  onNavigateAttempt,
 }: {
   brand: Brand;
   size?: BrandLogoSize;
   /** Şerit gibi kopyalanan/gizli duplikasyonlar için — aria-hidden + tabIndex=-1 uygular. */
   hidden?: boolean;
-  /** Verilirse VE cihaz dokunmatikse (hover desteklemiyorsa), brand.website'e
-   * doğrudan gitmek yerine varsayılan navigasyon engellenir ve bu callback
-   * çağrılır — çağıran taraf "siteden ayrılıyorsunuz" onayı gösterebilir.
-   * Masaüstü/fare tıklaması etkilenmez, her zaman doğrudan siteye gider. */
-  onNavigateAttempt?: (brand: Brand, url: string) => void;
 }) {
+  const openSupplier=useOpenSupplier();
+  const lang=useLang();
   const style = SIZES[size];
   const isDark = brand.logoBackground === "dark";
   const textColor = isDark ? "text-white" : "text-[#1B3A8F]";
@@ -132,33 +131,10 @@ export function BrandLogo({
       </a>
     );
   }
-  if (brand.website) {
-    const websiteUrl = brand.website;
-    return (
-      <a
-        href={websiteUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        title={brand.name}
-        className={cardClass}
-        onClick={(e) => {
-          // "(hover: hover)" = gerçek fare/trackpad. Dokunmatikte bunu
-          // devre dışı bırakıp callback'e devrederiz; masaüstü tıklaması
-          // hiçbir zaman kesilmez, her zaman doğrudan yeni sekmede açılır.
-          if (onNavigateAttempt && !window.matchMedia("(hover: hover)").matches) {
-            e.preventDefault();
-            onNavigateAttempt(brand, websiteUrl);
-          }
-        }}
-        {...a11yProps}
-      >
-        {content}
-      </a>
-    );
+  if (brand.slug === "opar") {
+    return <Link href={partnerProfileRoute("opar",lang)} className={cardClass} {...a11yProps}>{content}</Link>;
   }
-  return (
-    <div title={brand.name} className={cardClass}>
-      {content}
-    </div>
-  );
+  return <button type="button" aria-haspopup="dialog" title={brand.name}
+    className={cardClass + " cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#86a7e5]" + (size === "strip" ? "" : " w-full")}
+    {...a11yProps} onClick={e=>openSupplier(brand,e.currentTarget)}>{content}</button>;
 }

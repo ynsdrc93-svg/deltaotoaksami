@@ -59,8 +59,14 @@ export function gundemDetailRoute(slug: string, lang: Lang): string {
   return `${GUNDEM_DETAIL_PREFIX[lang]}${slug}`;
 }
 
+export type PartnerProfileId = "opar" | "distrigo";
+export function partnerProfileRoute(id: PartnerProfileId, lang: Lang) {
+  return routeFor("partners", lang) + "/" + id;
+}
+
 /** Dil değiştirici için: verilen mevcut yolun DİĞER dildeki karşılığı. */
 export function otherLanguageHref(currentPath: string): string {
+  currentPath = currentPath.replace(/\/+$/, "") || "/";
   const isEn = currentPath === "/en" || currentPath.startsWith("/en/");
   const targetLang: Lang = isEn ? "tr" : "en";
   // Gündem detay sayfaları parametrik olduğu için ROUTES tablosunda yok —
@@ -72,6 +78,9 @@ export function otherLanguageHref(currentPath: string): string {
       const slug = currentPath.slice(prefix.length);
       return gundemDetailRoute(slug, lang === "en" ? "tr" : "en");
     }
+  }
+  for (const id of ["opar", "distrigo"] as const) {
+    if(currentPath === partnerProfileRoute(id,isEn ? "en" : "tr")) return partnerProfileRoute(id,targetLang);
   }
   for (const key of Object.keys(ROUTES) as RouteKey[]) {
     if (ROUTES[key].tr === currentPath || ROUTES[key].en === currentPath) {
