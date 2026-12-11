@@ -915,7 +915,7 @@ export function TedarikciPage() {
       <nav aria-label={lang === "tr" ? "İş Ortaklarımız bölümleri" : "Partner sections"} className="border-b border-slate-200">
         <div className="mx-auto flex max-w-7xl flex-wrap gap-x-8 gap-y-3 px-6 py-4 text-sm font-semibold text-[#1B3A8F] lg:px-8">
           <a href="#neden-delta">{t.advantages.heading}</a>
-          <a href="#orijinal-parca">{lang === "tr" ? "Orijinal Parça Dağıtımı · OES" : "Genuine Parts Distribution · OES"}</a>
+          <a href="#orijinal-parca">{lang === "tr" ? "Bölgesel Parça Dağıtımı · OES" : "Regional Parts Distribution · OES"}</a>
           <a href="#tedarikci-markalar">{lang === "tr" ? "Yedek Parça Markalarımız" : "Our Parts Brands"}</a>
           <a href="#spart">{lang === "tr" ? "Markamız SPART" : "Our Brand SPART"}</a>
         </div>
@@ -958,26 +958,22 @@ export function TedarikciPage() {
         <div className="mx-auto max-w-7xl px-6 py-12 md:py-16 lg:px-8">
           <div className="mb-7 md:mb-9">
             <p className="mb-2 text-xs font-bold uppercase tracking-[.24em] text-[#1B3A8F]">{lang === "tr" ? "OES · Ege Bölgesi" : "OES · Aegean Region"}</p>
-            <h2 id="oes-heading" className="text-3xl font-black tracking-tight text-slate-900 md:text-4xl">{lang === "tr" ? "Orijinal Yedek Parça Dağıtımı" : "Genuine Parts Distribution"}</h2>
+            <h2 id="oes-heading" className="text-3xl font-black tracking-tight text-slate-900 md:text-4xl">{lang === "tr" ? "Ege Bölgesi’nde Yedek Parça Dağıtımı" : "Spare Parts Distribution in the Aegean Region"}</h2>
           </div>
-          <div className="grid overflow-hidden rounded-2xl border border-slate-200 bg-white lg:grid-cols-[1.02fr_1fr]">
-            <figure className="relative isolate min-h-52 overflow-hidden bg-[#102346] lg:min-h-80">
-              <img src="/images/operations-izmir-interior.webp" alt={lang === "tr" ? "İzmir depomuzun rafları ve OPAR bayrakları" : "Warehouse racks and OPAR banners at our İzmir center"} className="absolute inset-0 -z-20 h-full w-full object-cover object-center" loading="lazy" />
-              <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07162e]/95 via-transparent to-transparent" />
-              <figcaption className="absolute inset-x-6 bottom-5 text-white md:inset-x-8 md:bottom-7">
-                <span className="text-xs font-semibold tracking-widest text-white/90">Kemalpaşa, İzmir</span>
-                <strong className="mt-1 block text-2xl font-bold tracking-tight">{lang === "tr" ? "İzmir Dağıtım Merkezi" : "İzmir Distribution Center"}</strong>
-              </figcaption>
-            </figure>
-            <div className="divide-y divide-slate-200 px-6 lg:px-8">
-              {PARTS_PARTNERSHIPS.map(p => (
-                <article key={p.id} id={p.id} className="scroll-mt-28 py-6 md:py-7">
-                  <img src={p.logo} alt={p.name} className={p.id === "opar" ? "mb-3 h-7 w-auto" : "mb-2 h-auto w-28"} loading="lazy" />
-                  <h3 className="text-xl font-bold leading-snug tracking-tight text-[#11264f]">{p.heading[lang]}</h3>
-                  <p className="mt-1.5 max-w-prose text-sm leading-relaxed text-slate-600">{p.detail[lang]}</p>
-                </article>
-              ))}
-            </div>
+          <div className="grid gap-5 md:grid-cols-2">
+            {PARTS_PARTNERSHIPS.map(p => (
+              <article key={p.id} id={p.id} className="scroll-mt-28 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+                <figure>
+                  <img src={p.photo} alt={p.alt[lang]} loading="lazy" className="aspect-[3/2] w-full object-cover" />
+                  <figcaption className="px-5 pt-3 text-xs text-slate-600 sm:px-7">{p.caption[lang]}</figcaption>
+                </figure>
+                <div className="px-5 pb-6 pt-5 sm:px-7">
+                  <img src={p.logo} alt={p.name} loading="lazy" className="mb-4 h-8 w-auto max-w-full object-contain" />
+                  <h3 className="text-xl font-bold leading-snug tracking-tight text-[#11264f]">{p.identity[lang]}</h3>
+                  <p className="mt-2 max-w-prose text-sm leading-relaxed text-slate-600">{p.detail[lang]}</p>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>

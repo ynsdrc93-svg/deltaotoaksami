@@ -91,7 +91,7 @@ const content = {
       heading: "Üyelik ve dağıtım ortaklıklarımız",
       membership: "Uluslararası Grup Üyeliği",
       groupauto: "GROUPAUTO Türkiye üyesi olarak otomotiv satış sonrası pazarındaki uluslararası satın alma grubunda yer alıyoruz.",
-      details: "Orijinal parça dağıtımını inceleyin",
+      details: "Ege’deki parça dağıtımımızı inceleyin",
     },
     logistics: {
       eyebrow: "Lojistik Altyapı",
@@ -160,7 +160,7 @@ const content = {
       heading: "Our membership and distribution partnerships",
       membership: "International Group Membership",
       groupauto: "Through GROUPAUTO Türkiye, we are part of an international purchasing group serving the automotive aftermarket.",
-      details: "Explore genuine parts distribution",
+      details: "Explore parts distribution in the Aegean region",
     },
     logistics: {
       eyebrow: "Logistics Infrastructure",
@@ -554,7 +554,7 @@ export function LandingPage() {
           <div className="grid overflow-hidden rounded-2xl bg-white text-slate-900 md:grid-cols-3 md:divide-x md:divide-slate-200">
             {[
               { name: "GROUPAUTO Türkiye", logo: "/images/groupauto-turkiye-logo-color.webp", imageClass: "h-auto w-48 max-w-full", title: t.partnership.membership, copy: t.partnership.groupauto, href: routeFor("about", lang) + "#groupauto" },
-              ...PARTS_PARTNERSHIPS.map(p => ({ name: p.name, logo: p.logo, imageClass: p.imageClass, title: p.role[lang], copy: p.home[lang], href: routeFor("partners", lang) + "#" + p.id })),
+              ...PARTS_PARTNERSHIPS.map(p => ({ name: p.name, logo: p.logo, imageClass: p.imageClass, title: p.identity[lang], copy: p.home[lang], href: routeFor("partners", lang) + "#" + p.id })),
             ].map(card => (
               <a key={card.name} href={card.href} className="group relative flex flex-col border-b border-slate-200 px-6 py-6 transition-colors last:border-b-0 hover:bg-[#f3f6fc] focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#1B3A8F] md:border-b-0 md:px-7 lg:px-8 lg:py-8">
                 <div className="mb-4 flex h-14 items-center md:mb-6 md:h-16">
