@@ -21,7 +21,7 @@ const REASON_META = [
   {id:"brands",order:2,published:true,image:"/images/reasons/tedarikci-logolari.webp"},
   {id:"stock",order:3,published:true,image:"/images/operations-gebze-interior.webp"},
   {id:"relations",order:4,published:true,image:"/images/reasons/ticari-is-birligi.webp"},
-  {id:"ordering",order:5,published:true,image:"/images/reasons/dijital-kolaylik.webp"},
+  {id:"ordering",order:5,published:true,image:"/images/reasons/parcabul-spart-ekran.webp"},
   {id:"supply",order:6,published:true,image:"/images/operations-delta-van.webp"},
 ];
 type ReasonCopy = { title: string; desc: string };
@@ -74,11 +74,11 @@ const content = {
     // etmeye gerek yok.
     //
     advantages: { items: {
-        range: {title:"Ürün çeşitliliği",desc:"Binek ve hafif ticari araçların fren, süspansiyon, filtre ve aydınlatma parçalarını bir arada sunuyoruz."},
-        brands: {title:"Marka seçeneği",desc:"Bosch, Valeo ve MAHLE dâhil 100’ü aşkın markanın parçalarını Delta’dan alabilirsiniz."},
-        stock: {title:"Stok",desc:"Portföyümüzde 250.000’den fazla aktif ürün kodu var. Aradığınız parçanın stok durumunu Parçabul’da görebilirsiniz."},
-        relations: {title:"Bayi desteği",desc:"Parça seçimi ve sipariş takibi için bölgenize bakan satış temsilcisiyle doğrudan görüşebilirsiniz."},
-        ordering: {title:"Dijital sipariş",desc:"Parçabul’da ürün koduyla arama yapabilir, stok ve fiyatı görüp sipariş verebilirsiniz."},
+        range: {title:"Ürün çeşitliliği",desc:"Binek ve hafif ticari araçlar için fren, süspansiyon, filtre ve aydınlatma parçaları sunuyoruz."},
+        brands: {title:"100+ marka",desc:"Bosch, Valeo ve MAHLE gibi markaların parçalarını aynı siparişte alabilirsiniz."},
+        stock: {title:"Stok",desc:"250.000’i aşkın aktif ürün kodu arasından aradığınız parçanın stok durumunu kontrol edebilirsiniz."},
+        relations: {title:"Güven",desc:"Siparişten teslimata kadar bölgenizdeki Delta temsilcisiyle doğrudan görüşürsünüz."},
+        ordering: {title:"Dijital sipariş",desc:"Parçabul’da ürün kodunu arayın, fiyatı görün ve siparişinizi verin."},
         supply: {title:"Dağıtım",desc:"İstanbul, Gebze ve İzmir’deki depolarımızdan Türkiye’nin 81 iline yedek parça gönderiyoruz."},
     } as Record<string, ReasonCopy> },
     cta: {
@@ -126,10 +126,10 @@ const content = {
     },
     advantages: { items: {
         range: {title:"Parts range",desc:"We supply brakes, suspension, filters and lighting for passenger cars and light commercial vehicles."},
-        brands: {title:"Choice of brands",desc:"Source parts from over 100 brands through Delta, including Bosch, Valeo and MAHLE."},
+        brands: {title:"100+ brands",desc:"Order parts from brands such as Bosch, Valeo and MAHLE together."},
         stock: {title:"Stock",desc:"Our catalogue covers over 250,000 active part numbers. Check availability for a specific part on Parçabul."},
-        relations: {title:"Dealer support",desc:"Contact your regional sales representative for help choosing a part or following up on an order."},
-        ordering: {title:"Online ordering",desc:"Search by part number on Parçabul, check availability and pricing, and place your order."},
+        relations: {title:"Trust",desc:"Speak directly with your regional Delta representative from order to delivery."},
+        ordering: {title:"Online ordering",desc:"Search by part number on Parçabul, check the price and place your order."},
         supply: {title:"Distribution",desc:"Our warehouses in İstanbul, Gebze and İzmir dispatch parts to all 81 provinces of Türkiye."},
     } as Record<string, ReasonCopy> },
     cta: {

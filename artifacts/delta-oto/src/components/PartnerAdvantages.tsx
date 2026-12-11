@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ChevronDown, Pause, Play } from "lucide-react";
+import { ParcabulScreen } from "./ParcabulScreen";
 import type { Lang } from "@/lib/i18n";
 
 type Item = {id:string; title:string; desc:string; image:string};
@@ -56,7 +57,7 @@ export function PartnerAdvantages({items,lang}:{items:Item[];lang:Lang}) {
           onPointerEnter={e=>{if(e.pointerType==="mouse")setPointed(item.id)}} onPointerLeave={()=>setPointed(null)}>
           <button className="benefit-trigger" type="button" aria-label={item.title} aria-expanded={isOpen} aria-controls={id}
             onClick={()=>toggle(item.id)} onFocus={e=>{if(e.currentTarget.matches(":focus-visible"))setFocused(item.id)}} onBlur={()=>{setFocused(null);setPinned(null)}}>
-            <span className="benefit-art"><img src={item.image} alt="" loading="lazy" decoding="async" draggable={false}/>
+            <span className="benefit-art">{item.id==="ordering"?<ParcabulScreen screen={item.image}/>:<img src={item.image} alt="" loading="lazy" decoding="async" draggable={false}/>}
               {item.id==="ordering"&&<span className="benefit-brand-tab"><img src="/images/parcabul-logo.png" alt=""/></span>}
             </span>
             <span className="benefit-title">{item.title}<ChevronDown className="benefit-caret" size={18} aria-hidden="true"/></span>
