@@ -1,0 +1,197 @@
+import { p as React, v as brands, m as networks, t as profile, w as spartURL } from "../assets/index-CqI7DU2r.js";
+import { bearing } from "./tedarik.js?v=15";
+import { A as External } from "../assets/arrow-up-right-BjSXvvxa.js";
+
+const h = React.createElement;
+const { useRef, useEffect, useState } = React;
+export const isArchived = () => false;
+
+for (const name of ["markalar", "tedarik", "partners"]) {
+  const href = "/delta-50/" + name + ".css?v=17";
+  if (document.querySelector('link[href="' + href + '"]')) continue;
+  const link = document.createElement("link");
+  link.rel = "stylesheet";
+  link.href = href;
+  document.head.appendChild(link);
+}
+
+export function SpartRibbon({lang}) {
+  const tr = lang === "tr";
+  return h("section",{id:"spart",className:"spart-ribbon scroll-mt-28"},
+    h("a",{href:spartURL,className:"group mx-auto flex max-w-7xl items-center justify-between"},
+      h("span",{className:"bearing-holder","aria-hidden":true, dangerouslySetInnerHTML:{__html:bearing()}}),
+      h("h2",null,h("img",{src:"/images/spart-logo.png",alt:"SPART",width:500,height:170}),
+        h("span",null,tr ? "Delta’nın yedek parça markası" : "Delta’s own spare parts brand")),
+      h("span",{className:"spart-visit"},tr ? "Ürünleri incele" : "Explore products",h(External,{size:19,"aria-hidden":true}))
+    )
+  );
+}
+
+const benefits = [
+  ["source","operations-gebze-warehouse",
+    "Güvenilir tedarik","Parçanın kaynağını kontrol ediyor, depoya girişinden sevkiyata kadar her adımı izliyoruz.",
+    "Reliable sourcing","We verify the source of our parts and record stock movements from receipt to dispatch."],
+  ["range","reasons/urun-cesitliligi-otomobil",
+    "Ürün çeşitliliği","Kataloğumuzda 100’ü aşkın markaya ait 250.000’den fazla ürün kodu var.",
+    "Product range","Our catalogue covers over 250,000 part numbers from more than 100 brands."],
+  ["purchase","reasons/portfoy",
+    "Tek muhatap","Farklı markaların parçalarını tek siparişte toplar, tüm süreci Delta Oto ile yürütürsünüz.",
+    "One point of contact","Order parts from multiple brands together and deal directly with Delta Oto from order to dispatch."],
+  ["ordering","reasons/parcabul-spart-ekran",
+    "Online sipariş","Parçabul’da ürün koduyla arama yapabilir, stok ve fiyat bilgilerini görerek sipariş verebilirsiniz.",
+    "Online ordering","Search by part number on Parçabul, check prices and availability, and place your order."],
+  ["check","reasons/delta-koli-tek",
+    "Sevk öncesi kontrol","Sevk öncesinde ürünleri kontrol ediyor, parça kodlarını ve adetleri siparişinizle karşılaştırıyoruz.",
+    "Order checks","Before dispatch, we inspect the parts and check their part numbers and quantities against your order."],
+  ["supply","operations-delta-van",
+    "Türkiye geneli dağıtım","İstanbul ve İzmir’deki depolarımızdan Türkiye’nin 81 iline yedek parça gönderiyoruz.",
+    "Nationwide delivery","We ship parts from our warehouses in Istanbul and Izmir to all 81 provinces of Türkiye."]
+];
+function Why({lang,CardRail}) {
+  const tr = lang === "tr";
+  const items = benefits.map(([id,src,title,desc,enTitle,enDesc])=>({
+    id,image:"/images/"+src+".webp",title:tr?title:enTitle,desc:tr?desc:enDesc
+  }));
+  const intro = h("header",{className:"why-intro"},
+    h("div",{className:"why-age"},
+      h("strong",null,tr?"50":"50+"),
+      h("span",null,tr?"yıldan fazla":"years of",h("br"),tr?"deneyim":"experience")),
+    h("div",{className:"why-text"},
+      h("p",{className:"why-label"},tr?"Tedarik üstünlüğü":"Parts supply"),
+      h("h2",{id:"supply-title"},tr?"Neden Delta Oto Aksamı?":"Why Delta Oto Aksamı?")));
+  return h(CardRail,{items,lang,intro});
+}
+
+const catalogue = brands.filter(b=>!["opar","spart","distrigo"].includes(b.slug));
+const normalize = s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replaceAll("ı","i").replace(/[^a-z0-9]/g,"");
+const options = [...networks.map(n=>({name:n.name,slug:n.id})),...catalogue,{slug:"spart",name:"SPART"}]
+  .map(b=>({name:b.name,slug:b.slug,key:normalize(b.name)}));
+function PartnerHero({lang}) {
+  const tr = lang==="tr";
+  const [query,setQuery]=useState("");
+  const [selected,select]=useState(-1);
+  const [editing,setEditing]=useState(false);
+  const field=useRef(null);
+  const restoreAfterDialog=useRef(false);
+  useEffect(()=>{
+    // The native dialog may already be detached when its close event fires.
+    const watch=new MutationObserver(records=>{
+      if(!restoreAfterDialog.current)return;
+      for(const change of records){
+        for(const node of change.removedNodes){
+          if(node.matches?.("dialog")||node.querySelector?.("dialog")){
+            restoreAfterDialog.current=false;
+            requestAnimationFrame(()=>field.current?.focus({preventScroll:true}));
+            return;
+          }
+        }
+      }
+    });
+    watch.observe(document.body,{childList:true,subtree:true});
+    return ()=>watch.disconnect();
+  },[]);
+  const term=normalize(query);
+  const matches=term?options.filter(item=>item.key.includes(term))
+    .sort((a,b)=>Number(b.key.startsWith(term))-Number(a.key.startsWith(term))||a.name.localeCompare(b.name,lang)):[];
+  const open=!!term&&editing;
+  const label=tr?"Marka ara":"Search brands";
+  function activate(item) {
+    if(!item)return;
+    setEditing(false);
+    setQuery("");
+    select(-1);
+    if(item.slug==="spart") return location.assign(spartURL);
+    if(networks.some(n=>n.id===item.slug))return location.assign(profile(item.slug,lang));
+    const btn=[...document.querySelectorAll("#tedarikci-markalar button.do-card")].find(n=>n.title===item.name);
+    if(!btn)return;
+    // Let the supplier dialog return focus to search after selection.
+    restoreAfterDialog.current=true;
+    btn.click();
+  }
+  const keyboard=event=>{
+    if(event.key==="Escape"){setEditing(false);select(-1);return}
+    if(!term||!matches.length)return;
+    if(event.key==="Enter" && open){event.preventDefault();activate(matches[Math.max(0,selected)]);return;}
+    if(!["ArrowDown","ArrowUp"].includes(event.key))return;
+    event.preventDefault();setEditing(true);
+    const next = event.key==="ArrowDown"?(selected+1)%matches.length:(selected<1?matches.length-1:selected-1);
+    select(next);
+    requestAnimationFrame(()=>document.getElementById("partner-choice-"+next)?.scrollIntoView({block:"nearest"}));
+  };
+  return h("section",{className:"directory-hero","aria-labelledby":"directory-title"},
+    h("div",{className:"directory-image","aria-hidden":true}),
+    h("div",{className:"directory-inner"},
+      h("h1",{id:"directory-title"},tr?"İş Ortaklarımız":"Our Partners"),
+      h("p",null,tr?"Marka adına göre arama yapabilir, ürün gruplarını inceleyebilirsiniz.":"Search by brand to explore the parts we carry."),
+      h("div",{className:"directory-lookup"},
+        h("svg",{width:21,height:21,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:1.8,strokeLinecap:"round","aria-hidden":true},
+          h("circle",{cx:10.5,cy:10.5,r:6.9}),h("path",{d:"m16 16 5 5"})),
+        h("input",{ref:field,type:"search",role:"combobox","aria-label":label,"aria-controls":"directory-results","aria-autocomplete":"list",
+          "aria-activedescendant":open&&selected>=0?"partner-choice-"+selected:undefined,"aria-expanded":open,
+          placeholder:label,autoComplete:"off",spellCheck:false,value:query,onKeyDown:keyboard,
+          onFocus:()=>setEditing(true),onClick:()=>setEditing(true),onBlur:()=>{setEditing(false);select(-1)},
+          onChange:ev=>{select(-1);setQuery(ev.target.value);setEditing(true)}}),
+        h("div",{id:"directory-results",role:"listbox","aria-label":tr?"Eşleşen markalar":"Brand results",hidden:!open},
+          matches.length?matches.map((item,i)=>h("div",{key:item.slug,id:"partner-choice-"+i,role:"option","aria-selected":i===selected,
+            onMouseDown:ev=>ev.preventDefault(),onClick:()=>activate(item)},item.name)):(tr?"Eşleşen marka bulunamadı.":"No matching brands.")),
+        h("span",{role:"status",className:"sr-only"},open?matches.length+(tr?" marka bulundu.":" results."):"")
+      )
+    ));
+}
+
+const introductions = {
+  tr:{
+    oes:["Yedek Parça Bayiliklerimiz","OPAR, Tofaş’ın yedek parça markasıdır. Stellantis’in çok markalı dağıtım ağı DISTRIGO, hem yetkili hem de bağımsız servislere yedek parça sağlar."],
+    iam:["Bağımsız Yenileme Pazarı","Parça üreticilerinin kendi markalarıyla sunduğu ürünleri dağıtıyoruz. Marka logolarından ürün gruplarına ulaşabilirsiniz."]
+  },
+  en:{
+    oes:["Parts Dealerships","OPAR is Tofaş’s spare parts brand. DISTRIGO, Stellantis’s multi-brand distribution network, supplies parts to both authorised and independent repairers."],
+    iam:["Independent Aftermarket","We distribute parts sold under manufacturers’ own brands. Select a logo to see the product groups we carry."]
+  }
+};
+function intro(id,lang) {
+  const [title,description]=introductions[lang][id];
+  return h("div",{className:"channel-copy"},
+    h("p",{className:"channel-term"},h("strong",null,id.toUpperCase()),
+      !(lang==="en"&&id==="iam")&&h("span",{lang:"en"},id==="oes"?"Original Equipment Service":"Independent Aftermarket")),
+    h("h2",{id:id+"-heading"},title),
+    h("p",{className:"channel-explainer"},description));
+}
+
+function Dealerships({lang}){
+  const tr=lang==="tr";
+  return h("div",{className:"dealer-pair"},
+    networks.map(n=>h("article",{id:n.id,key:n.id},
+      h("a",{href:profile(n.id,lang)},
+        h("div",{className:"dealer-mark"},h("img",{src:n.logo,alt:n.name})),
+        h("h3",null,n.id==="opar"?(tr?"Ege Bölge Bayiliği":"Aegean Regional Dealership"):
+          (tr?"Stellantis Yedek Parça Bayiliği":"Stellantis Parts Dealership")),
+        h("span",{"aria-hidden":true},h(External,{size:18}))))));
+}
+
+function ChannelDirectory({lang,BrandWall}){
+  const tr=lang==="tr";
+  return h("div",{id:"kanallar",className:"partner-channels"},
+    h("section",{id:"orijinal-parca","aria-labelledby":"oes-heading"},
+      h("div",null,intro("oes",lang),h(Dealerships,{lang}))),
+    h("section",{id:"tedarikci-markalar","aria-labelledby":"iam-heading"},
+      h("div",{className:"iam-inner"},
+        intro("iam",lang),
+        h(BrandWall,{label:tr?"Global Markalar":"Global Brands",brands:catalogue.filter(b=>b.origin==="global")}),
+        h(BrandWall,{label:tr?"Yerli Markalar":"Turkish Brands",brands:catalogue.filter(b=>b.origin==="yerli")})
+      )));
+}
+
+export function Partners({lang,Header,Footer,CardRail,BrandWall,catalog,orderPanel}){
+  return h("div",{className:"do-site bg-white min-h-screen directory-study partners-12"},
+    h(Header),
+    h("main",null,
+      h(PartnerHero,{lang}),
+      h(Why,{lang,CardRail}),
+      h(ChannelDirectory,{lang,BrandWall}),
+      h("div",{className:"product-families"},catalog),
+      h(SpartRibbon,{lang}),
+      orderPanel
+    ),
+    h(Footer));
+}

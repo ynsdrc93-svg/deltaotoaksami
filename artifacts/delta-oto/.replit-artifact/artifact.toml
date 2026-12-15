@@ -18,7 +18,7 @@ localPort = 24695
 run = "pnpm --filter @workspace/delta-oto run dev"
 
 [services.production]
-build = [ "pnpm", "--filter", "@workspace/delta-oto", "run", "build" ]
+build = [ "node", "artifacts/delta-oto/scripts/build-approved.mjs" ]
 publicDir = "artifacts/delta-oto/dist/public"
 serve = "static"
 

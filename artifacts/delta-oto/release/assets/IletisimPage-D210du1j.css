@@ -1,0 +1,70 @@
+.rep-finder{width:min(96vw,1440px);max-width:100%;max-height:96dvh;margin:auto;padding:0;border:0;border-radius:18px;color:#172640;background:#fff;box-shadow:0 20px 90px #07152e38}.rep-finder[open]{display:flex;flex-direction:column}.rep-finder::backdrop{background:#0d1a30a6;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}.rep-header,.rep-results-header,.rep-controls,.rep-footer,.rep-card-person{display:flex;align-items:center}.rep-header,.rep-results-header{justify-content:space-between;gap:16px}.rep-header{padding:16px 24px;flex:none;border-bottom:1px solid #e1e7ef}.rep-header h2,.rep-results h3{font-size:clamp(19px,2vw,25px);line-height:1.2;font-weight:750}.rep-header p,.rep-card p{font-size:13px;color:#536277;margin-top:4px}.rep-choose{display:none}.rep-header button,.rep-controls button{flex-shrink:0;display:grid;place-items:center;width:40px;height:40px;border:1px solid #dbe2eb;border-radius:50%;color:#193a84;cursor:pointer}.rep-header button:hover,.rep-controls button:enabled:hover{background:#edf2fb}.rep-header button svg,.rep-controls button svg{width:18px;height:18px}.rep-controls{gap:6px}.rep-controls button:disabled{opacity:.32;cursor:default}.rep-body{min-height:0;overflow-y:auto;overscroll-behavior:contain}.rep-map-area{background:#f6f8fb}.rep-map{display:block;width:100%;height:auto}.rep-province{outline:none;cursor:pointer}.rep-province path{fill:#d7e1ee;stroke:#fff;stroke-width:1.1}.rep-province:hover path,.rep-province:focus-visible path{fill:#a9bfdc;stroke:#47649a}.rep-province[aria-pressed=true] path{fill:#23468a;stroke:#fff}.rep-map text{font:700 9.8px Arial,sans-serif;fill:#20344f;stroke:#f7faff;stroke-width:1.7;paint-order:stroke;cursor:pointer;-webkit-user-select:none;user-select:none}.rep-map text.is-selected{fill:#fff;stroke:#23468a;stroke-width:2.3}.rep-results{padding:16px 24px 20px;border-top:1px solid #dfe6ee}.rep-results-header{margin-bottom:12px;min-height:36px}.rep-results h3 span{font-size:13px;font-weight:500;color:#536277;margin-left:6px}.rep-rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding-bottom:6px}.rep-card{flex:0 0 min(310px,87%);scroll-snap-align:start;border:1px solid #dce3eb;border-radius:12px;padding:14px}.rep-card-person{gap:14px;margin-bottom:12px}.rep-portrait{width:85px;height:102px;flex-shrink:0;object-fit:cover;border-radius:6px}.rep-card p.rep-card-details{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin-top:7px;font-size:12px}.rep-general-sales{display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border-radius:5px;background:#f1f4f8;color:#394a61;font-weight:650}.rep-card h4{font-size:18px;font-weight:720;line-height:1.2}.rep-card a{display:flex;align-items:center;gap:8px;color:#1b3a8f;font-size:14px;padding:3px 0;overflow-wrap:anywhere}.rep-card a svg{width:15px;height:15px;flex-shrink:0}.rep-finder a:hover{text-decoration:underline}.rep-footer{flex:none;flex-wrap:wrap;gap:5px 15px;padding:10px 24px;border-top:1px solid #e1e7ef;font-size:12px;color:#536277}.rep-footer a{color:#1b3a8f}@media(max-width:1030px){.rep-map-hint{display:none}.rep-choose{display:grid;gap:6px;padding:12px 16px;color:#283c56;font-size:14px;font-weight:600}.rep-choose select{width:100%;min-height:46px;padding:8px 12px;background:#fff;border:1px solid #a4b5cb;border-radius:8px;color:#172640;font-size:16px}}@media(max-width:640px){.rep-map text{display:none}.rep-finder{width:100%;max-height:100dvh;border-radius:0}.rep-header,.rep-results{padding:12px 16px}.rep-portrait{width:72px;height:86px}.rep-footer{padding:8px 16px;gap:4px 10px}}
+
+/* Direct contact, directions and inquiry */
+.delta-contact-hero{min-height:clamp(420px,35vw,540px)}
+.delta-direct{display:flex;align-items:center;gap:10px 28px;flex-wrap:wrap;margin:24px 0 32px}
+.delta-direct a{display:inline-flex;align-items:center;gap:10px;color:white;font-weight:500;font-size:16px}
+.delta-direct svg{color:#a9c6ff}
+.delta-direct a:hover{text-decoration:underline;text-underline-offset:5px}
+.delta-contact{background:#f6f8fc;padding-block:clamp(40px,5vw,80px);color:#11203c}
+.delta-contact-grid{max-width:80rem;margin:auto;padding-inline:32px;display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:32px}
+.delta-places,.delta-form{border-radius:16px;border:1px solid #dce4f0;background:white;box-shadow:0 7px 25px rgba(20,45,84,.035)}
+.delta-places{display:flex;flex-direction:column;overflow:hidden}
+.delta-general,.delta-place,.delta-form{scroll-margin-top:132px}
+.delta-place{position:relative;flex:1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;padding:23px 26px;color:inherit;transition:background .2s}
+.delta-places>.delta-place{border-top:1px solid #e4eaf3}
+.delta-place:hover,.delta-place:focus-visible{background:#f2f6ff}
+.delta-place:focus-visible{outline:2px solid #264caa;outline-offset:-3px}
+.delta-pin{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#1b3a8f;background:#eff4fe}
+.delta-place h2{font-size:18px;font-weight:750;line-height:1.25;letter-spacing:-.025em}
+.delta-place address{font-style:normal;color:#4b5e7a;font-size:14px;line-height:1.55;margin-top:7px;text-wrap:balance}
+.delta-route{color:#1b3a8f;transition:transform .2s}
+.delta-place:hover .delta-route{transform:translate(2px,-2px)}
+.delta-form{padding:32px 36px}
+.delta-form h2{font-size:28px;font-weight:800;line-height:1.2;margin:0 0 24px;letter-spacing:-.04em}
+.delta-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
+.delta-fields label{font-size:13.5px;line-height:1.4;color:#243857;font-weight:600}
+.delta-fields .wide{grid-column:1/-1}
+.delta-fields input,.delta-fields textarea{display:block;background:#fcfdff;width:100%;height:44px;border-radius:7px;border:1px solid #d3ddeb;margin-top:7px;color:#11203c;line-height:1.45;font-size:16px;font-weight:400;padding:10px 12px}
+.delta-fields textarea{min-height:106px;resize:vertical}
+.delta-fields :is(input,textarea):focus{outline:0;border-color:#1b3a8f;box-shadow:0 0 0 3px #1b3a8f14}
+.delta-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px}
+.delta-actions a{font-size:13px;color:#485e81;text-decoration:underline;text-underline-offset:4px}
+.delta-actions button{background:#1b3a8f;color:white;display:inline-flex;align-items:center;justify-content:center;gap:12px;border-radius:7px;min-height:44px;min-width:145px;padding:0 20px;font-size:14px;font-weight:600;cursor:pointer}
+.delta-actions button:hover{background:#2547b5}
+.delta-actions button:disabled{opacity:.7;cursor:wait}
+.delta-feedback{margin:16px 0 0;font-size:14px;color:#14684a}
+.delta-feedback.error{color:#a03128}
+.delta-feedback:empty{display:none}
+@media(max-width:1023px){
+ .delta-contact-grid{padding-inline:24px;gap:20px}
+ .delta-place{padding:22px 18px;gap:12px}
+ .delta-form{padding:24px}
+}
+@media(max-width:850px){.delta-contact-grid{grid-template-columns:1fr}.delta-place{padding:24px}}
+@media(max-width:540px){
+ .delta-direct{flex-direction:column;align-items:flex-start;gap:14px}
+ .delta-contact-grid{padding-inline:16px}
+ .delta-places,.delta-form{border-radius:12px}
+ .delta-place{padding:21px 15px;gap:10px;align-items:start}
+ .delta-pin{width:32px;height:32px}
+ .delta-route{margin-top:2px}
+ .delta-place h2{font-size:17px}
+ .delta-form{padding:22px 18px}
+ .delta-fields{grid-template-columns:1fr}
+ .delta-actions button{min-width:118px}
+}
+
+.delta-general{padding:24px 30px 22px;background:linear-gradient(115deg,#f3f7ff,#fbfdff)}
+.delta-general h2{font-size:1.25rem;line-height:1.25;font-weight:750;letter-spacing:-.03em;margin-bottom:14px}
+.delta-general address{display:grid;gap:10px;font-style:normal;font-size:.9375rem;line-height:1.5;color:#243857}
+.delta-general :is(.office-address,a,.office-fax){display:inline-flex;align-items:center;gap:12px}
+.delta-general .office-address{align-items:flex-start;color:#435775;text-wrap:balance}
+.delta-general .office-address svg{margin-top:3px}
+.delta-general svg{flex-shrink:0;color:#1b3a8f}
+.delta-general a{width:fit-content;font-weight:550;color:#183778;min-height:24px}
+.delta-general a:hover,.delta-general a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.delta-general .office-lines{display:flex;gap:10px 28px;flex-wrap:wrap}
+.delta-general .office-fax{color:#435775}
+@media(max-width:1023px){.delta-general{padding:22px 20px}.delta-general .office-lines{column-gap:16px}}
+@media(max-width:540px){.delta-general{padding:20px 18px}.delta-general .office-lines{flex-direction:column}.delta-general address{gap:12px}}

@@ -1,0 +1,155 @@
+#spart.spart-ribbon .bearing-holder{display:contents}
+.partners-12{--pad:clamp(1.25rem,4vw,2rem);--ink:#10203a;--d-blue:#1c3b8b}
+.partners-12 .benefit-section{position:relative;padding:clamp(2.4rem,4.25vw,4rem) 0 clamp(2.5rem,4.4vw,4.35rem)}
+.partners-12 .why-intro,.partners-12 .partner-channels #orijinal-parca>div,.partners-12 .iam-inner{
+ max-width:80rem;padding-inline:var(--pad);margin-inline:auto
+}
+.partners-12 .why-intro{
+ display:grid;grid-template-columns:auto 1fr;align-items:center;gap:clamp(1.65rem,3.2vw,3.3rem)
+}
+.why-age{display:flex;align-items:center;gap:1rem;color:var(--ink)}
+.why-age strong{font-size:clamp(5rem,8.5vw,7rem);letter-spacing:-.08em;line-height:.95;font-weight:820;color:var(--d-blue)}
+.why-age span{font-size:clamp(1.32rem,2vw,1.8rem);font-weight:770;line-height:1.08;letter-spacing:-.045em}
+.why-text{border-left:1px solid #cfd9e9;padding-left:clamp(1.65rem,3.2vw,3.3rem);padding-right:12.3rem}
+.partners-12 #neden-delta .why-text h2{font-size:clamp(1.5rem,2.05vw,1.9rem);letter-spacing:-.04em}
+.why-text p,.partners-12 .channel-copy .channel-explainer{font-size:1rem;line-height:1.62;color:#425571;letter-spacing:-.012em;text-wrap:pretty}
+.why-text p{margin-top:.65rem;max-width:39rem}
+.partners-12 #neden-delta .benefit-tools{margin:-3.1rem auto 2.5rem;padding-inline:var(--pad)}
+/* The rail spans the viewport. Keep the snap origin at the left edge. */
+.partners-12 #neden-delta .benefit-rail{
+ --gutter:0px;--card-gap:clamp(.8rem,1.4vw,1.25rem);--columns:2;
+ gap:var(--card-gap)
+}
+@media(min-width:900px){.partners-12 #neden-delta .benefit-rail{--columns:3}}
+@media(min-width:1220px){.partners-12 #neden-delta .benefit-rail{--columns:4}}
+@media(min-width:1660px){.partners-12 #neden-delta .benefit-rail{--columns:5}}
+.partners-12 #neden-delta .benefit-card{
+ width:calc((100% + var(--card-gap)) / var(--columns) - var(--card-gap));
+ height:clamp(16.7rem,21.3vw,18.4rem)
+}
+.partners-12 #neden-delta .benefit-description{font-size:1rem;color:#374b66;line-height:1.45}
+.partners-12 #neden-delta .benefit-description p{text-wrap:pretty}
+.partners-12 #neden-delta .benefit-title{min-height:3.65rem}
+.partners-12 #neden-delta .benefit-card[data-open] .benefit-title{color:#153d91}
+.partners-12 :is(#kanallar,.channel-bodies,#opar,#distrigo,#orijinal-parca,#tedarikci-markalar){scroll-margin-top:4.2rem}
+.partners-12 .channel-term{display:flex;align-items:center;gap:.75rem;margin-bottom:.7rem;font-size:.91rem;font-weight:520;color:#455a78}
+.partners-12 .channel-term strong{color:var(--d-blue);font-weight:790;letter-spacing:.1em}
+.partners-12 .channel-term span{padding-left:.75rem;border-left:1px solid #afbed4;line-height:1.05}
+.partners-12 .partner-channels h2,.partners-12 .product-families h2{font-size:clamp(1.65rem,2.4vw,2.08rem);font-weight:780;letter-spacing:-.042em;color:var(--ink);line-height:1.16}
+.partners-12 .partner-channels h2{margin:0!important;max-width:none!important;padding:0!important}
+.partners-12 .partner-channels .channel-copy .channel-explainer{display:block;max-width:47rem;margin:.86rem 0 0}
+.partners-12 .partner-channels #orijinal-parca{border-top:1px solid var(--rule)}
+.partners-12 .partner-channels #orijinal-parca>div{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.48fr);grid-template-rows:auto;align-items:stretch;
+ gap:clamp(2rem,5vw,5rem);padding-block:clamp(2.45rem,4vw,4.2rem)
+}
+.partners-12 .dealer-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,1.5vw,1.5rem)}
+.partners-12 #orijinal-parca .dealer-pair article a{
+ display:flex;justify-content:center;align-items:flex-start;height:100%;background:white;padding:1.7rem 1.55rem;gap:1.5rem
+}
+.partners-12 #orijinal-parca .dealer-pair h3{font-weight:600;letter-spacing:-.025em;font-size:1.038rem;line-height:1.32;color:#162e54}
+.partners-12 #orijinal-parca .dealer-pair .dealer-mark{height:2.7rem;margin:0;display:flex;align-items:center;width:100%}
+.partners-12 #orijinal-parca .dealer-pair img{height:auto;max-height:2.6rem;width:8.6rem;max-width:80%}
+.partners-12 #orijinal-parca .dealer-pair img[alt=DISTRIGO]{width:10.5rem;max-height:2.3rem}
+.partners-12 #orijinal-parca .dealer-pair a:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+.partners-12 .partner-channels #tedarikci-markalar{padding-block:clamp(2.5rem,4.6vw,4.75rem)}
+.partners-12 .iam-inner>div+div{margin-top:2.1rem}
+.partners-12 .iam-inner>div.do-reveal{opacity:1;transform:none}
+.partners-12 .iam-inner .grid{grid-template-columns:repeat(8,minmax(0,1fr))}
+.partners-12 .product-families h2{margin-bottom:1.8rem}
+@media(max-width:1150px){
+ .partners-12 .partner-channels #orijinal-parca>div{grid-template-columns:1fr 1.45fr;gap:2.25rem}
+ .partners-12 #orijinal-parca .dealer-pair article a{padding:1.5rem 1.2rem}
+ .partners-12 .iam-inner .grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .why-text{padding-right:0}
+ .partners-12 #neden-delta .benefit-tools{margin:1.2rem auto .75rem}
+}
+@media(max-width:950px){
+ .partners-12 .partner-channels #orijinal-parca>div{display:block}
+ .partners-12 .partner-channels .dealer-pair{margin-top:1.6rem}
+ .partners-12 .iam-inner .grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media(max-width:720px){
+ .partners-12 .why-intro{display:flex;flex-direction:column;align-items:start;gap:1.25rem}
+ .why-age strong{font-size:4.6rem}
+ .why-age span{font-size:1.35rem}
+ .why-text{border:0;padding:0}
+ .why-text p{margin-top:.55rem}
+ .partners-12 #neden-delta .benefit-tools{margin:.9rem auto .65rem}
+ .partners-12 .iam-inner .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .partners-12 .dealer-pair{gap:.72rem}
+ .partners-12 #orijinal-parca .dealer-pair article a{justify-content:start;padding:1.3rem 1rem;gap:1.1rem}
+ .partners-12 #orijinal-parca .dealer-pair .dealer-mark{height:2.1rem}
+ .partners-12 #orijinal-parca .dealer-pair img{max-width:84%;max-height:2.1rem;width:7.6rem}
+ .partners-12 #orijinal-parca .dealer-pair img[alt=DISTRIGO]{max-height:1.72rem;width:8.7rem}
+ .partners-12 .partner-channels #orijinal-parca>div,.partners-12 .partner-channels #tedarikci-markalar{padding-block:2rem}
+ .partners-12 .channel-term{font-size:.875rem;gap:.52rem;margin-bottom:.63rem}
+ .partners-12 .channel-term span{padding-left:.52rem}
+ .partners-12 .partner-channels h2,.partners-12 .product-families h2{font-size:clamp(1.28rem,5.8vw,1.65rem)}
+}
+@media(max-width:570px){
+ .partners-12 #neden-delta .benefit-card{width:min(82vw,19.5rem);height:16rem}
+ .partners-12 #neden-delta .benefit-card[data-open] .benefit-description p{padding-bottom:.8rem}
+ .partners-12 #orijinal-parca .dealer-pair article a{padding:1.4rem .78rem 1rem;gap:.85rem}
+ .partners-12 #orijinal-parca .dealer-pair h3{font-size:.925rem}
+ .partners-12 #orijinal-parca .dealer-pair .dealer-mark{height:1.8rem}
+ .partners-12 #orijinal-parca .dealer-pair img{width:5.85rem;max-height:1.8rem;max-width:85%}
+ .partners-12 #orijinal-parca .dealer-pair img[alt=DISTRIGO]{width:7rem;max-height:1.38rem}
+ .partners-12 #orijinal-parca .dealer-pair article a>span{right:.44rem;top:.48rem}
+ .partners-12 .iam-inner .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .partners-12 .iam-inner>div+div{margin-top:1.55rem}
+}
+@media(max-width:365px){
+ .partners-12 .dealer-pair{grid-template-columns:1fr}
+ .partners-12 #orijinal-parca .dealer-pair article a{padding:1rem 1.1rem}
+ .partners-12 .channel-term{font-size:.84rem}
+}
+
+/* A — open directory, with distinct dealership and aftermarket sections */
+.partners-12 #neden-delta .why-label{
+ color:var(--d-blue);letter-spacing:.19em;text-transform:uppercase;font-size:.754rem;line-height:1.4;font-weight:730;margin:0 0 .52rem
+}
+.partners-12 #neden-delta .why-text h2{font-size:clamp(1.45rem,2.38vw,2.22rem);margin:0}
+.partners-12 #neden-delta .benefit-card[data-topic=check] img{object-position:50% 56%}
+/* Keep the whole car in view. Extend only the studio backdrop above and below it. */
+.partners-12 #neden-delta .benefit-card[data-topic=range] .benefit-art{
+ background:#28292e;--studio:url('/images/reasons/urun-cesitliligi-otomobil.webp')
+}
+.partners-12 #neden-delta .benefit-card[data-topic=range] img{
+ object-fit:contain;object-position:center;position:relative;z-index:1
+}
+.partners-12 #neden-delta .benefit-card[data-topic=range] .benefit-art:before,
+.partners-12 #neden-delta .benefit-card[data-topic=range] .benefit-art:after{
+ content:"";position:absolute;inset:0 0 50%;
+ background:var(--studio) center top / 100% 2500% no-repeat
+}
+.partners-12 #neden-delta .benefit-card[data-topic=range] .benefit-art:after{
+ inset:50% 0 0;background-position:center bottom
+}
+.partners-12 #neden-delta .benefit-card[data-topic=check][data-open] img{object-position:50% 56%}
+.partners-12 .partner-channels #orijinal-parca{
+ background:linear-gradient(112deg,#081b3f,#102e65);border:0;color:#fff
+}
+.partners-12 #orijinal-parca .channel-copy{align-self:center}
+.partners-12 .partner-channels #orijinal-parca :is(h2,.channel-term strong){color:white}
+.partners-12 #orijinal-parca .channel-term{color:#b9d1ff}
+.partners-12 #orijinal-parca .channel-term span{border-color:#647da9}
+.partners-12 #orijinal-parca .channel-explainer{color:#dbe7ff}
+.partners-12 #orijinal-parca .dealer-pair article a:focus-visible{outline:3px solid #a3d3ff}
+.partners-12 #spart+section{padding:0}
+.partners-12 #spart+section>div.relative{
+ min-height:clamp(8.6rem,10.65vw,10.5rem);padding:1.9rem var(--pad);
+ display:grid;align-content:center;align-items:center;grid-template-columns:1fr auto;gap:.46rem 2rem;text-align:left
+}
+.partners-12 #spart+section h2{font-size:clamp(1.37rem,2vw,1.9rem);margin:0;line-height:1.15;font-weight:760}
+.partners-12 #spart+section p{margin:0;max-width:none;font-weight:400;color:#e1ebff;font-size:.98rem;text-wrap:pretty}
+.partners-12 #spart+section a{grid-area:1/2/3/3}
+@media(min-width:1151px){
+ .partners-12 #neden-delta .benefit-tools{margin:-4.55rem auto 4.3rem}
+}
+@media(max-width:720px){
+ .partners-12 #spart+section>div.relative{min-height:0;padding-block:1.55rem;gap:.56rem .8rem}
+ .partners-12 #spart+section h2{font-size:1.21rem}
+ .partners-12 #spart+section p{grid-column:1/-1;font-size:.91rem;line-height:1.45}
+ .partners-12 #spart+section a{grid-area:1/2/2/3}
+}

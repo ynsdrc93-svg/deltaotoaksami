@@ -1,0 +1,86 @@
+/* Shared Parçabul and SPART actions. The navigation keeps its own display
+   breakpoints. Footer brand marks and product-category links are independent. */
+:root{
+  --brand-action-width: 156px;
+  --brand-action-height: 44px;
+  --brand-action-radius: 7px;
+}
+:is(#spart.spart-ribbon .spart-visit, a[href^="https://b2b.parcabul.com.tr/"]:has(img), a.supplier-portal){
+  box-sizing:border-box;
+  flex:none;
+  width:var(--brand-action-width);
+  height:var(--brand-action-height);
+  min-height:var(--brand-action-height);
+  padding:0;
+  border-radius:var(--brand-action-radius);
+  align-items:center;
+  justify-content:center;
+  white-space:nowrap;
+}
+a[href^="https://b2b.parcabul.com.tr/"]:has(img){
+  background:#fff;
+  border:2px solid #1b3a8f;
+  text-decoration:none;
+}
+a[href^="https://b2b.parcabul.com.tr/"]:has(img):not(.hidden){display:inline-flex}
+a[href^="https://b2b.parcabul.com.tr/"]:has(img):focus-visible{
+  outline:3px solid #77a9fc;outline-offset:3px
+}
+a[href^="https://b2b.parcabul.com.tr/"]:has(img):hover{
+  background:#f4f7fc;border-color:#0f2e70
+}
+a[href^="https://b2b.parcabul.com.tr/"]:has(img) img,
+.supplier-products a.supplier-portal img{
+  display:block;width:106px;height:auto;object-fit:contain
+}
+#spart.spart-ribbon a .spart-visit{
+  width:var(--brand-action-width);height:var(--brand-action-height);
+  padding:0;gap:8px;font-size:14px;line-height:1.15;
+  border-radius:var(--brand-action-radius)
+}
+#spart.spart-ribbon a .spart-visit svg{width:17px;height:17px}
+@media (max-width:720px){
+  #spart.spart-ribbon>a.group{gap:12px}
+  #spart.spart-ribbon a h2{min-width:0;flex:auto}
+  #spart.spart-ribbon a h2 img{max-width:100%}
+  #spart.spart-ribbon a h2 span{font-size:.925rem;text-wrap:balance}
+  #spart.spart-ribbon a .spart-drawing{opacity:.15}
+}
+@media (max-width:420px){
+  :root{--brand-action-width:136px}
+  #spart.spart-ribbon a .spart-visit{font-size:12.5px;gap:5px}
+  #spart.spart-ribbon a .spart-visit svg{width:15px;height:15px}
+  a[href^="https://b2b.parcabul.com.tr/"]:has(img) img,
+  .supplier-products a.supplier-portal img{width:96px}
+  .supplier-products .supplier-products-head{flex-wrap:wrap}
+}
+@media (max-width:360px){
+  :root{--brand-action-width:128px}
+  #spart.spart-ribbon a .spart-visit{font-size:12px;gap:3px}
+  .flex:has(> a[href^="https://b2b.parcabul.com.tr/"] + a){flex-wrap:wrap}
+}
+
+.partners-12 #spart+section a[href^="https://b2b.parcabul.com.tr/"]{border-color:#fff}
+.portal-hover[href^="https://b2b.parcabul.com.tr/"]:hover{transform:none}
+/* Keep the progress controls beside both home actions on narrow phones. */
+@media(max-width:540px){
+  .flex.whitespace-nowrap:has(>a[href^="https://b2b.parcabul.com.tr/"] + div.inline-flex){
+    gap:6px;
+    & > a:first-child button{padding-inline:7px}
+    & > div.inline-flex{
+      flex:1 1 0%;max-width:136px;min-width:0;gap:0;
+      & >button:not(:last-child){flex:1 1 0%;min-width:0;max-width:24px;padding-inline:1.5px}
+      & >button:last-child{flex:0 0 30px;width:30px;padding:0;justify-content:center}
+    }
+  }
+}
+@media(max-width:420px){
+  .flex.whitespace-nowrap:has(>a[href^="https://b2b.parcabul.com.tr/"] + div.inline-flex){
+    gap:4px;
+    & > a:first-child button svg{display:none}
+  }
+  .flex:has(>a[href^="https://b2b.parcabul.com.tr/"] + a){
+    gap:.5rem;flex-wrap:wrap;
+    & >a:last-child{padding-inline:1rem}
+  }
+}

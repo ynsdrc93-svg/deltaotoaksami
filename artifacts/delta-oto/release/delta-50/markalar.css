@@ -1,0 +1,156 @@
+.directory-study{
+ --navy:#10203a;--brand:#1c3b8b;--rule:#dce3ed;
+ --inset:clamp(1.25rem,4vw,2rem)
+}
+.directory-study .directory-original,
+.directory-study:not(.partners-12) #orijinal-parca h2+p,
+.directory-study #tedarikci-markalar .do-grid-bg,
+.directory-study:not(.partners-12) #tedarikci-markalar h2+p,
+.directory-study #tedarikci-markalar div:has(>input),
+.directory-study #neden-delta .benefit-heading>:not(h2){display:none}
+.directory-study .directory-hero{
+ position:relative;background:#071523;color:white;isolation:isolate;z-index:4
+}
+.directory-study .directory-image{
+ position:absolute;inset:0;z-index:-1;
+ background:linear-gradient(90deg,#071523 0%,#071523f5 25%,transparent 70%),
+  url('/images/hero-aftermarket-parts.webp') right 49% / min(77%,78rem) auto no-repeat
+}
+.directory-study .directory-inner{
+ max-width:80rem;margin:auto;padding:clamp(2.6rem,3.6vw,4.25rem) var(--inset)
+}
+.directory-study .directory-inner h1{
+ font-size:clamp(3.1rem,4.45vw,4.6rem);font-weight:820;letter-spacing:-.05em;line-height:1.1
+}
+.directory-study .directory-inner p{
+ font-weight:400;line-height:1.58;color:#e0e8f5;
+ max-width:min(48%,25rem);margin:1rem 0 1.65rem;font-size:clamp(1rem,1.2vw,1.15rem);
+ text-wrap:pretty
+}
+.directory-study .directory-lookup{
+ position:relative;display:flex;align-items:center;
+ width:min(44%,26.5rem);color:#172b4f
+}
+.directory-study .directory-lookup>svg{position:absolute;left:1.15rem;color:#264792;pointer-events:none}
+.directory-study .directory-lookup input{
+ background:white;font:inherit;font-size:1rem;display:block;width:100%;height:3.2rem;
+ border:1px solid #d9e0ec;border-radius:.5rem;padding:0 1rem 0 3.25rem;color:var(--navy)
+}
+.directory-study .directory-lookup input::placeholder{color:#51637f}
+.directory-study .directory-lookup input:focus{outline:3px solid #7d9bea;outline-offset:3px}
+.directory-study #directory-results{
+ position:absolute;top:calc(100% + .6rem);z-index:4;width:100%;max-height:min(17rem,40vh);
+ overflow:auto;overscroll-behavior:contain;
+ background:white;padding:.6rem;border-radius:.6rem;
+ font-weight:500;font-size:.95rem;box-shadow:0 12px 44px #0a1d3f30;border:1px solid var(--rule)
+}
+.directory-study #directory-results [role=option]{
+ display:flex;align-items:center;justify-content:space-between;gap:1rem;
+ padding:.62rem .72rem;min-height:2.75rem;border-radius:.32rem;cursor:pointer
+}
+.directory-study #directory-results [role=option]::after{content:"↗";color:var(--brand)}
+.directory-study #directory-results [role=option]:is(:hover,[aria-selected=true]){color:var(--brand);background:#eff4fd}
+.directory-study #orijinal-parca{background:#f3f6fb;border:0;border-bottom:1px solid var(--rule)}
+.directory-study #orijinal-parca>div{
+ display:grid;align-items:center;grid-template-columns:27% 1fr;grid-template-rows:auto auto;
+ padding:clamp(1.75rem,2.5vw,2.8rem) var(--inset)
+}
+.directory-study #orijinal-parca>div>p:first-child{align-self:end;margin:0 0 .45rem}
+.directory-study #orijinal-parca h2,
+.directory-study #tedarikci-markalar h2,
+.directory-study #neden-delta h2{
+ font-size:clamp(1.6rem,2.1vw,2rem);line-height:1.13;letter-spacing:-.042em;
+ color:var(--navy);font-weight:780
+}
+.directory-study #orijinal-parca h2{max-width:10em;align-self:start;padding-right:1rem}
+.directory-study #orijinal-parca>div>.grid{grid-column:2;grid-row:1/3;gap:1.1rem}
+.directory-study #orijinal-parca article a{
+ display:flex;align-items:flex-start;flex-direction:column;position:relative;
+ padding:1.32rem clamp(1.2rem,1.85vw,1.95rem) 1.18rem;
+ border-radius:.75rem;border:1px solid #d9e1ee;transition:transform .2s,border-color .2s
+}
+.directory-study #orijinal-parca article a:is(:hover,:focus-visible){
+ border-color:#8ba6d9;transform:translateY(-2px)
+}
+.directory-study #orijinal-parca article a>div{height:2.5rem;margin:0 0 .9rem}
+.directory-study #orijinal-parca article img{max-width:none;height:2.4rem;max-height:none}
+.directory-study #orijinal-parca article img[alt="DISTRIGO"]{height:2.06rem}
+.directory-study #orijinal-parca article h3{
+ font-size:clamp(.9rem,1.1vw,1rem);font-weight:560;color:#243854;line-height:1.35;margin:0
+}
+.directory-study #orijinal-parca article a>span{
+ position:absolute;top:1rem;right:1.16rem;font-size:0;padding:0;border:0;color:#22448d
+}
+.directory-study #orijinal-parca article a>span svg{width:1.25rem;height:1.25rem}
+.directory-study #tedarikci-markalar{background:white;border:0;padding:clamp(1.85rem,2.4vw,2.8rem) 0}
+.directory-study #tedarikci-markalar>div.relative{padding-inline:var(--inset)}
+.directory-study #tedarikci-markalar>div.relative>div:first-child{margin:0 0 1.12rem}
+.directory-study #tedarikci-markalar h2{margin-top:.45rem}
+.directory-study #tedarikci-markalar span.uppercase{color:var(--brand)}
+.directory-study #tedarikci-markalar h3{
+ color:#485975;font-weight:600;font-size:.95rem;letter-spacing:-.01em
+}
+.directory-study #tedarikci-markalar h3+div{background:var(--rule)}
+.directory-study #tedarikci-markalar div:has(>h3){margin-bottom:.85rem}
+.directory-study #tedarikci-markalar .grid{gap:.76rem}
+.directory-study #tedarikci-markalar .do-card{
+ border:1px solid var(--rule);box-shadow:none;border-radius:.6rem;
+ height:clamp(5rem,6vw,6.1rem);padding:1rem;
+ transition:transform .2s,border-color .2s
+}
+.directory-study #tedarikci-markalar .do-card:is(:hover,:focus-visible){border-color:#7895d1;transform:translateY(-2px)}
+.directory-study #tedarikci-markalar .do-card img{max-height:2.6rem;max-width:95%;object-fit:contain}
+.directory-study #neden-delta .benefit-heading{max-width:80rem;margin:auto;text-align:left;padding:0 var(--inset)}
+.directory-study #neden-delta .benefit-tools{margin-top:.75rem}
+@media(min-width:1024px){
+ .directory-study #neden-delta .benefit-tools{margin-top:-2.65rem;margin-bottom:1.9rem}
+}
+@media(max-width:1023px){
+ .directory-study #orijinal-parca>div{display:block}
+ .directory-study #orijinal-parca h2{max-width:none;margin:0 0 1.1rem}
+ .directory-study #orijinal-parca>div>.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .directory-study #tedarikci-markalar .grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .directory-study .directory-image{background-size:auto,auto 122%}
+ .directory-study .directory-inner h1{font-size:clamp(2.4rem,5.45vw,3.7rem)}
+ .directory-study .directory-inner p{max-width:53%}
+}
+@media(max-width:700px){
+ .directory-study .directory-inner{padding-block:2.5rem 1.8rem}
+ .directory-study .directory-image{
+  background:linear-gradient(90deg,#071523 0%,#071523ed 36%,#07152399 57%,#0715230a 85%),
+  linear-gradient(0deg,#071523 1%,transparent 55%),
+  url('/images/hero-aftermarket-parts.webp') right top / auto 80% no-repeat
+ }
+ .directory-study .directory-inner h1{font-size:clamp(1.78rem,8.6vw,2.75rem)}
+ .directory-study .directory-inner p{line-height:1.5;font-size:.95rem;max-width:61%;margin:.76rem 0 1.4rem}
+ .directory-study .directory-lookup{width:100%}
+ .directory-study .directory-lookup input{height:2.95rem}
+ .directory-study #orijinal-parca>div>.grid{gap:.66rem}
+ .directory-study #orijinal-parca>div{padding-block:1.45rem 1.55rem}
+ .directory-study #orijinal-parca>div>p:first-child{margin:0 0 .32rem;font-size:.65rem}
+ .directory-study #orijinal-parca article a{padding:1rem .8rem .92rem;border-radius:.56rem}
+ .directory-study #orijinal-parca article a>div{height:1.6rem;margin:0 0 .8rem}
+ .directory-study #orijinal-parca article img{height:1.57rem}
+ .directory-study #orijinal-parca article img[alt="DISTRIGO"]{height:1.32rem}
+ .directory-study #orijinal-parca article a>span{right:.65rem;top:.7rem}
+ .directory-study #orijinal-parca article a>span svg{width:1rem;height:1rem}
+ .directory-study #orijinal-parca article h3{font-size:.82rem;text-wrap:balance}
+ .directory-study #orijinal-parca h2,.directory-study #tedarikci-markalar h2,.directory-study #neden-delta h2{font-size:clamp(1.25rem,5.6vw,1.62rem)}
+ .directory-study #tedarikci-markalar{padding:1.4rem 0}
+ .directory-study #tedarikci-markalar span.uppercase{font-size:.64rem;letter-spacing:.16em}
+ .directory-study #tedarikci-markalar>div.relative>div:first-child{margin-bottom:1rem}
+ .directory-study #tedarikci-markalar h3{font-size:.85rem}
+ .directory-study #tedarikci-markalar .grid{gap:.5rem;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .directory-study #tedarikci-markalar .do-card{height:4.2rem;padding:.63rem}
+ .directory-study #tedarikci-markalar .do-card img{max-height:2rem}
+}
+@media(max-width:365px){
+ .directory-study .directory-image{
+  background:linear-gradient(90deg,#071523 0%,#071523eb 40%,#071523a6 62%,#07152311 90%),
+  linear-gradient(0deg,#071523 8%,transparent 53%),
+  url('/images/hero-aftermarket-parts.webp') right 0 top 1.9rem / auto 65% no-repeat
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .directory-study *{transition:none!important}
+}
