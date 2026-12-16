@@ -110,3 +110,80 @@ a[href^="https://b2b.parcabul.com.tr/"]:has(img) img,
  .module-heading > h2:first-child{font-size:clamp(1.25rem,5.4vw,1.85rem);overflow-wrap:anywhere}
  .module-heading > p:first-child{letter-spacing:.13em;font-size:.67rem}
 }
+
+/* Homepage membership links have one logo and one heading per brand. */
+#ortakliklar .membership-grid{grid-template-rows:auto auto}
+#ortakliklar .membership-card{grid-row:span 2}
+#ortakliklar .membership-card h3{text-wrap:balance}
+@media (max-width:740px){
+  #ortakliklar .membership-grid{grid-template-rows:none}
+  #ortakliklar .membership-card{grid-row:auto;grid-template-rows:auto auto}
+}
+#yan-haklar,#depolar{scroll-margin-top:5rem}
+/* The road photograph keeps the van on the right, clear of the heading. */
+.route-hero-image{width:100%;height:100%;object-fit:cover;object-position:72% 48%}
+.route-hero .route-hero-image + div{
+  background:linear-gradient(90deg,rgba(8,16,31,.92),rgba(8,16,31,.74) 36%,rgba(8,16,31,.45) 55%,rgba(8,16,31,.01) 76%)
+}
+.route-hero .route-hero-image + div + div{
+  background:linear-gradient(0deg,#0e1016 0%,rgba(8,16,31,.88) 17%,transparent 45%)
+}
+.route-hero .do-grid-bg{mask-image:linear-gradient(to right,#000 25%,transparent 66%)}
+.route-mobile-photo{display:none}
+@media (min-width:768px){
+ .route-hero h1{font-size:clamp(1.96rem,4.08vw,3.8rem)}
+ .route-hero p{max-width:min(49vw,42rem)}
+}
+@media (max-width:767px){
+ .route-hero-image,.route-hero .route-hero-image ~ div{display:none}
+ .route-mobile-photo{
+  display:block;width:calc(100% + 3rem);margin:-.25rem -1.5rem 1rem;
+  height:clamp(164px,49vw,268px);
+  background:url('/images/v21/delta-yolda.webp') 78% 48%/cover no-repeat;
+  mask-image:linear-gradient(transparent,#000 14%,#000 85%,transparent)
+ }
+ .route-hero h1{font-size:clamp(1.36rem,7vw,2.75rem)}
+}
+/* Keep the photo selector clear of warehouse signs and mezzanine banners. */
+#depolar article{
+  display:flex;flex-direction:column;aspect-ratio:auto;min-width:0;
+  background:#0e172b
+}
+#depolar article>img{
+  position:relative;inset:auto;width:100%;height:auto;aspect-ratio:3/2;
+  object-fit:cover
+}
+#depolar article>img+div{
+  bottom:54px;background:linear-gradient(to top,#0e172b,rgba(8,17,35,.64) 17%,transparent 53%)
+}
+#depolar article>div:has(>h3){bottom:54px;padding:0 clamp(16px,1.7vw,24px) 12px}
+#depolar article>div:has(>h3) p{margin-top:3px}
+#depolar article>[role=group]{
+  position:relative;inset:auto;align-self:flex-start;height:54px;
+  padding:0 0 14px;margin-left:clamp(16px,1.7vw,24px);background:transparent;gap:6px
+}
+#depolar article>[role=group] button{border:1px solid rgba(255,255,255,.34)}
+#depolar article>[role=group] button:focus-visible{outline-color:white}
+@media(min-width:768px) and (max-width:1100px){
+ #depolar article>img{aspect-ratio:4/3}
+ #depolar article h3{font-size:clamp(1rem,1.85vw,1.22rem);line-height:1.2}
+ #depolar article>div:has(>h3) p{font-size:.75rem}
+ #depolar article>div:has(>h3){padding-bottom:10px}
+ .route-hero-image{object-position:80% 50%;height:88%;mask-image:linear-gradient(#000 68%,transparent)}
+ .route-hero .do-d3>div{padding-inline:.6rem}
+ .route-hero .do-d3>div>div:first-child{font-size:clamp(1.5rem,3.2vw,2rem)}
+ .route-hero .do-d3{column-gap:.5rem}
+}
+@media(max-width:360px){
+ #depolar article h3{font-size:1.07rem}
+ #depolar article>div:has(>h3) p{font-size:.74rem}
+}
+@media(min-width:768px){
+ #depolar article>div:has(>h3) p{min-height:2lh}
+}
+@media(min-width:768px){
+ .route-hero h1:lang(en){font-size:clamp(1.78rem,3.62vw,3.375rem)}
+}
+@media(max-width:767px){
+ .route-hero h1:lang(en){font-size:clamp(1.2rem,6.39vw,2.5rem)}
+}
