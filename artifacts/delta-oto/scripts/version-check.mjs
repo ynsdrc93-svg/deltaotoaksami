@@ -1,0 +1,40 @@
+import {readFileSync,writeFileSync,readdirSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root = fileURLToPath(new URL('../release/',import.meta.url));
+const files = [...readdirSync(resolve(root,'assets')).filter(x=>/\.(js|css)$/.test(x)).map(x=>'assets/'+x),
+ ...['partners.js','partners.css','tedarik.js','tedarik.css','markalar.css'].map(x=>'delta-50/'+x),
+ ...['groupauto-concorde-2025.webp','spart-logo.png','reasons/urun-cesitliligi-otomobil.webp','reasons/delta-koli-tek.webp','reasons/parcabul-spart-ekran.webp'].map(x=>'images/'+x)];
+const shared = JSON.parse(readFileSync(new URL('./public-v18.json',import.meta.url),'utf8'));
+const checks=Object.fromEntries(files.map(x=>[x,shared[x] || createHash('sha256').update(readFileSync(resolve(root,x))).digest('hex')]));
+const page=`<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Delta Oto · Sürüm kontrolü</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f4f7fc;color:#0f203f;font:16px/1.5 system-ui}main{margin:7vh auto;max-width:720px;padding:24px}small{color:#28468a;letter-spacing:.13em;font-weight:700}h1{line-height:1.14;letter-spacing:-.04em}#summary{padding:16px;background:#193a89;color:white;border-radius:10px}#summary.error{background:#842626}a{display:block;padding:.95rem .2rem;border-bottom:1px solid #ced7e8;text-decoration:none;font-weight:600;color:#17419c}a:hover{text-decoration:underline}pre{white-space:pre-wrap;overflow-wrap:anywhere}details{margin-top:1rem;cursor:pointer}</style>
+<main><small>DELTA OTO AKSAMI</small><h1>Sürüm kontrolü · v20</h1><p id="host"></p><p id="summary" role="status">Dosyalar kontrol ediliyor…</p>
+<a href="/">Ana sayfa · Bölüm bağlantıları ve toplam aktif SKU</a>
+<a href="/tedarikciler#neden-delta">Neden Delta Oto Aksamı? · 7 kart</a>
+<a href="/tedarikciler#spart">SPART ve Parçabul · Eşit yükseklikte şeritler</a>
+<a href="/hakkimizda#groupauto">Hakkımızda · GROUPAUTO Türkiye</a>
+<a href="/iletisim">İletişim · Genel iletişim ve depo adresleri</a>
+<details><summary>Dosya kontrolü</summary><pre id="report"></pre></details></main>
+<script type="module">
+const checks=${JSON.stringify(checks)};
+const summary=document.getElementById('summary');
+document.getElementById('host').textContent=location.host;
+const entries=Object.entries(checks);
+const results=await Promise.all(entries.map(async ([file,expected])=>{
+ try{
+ const r=await fetch('/'+file,{cache:'no-store'});
+ if(!r.ok)return false;
+ const bytes=await r.arrayBuffer();
+ const hash=await crypto.subtle.digest('SHA-256',bytes);
+ return Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('')===expected;
+ } catch{return false}
+}));
+const n=results.filter(Boolean).length;
+summary.textContent=n+' / '+entries.length+(n===entries.length?' dosya bu sürümle eşleşiyor.':' dosya eşleşiyor. Ayrıntılar için dosya kontrolünü açın.');
+summary.classList.toggle('error',n!==entries.length);
+document.getElementById('report').textContent=entries.map(([file],i)=>(results[i]?'✓ ':'× ')+file).join('\\n');
+</script></html>`;
+writeFileSync(resolve(root,'surum.html'),page);

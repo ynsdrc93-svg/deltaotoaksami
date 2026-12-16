@@ -110,6 +110,7 @@
  color:var(--d-blue);letter-spacing:.19em;text-transform:uppercase;font-size:.754rem;line-height:1.4;font-weight:730;margin:0 0 .52rem
 }
 .partners-12 #neden-delta .why-text h2{font-size:clamp(1.45rem,2.38vw,2.22rem);margin:0}
+.partners-12 #neden-delta .benefit-card[data-topic=network] .benefit-art img{object-position:50% 45%}
 .partners-12 #neden-delta .benefit-card[data-topic=check] img{object-position:50% 56%}
 /* Keep the whole car in view. Extend only the studio backdrop above and below it. */
 .partners-12 #neden-delta .benefit-card[data-topic=range] .benefit-art{
@@ -152,4 +153,17 @@
  .partners-12 #spart+section h2{font-size:1.21rem}
  .partners-12 #spart+section p{grid-column:1/-1;font-size:.91rem;line-height:1.45}
  .partners-12 #spart+section a{grid-area:1/2/2/3}
+}
+
+/* Equal intrinsic rows accommodate both languages and wrapping on narrow phones. */
+.partners-12 .brand-ribbons{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr}
+.partners-12 .brand-ribbons > section{display:grid;align-items:center;min-width:0;grid-template-columns:minmax(0,1fr)}
+.partners-12 .brand-ribbons #spart.spart-ribbon{background:#ffd016}
+.partners-12 .brand-ribbons #spart>a,
+.partners-12 .brand-ribbons #spart+section>div.relative{width:100%;height:100%;padding-inline:var(--pad)}
+.partners-12 .brand-ribbons #spart+section p{margin:0}
+@media(max-width:720px){
+ .partners-12 .brand-ribbons #spart>a,
+ .partners-12 .brand-ribbons #spart+section>div.relative{padding-block:1.15rem}
+ .partners-12 .brand-ribbons #spart+section h2{font-size:clamp(1rem,4.65vw,1.21rem)}
 }

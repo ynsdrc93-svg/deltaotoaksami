@@ -24,4 +24,11 @@ for (const file of Object.keys(shared)) {
   mkdirSync(dirname(resolve(out,file)), {recursive:true});
   copyFileSync(resolve(root,'public',file),resolve(out,file));
 }
-console.log('Delta v18 built with '+Object.keys(shared).length+' verified shared files.');
+// Fail the build if a page, stylesheet or key visual has drifted from the reviewed package.
+const report = readFileSync(resolve(out,'surum.html'),'utf8');
+const checks = JSON.parse(report.match(/const checks=(\{[^\n]+\});/)[1]);
+for (const [file, expected] of Object.entries(checks)) {
+  const sha = createHash('sha256').update(readFileSync(resolve(out,file))).digest('hex');
+  if (sha !== expected) throw new Error('Release file mismatch: ' + file);
+}
+console.log('Delta v20 built with '+Object.keys(shared).length+' verified shared files.');

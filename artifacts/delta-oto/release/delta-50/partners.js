@@ -7,7 +7,7 @@ const { useRef, useEffect, useState } = React;
 export const isArchived = () => false;
 
 for (const name of ["markalar", "tedarik", "partners"]) {
-  const href = "/delta-50/" + name + ".css?v=17";
+  const href = "/delta-50/" + name + ".css?v=20";
   if (document.querySelector('link[href="' + href + '"]')) continue;
   const link = document.createElement("link");
   link.rel = "stylesheet";
@@ -29,8 +29,11 @@ export function SpartRibbon({lang}) {
 
 const benefits = [
   ["source","operations-gebze-warehouse",
-    "Güvenilir tedarik","Parçanın kaynağını kontrol ediyor, depoya girişinden sevkiyata kadar her adımı izliyoruz.",
-    "Reliable sourcing","We verify the source of our parts and record stock movements from receipt to dispatch."],
+    "Tedarik güvencesi","Parçanın kaynağını kontrol ediyor, depoya girişinden sevkiyata kadar her adımı izliyoruz.",
+    "Supply assurance","We verify the source of our parts and record stock movements from receipt to dispatch."],
+  ["network","groupauto-concorde-2025",
+    "Küresel tedarik ağı","GROUPAUTO Türkiye üyesi olarak uluslararası üreticilerle çalışırken ortak satın alma gücünden yararlanıyoruz.",
+    "Global supply network","As a GROUPAUTO Türkiye member, we draw on the network’s collective buying power when sourcing parts from international manufacturers."],
   ["range","reasons/urun-cesitliligi-otomobil",
     "Ürün çeşitliliği","Kataloğumuzda 100’ü aşkın markaya ait 250.000’den fazla ürün kodu var.",
     "Product range","Our catalogue covers over 250,000 part numbers from more than 100 brands."],
@@ -190,8 +193,7 @@ export function Partners({lang,Header,Footer,CardRail,BrandWall,catalog,orderPan
       h(Why,{lang,CardRail}),
       h(ChannelDirectory,{lang,BrandWall}),
       h("div",{className:"product-families"},catalog),
-      h(SpartRibbon,{lang}),
-      orderPanel
+      h("div",{className:"brand-ribbons"},h(SpartRibbon,{lang}),orderPanel)
     ),
     h(Footer));
 }

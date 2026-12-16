@@ -4,11 +4,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --config vite.config.ts --host 0.0.0.0",
-    "build": "vite build --config vite.config.ts",
-    "serve": "vite preview --config vite.config.ts --host 0.0.0.0",
+    "dev": "node scripts/build-approved.mjs && node scripts/preview-approved.mjs",
+    "build": "node scripts/build-approved.mjs",
+    "serve": "node scripts/preview-approved.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "optimize-images": "node scripts/optimize-images.mjs"
+    "optimize-images": "node scripts/optimize-images.mjs",
+    "dev:source": "vite --config vite.config.ts --host 0.0.0.0",
+    "build:source": "vite build --config vite.config.ts"
   },
   "devDependencies": {
     "@hookform/resolvers": "^3.10.0",
