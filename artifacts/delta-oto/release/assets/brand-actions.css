@@ -1,11 +1,10 @@
-/* Shared Parçabul and SPART actions. The navigation keeps its own display
-   breakpoints. Footer brand marks and product-category links are independent. */
+/* Sizes are shared by the portal and product calls to action. */
 :root{
   --brand-action-width: 156px;
   --brand-action-height: 44px;
   --brand-action-radius: 7px;
 }
-:is(#spart.spart-ribbon .spart-visit, a[href^="https://b2b.parcabul.com.tr/"]:has(img), a.supplier-portal){
+:is(#spart.spart-ribbon .spart-visit, a[href^="https://b2b.parcabul.com.tr/"]:has(>.b2b-label), a.supplier-portal){
   box-sizing:border-box;
   flex:none;
   width:var(--brand-action-width);
@@ -17,22 +16,47 @@
   justify-content:center;
   white-space:nowrap;
 }
-a[href^="https://b2b.parcabul.com.tr/"]:has(img){
+a[href^="https://b2b.parcabul.com.tr/"]:has(>.b2b-label){
   background:#fff;
   border:2px solid #1b3a8f;
   text-decoration:none;
 }
-a[href^="https://b2b.parcabul.com.tr/"]:has(img):not(.hidden){display:inline-flex}
-a[href^="https://b2b.parcabul.com.tr/"]:has(img):focus-visible{
+a[href^="https://b2b.parcabul.com.tr/"]:has(>.b2b-label):not(.hidden){display:inline-flex}
+a[href^="https://b2b.parcabul.com.tr/"]:has(>.b2b-label):focus-visible{
   outline:3px solid #77a9fc;outline-offset:3px
 }
-a[href^="https://b2b.parcabul.com.tr/"]:has(img):hover{
+a[href^="https://b2b.parcabul.com.tr/"]:has(>.b2b-label):hover{
   background:#f4f7fc;border-color:#0f2e70
 }
-a[href^="https://b2b.parcabul.com.tr/"]:has(img) img,
-.supplier-products a.supplier-portal img{
-  display:block;width:106px;height:auto;object-fit:contain
+.b2b-label{
+ display:inline-flex;align-items:center;justify-content:center;gap:.7rem;
+ font-weight:670;font-size:.938rem;line-height:1.1;letter-spacing:-.018em;color:#173981
 }
+.b2b-label svg{transition:transform .2s ease;flex-shrink:0}
+a:is(:hover,:focus-visible)>.b2b-label svg{transform:translate(1px,-1px)}
+.category-summary{
+ display:flex;justify-content:space-between;align-items:flex-start;
+ gap:clamp(.75rem,1.4vw,1.5rem);margin-bottom:1rem;min-width:0
+}
+.category-summary p{
+ color:#53637b;font-size:.84rem;line-height:1.56;letter-spacing:-.006em;
+ max-width:32rem;min-width:0;text-wrap:pretty;overflow-wrap:break-word
+}
+.category-summary a.category-portal[href]:has(>.b2b-label){
+ border:1px solid #1b3a8f;
+ transition:color .18s,background .18s,border-color .18s
+}
+.category-summary .b2b-label{font-size:.88rem;gap:.5rem}
+.category-summary a.category-portal:is(:hover,:focus-visible){background:#193d8c}
+.category-summary a.category-portal:is(:hover,:focus-visible) .b2b-label{color:#fff}
+@media(max-width:540px){
+ .category-summary{gap:.75rem}
+ .category-summary .b2b-label{font-size:.8rem;gap:.32rem}
+ .category-summary .b2b-label svg{width:14px}
+ .category-summary p{font-size:.8125rem}
+ .b2b-label{font-size:.86rem;gap:.45rem}
+}
+@media(prefers-reduced-motion:reduce){.b2b-label svg{transition:none}}
 #spart.spart-ribbon a .spart-visit{
   width:var(--brand-action-width);height:var(--brand-action-height);
   padding:0;gap:8px;font-size:14px;line-height:1.15;
@@ -50,8 +74,6 @@ a[href^="https://b2b.parcabul.com.tr/"]:has(img) img,
   :root{--brand-action-width:136px}
   #spart.spart-ribbon a .spart-visit{font-size:12.5px;gap:5px}
   #spart.spart-ribbon a .spart-visit svg{width:15px;height:15px}
-  a[href^="https://b2b.parcabul.com.tr/"]:has(img) img,
-  .supplier-products a.supplier-portal img{width:96px}
   .supplier-products .supplier-products-head{flex-wrap:wrap}
 }
 @media (max-width:360px){
@@ -194,17 +216,7 @@ a[href^="https://b2b.parcabul.com.tr/"]:has(img) img,
  #ortakliklar .membership-card h3{min-height:3.78em}
  #ortakliklar .membership-direction{width:25px}
 }
-.directory-network{max-width:80rem;margin:auto;padding:0 var(--pad) 2.25rem}
-.directory-network a{
- display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(1.25rem,3vw,3.5rem);
- color:#304867;letter-spacing:-.01em;line-height:1.55;border:1px solid #dce4f0;
- border-radius:.85rem;padding:1.6rem clamp(1.25rem,3vw,2.5rem)
-}
-.directory-network a:is(:focus-visible,:hover){border-color:#8faadf;color:#173f95}
-.directory-network img{width:11rem;height:auto}
 @media(max-width:740px){
- .directory-network a{grid-template-columns:1fr auto;gap:1rem}
- .directory-network a span{grid-area:2/1/auto/-1}
  .home-parts .module-heading>h2{font-size:clamp(1.7rem,6.65vw,2.3rem)}
  #ortakliklar .module-heading #partnership-heading{font-size:clamp(1.35rem,5.75vw,1.86rem);text-wrap:balance}
  .home-parts .parts-intro{font-size:.97rem}

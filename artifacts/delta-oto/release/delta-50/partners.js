@@ -1,4 +1,4 @@
-import { p as React, v as brands, m as networks, t as profile, w as spartURL } from "../assets/index-CqI7DU2r.js";
+import { p as React, PartnerTile, strategicPartners, v as brands, m as networks, t as profile, w as spartURL } from "../assets/index-CqI7DU2r.js";
 import { bearing } from "./tedarik.js?v=15";
 import { A as External } from "../assets/arrow-up-right-BjSXvvxa.js";
 
@@ -7,7 +7,7 @@ const { useRef, useEffect, useState } = React;
 export const isArchived = () => false;
 
 for (const name of ["markalar", "tedarik", "partners"]) {
-  const href = "/delta-50/" + name + ".css?v=28";
+  const href = "/delta-50/" + name + ".css?v=29";
   if (document.querySelector('link[href="' + href + '"]')) continue;
   const link = document.createElement("link");
   link.rel = "stylesheet";
@@ -93,11 +93,11 @@ function AnniversaryFilm({lang}) {
     h("video",{ref:film,autoPlay:true,muted:true,loop:true,playsInline:true,preload:"auto",
       controls:false,disablePictureInPicture:true,disableRemotePlayback:true,
       width:1920,height:640,"aria-label":title,"aria-describedby":"partners-film-caption"},
-      h("source",{media:"(max-width: 760px)",src:"/media/v24/delta50-v6-m.mp4",type:"video/mp4"}),
-      h("source",{src:"/media/v24/delta50-v6.mp4",type:"video/mp4"})),
+      h("source",{media:"(max-width: 760px)",src:"/media/v29/delta50-v7-m.mp4",type:"video/mp4"}),
+      h("source",{src:"/media/v29/delta50-v7.mp4",type:"video/mp4"})),
     h("figcaption",{className:"sr-only",id:"partners-film-caption"},tr?
-      "1976’dan 2026’ya değişen otomobil farları ve araçlar, Delta Oto Aksamı’nın yedek parça sektöründeki 50 yılını anlatıyor." :
-      "Headlamps and cars from 1976 and 2026 illustrate Delta Oto Aksamı’s 50 years in the automotive aftermarket."));
+      "1976’dan 2026’ya değişen otomobil farları ve araçlar, Delta Oto Aksamı’nın yedek parça sektöründeki 50 yılını anlatıyor. 50+ Yıldır Dünyanın Parçası Aynı Çatı Altında." :
+      "Headlamps and cars from 1976 and 2026 illustrate Delta Oto Aksamı’s 50 years in the automotive aftermarket. For over 50 years, parts from around the world under one roof."));
 }
 
 // Use the visible viewport, which can shrink independently of the page on mobile.
@@ -220,50 +220,40 @@ function BrandSearch({lang}) {
   );
 }
 
-const introductions = {
-  tr:{
-    oes:["Yedek Parça Bayiliklerimiz","OPAR, Tofaş’ın yedek parça markasıdır. Stellantis’in çok markalı dağıtım ağı DISTRIGO, hem yetkili hem de bağımsız servislere yedek parça sağlar."],
-    iam:["Bağımsız Yenileme Pazarı","Parça üreticilerinin kendi markalarıyla sunduğu ürünleri dağıtıyoruz. Marka logolarından ürün gruplarına ulaşabilirsiniz."]
-  },
-  en:{
-    oes:["Parts Dealerships","OPAR is Tofaş’s spare parts brand. DISTRIGO, Stellantis’s multi-brand distribution network, supplies parts to both authorised and independent repairers."],
-    iam:["Independent Aftermarket","We distribute parts sold under manufacturers’ own brands. Select a logo to see the product groups we carry."]
-  }
+const partnerNotes = {
+  groupauto:["GROUPAUTO Türkiye aracılığıyla uluslararası parça üreticileriyle çalışıyoruz.",
+    "We work with international parts manufacturers through GROUPAUTO Türkiye."],
+  opar:["Tofaş’ın OPAR markalı Fiat yedek parçalarını Ege Bölgesi’ne dağıtıyoruz.",
+    "We distribute OPAR parts for Fiat vehicles across the Aegean region."],
+  distrigo:["Stellantis markalarının orijinal parçalarını İzmir Dağıtım Merkezimizden sevk ediyoruz.",
+    "We dispatch genuine parts for Stellantis brands from our İzmir distribution centre."]
 };
-function intro(id,lang) {
-  const [title,description]=introductions[lang][id];
-  return h("div",{className:"channel-copy"},
-    h("p",{className:"channel-term"},h("strong",null,id.toUpperCase()),
-      !(lang==="en"&&id==="iam")&&h("span",{lang:"en"},id==="oes"?"Original Equipment Service":"Independent Aftermarket")),
-    h("h2",{id:id+"-heading"},title),
-    id==="iam"&&h(BrandSearch,{lang}),
-    h("p",{className:"channel-explainer"},description));
-}
-
-function Dealerships({lang}){
+function Partnerships({lang}){
   const tr=lang==="tr";
-  return h("div",{className:"dealer-pair"},
-    networks.map(n=>h("article",{id:n.id,key:n.id},
-      h("a",{href:profile(n.id,lang)},
-        h("div",{className:"dealer-mark"},h("img",{src:n.logo,alt:n.name})),
-        h("h3",null,n.id==="opar"?(tr?"Ege Bölge Bayiliği":"Aegean Regional Dealership"):
-          (tr?"Stellantis Yedek Parça Bayiliği":"Stellantis Parts Dealership")),
-        h("span",{"aria-hidden":true},h(External,{size:18}))))));
+  const tile=partner=>h(PartnerTile,{key:partner.id,partner,lang,detail:partnerNotes[partner.id][tr?0:1]});
+  const group=(code,name,items,id)=>h("div",{className:"partner-group",id},
+    h("p",{className:"channel-term"},h("strong",null,code),h("span",{lang:"en"},name)),
+    h("div",{className:"membership-grid"},items.map(tile)));
+  return h("section",{id:"ortakliklar","aria-labelledby":"partnership-heading"},
+    h("div",{className:"strategic-inner"},
+      h("h2",{id:"partnership-heading"},tr?"Stratejik İş Birliklerimiz":"Strategic Partnerships"),
+      h("div",{className:"strategic-groups"},
+        group("ITG","International Trading Group",strategicPartners.filter(p=>p.id==="groupauto")),
+        group("OES","Original Equipment Service",strategicPartners.filter(p=>p.id!=="groupauto"),"orijinal-parca"))));
 }
-
 function ChannelDirectory({lang,BrandWall}){
   const tr=lang==="tr";
   return h("div",{id:"kanallar",className:"partner-channels"},
-    h("div",{className:"directory-network"},
-      h("a",{href:profile("groupauto",lang)},
-        h("img",{src:"/images/groupauto-turkiye-logo-color.webp",alt:"GROUPAUTO Türkiye",loading:"lazy"}),
-        h("span",null,tr?"GROUPAUTO Türkiye iş ortağı olarak uluslararası yedek parça dağıtım ağında yer alıyoruz.":"As a GROUPAUTO Türkiye partner, we are part of an international parts distribution network."),
-        h(External,{size:19,"aria-hidden":true}))),
-    h("section",{id:"orijinal-parca","aria-labelledby":"oes-heading"},
-      h("div",null,intro("oes",lang),h(Dealerships,{lang}))),
+    h(Partnerships,{lang}),
     h("section",{id:"tedarikci-markalar","aria-labelledby":"iam-heading"},
       h("div",{className:"iam-inner"},
-        intro("iam",lang),
+        h("div",{className:"channel-copy"},
+          h("p",{className:"channel-term"},h("strong",null,"IAM"),tr&&h("span",{lang:"en"},"Independent Aftermarket")),
+          h("h2",{id:"iam-heading"},tr?"Bağımsız Yenileme Pazarı":"Independent Aftermarket"),
+          h(BrandSearch,{lang}),
+          h("p",{className:"channel-explainer"},tr?
+            "Parça üreticilerinin kendi markalarıyla sunduğu ürünleri dağıtıyoruz. Marka logolarından ürün gruplarına ulaşabilirsiniz.":
+            "We distribute parts sold under manufacturers’ own brands. Select a logo to see the product groups we carry.")),
         h(BrandWall,{label:tr?"Global Markalar":"Global Brands",brands:catalogue.filter(b=>b.origin==="global")}),
         h(BrandWall,{label:tr?"Yerli Markalar":"Turkish Brands",brands:catalogue.filter(b=>b.origin==="yerli")})
       )));

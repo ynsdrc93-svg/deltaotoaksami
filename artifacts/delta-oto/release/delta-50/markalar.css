@@ -3,12 +3,9 @@
  --inset:clamp(1.25rem,4vw,2rem)
 }
 .directory-study .directory-original,
-.directory-study:not(.partners-12) #orijinal-parca h2+p,
 .directory-study #tedarikci-markalar .do-grid-bg,
 .directory-study:not(.partners-12) #tedarikci-markalar h2+p,
 .directory-study #neden-delta .benefit-heading>:not(h2){display:none}
-/* The network follows the film, and search belongs to the brand directory. */
-.partners-12 .directory-network{padding-block:clamp(1.4rem,2.8vw,2.25rem)}
 .partners-12 .iam-inner>.channel-copy{
  position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(15rem,24vw,20rem);
  align-items:center;column-gap:clamp(1.5rem,4vw,4rem)
@@ -78,38 +75,11 @@
  .partners-12 .iam-inner .channel-term{font-size:.775rem;gap:.42rem}
  .partners-12 .iam-inner .channel-term span{padding-left:.42rem}
 }
-.directory-study #orijinal-parca{background:#f3f6fb;border:0;border-bottom:1px solid var(--rule)}
-.directory-study #orijinal-parca>div{
- display:grid;align-items:center;grid-template-columns:27% 1fr;grid-template-rows:auto auto;
- padding:clamp(1.75rem,2.5vw,2.8rem) var(--inset)
-}
-.directory-study #orijinal-parca>div>p:first-child{align-self:end;margin:0 0 .45rem}
-.directory-study #orijinal-parca h2,
 .directory-study #tedarikci-markalar h2,
 .directory-study #neden-delta h2{
  font-size:clamp(1.6rem,2.1vw,2rem);line-height:1.13;letter-spacing:-.042em;
  color:var(--navy);font-weight:780
 }
-.directory-study #orijinal-parca h2{max-width:10em;align-self:start;padding-right:1rem}
-.directory-study #orijinal-parca>div>.grid{grid-column:2;grid-row:1/3;gap:1.1rem}
-.directory-study #orijinal-parca article a{
- display:flex;align-items:flex-start;flex-direction:column;position:relative;
- padding:1.32rem clamp(1.2rem,1.85vw,1.95rem) 1.18rem;
- border-radius:.75rem;border:1px solid #d9e1ee;transition:transform .2s,border-color .2s
-}
-.directory-study #orijinal-parca article a:is(:hover,:focus-visible){
- border-color:#8ba6d9;transform:translateY(-2px)
-}
-.directory-study #orijinal-parca article a>div{height:2.5rem;margin:0 0 .9rem}
-.directory-study #orijinal-parca article img{max-width:none;height:2.4rem;max-height:none}
-.directory-study #orijinal-parca article img[alt="DISTRIGO"]{height:2.06rem}
-.directory-study #orijinal-parca article h3{
- font-size:clamp(.9rem,1.1vw,1rem);font-weight:560;color:#243854;line-height:1.35;margin:0
-}
-.directory-study #orijinal-parca article a>span{
- position:absolute;top:1rem;right:1.16rem;font-size:0;padding:0;border:0;color:#22448d
-}
-.directory-study #orijinal-parca article a>span svg{width:1.25rem;height:1.25rem}
 .directory-study #tedarikci-markalar{background:white;border:0;padding:clamp(1.85rem,2.4vw,2.8rem) 0}
 .directory-study #tedarikci-markalar>div.relative{padding-inline:var(--inset)}
 .directory-study #tedarikci-markalar>div.relative>div:first-child{margin:0 0 1.12rem}
@@ -134,23 +104,10 @@
  .directory-study #neden-delta .benefit-tools{margin-top:-2.65rem;margin-bottom:1.9rem}
 }
 @media(max-width:1023px){
- .directory-study #orijinal-parca>div{display:block}
- .directory-study #orijinal-parca h2{max-width:none;margin:0 0 1.1rem}
- .directory-study #orijinal-parca>div>.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .directory-study #tedarikci-markalar .grid{grid-template-columns:repeat(5,minmax(0,1fr))}
 }
 @media(max-width:700px){
- .directory-study #orijinal-parca>div>.grid{gap:.66rem}
- .directory-study #orijinal-parca>div{padding-block:1.45rem 1.55rem}
- .directory-study #orijinal-parca>div>p:first-child{margin:0 0 .32rem;font-size:.65rem}
- .directory-study #orijinal-parca article a{padding:1rem .8rem .92rem;border-radius:.56rem}
- .directory-study #orijinal-parca article a>div{height:1.6rem;margin:0 0 .8rem}
- .directory-study #orijinal-parca article img{height:1.57rem}
- .directory-study #orijinal-parca article img[alt="DISTRIGO"]{height:1.32rem}
- .directory-study #orijinal-parca article a>span{right:.65rem;top:.7rem}
- .directory-study #orijinal-parca article a>span svg{width:1rem;height:1rem}
- .directory-study #orijinal-parca article h3{font-size:.82rem;text-wrap:balance}
- .directory-study #orijinal-parca h2,.directory-study #tedarikci-markalar h2,.directory-study #neden-delta h2{font-size:clamp(1.25rem,5.6vw,1.62rem)}
+ .directory-study #tedarikci-markalar h2,.directory-study #neden-delta h2{font-size:clamp(1.25rem,5.6vw,1.62rem)}
  .directory-study #tedarikci-markalar{padding:1.4rem 0}
  .directory-study #tedarikci-markalar span.uppercase{font-size:.64rem;letter-spacing:.16em}
  .directory-study #tedarikci-markalar>div.relative>div:first-child{margin-bottom:1rem}

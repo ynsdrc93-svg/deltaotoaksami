@@ -1,7 +1,7 @@
 #spart.spart-ribbon .bearing-holder{display:contents}
 .partners-12{--pad:clamp(1.25rem,4vw,2rem);--ink:#10203a;--d-blue:#1c3b8b}
 .partners-12 .benefit-section{position:relative;padding:clamp(2.4rem,4.25vw,4rem) 0 clamp(2.5rem,4.4vw,4.35rem)}
-.partners-12 .why-intro,.partners-12 .partner-channels #orijinal-parca>div,.partners-12 .iam-inner{
+.partners-12 .why-intro,.partners-12 .iam-inner{
  max-width:80rem;padding-inline:var(--pad);margin-inline:auto
 }
 .partners-12 .why-intro{
@@ -35,38 +35,20 @@
 .partners-12 .channel-term{display:flex;align-items:center;gap:.75rem;margin-bottom:.7rem;font-size:.91rem;font-weight:520;color:#455a78}
 .partners-12 .channel-term strong{color:var(--d-blue);font-weight:790;letter-spacing:.1em}
 .partners-12 .channel-term span{padding-left:.75rem;border-left:1px solid #afbed4;line-height:1.05}
-.partners-12 .partner-channels h2,.partners-12 .product-families h2{font-size:clamp(1.65rem,2.4vw,2.08rem);font-weight:780;letter-spacing:-.042em;color:var(--ink);line-height:1.16}
-.partners-12 .partner-channels h2{margin:0!important;max-width:none!important;padding:0!important}
+.partners-12 #tedarikci-markalar h2,.partners-12 .product-families h2{font-size:clamp(1.65rem,2.4vw,2.08rem);font-weight:780;letter-spacing:-.042em;color:var(--ink);line-height:1.16}
+.partners-12 #tedarikci-markalar h2{margin:0!important;max-width:none!important;padding:0!important}
 .partners-12 .partner-channels .channel-copy .channel-explainer{display:block;max-width:47rem;margin:.86rem 0 0}
-.partners-12 .partner-channels #orijinal-parca{border-top:1px solid var(--rule)}
-.partners-12 .partner-channels #orijinal-parca>div{
- display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.48fr);grid-template-rows:auto;align-items:stretch;
- gap:clamp(2rem,5vw,5rem);padding-block:clamp(2.45rem,4vw,4.2rem)
-}
-.partners-12 .dealer-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,1.5vw,1.5rem)}
-.partners-12 #orijinal-parca .dealer-pair article a{
- display:flex;justify-content:center;align-items:flex-start;height:100%;background:white;padding:1.7rem 1.55rem;gap:1.5rem
-}
-.partners-12 #orijinal-parca .dealer-pair h3{font-weight:600;letter-spacing:-.025em;font-size:1.038rem;line-height:1.32;color:#162e54}
-.partners-12 #orijinal-parca .dealer-pair .dealer-mark{height:2.7rem;margin:0;display:flex;align-items:center;width:100%}
-.partners-12 #orijinal-parca .dealer-pair img{height:auto;max-height:2.6rem;width:8.6rem;max-width:80%}
-.partners-12 #orijinal-parca .dealer-pair img[alt=DISTRIGO]{width:10.5rem;max-height:2.3rem}
-.partners-12 #orijinal-parca .dealer-pair a:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
 .partners-12 .partner-channels #tedarikci-markalar{padding-block:clamp(2.5rem,4.6vw,4.75rem)}
 .partners-12 .iam-inner>div+div{margin-top:2.1rem}
 .partners-12 .iam-inner>div.do-reveal{opacity:1;transform:none}
 .partners-12 .iam-inner .grid{grid-template-columns:repeat(8,minmax(0,1fr))}
 .partners-12 .product-families h2{margin-bottom:1.8rem}
 @media(max-width:1150px){
- .partners-12 .partner-channels #orijinal-parca>div{grid-template-columns:1fr 1.45fr;gap:2.25rem}
- .partners-12 #orijinal-parca .dealer-pair article a{padding:1.5rem 1.2rem}
  .partners-12 .iam-inner .grid{grid-template-columns:repeat(6,minmax(0,1fr))}
  .why-text{padding-right:0}
  .partners-12 #neden-delta .benefit-tools{margin:1.2rem auto .75rem}
 }
 @media(max-width:950px){
- .partners-12 .partner-channels #orijinal-parca>div{display:block}
- .partners-12 .partner-channels .dealer-pair{margin-top:1.6rem}
  .partners-12 .iam-inner .grid{grid-template-columns:repeat(5,minmax(0,1fr))}
 }
 @media(max-width:720px){
@@ -77,35 +59,82 @@
  .why-text p{margin-top:.55rem}
  .partners-12 #neden-delta .benefit-tools{margin:.9rem auto .65rem}
  .partners-12 .iam-inner .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
- .partners-12 .dealer-pair{gap:.72rem}
- .partners-12 #orijinal-parca .dealer-pair article a{justify-content:start;padding:1.3rem 1rem;gap:1.1rem}
- .partners-12 #orijinal-parca .dealer-pair .dealer-mark{height:2.1rem}
- .partners-12 #orijinal-parca .dealer-pair img{max-width:84%;max-height:2.1rem;width:7.6rem}
- .partners-12 #orijinal-parca .dealer-pair img[alt=DISTRIGO]{max-height:1.72rem;width:8.7rem}
- .partners-12 .partner-channels #orijinal-parca>div,.partners-12 .partner-channels #tedarikci-markalar{padding-block:2rem}
+ .partners-12 .partner-channels #tedarikci-markalar{padding-block:2rem}
  .partners-12 .channel-term{font-size:.875rem;gap:.52rem;margin-bottom:.63rem}
  .partners-12 .channel-term span{padding-left:.52rem}
- .partners-12 .partner-channels h2,.partners-12 .product-families h2{font-size:clamp(1.28rem,5.8vw,1.65rem)}
+ .partners-12 #tedarikci-markalar h2,.partners-12 .product-families h2{font-size:clamp(1.28rem,5.8vw,1.65rem)}
 }
 @media(max-width:570px){
  .partners-12 #neden-delta .benefit-card{width:min(82vw,19.5rem);height:16rem}
  .partners-12 #neden-delta .benefit-card[data-open] .benefit-description p{padding-bottom:.8rem}
- .partners-12 #orijinal-parca .dealer-pair article a{padding:1.4rem .78rem 1rem;gap:.85rem}
- .partners-12 #orijinal-parca .dealer-pair h3{font-size:.925rem}
- .partners-12 #orijinal-parca .dealer-pair .dealer-mark{height:1.8rem}
- .partners-12 #orijinal-parca .dealer-pair img{width:5.85rem;max-height:1.8rem;max-width:85%}
- .partners-12 #orijinal-parca .dealer-pair img[alt=DISTRIGO]{width:7rem;max-height:1.38rem}
- .partners-12 #orijinal-parca .dealer-pair article a>span{right:.44rem;top:.48rem}
  .partners-12 .iam-inner .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
  .partners-12 .iam-inner>div+div{margin-top:1.55rem}
 }
 @media(max-width:365px){
- .partners-12 .dealer-pair{grid-template-columns:1fr}
- .partners-12 #orijinal-parca .dealer-pair article a{padding:1rem 1.1rem}
  .partners-12 .channel-term{font-size:.84rem}
 }
 
-/* A — open directory, with distinct dealership and aftermarket sections */
+/* Keep the network and dealership labels attached to their respective cards. */
+.partners-12 #ortakliklar{
+ --tile-gap:clamp(.6rem,1vw,1rem);
+ padding-block:clamp(2.4rem,4.35vw,4.3rem);scroll-margin-top:4.3rem
+}
+.strategic-inner{max-width:80rem;padding-inline:var(--pad);margin-inline:auto}
+.strategic-groups{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,calc((200% - var(--tile-gap)) / 3));
+ gap:var(--tile-gap);margin-top:clamp(1.55rem,2.4vw,2.15rem)
+}
+.partner-group{display:flex;flex-direction:column;min-width:0}
+#ortakliklar .partner-group .channel-term{
+ gap:.62rem;line-height:1.3;font-size:clamp(.8rem,1.15vw,.94rem);margin:0 0 1rem
+}
+#ortakliklar .partner-group .channel-term:after{
+ content:"";background:#cdd7e6;height:1px;flex:1;margin:0 .15rem 0 .4rem
+}
+#ortakliklar .partner-group .membership-grid{flex:1;gap:var(--tile-gap)}
+#ortakliklar .partner-group .membership-card{
+ flex:1 1 0;min-height:clamp(17.8rem,24.5vw,21rem);padding:clamp(1.2rem,2vw,1.85rem);
+ scroll-margin-top:8rem
+}
+#ortakliklar .partner-group .membership-card h3{min-height:2.52em}
+#ortakliklar .partner-group .membership-direction{bottom:1.9rem;right:1.28rem}
+#ortakliklar .partner-detail{
+ display:grid;grid-template-rows:0fr;color:#e3ecfb;opacity:0;max-width:calc(100% - 1.65rem);
+ transition:grid-template-rows .36s ease,opacity .28s ease,margin .36s;
+ font-size:clamp(.85rem,1.05vw,.95rem);line-height:1.45;letter-spacing:-.005em;text-wrap:pretty
+}
+#ortakliklar .partner-detail span{min-height:0;overflow:hidden}
+@media(hover:hover) and (min-width:980px){
+ #ortakliklar .partner-group .membership-card:before{
+  background:linear-gradient(180deg,#0411250a 0%,#03163419 30%,#041633b0 58%,#061530fa 100%);
+  transition:background-color .35s
+ }
+ #ortakliklar .partner-group .membership-card:is(:hover,:focus-visible):before{background-color:#06162d88}
+ #ortakliklar .partner-group .membership-card:is(:hover,:focus-visible) .partner-detail{
+  opacity:1;grid-template-rows:1fr;margin-top:.65rem
+ }
+}
+@media(min-width:761px) and (max-width:979px){
+ #ortakliklar .partner-group .channel-term{font-size:.77rem;gap:.42rem}
+ #ortakliklar .partner-group .channel-term:after{display:none}
+ #ortakliklar .partner-group .channel-term span{padding-left:.42rem}
+ #ortakliklar .partner-group .membership-card h3{min-height:3.78em}
+ #ortakliklar .partner-group .membership-direction{right:1rem;bottom:1.65rem;width:22px}
+}
+@media(max-width:760px){
+ .partners-12 #ortakliklar{padding-block:2rem}
+ .partners-12 #ortakliklar #partnership-heading{font-size:clamp(1.38rem,5.75vw,1.95rem)}
+ .strategic-groups{grid-template-columns:1fr;gap:1.65rem;margin-top:1.42rem}
+ #ortakliklar .partner-group .channel-term{font-size:.85rem;margin-bottom:.72rem}
+ #ortakliklar .partner-group .membership-card{
+  min-height:clamp(9.75rem,40vw,12.4rem);padding:1.25rem;flex:auto
+ }
+ #ortakliklar .partner-group .membership-direction{bottom:1.2rem;right:1rem}
+}
+@media(prefers-reduced-motion:reduce){
+ #ortakliklar .partner-group .membership-card:before,#ortakliklar .partner-detail{transition:none}
+}
+
 .partners-12 #neden-delta .why-label{
  color:var(--d-blue);letter-spacing:.19em;text-transform:uppercase;font-size:.754rem;line-height:1.4;font-weight:730;margin:0 0 .52rem
 }
@@ -128,15 +157,6 @@
  inset:50% 0 0;background-position:center bottom
 }
 .partners-12 #neden-delta .benefit-card[data-topic=check][data-open] img{object-position:50% 56%}
-.partners-12 .partner-channels #orijinal-parca{
- background:linear-gradient(112deg,#081b3f,#102e65);border:0;color:#fff
-}
-.partners-12 #orijinal-parca .channel-copy{align-self:center}
-.partners-12 .partner-channels #orijinal-parca :is(h2,.channel-term strong){color:white}
-.partners-12 #orijinal-parca .channel-term{color:#b9d1ff}
-.partners-12 #orijinal-parca .channel-term span{border-color:#647da9}
-.partners-12 #orijinal-parca .channel-explainer{color:#dbe7ff}
-.partners-12 #orijinal-parca .dealer-pair article a:focus-visible{outline:3px solid #a3d3ff}
 .partners-12 #spart+section{padding:0}
 .partners-12 #spart+section>div.relative{
  min-height:clamp(8.6rem,10.65vw,10.5rem);padding:1.9rem var(--pad);
