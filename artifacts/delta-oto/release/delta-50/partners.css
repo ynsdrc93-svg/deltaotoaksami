@@ -168,21 +168,13 @@
  .partners-12 .brand-ribbons #spart+section h2{font-size:clamp(1rem,4.65vw,1.21rem)}
 }
 
-.partners-film{position:relative;width:100%;margin:0;background:#fff;scroll-margin-top:5rem}
-.partners-film video{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:contain}
-.partners-film button{
- position:absolute;inset:auto clamp(.4rem,1.75vw,2rem) clamp(.4rem,1.75vw,2rem) auto;
- display:grid;place-items:center;cursor:pointer;width:44px;height:44px;
- background-color:#071932b8;color:#fff;border:1px solid #ffffff70;border-radius:100%;
- transition:background-color .2s
+.partners-film{position:relative;width:100%;margin:0;background:#030406;scroll-margin-top:5rem}
+.partners-film video{
+ display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:contain;
+ background:transparent;pointer-events:none
 }
-.partners-film button:is(:hover,:focus-visible){background:#1b3a8f}
-.partners-film button:focus-visible{outline:2px solid white;box-shadow:0 0 0 5px #163884}
-@media(max-width:600px){
- .partners-film button{bottom:0;right:0;background:none;border:0}
- .partners-film button:before{content:"";position:absolute;inset:7px;background:#0a2042cc;border-radius:50%;border:1px solid #ffffff80}
- .partners-film button svg{position:relative;width:15px;height:15px}
-}
+.partners-film video::-webkit-media-controls-start-playback-button{display:none!important}
+.partners-film video::-webkit-media-controls{display:none!important}
 
 /* The page opens with the anniversary film. */
 .partners-12 .why-intro{display:block}
