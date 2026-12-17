@@ -7,7 +7,7 @@ const { useRef, useEffect, useState } = React;
 export const isArchived = () => false;
 
 for (const name of ["markalar", "tedarik", "partners"]) {
-  const href = "/delta-50/" + name + ".css?v=26";
+  const href = "/delta-50/" + name + ".css?v=27";
   if (document.querySelector('link[href="' + href + '"]')) continue;
   const link = document.createElement("link");
   link.rel = "stylesheet";
@@ -64,8 +64,25 @@ function Why({lang,CardRail}) {
 
 const catalogue = brands.filter(b=>!["opar","spart","distrigo"].includes(b.slug));
 const normalize = s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replaceAll("ı","i").replace(/[^a-z0-9]/g,"");
-const options = [{slug:"groupauto",name:"GROUPAUTO Türkiye"},...networks.map(n=>({name:n.name,slug:n.id})),...catalogue,{slug:"spart",name:"SPART"}]
-  .map(b=>({name:b.name,slug:b.slug,key:normalize(b.name)}));
+const options = [
+  {slug:"groupauto",name:"GROUPAUTO Türkiye",logo:"/images/groupauto-turkiye-logo-color.webp"},
+  ...networks.map(n=>({name:n.name,slug:n.id,logo:n.logo})),
+  ...catalogue.map(b=>({name:b.name,slug:b.slug,logo:b.hasVerifiedLogo?`/images/brands/${b.slug}.${b.logoFormat??"png"}`:null})),
+  {slug:"spart",name:"SPART",logo:"/images/spart-logo.png"}
+].map(item=>({...item,key:normalize(item.name)}));
+
+function SectionLinks({tr}) {
+  const links=[
+    ["orijinal-parca",tr?"Bayilikler":"Dealerships"],
+    ["tedarikci-markalar",tr?"Markalar":"Brands"],
+    ["urun-gruplari",tr?"Ürün Grupları":"Product Groups"]
+  ];
+  return h("nav",{className:"directory-links","aria-label":tr?"Sayfadaki bölümler":"On this page"},
+    links.map(([id,title])=>h("a",{key:id,href:"#"+id},title,
+      h("svg",{width:14,height:14,viewBox:"0 0 16 16",fill:"none",stroke:"currentColor",strokeWidth:1.45,strokeLinecap:"round",strokeLinejoin:"round","aria-hidden":true},
+        h("path",{d:"M3 3l9.5 9.5m-8 0h8v-8"})))));
+}
+
 // The two headlamps and the timeline occupy the full 3:1 frame.
 function AnniversaryFilm({lang}) {
   const film = useRef(null);
@@ -95,6 +112,39 @@ function AnniversaryFilm({lang}) {
       "Headlamps and cars from 1976 and 2026 illustrate Delta Oto Aksamı’s 50 years in the automotive aftermarket."));
 }
 
+// Use the visible viewport, which can shrink independently of the page on mobile.
+function useResultPlacement(field,active) {
+  const list=useRef(null);
+  React.useLayoutEffect(()=>{
+    if(!active)return;
+    const viewport=window.visualViewport;
+    const menu=list.current;
+    function place(){
+      const box=field.current.getBoundingClientRect();
+      const top=viewport?.offsetTop||0;
+      const header=document.querySelector(".partners-12 > header");
+      const above=box.top-Math.max(top,header?.getBoundingClientRect().bottom||0)-14;
+      const below=top+(viewport?.height||window.innerHeight)-box.bottom-14;
+      const up=below<268&&above>below;
+      menu.toggleAttribute("data-above",up);
+      menu.style.setProperty("--room",Math.max(54,up?above:below)+"px");
+    }
+    place();
+    const targets=[window,viewport].filter(Boolean);
+    for(const target of targets){
+      target.addEventListener("resize",place);
+      target.addEventListener("scroll",place,{passive:true});
+    }
+    return ()=>{
+      for(const target of targets){
+        target.removeEventListener("resize",place);
+        target.removeEventListener("scroll",place);
+      }
+    };
+  },[active,field]);
+  return list;
+}
+
 function PartnerHero({lang}) {
   const tr = lang==="tr";
   const [query,setQuery]=useState("");
@@ -122,7 +172,8 @@ function PartnerHero({lang}) {
   const term=normalize(query);
   const matches=term?options.filter(item=>item.key.includes(term))
     .sort((a,b)=>Number(b.key.startsWith(term))-Number(a.key.startsWith(term))||a.name.localeCompare(b.name,lang)):[];
-  const open=!!term&&editing;
+  const open=!!query.trim()&&editing;
+  const results=useResultPlacement(field,open);
   const label=tr?"Marka ara":"Search brands";
   function activate(item) {
     if(!item)return;
@@ -138,7 +189,12 @@ function PartnerHero({lang}) {
     btn.click();
   }
   const keyboard=event=>{
-    if(event.key==="Escape"){setEditing(false);select(-1);return}
+    if(event.key==="Escape"){
+      event.preventDefault();
+      setQuery("");select(-1);
+      if(window.matchMedia("(max-width: 700px)").matches){setEditing(false);field.current.blur()}
+      return;
+    }
     if(!term||!matches.length)return;
     if(event.key==="Enter" && open){event.preventDefault();activate(matches[Math.max(0,selected)]);return;}
     if(!["ArrowDown","ArrowUp"].includes(event.key))return;
@@ -149,20 +205,32 @@ function PartnerHero({lang}) {
   };
   return h("section",{className:"directory-hero","aria-labelledby":"directory-title"},
     h(AnniversaryFilm,{lang}),
-    h("div",{className:"directory-inner"},
+    h("div",{className:"directory-inner",lang,"data-searching":editing||undefined},
       h("h1",{id:"directory-title"},tr?"İş Ortaklarımız":"Our Partners"),
+      h(SectionLinks,{tr}),
       h("p",{id:"brand-search-instructions",className:"sr-only"},tr?"Ürün gruplarını incelemek için marka adıyla arayın.":"Search by brand to explore the parts we carry."),
-      h("div",{className:"directory-lookup"},
+      h("div",{className:"directory-lookup","data-editing":editing||undefined,
+        onBlur:ev=>{if(!ev.currentTarget.contains(ev.relatedTarget)){setEditing(false);select(-1)}}},
         h("svg",{width:21,height:21,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:1.8,strokeLinecap:"round","aria-hidden":true},
           h("circle",{cx:10.5,cy:10.5,r:6.9}),h("path",{d:"m16 16 5 5"})),
         h("input",{ref:field,type:"search",role:"combobox","aria-label":label,"aria-describedby":"brand-search-instructions","aria-controls":"directory-results","aria-autocomplete":"list",
           "aria-activedescendant":open&&selected>=0?"partner-choice-"+selected:undefined,"aria-expanded":open,
           placeholder:label,autoComplete:"off",spellCheck:false,value:query,onKeyDown:keyboard,
-          onFocus:()=>setEditing(true),onClick:()=>setEditing(true),onBlur:()=>{setEditing(false);select(-1)},
+          onFocus:()=>setEditing(true),onClick:()=>setEditing(true),enterKeyHint:"search",
           onChange:ev=>{select(-1);setQuery(ev.target.value);setEditing(true)}}),
-        h("div",{id:"directory-results",role:"listbox","aria-label":tr?"Eşleşen markalar":"Brand results",hidden:!open},
-          matches.length?matches.map((item,i)=>h("div",{key:item.slug,id:"partner-choice-"+i,role:"option","aria-selected":i===selected,
-            onMouseDown:ev=>ev.preventDefault(),onClick:()=>activate(item)},item.name)):(tr?"Eşleşen marka bulunamadı.":"No matching brands.")),
+        h("button",{type:"button",className:"directory-clear","aria-label":query?(tr?"Aramayı temizle":"Clear search"):(tr?"Aramayı kapat":"Close search"),
+          onMouseDown:ev=>ev.preventDefault(),onClick:ev=>{
+            if(query){setQuery("");select(-1);field.current.focus()}
+            else{setEditing(false);field.current.blur();ev.currentTarget.blur()}
+          }},
+          h("svg",{width:17,height:17,viewBox:"0 0 20 20",fill:"none",stroke:"currentColor",strokeWidth:1.7,strokeLinecap:"round","aria-hidden":true},
+            h("path",{d:"M4 4l12 12M16 4L4 16"}))),
+        h("div",{ref:results,id:"directory-results",role:"listbox","aria-label":tr?"Eşleşen markalar":"Brand results",hidden:!open},
+          open&&(matches.length?matches.map((item,i)=>h("div",{key:item.slug,id:"partner-choice-"+i,role:"option","aria-selected":i===selected,
+            onMouseDown:ev=>ev.preventDefault(),onClick:()=>activate(item)},
+            h("span",{className:"directory-mark","aria-hidden":true},item.logo&&h("img",{src:item.logo,alt:"",loading:"lazy",onError:ev=>{ev.currentTarget.hidden=true}})),
+            h("span",null,item.name),
+            h(External,{size:16,"aria-hidden":true}))):h("div",{className:"directory-empty",role:"presentation"},tr?"Eşleşen marka bulunamadı.":"No matching brands."))),
         h("span",{role:"status",className:"sr-only"},open?matches.length+(tr?" marka bulundu.":" results."):"")
       )
     ));
@@ -223,7 +291,7 @@ export function Partners({lang,Header,Footer,CardRail,BrandWall,catalog,orderPan
       h(PartnerHero,{lang}),
       h(Why,{lang,CardRail}),
       h(ChannelDirectory,{lang,BrandWall}),
-      h("div",{className:"product-families"},catalog),
+      h("div",{id:"urun-gruplari",className:"product-families"},catalog),
       h("div",{className:"brand-ribbons"},h(SpartRibbon,{lang}),orderPanel)
     ),
     h(Footer));
