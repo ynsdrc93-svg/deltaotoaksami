@@ -1,0 +1,105 @@
+/* The three profiles deliberately share type, spacing and picture alignment. */
+.partnership-profile[data-partner] {
+  --profile-ink: #102443;
+  --profile-brand: #183d91;
+  --profile-rule: #d9e2ee;
+  --profile-gap: clamp(1.75rem,5vw,4.5rem);
+  color: var(--profile-ink);
+}
+.partnership-profile .profile-cover[data-brand],
+.partnership-profile .profile-editorial {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.06fr);
+  gap: var(--profile-gap);
+  align-items: center;
+}
+.partnership-profile .profile-cover h1 {
+  font-size: clamp(2.1rem,4.05vw,3.55rem);
+  line-height: 1.07;
+  letter-spacing: -.048em;
+  font-weight: 755;
+  text-wrap: balance;
+  max-width: 21ch;
+}
+.partnership-profile .profile-cover p,
+.partnership-profile .profile-editorial p {
+  color: #405570;
+  text-wrap: pretty;
+  line-height: 1.65;
+  font-size: clamp(1rem,1.15vw,1.085rem);
+}
+.partnership-profile .profile-cover .profile-mark {
+  height: clamp(2.2rem,3.15vw,2.75rem);
+  margin-bottom: clamp(1.2rem,2.1vw,1.75rem);
+}
+.partnership-profile .profile-mark[data-brand="opar"] { height: 3.15rem }
+.partnership-profile .profile-cover figure img { aspect-ratio: 16/9; border-radius: .75rem }
+.partnership-profile .profile-contact { gap: .7rem }
+.partnership-profile a:focus-visible,
+.partnership-profile summary:focus-visible { outline: 3px solid #215193; outline-offset: 4px }
+.partnership-profile .profile-information { max-width: none; padding-block: clamp(2rem,4vw,3.25rem) }
+.partnership-profile .profile-information h2 { text-wrap: balance; line-height: 1.15; font-size: clamp(1.6rem,2.25vw,2.05rem) }
+.partnership-profile .profile-references {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 1.3rem;
+  margin-top: .75rem;
+}
+.partnership-profile .profile-references a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: .25rem;
+  font-size: .89rem;
+  font-weight: 650;
+  color: var(--profile-brand);
+}
+.partnership-profile .profile-references a:hover { text-decoration: underline; text-underline-offset: .27em }
+.partnership-profile .network-stats { grid-template-columns: .72fr .9fr 1.32fr; margin: 0 }
+.partnership-profile .network-stats dd { font-size: clamp(2rem,3.95vw,3.5rem); letter-spacing: -.05em; font-variant-numeric: tabular-nums }
+.partnership-profile .network-stats dt { margin-top: .15rem }
+.partnership-profile .profile-records { border-top: 2px solid var(--profile-brand) }
+.partnership-profile .profile-records div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: .85rem;
+  border-bottom: 1px solid var(--profile-rule);
+}
+.partnership-profile .profile-records dt { color: #475c79; font-size: .94rem }
+.partnership-profile .profile-records dd { font-weight: 650; text-align: right; letter-spacing: -.02em }
+.partnership-profile .profile-makes h3 { font-weight: 550; color: #465c77; font-size: .94rem; line-height: 1.5; text-wrap: pretty }
+.partnership-profile .profile-makes ul {
+  margin-top: .8rem;
+  border-top: 2px solid var(--profile-brand);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 1.25rem;
+}
+.partnership-profile .profile-makes li {
+  font-weight: 660;
+  font-size: clamp(.94rem,1.35vw,1.16rem);
+  padding: .8rem 0;
+  letter-spacing: -.02em;
+  border-bottom: 1px solid var(--profile-rule);
+}
+.partnership-profile .profile-history { max-width: none; margin-top: 1.75rem; padding-block: 0 }
+.partnership-profile .profile-history summary { padding-block: 1.1rem; font-size: 1.08rem; letter-spacing: -.015em }
+.partnership-profile .profile-history summary::marker { color: var(--profile-brand) }
+.partnership-profile .profile-history ol { margin: 0 }
+.partnership-profile .profile-history li { padding-block: 1.25rem; grid-template-columns: clamp(3rem,8vw,6.8rem) minmax(0,1fr) }
+.partnership-profile .profile-return { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: center; justify-content: space-between }
+.partnership-profile .profile-channels { margin: 0 }
+.partnership-profile .profile-channels a { width: 2.75rem; padding: 0; border-radius: 50%; background: #fff }
+.partnership-profile .profile-channels a:hover { background: #eef3fc }
+@media(max-width: 835px) {
+  .partnership-profile .profile-cover[data-brand],
+  .partnership-profile .profile-editorial { grid-template-columns: minmax(0,1fr); gap: 1.55rem }
+  .partnership-profile .profile-cover h1 { font-size: clamp(1.92rem,7vw,2.65rem); max-width: 23ch }
+  .partnership-profile .profile-cover .profile-mark[data-brand="opar"] { height: 2.65rem }
+  .partnership-profile .network-stats dd { font-size: clamp(1.7rem,7.75vw,3.1rem) }
+  .partnership-profile .profile-history { margin-top: 2rem }
+  .partnership-profile .profile-cover { padding-block: 2.25rem 1.75rem }
+}

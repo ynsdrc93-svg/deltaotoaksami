@@ -111,13 +111,80 @@ a[href^="https://b2b.parcabul.com.tr/"]:has(img) img,
  .module-heading > p:first-child{letter-spacing:.13em;font-size:.67rem}
 }
 
-/* Homepage membership links have one logo and one heading per brand. */
-#ortakliklar .membership-grid{grid-template-rows:auto auto}
-#ortakliklar .membership-card{grid-row:span 2}
-#ortakliklar .membership-card h3{text-wrap:balance}
-@media (max-width:740px){
-  #ortakliklar .membership-grid{grid-template-rows:none}
-  #ortakliklar .membership-card{grid-row:auto;grid-template-rows:auto auto}
+.home-parts{background:#172f6b;padding-block:clamp(3.25rem,5vw,5rem)}
+.home-parts .parts-intro{
+ color:#e0e8f8;max-width:43rem;font-size:clamp(1rem,1.25vw,1.1rem);
+ line-height:1.6;letter-spacing:-.01em;text-wrap:pretty
+}
+.home-parts .module-heading>p{color:#b6ceff}
+.home-parts .module-heading>h2,#partnership-heading{
+ font-size:clamp(1.9rem,3.25vw,2.8rem);font-weight:750;letter-spacing:-.04em;line-height:1.13
+}
+.home-parts .do-brand-ticker img,.home-parts .do-brand-ticker-reverse img{
+ object-fit:contain;max-width:88%;max-height:2.35rem
+}
+#ortakliklar{background:#f2f5fa;color:#10203a;padding-block:clamp(3.25rem,5.15vw,5.25rem)}
+#ortakliklar .module-heading{align-items:center;margin-bottom:clamp(1.6rem,2.7vw,2.5rem)}
+#ortakliklar .membership-grid{
+ background:transparent;grid-template: auto/repeat(3,minmax(0,1fr));
+ gap:clamp(.75rem,1.5vw,1.45rem);overflow:visible;border:none;border-radius:0
+}
+#ortakliklar .membership-card{
+ grid-row:auto;grid-template-rows:4rem auto;justify-items:center;align-content:center;
+ row-gap:clamp(1rem,1.5vw,1.35rem);align-items:center;text-align:center;
+ background:#fff;color:#203653;border:1px solid #dce4f0;border-radius:14px;
+ padding:clamp(1.55rem,2.7vw,2.55rem) .85rem;box-shadow:0 3px 7px #10203a04;
+ transition:border-color .18s,box-shadow .18s,color .18s
+}
+#ortakliklar .membership-logos{
+ display:grid;place-items:center;position:static;align-self:center;
+ width:100%;height:100%;margin:0
+}
+#ortakliklar .membership-logos img{display:block;width:var(--brand-width);max-width:88%;max-height:100%;object-fit:contain}
+#ortakliklar [data-brand=groupauto]{--brand-width:clamp(10rem,15.3vw,13.25rem)}
+#ortakliklar [data-brand=opar]{--brand-width:clamp(6.6rem,9.6vw,8.6rem)}
+#ortakliklar [data-brand=distrigo]{--brand-width:clamp(8.2rem,12.3vw,10.9rem)}
+#ortakliklar .membership-card h3{
+ font-size:clamp(.98rem,1.33vw,1.14rem);letter-spacing:-.022em;line-height:1.35;
+ font-weight:560;text-wrap:balance;max-width:100%;align-self:center
+}
+#ortakliklar .membership-card:is(:hover,:focus-visible){
+ border-color:#8faadf;box-shadow:0 10px 24px #102f6610;color:#173f95
+}
+#ortakliklar .membership-card:focus-visible{outline:3px solid #2752ac;outline-offset:3px}
+#kariyer-platformlari .career-site-icon{border-radius:6px;display:block}
+#kariyer-platformlari div:has(>.career-site-icon){background:#f7effb}
+.directory-network{max-width:80rem;margin:auto;padding:0 var(--pad) 2.25rem}
+.directory-network a{
+ display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(1.25rem,3vw,3.5rem);
+ color:#304867;letter-spacing:-.01em;line-height:1.55;border:1px solid #dce4f0;
+ border-radius:.85rem;padding:1.6rem clamp(1.25rem,3vw,2.5rem)
+}
+.directory-network a:is(:focus-visible,:hover){border-color:#8faadf;color:#173f95}
+.directory-network img{width:11rem;height:auto}
+@media(min-width:741px) and (max-width:1120px){
+ #ortakliklar .membership-card{grid-template-rows:3.6rem 2.8rem;row-gap:.9rem}
+}
+@media(max-width:740px){
+ #ortakliklar .membership-grid{grid-template-columns:1fr;gap:.8rem}
+ #ortakliklar .membership-card{
+  grid-template:1fr / 41% 1fr;gap:1rem;min-height:6.3rem;
+  text-align:left;padding:.95rem .85rem .95rem .6rem;border-radius:11px
+ }
+ #ortakliklar .membership-card h3{width:100%;font-size:clamp(.93rem,3.65vw,1.08rem);text-wrap:pretty}
+ #ortakliklar .membership-logos{height:3rem}
+ #ortakliklar [data-brand=groupauto]{--brand-width:9.4rem}
+ #ortakliklar [data-brand=opar]{--brand-width:min(23vw,6.25rem)}
+ #ortakliklar [data-brand=distrigo]{--brand-width:min(27vw,7.5rem)}
+ .directory-network a{grid-template-columns:1fr auto;gap:1rem}
+ .directory-network a span{grid-area:2/1/auto/-1}
+ .home-parts .module-heading>h2{font-size:clamp(1.7rem,6.65vw,2.3rem)}
+ #ortakliklar .module-heading #partnership-heading{font-size:clamp(1.35rem,5.75vw,1.86rem);text-wrap:balance}
+ .home-parts .parts-intro{font-size:.97rem}
+ .home-parts .module-heading p{line-height:1.5}
+}
+@media(prefers-reduced-motion:reduce){
+ #ortakliklar .membership-card{transition:none}
 }
 #yan-haklar,#depolar{scroll-margin-top:5rem}
 /* The road photograph keeps the van on the right, clear of the heading. */
@@ -139,7 +206,7 @@ a[href^="https://b2b.parcabul.com.tr/"]:has(img) img,
  .route-mobile-photo{
   display:block;width:calc(100% + 3rem);margin:-.25rem -1.5rem 1rem;
   height:clamp(164px,49vw,268px);
-  background:url('/images/v21/delta-yolda.webp') 78% 48%/cover no-repeat;
+  background:url('/images/v22/delta-yolda.webp') 78% 48%/cover no-repeat;
   mask-image:linear-gradient(transparent,#000 14%,#000 85%,transparent)
  }
  .route-hero h1{font-size:clamp(1.36rem,7vw,2.75rem)}

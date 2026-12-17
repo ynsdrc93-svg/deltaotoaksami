@@ -7,7 +7,7 @@ const { useRef, useEffect, useState } = React;
 export const isArchived = () => false;
 
 for (const name of ["markalar", "tedarik", "partners"]) {
-  const href = "/delta-50/" + name + ".css?v=20";
+  const href = "/delta-50/" + name + ".css?v=22";
   if (document.querySelector('link[href="' + href + '"]')) continue;
   const link = document.createElement("link");
   link.rel = "stylesheet";
@@ -67,7 +67,7 @@ function Why({lang,CardRail}) {
 
 const catalogue = brands.filter(b=>!["opar","spart","distrigo"].includes(b.slug));
 const normalize = s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replaceAll("ı","i").replace(/[^a-z0-9]/g,"");
-const options = [...networks.map(n=>({name:n.name,slug:n.id})),...catalogue,{slug:"spart",name:"SPART"}]
+const options = [{slug:"groupauto",name:"GROUPAUTO Türkiye"},...networks.map(n=>({name:n.name,slug:n.id})),...catalogue,{slug:"spart",name:"SPART"}]
   .map(b=>({name:b.name,slug:b.slug,key:normalize(b.name)}));
 function PartnerHero({lang}) {
   const tr = lang==="tr";
@@ -104,7 +104,7 @@ function PartnerHero({lang}) {
     setQuery("");
     select(-1);
     if(item.slug==="spart") return location.assign(spartURL);
-    if(networks.some(n=>n.id===item.slug))return location.assign(profile(item.slug,lang));
+    if(item.slug==="groupauto" || networks.some(n=>n.id===item.slug))return location.assign(profile(item.slug,lang));
     const btn=[...document.querySelectorAll("#tedarikci-markalar button.do-card")].find(n=>n.title===item.name);
     if(!btn)return;
     // Let the supplier dialog return focus to search after selection.
@@ -175,6 +175,11 @@ function Dealerships({lang}){
 function ChannelDirectory({lang,BrandWall}){
   const tr=lang==="tr";
   return h("div",{id:"kanallar",className:"partner-channels"},
+    h("div",{className:"directory-network"},
+      h("a",{href:profile("groupauto",lang)},
+        h("img",{src:"/images/groupauto-turkiye-logo-color.webp",alt:"GROUPAUTO Türkiye",loading:"lazy"}),
+        h("span",null,tr?"GROUPAUTO Türkiye iş ortağı olarak uluslararası yedek parça dağıtım ağında yer alıyoruz.":"As a GROUPAUTO Türkiye partner, we are part of an international parts distribution network."),
+        h(External,{size:19,"aria-hidden":true}))),
     h("section",{id:"orijinal-parca","aria-labelledby":"oes-heading"},
       h("div",null,intro("oes",lang),h(Dealerships,{lang}))),
     h("section",{id:"tedarikci-markalar","aria-labelledby":"iam-heading"},
