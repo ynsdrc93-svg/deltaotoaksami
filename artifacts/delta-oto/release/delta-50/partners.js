@@ -7,7 +7,7 @@ const { useRef, useEffect, useState } = React;
 export const isArchived = () => false;
 
 for (const name of ["markalar", "tedarik", "partners"]) {
-  const href = "/delta-50/" + name + ".css?v=22";
+  const href = "/delta-50/" + name + ".css?v=23";
   if (document.querySelector('link[href="' + href + '"]')) continue;
   const link = document.createElement("link");
   link.rel = "stylesheet";
@@ -56,9 +56,6 @@ function Why({lang,CardRail}) {
     id,image:"/images/"+src+".webp",title:tr?title:enTitle,desc:tr?desc:enDesc
   }));
   const intro = h("header",{className:"why-intro"},
-    h("div",{className:"why-age"},
-      h("strong",null,tr?"50":"50+"),
-      h("span",null,tr?"yıldan fazla":"years of",h("br"),tr?"deneyim":"experience")),
     h("div",{className:"why-text"},
       h("p",{className:"why-label"},tr?"Tedarik üstünlüğü":"Parts supply"),
       h("h2",{id:"supply-title"},tr?"Neden Delta Oto Aksamı?":"Why Delta Oto Aksamı?")));
@@ -69,6 +66,72 @@ const catalogue = brands.filter(b=>!["opar","spart","distrigo"].includes(b.slug)
 const normalize = s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replaceAll("ı","i").replace(/[^a-z0-9]/g,"");
 const options = [{slug:"groupauto",name:"GROUPAUTO Türkiye"},...networks.map(n=>({name:n.name,slug:n.id})),...catalogue,{slug:"spart",name:"SPART"}]
   .map(b=>({name:b.name,slug:b.slug,key:normalize(b.name)}));
+// The two headlamps and the timeline occupy the full 3:1 frame.
+function AnniversaryFilm({lang}) {
+  const film = useRef(null);
+  const [state, setState] = useState("play");
+  const userPaused = useRef(false);
+  const tr = lang === "tr";
+  const title = tr ? "Delta Oto Aksamı 50. yıl filmi" : "Delta Oto Aksamı 50th anniversary film";
+  const labels = tr ? {play:"Oynat", pause:"Duraklat", replay:"Tekrar oynat"}
+                    : {play:"Play", pause:"Pause", replay:"Replay"};
+  const play = v => {
+    v.muted = true;
+    v.play().catch(()=>{ if(v.paused && !v.ended) setState("play") });
+  };
+  useEffect(() => {
+    const v = film.current;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
+    let firstPlay = true;
+    const sync = () => {
+      if(!visible || document.hidden) { v.pause(); return; }
+      if(userPaused.current || v.ended) return;
+      if(firstPlay && (reduce.matches || navigator.connection?.saveData)) return;
+      firstPlay = false;
+      play(v);
+    };
+    const motionChanged = () => {
+      if(reduce.matches) { userPaused.current=true; v.pause(); }
+    };
+    const watcher = new IntersectionObserver(([entry])=>{
+      visible = entry.isIntersecting && entry.intersectionRatio >= .18;
+      sync();
+    }, {threshold:[0,.18]});
+    watcher.observe(v);
+    reduce.addEventListener?.("change",motionChanged);
+    document.addEventListener("visibilitychange",sync);
+    return () => {
+      watcher.disconnect();
+      document.removeEventListener("visibilitychange",sync);
+      reduce.removeEventListener?.("change",motionChanged);
+      v.pause();
+    };
+  },[]);
+  const toggle = () => {
+    const v = film.current;
+    if (!v.paused) { userPaused.current=true; v.pause(); return; }
+    userPaused.current=false;
+    if(v.ended) v.currentTime=0;
+    play(v);
+  };
+  const paths = {pause:"M8 5v14M16 5v14",play:"M7 4l12 8-12 8Z",replay:"M3 4v6h6M3 10a9 9 0 1 1 .9 6"};
+  return h("figure",{id:"delta-50-yil",className:"partners-film"},
+    h("video",{ref:film,muted:true,playsInline:true,preload:"none",width:1920,height:640,
+      poster:"/media/v23/delta50.webp","aria-label":title,"aria-describedby":"partners-film-caption",
+      onPlaying:()=>setState("pause"),onPause:()=>setState(film.current?.ended?"replay":"play"),
+      onEnded:()=>setState("replay")},
+      h("source",{media:"(max-width: 760px)",src:"/media/v23/delta50-m.mp4",type:"video/mp4"}),
+      h("source",{src:"/media/v23/delta50.mp4",type:"video/mp4"})),
+    h("button",{type:"button",onClick:toggle,"aria-label":labels[state]+" · "+title,title:labels[state]},
+      h("svg",{width:18,height:18,viewBox:"0 0 24 24","aria-hidden":true,stroke:"currentColor",
+        strokeWidth:state==="pause"?3:2,strokeLinecap:"round",strokeLinejoin:"round",fill:state==="play"?"currentColor":"none"},
+        h("path",{d:paths[state]}))),
+    h("figcaption",{className:"sr-only",id:"partners-film-caption"},tr?
+      "1976’dan 2026’ya değişen otomobil farları ve araçlar, Delta Oto Aksamı’nın yedek parça sektöründeki 50 yılını anlatıyor." :
+      "Headlamps and cars from 1976 and 2026 illustrate Delta Oto Aksamı’s 50 years in the automotive aftermarket."));
+}
+
 function PartnerHero({lang}) {
   const tr = lang==="tr";
   const [query,setQuery]=useState("");
@@ -125,7 +188,7 @@ function PartnerHero({lang}) {
     h("div",{className:"directory-image","aria-hidden":true}),
     h("div",{className:"directory-inner"},
       h("h1",{id:"directory-title"},tr?"İş Ortaklarımız":"Our Partners"),
-      h("p",null,tr?"Marka adına göre arama yapabilir, ürün gruplarını inceleyebilirsiniz.":"Search by brand to explore the parts we carry."),
+      h("p",null,tr?"Ürün gruplarını incelemek için marka adıyla arayın.":"Search by brand to explore the parts we carry."),
       h("div",{className:"directory-lookup"},
         h("svg",{width:21,height:21,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:1.8,strokeLinecap:"round","aria-hidden":true},
           h("circle",{cx:10.5,cy:10.5,r:6.9}),h("path",{d:"m16 16 5 5"})),
@@ -195,6 +258,7 @@ export function Partners({lang,Header,Footer,CardRail,BrandWall,catalog,orderPan
     h(Header),
     h("main",null,
       h(PartnerHero,{lang}),
+      h(AnniversaryFilm,{lang}),
       h(Why,{lang,CardRail}),
       h(ChannelDirectory,{lang,BrandWall}),
       h("div",{className:"product-families"},catalog),

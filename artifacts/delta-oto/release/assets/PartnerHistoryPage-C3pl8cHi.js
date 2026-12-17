@@ -33,21 +33,37 @@ const izmir = i("İzmir Dağıtım Merkezi · Kemalpaşa", "İzmir Distribution 
 
 const profiles = {
   groupauto: {
-    title: i("Uluslararası dağıtım ağı", "International distribution network"),
-    lead: i("GROUPAUTO Türkiye iş ortağı olarak GROUPAUTO International’ın küresel yedek parça dağıtım ağında yer alıyoruz.",
-      "As a partner of GROUPAUTO Türkiye, we are part of GROUPAUTO International’s global spare parts distribution network."),
+    title: i("GROUPAUTO Türkiye ile iş birliğimiz", "Our partnership with GROUPAUTO Türkiye"),
+    lead: i("1992’den bu yana bağımsız yedek parça dağıtıcılarını üreticilerle buluşturan GROUPAUTO Türkiye’nin 31 iş ortağından biriyiz. Bu iş birliğiyle müşterilerimizin ihtiyaçlarını doğrudan üreticilere aktarıyor, ürün seçimlerimizi ve siparişlerimizi birlikte planlıyoruz.",
+      "We are one of GROUPAUTO Türkiye’s 31 business partners. Since 1992, the group has connected independent parts distributors with manufacturers. We take our customers’ requests directly to manufacturers and work with them to plan our range and orders."),
     image: "groupauto-concorde-2025.webp",
-    caption: i("GROUPAUTO Türkiye buluşması · Kıbrıs, Ekim 2025", "GROUPAUTO Türkiye meeting · Cyprus, October 2025"),
-    alt: i("GROUPAUTO Türkiye buluşmasına katılan iş ortakları ve tedarikçiler", "Business partners and suppliers at the GROUPAUTO Türkiye meeting"),
-    heading: i("Üreticilerle doğrudan iş birliği", "Working directly with manufacturers"),
-    body: i("GROUPAUTO, bağımsız yedek parça dağıtıcılarını, üreticileri ve servisleri bir araya getiriyor. Ağın düzenlediği birebir görüşmelerde tedarikçilerimizle ürün çeşitliliğini ve müşterilerimizin parça ihtiyaçlarını değerlendiriyoruz.",
-      "GROUPAUTO brings independent parts distributors, manufacturers and workshops together. At its one-to-one meetings, we discuss our product range and customers’ parts requirements directly with suppliers."),
+    caption: i("GROUPAUTO Türkiye İş Ortakları ve Tedarikçi Toplantıları · Kıbrıs, 2025", "GROUPAUTO Türkiye partner and supplier meetings · Cyprus, 2025"),
+    alt: i("GROUPAUTO Türkiye’nin Kıbrıs toplantısında iş ortakları ve tedarikçiler", "Partners and suppliers at the GROUPAUTO Türkiye meeting in Cyprus"),
+    heading: i("Türkiye’deki dağıtım ağı", "The distribution network in Türkiye"),
+    body: i("GROUPAUTO Türkiye, binek otomobiller, hafif ticari araçlar ve ağır vasıtalar için yedek parça tedarikini koordine ediyor. Ağdaki dağıtıcılar kendi bölgelerindeki talebi ortak satın alma süreçlerine yansıtıyor.",
+      "GROUPAUTO Türkiye coordinates parts sourcing for passenger cars, light commercial vehicles and heavy trucks. Distributors bring demand from their own regions into the group’s purchasing decisions."),
     facts: [
-      [i("Kıta","Continents"), i("5","5")],
-      [i("Ülke","Countries"), i("118","118")],
-      [i("Dağıtıcı","Distributors"), i("2.000+","2,000+")]
+      [i("İş ortağı","Business partners"), i("31","31")],
+      [i("Saha satış temsilcisi","Field sales representatives"), i("650+","650+")],
+      [i("Sektör profesyoneli","Industry professionals"), i("3.500+","3,500+")]
     ],
-    source: [i("GROUPAUTO International", "GROUPAUTO International"), "https://groupauto.com/"],
+    support: [
+      [i("Ortak satın alma gücü","Collective buying power"),
+       i("Grup, iş ortaklarının taleplerini bir araya getiriyor. Bu sayede tedarikçilerle fiyatları, sipariş miktarlarını ve teslim takvimini daha yüksek bir alım hacmi üzerinden görüşebiliyoruz.",
+       "The group pools demand from its partners. This lets us negotiate prices, order quantities and delivery schedules with suppliers on the basis of larger volumes.")],
+      [i("Üreticilerle birebir görüşmeler","Direct access to manufacturers"),
+       i("Müşterilerimizin sık talep ettiği parçaları üreticilerle birebir görüşmelerde ele alıyoruz. Yeni ürünleri ve hangi parça kodlarını stoklarımıza ekleyeceğimizi bu görüşmelerde değerlendiriyoruz.",
+       "In one-to-one meetings, we discuss the parts our customers ask for most often. We review new products with manufacturers and consider which part numbers to add to our stock.")],
+      [i("Stok ve sipariş takibi","Stock and order tracking"),
+       i("G-LINK, siparişleri yönetmeyi ve güncel stok ve fiyat bilgilerine ulaşmayı kolaylaştırıyor. G-SMART’ın satış ve talep analizleriyle hangi parçaları ne zaman sipariş edeceğimizi planlayabiliyoruz.",
+       "G-LINK lets us manage orders and check current stock and prices. Sales and demand analysis in G-SMART helps us decide which parts to reorder and when.")],
+      [i("Lojistik ve faturalama","Logistics and invoicing"),
+       i("GROUPAUTO Türkiye, farklı tedarikçilere verdiğimiz siparişlerin sevkiyat ve faturalama süreçlerini koordine ediyor. Ekibimiz teslimatları ve ilgili faturaları birlikte takip edebiliyor.",
+       "GROUPAUTO Türkiye coordinates shipping and invoicing across suppliers. Our team can track deliveries alongside their corresponding invoices.")],
+      [i("Satış ve pazarlama desteği","Sales and marketing support"),
+       i("G-AI-PORTAL, kampanyaları, eğitimleri ve raporları tek yerde topluyor. Satış ekibimiz bu kaynaklardan yararlanarak müşterilerimize yeni ürünleri ve güncel fırsatları tanıtabiliyor.",
+       "G-AI-PORTAL gives us access to supplier promotions, training and reports. Our sales team uses these resources to introduce new products and offers to customers.")]
+    ],
     links: {
       Website:"https://www.groupauto.com.tr/",
       LinkedIn:"https://www.linkedin.com/company/group-auto-turkey/",
@@ -115,7 +131,7 @@ function facts(id, data, lang) {
     h("h3",null,tr?"DISTRIGO Türkiye’nin orijinal parça sunduğu markalardan bazıları":"Selected makes in DISTRIGO Türkiye’s genuine parts range"),
     h("ul",null,data.makes.map(name=>h("li",{key:name},name))));
   return h("dl",{className:id==="groupauto"?"network-stats":"profile-records",
-    "aria-label":id==="groupauto"?"GROUPAUTO International":(tr?"Bayilik bilgileri":"Dealership details")},
+    "aria-label":id==="groupauto"?"GROUPAUTO Türkiye":(tr?"Bayilik bilgileri":"Dealership details")},
     data.facts.map(([label,value])=>h("div",{key:label.en},h("dt",null,label[lang]),h("dd",null,value[lang]))));
 }
 
@@ -127,13 +143,16 @@ export default function PartnerHistoryPage() {
   const title = data.title[lang], lead = data.lead[lang];
   useMetadata((id==="opar"?"":name+" | ")+title+" | Delta Oto Aksamı",lead);
 
+  const mark=h("img",{className:"profile-mark","data-brand":id,src:dealer?.logo??"/images/groupauto-turkiye-logo-color.webp",alt:name});
   return h(React.Fragment,null,h(Header),
     h("main",{className:"partnership-profile","data-partner":id},
       h("div",{className:"profile-container"},
         h("section",{className:"profile-cover","data-brand":id},
           h("div",null,
-            h("img",{className:"profile-mark","data-brand":id,src:dealer?.logo??"/images/groupauto-turkiye-logo-color.webp",alt:name}),
+            id==="groupauto"?h("a",{className:"brand-site-link",href:data.links.Website,...external},mark):mark,
             h("h1",null,title),h("p",null,lead),
+            id==="groupauto"&&h("a",{className:"profile-contact",href:data.links.Website,...external},
+              tr?"GROUPAUTO Türkiye’yi ziyaret edin":"Visit GROUPAUTO Türkiye",h(Arrow,{size:17,"aria-hidden":true})),
             dealer&&h("a",{className:"profile-contact",href:route("contact",lang)+"#izmir-satis-ekibi"},
               tr?"İzmir ekibine ulaşın":"Contact the İzmir team",h(Arrow,{size:17,"aria-hidden":true}))),
           h("figure",null,h("img",{src:"/images/"+data.image,alt:data.alt[lang],fetchPriority:"high"}),h("figcaption",null,data.caption[lang]))),
@@ -141,9 +160,13 @@ export default function PartnerHistoryPage() {
           h("div",{className:"profile-editorial"},
             h("div",null,
               h("h2",null,data.heading[lang]),h("p",null,data.body[lang]),
-              h("div",{className:"profile-references"},[data.source,data.more].filter(Boolean).map(([label,href])=>
+              data.source&&h("div",{className:"profile-references"},[data.source,data.more].filter(Boolean).map(([label,href])=>
                 h("a",{key:href,href,...external},label[lang],h(Arrow,{size:16,"aria-hidden":true}))))),
             facts(id,data,lang)),
+          data.support&&h("section",{className:"network-services"},
+            h("h2",null,tr?"İş ortaklığının Delta’ya katkısı":"What the partnership brings to Delta"),
+            h("ul",null,data.support.map(([heading,content])=>
+              h("li",{key:heading.en},h("h3",null,heading[lang]),h("p",null,content[lang]))))),
           timeline[id]&&history(id,lang)),
         h("nav",{className:"profile-return","aria-label":tr?"İş birliği bağlantıları":"Partnership links"},
           h("a",{href:route("home",lang)+"#ortakliklar"},h(Back,{size:16,"aria-hidden":true}),tr?"Stratejik İş Birliklerimiz":"Strategic Partnerships"),

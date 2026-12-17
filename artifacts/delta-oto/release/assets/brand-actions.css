@@ -123,37 +123,77 @@ a[href^="https://b2b.parcabul.com.tr/"]:has(img) img,
 .home-parts .do-brand-ticker img,.home-parts .do-brand-ticker-reverse img{
  object-fit:contain;max-width:88%;max-height:2.35rem
 }
-#ortakliklar{background:#f2f5fa;color:#10203a;padding-block:clamp(3.25rem,5.15vw,5.25rem)}
-#ortakliklar .module-heading{align-items:center;margin-bottom:clamp(1.6rem,2.7vw,2.5rem)}
+#ortakliklar{background:#f5f7fa;color:#10203a;padding-block:clamp(3rem,5vw,5rem)}
+#ortakliklar .module-heading{align-items:center;margin-bottom:clamp(1.5rem,2.6vw,2.3rem)}
 #ortakliklar .membership-grid{
- background:transparent;grid-template: auto/repeat(3,minmax(0,1fr));
- gap:clamp(.75rem,1.5vw,1.45rem);overflow:visible;border:none;border-radius:0
+ display:flex;gap:clamp(.34rem,.6vw,.68rem);background:transparent;overflow:visible;border:none;border-radius:0
 }
 #ortakliklar .membership-card{
- grid-row:auto;grid-template-rows:4rem auto;justify-items:center;align-content:center;
- row-gap:clamp(1rem,1.5vw,1.35rem);align-items:center;text-align:center;
- background:#fff;color:#203653;border:1px solid #dce4f0;border-radius:14px;
- padding:clamp(1.55rem,2.7vw,2.55rem) .85rem;box-shadow:0 3px 7px #10203a04;
- transition:border-color .18s,box-shadow .18s,color .18s
+ flex:1 1 0;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;
+ justify-content:flex-end;align-items:flex-start;text-align:left;min-width:0;box-shadow:none;
+ min-height:clamp(18rem,26vw,22.25rem);padding:clamp(1.15rem,2.25vw,2.1rem);
+ color:#fff;background-color:#091931;
+ transition:flex-grow .58s cubic-bezier(.2,.72,.22,1)
+}
+#ortakliklar [data-brand=groupauto]{--brand-width:clamp(9.5rem,15vw,13rem);--accent:#3fcbf7;--focal:50%}
+#ortakliklar [data-brand=opar]{--brand-width:clamp(6.4rem,9.5vw,8.25rem);--accent:#ffd223;--focal:96%}
+#ortakliklar [data-brand=distrigo]{--brand-width:clamp(8rem,12vw,10.25rem);--accent:#ff793b;--focal:50%}
+#ortakliklar .partnership-scene{
+ position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover;object-position:var(--focal) center;
+ filter:saturate(.86);transition:transform .75s cubic-bezier(.2,.7,.21,1),filter .45s
+}
+#ortakliklar .membership-card:before{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:linear-gradient(180deg,rgba(4,14,32,.48),rgba(5,18,39,.02) 23%,rgba(5,21,43,.23) 42%,rgba(5,20,45,.91) 76%,#061530 100%)
+}
+#ortakliklar .membership-card:after{
+ content:"";height:4px;position:absolute;inset:auto 0 0 0;background:var(--accent);
+ transform-origin:left;transform:scaleX(.143);transition:transform .55s cubic-bezier(.24,.75,.3,1)
 }
 #ortakliklar .membership-logos{
- display:grid;place-items:center;position:static;align-self:center;
- width:100%;height:100%;margin:0
+ display:flex;align-items:center;position:static;align-self:auto;max-width:100%;height:3rem;margin:0 0 .78rem
 }
-#ortakliklar .membership-logos img{display:block;width:var(--brand-width);max-width:88%;max-height:100%;object-fit:contain}
-#ortakliklar [data-brand=groupauto]{--brand-width:clamp(10rem,15.3vw,13.25rem)}
-#ortakliklar [data-brand=opar]{--brand-width:clamp(6.6rem,9.6vw,8.6rem)}
-#ortakliklar [data-brand=distrigo]{--brand-width:clamp(8.2rem,12.3vw,10.9rem)}
+#ortakliklar .membership-logos img{width:var(--brand-width);max-width:100%;max-height:100%;object-fit:contain;object-position:left}
+#ortakliklar [data-brand=distrigo] .membership-logos img{filter:brightness(0) invert(1)}
 #ortakliklar .membership-card h3{
- font-size:clamp(.98rem,1.33vw,1.14rem);letter-spacing:-.022em;line-height:1.35;
- font-weight:560;text-wrap:balance;max-width:100%;align-self:center
+ font-size:clamp(1.04rem,1.42vw,1.25rem);font-weight:520;letter-spacing:-.018em;line-height:1.26;
+ max-width:min(20ch,calc(100% - 2rem));min-height:2.52em;text-wrap:balance;color:#f6f9ff
 }
-#ortakliklar .membership-card:is(:hover,:focus-visible){
- border-color:#8faadf;box-shadow:0 10px 24px #102f6610;color:#173f95
+#ortakliklar .membership-direction{
+ position:absolute;right:clamp(1rem,2vw,1.65rem);bottom:clamp(1.35rem,2.5vw,2.4rem);filter:drop-shadow(0 1px 4px #021128b8);transition:transform .42s
 }
-#ortakliklar .membership-card:focus-visible{outline:3px solid #2752ac;outline-offset:3px}
-#kariyer-platformlari .career-site-icon{border-radius:6px;display:block}
-#kariyer-platformlari div:has(>.career-site-icon){background:#f7effb}
+#ortakliklar .membership-card:focus-visible{outline:3px solid #3268bf;outline-offset:3px}
+#ortakliklar .membership-card:is(:hover,:focus-visible):after{transform:scaleX(1)}
+#ortakliklar .membership-card:is(:hover,:focus-visible) .partnership-scene{transform:scale(1.07);filter:saturate(1.14)}
+#ortakliklar .membership-card:is(:hover,:focus-visible) .membership-direction{transform:translate(3px,-3px)}
+@media(hover:hover) and (min-width:995px){
+ #ortakliklar .membership-card:is(:hover,:focus-visible){flex-grow:1.34}
+}
+@media(max-width:760px){
+ #ortakliklar .membership-grid{flex-direction:column;gap:.55rem}
+ #ortakliklar .membership-card{min-height:clamp(9.1rem,38vw,12.25rem);flex:auto;padding:1.25rem}
+ #ortakliklar .membership-card:before{background:linear-gradient(85deg,#051733f7 0%,#061938cf 41%,#07204325 83%),linear-gradient(0deg,#04122d77,transparent)}
+ #ortakliklar .partnership-scene{width:84%;left:auto;mask-image:linear-gradient(90deg,transparent,#000 32%);object-position:var(--focal) 46%}
+ #ortakliklar .membership-direction{right:1rem;bottom:1.35rem;width:24px}
+ #ortakliklar .membership-logos{height:2rem;margin:0 0 .65rem}
+ #ortakliklar .membership-card h3{font-size:1rem;max-width:min(20ch,calc(100% - 1.7rem))}
+ #ortakliklar .module-heading #partnership-heading{font-size:clamp(1.35rem,5.75vw,1.86rem);text-wrap:balance}
+}
+@media(prefers-reduced-motion:reduce){
+ #ortakliklar .membership-grid .membership-card{flex-grow:1}
+ #ortakliklar .membership-card,#ortakliklar .membership-card:after,#ortakliklar .membership-card *{transition:none!important;transform:none!important}
+}
+#kariyer-platformlari .career-site-icon{
+ display:block;width:28px;height:28px;background:currentColor;
+ -webkit-mask:url('/images/v23/kariyer-k.png') center/contain no-repeat;
+ mask:url('/images/v23/kariyer-k.png') center/contain no-repeat
+}
+#kariyer-platformlari a:is(:hover,:focus-visible) div:has(>.career-site-icon){background-color:#1b3a8f}
+#kariyer-platformlari a:is(:hover,:focus-visible) .career-site-icon{color:#fff}
+@media(min-width:761px) and (max-width:914px){
+ #ortakliklar .membership-card h3{min-height:3.78em}
+ #ortakliklar .membership-direction{width:25px}
+}
 .directory-network{max-width:80rem;margin:auto;padding:0 var(--pad) 2.25rem}
 .directory-network a{
  display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(1.25rem,3vw,3.5rem);
@@ -162,20 +202,7 @@ a[href^="https://b2b.parcabul.com.tr/"]:has(img) img,
 }
 .directory-network a:is(:focus-visible,:hover){border-color:#8faadf;color:#173f95}
 .directory-network img{width:11rem;height:auto}
-@media(min-width:741px) and (max-width:1120px){
- #ortakliklar .membership-card{grid-template-rows:3.6rem 2.8rem;row-gap:.9rem}
-}
 @media(max-width:740px){
- #ortakliklar .membership-grid{grid-template-columns:1fr;gap:.8rem}
- #ortakliklar .membership-card{
-  grid-template:1fr / 41% 1fr;gap:1rem;min-height:6.3rem;
-  text-align:left;padding:.95rem .85rem .95rem .6rem;border-radius:11px
- }
- #ortakliklar .membership-card h3{width:100%;font-size:clamp(.93rem,3.65vw,1.08rem);text-wrap:pretty}
- #ortakliklar .membership-logos{height:3rem}
- #ortakliklar [data-brand=groupauto]{--brand-width:9.4rem}
- #ortakliklar [data-brand=opar]{--brand-width:min(23vw,6.25rem)}
- #ortakliklar [data-brand=distrigo]{--brand-width:min(27vw,7.5rem)}
  .directory-network a{grid-template-columns:1fr auto;gap:1rem}
  .directory-network a span{grid-area:2/1/auto/-1}
  .home-parts .module-heading>h2{font-size:clamp(1.7rem,6.65vw,2.3rem)}

@@ -12,16 +12,18 @@ files.push('images/delta-oto-hero-facility.webp', 'images/reasons/portfoy.webp',
 files.push('images/operations-izmir-interior.webp','images/izmir-distrigo-bayrak-uygulamasi.webp',
  'images/groupauto-turkiye-logo-color.webp','images/opar-logo.svg','images/distrigo-wordmark.svg',
  ...readdirSync(resolve(root,'images/v22')).filter(x=>/\.(webp|jpg|png)$/.test(x)).sort().map(x=>'images/v22/'+x));
+files.push('images/groupauto-turkiye-logo.webp','images/opar-logo-white.svg',
+ ...['images/v23','media/v23'].flatMap(dir=>readdirSync(resolve(root,dir)).sort().map(name=>dir+'/'+name)));
 const checks=Object.fromEntries(files.map(x=>{
- const path=x.startsWith('assets/') || x==='delta-50/partners.js' || x==='delta-50/tedarik.js' ? 'v22/'+x : x;
+ const path=x.startsWith('assets/') || x==='delta-50/partners.js' || x==='delta-50/tedarik.js' ? 'v23/'+x : x;
  return [path, shared[x] || createHash('sha256').update(readFileSync(resolve(root,x))).digest('hex')];
 }));
 const page=`<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>Delta Oto · Sürüm kontrolü</title>
 <style>*{box-sizing:border-box}body{margin:0;background:#f4f7fc;color:#0f203f;font:16px/1.5 system-ui}main{margin:7vh auto;max-width:720px;padding:24px}small{color:#28468a;letter-spacing:.13em;font-weight:700}h1{line-height:1.14;letter-spacing:-.04em}#summary{padding:16px;background:#193a89;color:white;border-radius:10px}#summary.error{background:#842626}a{display:block;padding:.95rem .2rem;border-bottom:1px solid #ced7e8;text-decoration:none;font-weight:600;color:#17419c}a:hover{text-decoration:underline}pre{white-space:pre-wrap;overflow-wrap:anywhere}details{margin-top:1rem;cursor:pointer}</style>
-<main><small>DELTA OTO AKSAMI</small><h1>Sürüm kontrolü · v22</h1><p id="host"></p><p id="summary" role="status">Dosyalar kontrol ediliyor…</p>
+<main><small>DELTA OTO AKSAMI</small><h1>Sürüm kontrolü · v23</h1><p id="host"></p><p id="summary" role="status">Dosyalar kontrol ediliyor…</p>
 <a href="/#ortakliklar">Ana sayfa · Stratejik İş Birliklerimiz</a>
-<a href="/tedarikciler/groupauto">GROUPAUTO Türkiye · Uluslararası dağıtım ağı</a>
+<a href="/tedarikciler/groupauto">GROUPAUTO Türkiye · İş ortaklığımız</a>
 <a href="/tedarikciler/opar">OPAR · Ege Bölge Bayiliği</a>
 <a href="/tedarikciler/distrigo">DISTRIGO · Stellantis Ege Bölge Bayiliği</a>
 <a href="/haberler">Haberler · Görsel arşiv</a>
@@ -29,6 +31,7 @@ const page=`<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="vie
 <a href="/kariyer#yan-haklar">Kariyer · Yan Haklar ve İmkânlar</a>
 <a href="/operasyon">Operasyon ve Lojistik · Dağıtım aracı</a>
 <a href="/operasyon#depolar">Gebze Ana Depo ve İzmir Dağıtım Merkezi</a>
+<a href="/tedarikciler">İş Ortaklarımız · 50. yıl filmi</a>
 <a href="/tedarikciler#neden-delta">Neden Delta Oto Aksamı? · 7 kart</a>
 <a href="/tedarikciler#spart">SPART ve Parçabul · Eşit yükseklikte şeritler</a>
 <a href="/hakkimizda#groupauto">Hakkımızda · GROUPAUTO Türkiye</a>
