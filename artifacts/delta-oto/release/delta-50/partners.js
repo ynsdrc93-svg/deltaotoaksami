@@ -7,7 +7,7 @@ const { useRef, useEffect, useState } = React;
 export const isArchived = () => false;
 
 for (const name of ["markalar", "tedarik", "partners"]) {
-  const href = "/delta-50/" + name + ".css?v=23";
+  const href = "/delta-50/" + name + ".css?v=24";
   if (document.querySelector('link[href="' + href + '"]')) continue;
   const link = document.createElement("link");
   link.rel = "stylesheet";
@@ -118,11 +118,11 @@ function AnniversaryFilm({lang}) {
   const paths = {pause:"M8 5v14M16 5v14",play:"M7 4l12 8-12 8Z",replay:"M3 4v6h6M3 10a9 9 0 1 1 .9 6"};
   return h("figure",{id:"delta-50-yil",className:"partners-film"},
     h("video",{ref:film,muted:true,playsInline:true,preload:"none",width:1920,height:640,
-      poster:"/media/v23/delta50.webp","aria-label":title,"aria-describedby":"partners-film-caption",
+      poster:"/media/v24/delta50-v6.webp","aria-label":title,"aria-describedby":"partners-film-caption",
       onPlaying:()=>setState("pause"),onPause:()=>setState(film.current?.ended?"replay":"play"),
       onEnded:()=>setState("replay")},
-      h("source",{media:"(max-width: 760px)",src:"/media/v23/delta50-m.mp4",type:"video/mp4"}),
-      h("source",{src:"/media/v23/delta50.mp4",type:"video/mp4"})),
+      h("source",{media:"(max-width: 760px)",src:"/media/v24/delta50-v6-m.mp4",type:"video/mp4"}),
+      h("source",{src:"/media/v24/delta50-v6.mp4",type:"video/mp4"})),
     h("button",{type:"button",onClick:toggle,"aria-label":labels[state]+" · "+title,title:labels[state]},
       h("svg",{width:18,height:18,viewBox:"0 0 24 24","aria-hidden":true,stroke:"currentColor",
         strokeWidth:state==="pause"?3:2,strokeLinecap:"round",strokeLinejoin:"round",fill:state==="play"?"currentColor":"none"},
