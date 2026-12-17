@@ -7,7 +7,7 @@ const { useRef, useEffect, useState } = React;
 export const isArchived = () => false;
 
 for (const name of ["markalar", "tedarik", "partners"]) {
-  const href = "/delta-50/" + name + ".css?v=27";
+  const href = "/delta-50/" + name + ".css?v=28";
   if (document.querySelector('link[href="' + href + '"]')) continue;
   const link = document.createElement("link");
   link.rel = "stylesheet";
@@ -71,18 +71,6 @@ const options = [
   {slug:"spart",name:"SPART",logo:"/images/spart-logo.png"}
 ].map(item=>({...item,key:normalize(item.name)}));
 
-function SectionLinks({tr}) {
-  const links=[
-    ["orijinal-parca",tr?"Bayilikler":"Dealerships"],
-    ["tedarikci-markalar",tr?"Markalar":"Brands"],
-    ["urun-gruplari",tr?"Ürün Grupları":"Product Groups"]
-  ];
-  return h("nav",{className:"directory-links","aria-label":tr?"Sayfadaki bölümler":"On this page"},
-    links.map(([id,title])=>h("a",{key:id,href:"#"+id},title,
-      h("svg",{width:14,height:14,viewBox:"0 0 16 16",fill:"none",stroke:"currentColor",strokeWidth:1.45,strokeLinecap:"round",strokeLinejoin:"round","aria-hidden":true},
-        h("path",{d:"M3 3l9.5 9.5m-8 0h8v-8"})))));
-}
-
 // The two headlamps and the timeline occupy the full 3:1 frame.
 function AnniversaryFilm({lang}) {
   const film = useRef(null);
@@ -145,7 +133,7 @@ function useResultPlacement(field,active) {
   return list;
 }
 
-function PartnerHero({lang}) {
+function BrandSearch({lang}) {
   const tr = lang==="tr";
   const [query,setQuery]=useState("");
   const [selected,select]=useState(-1);
@@ -203,37 +191,33 @@ function PartnerHero({lang}) {
     select(next);
     requestAnimationFrame(()=>document.getElementById("partner-choice-"+next)?.scrollIntoView({block:"nearest"}));
   };
-  return h("section",{className:"directory-hero","aria-labelledby":"directory-title"},
-    h(AnniversaryFilm,{lang}),
-    h("div",{className:"directory-inner",lang,"data-searching":editing||undefined},
-      h("h1",{id:"directory-title"},tr?"İş Ortaklarımız":"Our Partners"),
-      h(SectionLinks,{tr}),
-      h("p",{id:"brand-search-instructions",className:"sr-only"},tr?"Ürün gruplarını incelemek için marka adıyla arayın.":"Search by brand to explore the parts we carry."),
-      h("div",{className:"directory-lookup","data-editing":editing||undefined,
-        onBlur:ev=>{if(!ev.currentTarget.contains(ev.relatedTarget)){setEditing(false);select(-1)}}},
-        h("svg",{width:21,height:21,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:1.8,strokeLinecap:"round","aria-hidden":true},
-          h("circle",{cx:10.5,cy:10.5,r:6.9}),h("path",{d:"m16 16 5 5"})),
-        h("input",{ref:field,type:"search",role:"combobox","aria-label":label,"aria-describedby":"brand-search-instructions","aria-controls":"directory-results","aria-autocomplete":"list",
-          "aria-activedescendant":open&&selected>=0?"partner-choice-"+selected:undefined,"aria-expanded":open,
-          placeholder:label,autoComplete:"off",spellCheck:false,value:query,onKeyDown:keyboard,
-          onFocus:()=>setEditing(true),onClick:()=>setEditing(true),enterKeyHint:"search",
-          onChange:ev=>{select(-1);setQuery(ev.target.value);setEditing(true)}}),
-        h("button",{type:"button",className:"directory-clear","aria-label":query?(tr?"Aramayı temizle":"Clear search"):(tr?"Aramayı kapat":"Close search"),
-          onMouseDown:ev=>ev.preventDefault(),onClick:ev=>{
-            if(query){setQuery("");select(-1);field.current.focus()}
-            else{setEditing(false);field.current.blur();ev.currentTarget.blur()}
-          }},
-          h("svg",{width:17,height:17,viewBox:"0 0 20 20",fill:"none",stroke:"currentColor",strokeWidth:1.7,strokeLinecap:"round","aria-hidden":true},
-            h("path",{d:"M4 4l12 12M16 4L4 16"}))),
-        h("div",{ref:results,id:"directory-results",role:"listbox","aria-label":tr?"Eşleşen markalar":"Brand results",hidden:!open},
-          open&&(matches.length?matches.map((item,i)=>h("div",{key:item.slug,id:"partner-choice-"+i,role:"option","aria-selected":i===selected,
-            onMouseDown:ev=>ev.preventDefault(),onClick:()=>activate(item)},
-            h("span",{className:"directory-mark","aria-hidden":true},item.logo&&h("img",{src:item.logo,alt:"",loading:"lazy",onError:ev=>{ev.currentTarget.hidden=true}})),
-            h("span",null,item.name),
-            h(External,{size:16,"aria-hidden":true}))):h("div",{className:"directory-empty",role:"presentation"},tr?"Eşleşen marka bulunamadı.":"No matching brands."))),
-        h("span",{role:"status",className:"sr-only"},open?matches.length+(tr?" marka bulundu.":" results."):"")
-      )
-    ));
+  return h(React.Fragment,null,
+    h("p",{id:"brand-search-instructions",className:"sr-only"},tr?"Ürün gruplarını incelemek için marka adıyla arayın.":"Search by brand to explore the parts we carry."),
+    h("div",{className:"directory-lookup","data-editing":editing||undefined,
+      onBlur:ev=>{if(!ev.currentTarget.contains(ev.relatedTarget)){setEditing(false);select(-1)}}},
+      h("svg",{width:21,height:21,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:1.8,strokeLinecap:"round","aria-hidden":true},
+        h("circle",{cx:10.5,cy:10.5,r:6.9}),h("path",{d:"m16 16 5 5"})),
+      h("input",{ref:field,type:"search",role:"combobox","aria-label":label,"aria-describedby":"brand-search-instructions","aria-controls":"directory-results","aria-autocomplete":"list",
+        "aria-activedescendant":open&&selected>=0?"partner-choice-"+selected:undefined,"aria-expanded":open,
+        placeholder:label,autoComplete:"off",spellCheck:false,value:query,onKeyDown:keyboard,
+        onFocus:()=>setEditing(true),onClick:()=>setEditing(true),enterKeyHint:"search",
+        onChange:ev=>{select(-1);setQuery(ev.target.value);setEditing(true)}}),
+      h("button",{type:"button",className:"directory-clear","aria-label":query?(tr?"Aramayı temizle":"Clear search"):(tr?"Aramayı kapat":"Close search"),
+        onMouseDown:ev=>ev.preventDefault(),onClick:ev=>{
+          if(query){setQuery("");select(-1);field.current.focus()}
+          else{setEditing(false);field.current.blur();ev.currentTarget.blur()}
+        }},
+        h("svg",{width:17,height:17,viewBox:"0 0 20 20",fill:"none",stroke:"currentColor",strokeWidth:1.7,strokeLinecap:"round","aria-hidden":true},
+          h("path",{d:"M4 4l12 12M16 4L4 16"}))),
+      h("div",{ref:results,id:"directory-results",role:"listbox","aria-label":tr?"Eşleşen markalar":"Brand results",hidden:!open},
+        open&&(matches.length?matches.map((item,i)=>h("div",{key:item.slug,id:"partner-choice-"+i,role:"option","aria-selected":i===selected,
+          onMouseDown:ev=>ev.preventDefault(),onClick:()=>activate(item)},
+          h("span",{className:"directory-mark","aria-hidden":true},item.logo&&h("img",{src:item.logo,alt:"",loading:"lazy",onError:ev=>{ev.currentTarget.hidden=true}})),
+          h("span",null,item.name),
+          h(External,{size:16,"aria-hidden":true}))):h("div",{className:"directory-empty",role:"presentation"},tr?"Eşleşen marka bulunamadı.":"No matching brands."))),
+      h("span",{role:"status",className:"sr-only"},open?matches.length+(tr?" marka bulundu.":" results."):"")
+    )
+  );
 }
 
 const introductions = {
@@ -252,6 +236,7 @@ function intro(id,lang) {
     h("p",{className:"channel-term"},h("strong",null,id.toUpperCase()),
       !(lang==="en"&&id==="iam")&&h("span",{lang:"en"},id==="oes"?"Original Equipment Service":"Independent Aftermarket")),
     h("h2",{id:id+"-heading"},title),
+    id==="iam"&&h(BrandSearch,{lang}),
     h("p",{className:"channel-explainer"},description));
 }
 
@@ -288,11 +273,12 @@ export function Partners({lang,Header,Footer,CardRail,BrandWall,catalog,orderPan
   return h("div",{className:"do-site bg-white min-h-screen directory-study partners-12"},
     h(Header),
     h("main",null,
-      h(PartnerHero,{lang}),
-      h(Why,{lang,CardRail}),
+      h("h1",{id:"directory-title",className:"sr-only"},lang==="tr"?"İş Ortaklarımız":"Our Partners"),
+      h(AnniversaryFilm,{lang}),
       h(ChannelDirectory,{lang,BrandWall}),
       h("div",{id:"urun-gruplari",className:"product-families"},catalog),
-      h("div",{className:"brand-ribbons"},h(SpartRibbon,{lang}),orderPanel)
+      h("div",{className:"brand-ribbons"},h(SpartRibbon,{lang}),orderPanel),
+      h(Why,{lang,CardRail})
     ),
     h(Footer));
 }
