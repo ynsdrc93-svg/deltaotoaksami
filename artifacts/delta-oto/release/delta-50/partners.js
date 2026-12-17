@@ -93,11 +93,11 @@ function AnniversaryFilm({lang}) {
     h("video",{ref:film,autoPlay:true,muted:true,loop:true,playsInline:true,preload:"auto",
       controls:false,disablePictureInPicture:true,disableRemotePlayback:true,
       width:1920,height:640,"aria-label":title,"aria-describedby":"partners-film-caption"},
-      h("source",{media:"(max-width: 760px)",src:"/media/v29/delta50-v7-m.mp4",type:"video/mp4"}),
-      h("source",{src:"/media/v29/delta50-v7.mp4",type:"video/mp4"})),
+      h("source",{media:"(max-width: 760px)",src:"/media/v30/delta50-v8-m.mp4",type:"video/mp4"}),
+      h("source",{src:"/media/v30/delta50-v8.mp4",type:"video/mp4"})),
     h("figcaption",{className:"sr-only",id:"partners-film-caption"},tr?
-      "1976’dan 2026’ya değişen otomobil farları ve araçlar, Delta Oto Aksamı’nın yedek parça sektöründeki 50 yılını anlatıyor. 50+ Yıldır Dünyanın Parçası Aynı Çatı Altında." :
-      "Headlamps and cars from 1976 and 2026 illustrate Delta Oto Aksamı’s 50 years in the automotive aftermarket. For over 50 years, parts from around the world under one roof."));
+      "1976’dan 2026’ya değişen otomobil farları ve araçlar, Delta Oto Aksamı’nın yedek parça sektöründeki 50 yılını anlatıyor. 1976’da yanan ışık, bugün hâlâ yolunuzu aydınlatıyor. 50+ Yıldır Dünyanın Parçası Aynı Çatı Altında." :
+      "Headlamps and cars from 1976 and 2026 illustrate Delta Oto Aksamı’s 50 years in the automotive aftermarket. The light that first shone in 1976 still lights your way today. For over 50 years, parts from around the world under one roof."));
 }
 
 // Use the visible viewport, which can shrink independently of the page on mobile.
