@@ -8,28 +8,23 @@
 .directory-study:not(.partners-12) #tedarikci-markalar h2+p,
 .directory-study #tedarikci-markalar div:has(>input),
 .directory-study #neden-delta .benefit-heading>:not(h2){display:none}
+/* Keep the video edge to edge. Only the brand search row has a content width. */
 .directory-study .directory-hero{
- position:relative;background:#071523;color:white;isolation:isolate;z-index:4
-}
-.directory-study .directory-image{
- position:absolute;inset:0;z-index:-1;
- background:linear-gradient(90deg,#071523 0%,#071523f5 25%,transparent 70%),
-  url('/images/hero-aftermarket-parts.webp') right 49% / min(77%,78rem) auto no-repeat
+ position:relative;background:#0e2346;color:white;isolation:isolate;z-index:4
 }
 .directory-study .directory-inner{
- max-width:80rem;margin:auto;padding:clamp(2.6rem,3.6vw,4.25rem) var(--inset)
+ display:grid;align-items:center;grid-template-columns:minmax(0,1fr) clamp(17rem,33vw,26.5rem);
+ gap:1rem 2rem;max-width:80rem;margin:auto;padding:clamp(1.25rem,1.9vw,1.8rem) var(--inset)
 }
 .directory-study .directory-inner h1{
- font-size:clamp(3.1rem,4.45vw,4.6rem);font-weight:820;letter-spacing:-.05em;line-height:1.1
-}
-.directory-study .directory-inner p{
- font-weight:400;line-height:1.58;color:#e0e8f5;
- max-width:min(48%,25rem);margin:1rem 0 1.65rem;font-size:clamp(1rem,1.2vw,1.15rem);
- text-wrap:pretty
+ font-size:clamp(2rem,3.1vw,2.8rem);font-weight:750;letter-spacing:-.045em;line-height:1.13
 }
 .directory-study .directory-lookup{
- position:relative;display:flex;align-items:center;
- width:min(44%,26.5rem);color:#172b4f
+ position:relative;display:flex;align-items:center;width:100%;color:#172b4f
+}
+@media(max-width:680px){
+ .directory-study .directory-inner{grid-template-columns:1fr;padding-block:1.35rem 1.55rem}
+ .directory-study .directory-inner h1{font-size:clamp(1.7rem,7.35vw,2.1rem)}
 }
 .directory-study .directory-lookup>svg{position:absolute;left:1.15rem;color:#264792;pointer-events:none}
 .directory-study .directory-lookup input{
@@ -110,20 +105,8 @@
  .directory-study #orijinal-parca h2{max-width:none;margin:0 0 1.1rem}
  .directory-study #orijinal-parca>div>.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .directory-study #tedarikci-markalar .grid{grid-template-columns:repeat(5,minmax(0,1fr))}
- .directory-study .directory-image{background-size:auto,auto 122%}
- .directory-study .directory-inner h1{font-size:clamp(2.4rem,5.45vw,3.7rem)}
- .directory-study .directory-inner p{max-width:53%}
 }
 @media(max-width:700px){
- .directory-study .directory-inner{padding-block:2.5rem 1.8rem}
- .directory-study .directory-image{
-  background:linear-gradient(90deg,#071523 0%,#071523ed 36%,#07152399 57%,#0715230a 85%),
-  linear-gradient(0deg,#071523 1%,transparent 55%),
-  url('/images/hero-aftermarket-parts.webp') right top / auto 80% no-repeat
- }
- .directory-study .directory-inner h1{font-size:clamp(1.78rem,8.6vw,2.75rem)}
- .directory-study .directory-inner p{line-height:1.5;font-size:.95rem;max-width:61%;margin:.76rem 0 1.4rem}
- .directory-study .directory-lookup{width:100%}
  .directory-study .directory-lookup input{height:2.95rem}
  .directory-study #orijinal-parca>div>.grid{gap:.66rem}
  .directory-study #orijinal-parca>div{padding-block:1.45rem 1.55rem}
@@ -143,13 +126,6 @@
  .directory-study #tedarikci-markalar .grid{gap:.5rem;grid-template-columns:repeat(3,minmax(0,1fr))}
  .directory-study #tedarikci-markalar .do-card{height:4.2rem;padding:.63rem}
  .directory-study #tedarikci-markalar .do-card img{max-height:2rem}
-}
-@media(max-width:365px){
- .directory-study .directory-image{
-  background:linear-gradient(90deg,#071523 0%,#071523eb 40%,#071523a6 62%,#07152311 90%),
-  linear-gradient(0deg,#071523 8%,transparent 53%),
-  url('/images/hero-aftermarket-parts.webp') right 0 top 1.9rem / auto 65% no-repeat
- }
 }
 @media(prefers-reduced-motion:reduce){
  .directory-study *{transition:none!important}

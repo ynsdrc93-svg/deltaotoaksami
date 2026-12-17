@@ -168,25 +168,6 @@
  .partners-12 .brand-ribbons #spart+section h2{font-size:clamp(1rem,4.65vw,1.21rem)}
 }
 
-/* Keep brand search separate from the film, even at narrow widths. */
-.directory-study.partners-12 .directory-inner{
-  padding-block:clamp(1.75rem,2.5vw,2.8rem);
-}
-@media (min-width:940px){
- .partners-12 .directory-inner{
-  display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(18rem,31%);gap:.65rem 2rem
- }
- .partners-12 .directory-inner h1{font-size:clamp(2.65rem,3.8vw,3.9rem)}
- .partners-12 .directory-inner p{max-width:none;margin:0;font-size:1rem}
- .partners-12 .directory-inner .directory-lookup{grid-area:1/2/3/3;width:100%}
- .partners-12 .directory-image{
-  background:linear-gradient(95deg,#061428 3%,#071829ed 34%,#081a30a6 67%,#09152759 100%),
-   url('/images/hero-aftermarket-parts.webp') right 49% / min(77%,78rem) auto no-repeat
- }
-}
-@media(max-width:939px){
- .partners-12 .directory-inner p{margin:.65rem 0 1.15rem}
-}
 .partners-film{position:relative;width:100%;margin:0;background:#fff;scroll-margin-top:5rem}
 .partners-film video{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:contain}
 .partners-film button{
@@ -203,7 +184,7 @@
  .partners-film button svg{position:relative;width:15px;height:15px}
 }
 
-/* The anniversary is now introduced by the film immediately above this rail. */
+/* The page opens with the anniversary film. */
 .partners-12 .why-intro{display:block}
 .partners-12 .why-intro .why-text{border:0;padding-left:0}
 @media(min-width:1151px){

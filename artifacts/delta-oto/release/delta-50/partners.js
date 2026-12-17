@@ -7,7 +7,7 @@ const { useRef, useEffect, useState } = React;
 export const isArchived = () => false;
 
 for (const name of ["markalar", "tedarik", "partners"]) {
-  const href = "/delta-50/" + name + ".css?v=24";
+  const href = "/delta-50/" + name + ".css?v=25";
   if (document.querySelector('link[href="' + href + '"]')) continue;
   const link = document.createElement("link");
   link.rel = "stylesheet";
@@ -185,14 +185,14 @@ function PartnerHero({lang}) {
     requestAnimationFrame(()=>document.getElementById("partner-choice-"+next)?.scrollIntoView({block:"nearest"}));
   };
   return h("section",{className:"directory-hero","aria-labelledby":"directory-title"},
-    h("div",{className:"directory-image","aria-hidden":true}),
+    h(AnniversaryFilm,{lang}),
     h("div",{className:"directory-inner"},
       h("h1",{id:"directory-title"},tr?"İş Ortaklarımız":"Our Partners"),
-      h("p",null,tr?"Ürün gruplarını incelemek için marka adıyla arayın.":"Search by brand to explore the parts we carry."),
+      h("p",{id:"brand-search-instructions",className:"sr-only"},tr?"Ürün gruplarını incelemek için marka adıyla arayın.":"Search by brand to explore the parts we carry."),
       h("div",{className:"directory-lookup"},
         h("svg",{width:21,height:21,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:1.8,strokeLinecap:"round","aria-hidden":true},
           h("circle",{cx:10.5,cy:10.5,r:6.9}),h("path",{d:"m16 16 5 5"})),
-        h("input",{ref:field,type:"search",role:"combobox","aria-label":label,"aria-controls":"directory-results","aria-autocomplete":"list",
+        h("input",{ref:field,type:"search",role:"combobox","aria-label":label,"aria-describedby":"brand-search-instructions","aria-controls":"directory-results","aria-autocomplete":"list",
           "aria-activedescendant":open&&selected>=0?"partner-choice-"+selected:undefined,"aria-expanded":open,
           placeholder:label,autoComplete:"off",spellCheck:false,value:query,onKeyDown:keyboard,
           onFocus:()=>setEditing(true),onClick:()=>setEditing(true),onBlur:()=>{setEditing(false);select(-1)},
@@ -258,7 +258,6 @@ export function Partners({lang,Header,Footer,CardRail,BrandWall,catalog,orderPan
     h(Header),
     h("main",null,
       h(PartnerHero,{lang}),
-      h(AnniversaryFilm,{lang}),
       h(Why,{lang,CardRail}),
       h(ChannelDirectory,{lang,BrandWall}),
       h("div",{className:"product-families"},catalog),
