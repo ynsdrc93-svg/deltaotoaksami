@@ -540,3 +540,16 @@
   .news-play:hover { transform: scale(1.1); }
   .portal-hover:hover { transform: scale(1.05); }
 }
+
+/* Homepage figures. Keep one divider between adjacent columns. */
+.home-metrics { padding-block: 28px; }
+.home-metrics .do-reveal { width: calc(100% - 32px); max-width: 1250px; }
+.home-metrics .do-metric-num { font-size: clamp(23px, 6.8vw, 33px); letter-spacing: -.04em; }
+.home-metrics .do-metric-num + div { margin-top: 5px; font-size: 11px; color: #556780; }
+.home-metrics .grid > :nth-child(even) { border-inline-start: 1px solid #ccd6e5; }
+@media (min-width: 768px) {
+  .home-metrics .do-reveal { width: calc(100% - 128px); }
+  .home-metrics .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .home-metrics .grid > :nth-child(3) { border-inline-start: 1px solid #ccd6e5; }
+  .home-metrics .do-metric-num { font-size: clamp(26px, 3.25vw, 33px); }
+}

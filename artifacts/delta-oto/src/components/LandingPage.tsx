@@ -80,12 +80,10 @@ const content = {
       ctaB2B: "Parçabul",
     },
     metrics: {
-      eyebrow: "Rakamlarla Güç",
       brands: "Marka",
       sku: "Aktif SKU",
       provinces: "İl",
       founded: "Kuruluş",
-      body: "1976'dan bu yana otomotiv yedek parça dağıtımında istikrarlı güç.",
     },
     partnership: {
       heading: "Üyelik ve dağıtım ortaklıklarımız",
@@ -149,12 +147,10 @@ const content = {
       ctaB2B: "Parçabul",
     },
     metrics: {
-      eyebrow: "Power in Numbers",
       brands: "Brands",
       sku: "Active SKUs",
       provinces: "Provinces",
       founded: "Established",
-      body: "A steady force in automotive spare parts distribution since 1976.",
     },
     partnership: {
       heading: "Our membership and distribution partnerships",
@@ -433,15 +429,12 @@ export function LandingPage() {
         </>)}
       </HeroCarousel>
 
-      {/* Rakamlarla Güç */}
-      <section className="relative bg-[#f4f6f9] border-y border-slate-200 py-24 md:py-32 overflow-hidden">
+      <section className="home-metrics relative bg-[#f4f6f9] border-y border-slate-200 overflow-hidden">
         <div className="absolute inset-0 do-grid-bg-light"></div>
         <div className="absolute left-0 top-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#1B3A8F]/40 to-transparent"></div>
 
-        <div ref={ref} className="do-reveal max-w-6xl mx-auto px-6 lg:px-8 relative z-10 text-center">
-          <span className="text-xs font-bold uppercase tracking-[0.3em] text-[#1B3A8F]/60">{t.metrics.eyebrow}</span>
-
-          <div className="mt-12 grid grid-cols-2 items-start gap-x-3 gap-y-8 sm:gap-8 lg:grid-cols-4 lg:gap-x-4">
+        <div ref={ref} className="do-reveal mx-auto relative z-10 text-center">
+          <div className="grid grid-cols-2 items-start gap-y-8">
             <div className="min-w-0">
               <div className="do-metric-num text-[clamp(1.625rem,6.8vw,3.25rem)] lg:text-[clamp(2.5rem,4.25vw,2.875rem)] font-black text-slate-900 tabular-nums leading-none">
                 <CountUp target={100} suffix="+" />
@@ -467,8 +460,6 @@ export function LandingPage() {
               <div className="mt-3 text-[11px] font-bold uppercase tracking-[0.14em] sm:text-[13px] text-slate-500">{t.metrics.founded}</div>
             </div>
           </div>
-
-          <p className="mt-12 text-slate-800 text-base sm:text-xl md:text-2xl font-bold tracking-tight sm:whitespace-nowrap">{t.metrics.body}</p>
         </div>
       </section>
 
