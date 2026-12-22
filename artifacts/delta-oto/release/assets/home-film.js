@@ -47,13 +47,14 @@ export function createHomeFilm(React) {
           h('source',{media:'(max-width: 760px)',src:'/media/v33/home-mobile.mp4',type:'video/mp4'}),
           h('source',{src:'/media/v33/home.mp4',type:'video/mp4'})),
         slide!==0 && h('img',{key:slide,src:stills[slide-1],alt:names[slide],fetchPriority:'high'}),
+        h('div',{className:'front-intro'},
+          h('h1',null,tr?'Otomotiv yedek parça dağıtımında ':'A steady force in automotive parts ',h('span',null,tr?'istikrarlı güç.':'distribution.')),
+          h('p',null,
+            h('span',null,tr?'1976’dan bu yana dünyanın önde gelen yedek parça markalarını Türkiye’nin dört bir yanına ulaştırıyoruz.':'Since 1976, we’ve delivered leading automotive parts brands to every corner of Türkiye.'),
+            h('span',{className:'front-short'},tr?'1976’dan bu yana dünya markalarını Türkiye’nin dört bir yanına ulaştırıyoruz.':'Delivering global brands across Türkiye since 1976.')),
+          h('div',{className:'front-actions'},children)),
         h('div',{className:'front-controls'},
           h('output',{'aria-live':'polite','aria-atomic':true},'0'+(slide+1),h('i',null),h('span',null,'03'),h('span',{className:'sr-only'},names[slide])),
-          arrow(-1),arrow(1))),
-      h('div',{className:'front-intro'},
-        h('h1',null,tr?'Otomotiv yedek parça':'A steady force in',h('br'),tr?'dağıtımında ':'automotive parts ',h('span',null,tr?'istikrarlı güç.':'distribution.')),
-        h('div',{className:'front-info'},
-          h('p',null,tr?'Binek ve hafif ticari araçların yedek parçalarını İstanbul ve İzmir’den 81 ile ulaştırıyoruz.':'We deliver spare parts for passenger cars and light commercial vehicles from İstanbul and İzmir to all 81 provinces of Türkiye.'),
-          h('div',{className:'front-actions'},children))));
+          arrow(-1),arrow(1))));
   };
 }

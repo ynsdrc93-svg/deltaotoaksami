@@ -375,8 +375,8 @@ export function LandingPage() {
       </header>
 
       <HomeFilm lang={lang}>
-        <a href="https://b2b.parcabul.com.tr/login.aspx" target="_blank" rel="noopener noreferrer"><PortalLogo /></a>
-        <Link href={routeFor("contact",lang)}>{t.hero.ctaContact}<ChevronRight aria-hidden="true" /></Link>
+        <Link href={routeFor("about", lang)}>{lang === "tr" ? "Bizi Tanıyın" : "About Us"}<ChevronRight aria-hidden="true" /></Link>
+        <Link href={routeFor("partners", lang)}>{lang === "tr" ? "İş Ortaklarımız" : "Our Partners"}<ChevronRight aria-hidden="true" /></Link>
       </HomeFilm>
 
       <section className="home-metrics relative bg-[#f4f6f9] border-y border-slate-200 overflow-hidden">
