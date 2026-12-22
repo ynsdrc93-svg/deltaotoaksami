@@ -22,19 +22,17 @@ export function MedyaPage() {
       <main>
         <header className="inner-cover cover-news">
         <div className="cover-media">
-          <img src="/images/delta-satis-toplantisi.webp" alt="" fetchPriority="high" onError={event => {
-            const el = event.currentTarget;
-            if (!el.src.endsWith("/images/delta-oto-hero-facility.webp")) el.src = "/images/delta-oto-hero-facility.webp";
-          }} />
+          <svg width="0" height="0" aria-hidden="true"><defs><filter id="news-detail" colorInterpolationFilters="sRGB"><feConvolveMatrix order="3" kernelMatrix="0 -1 0 -1 12 -1 0 -1 0" divisor="8" preserveAlpha="true" /></filter></defs></svg>
+          <img src="/images/delta-ekip-0398.webp" alt="" fetchPriority="high" onError={event => {event.currentTarget.hidden=true}} />
+          <img src="/images/delta-satis-toplantisi.webp" alt="" onError={event => {event.currentTarget.hidden=true}} />
         </div>
         <div className="cover-copy">
             <div className="flex items-center gap-3 mb-5 lg:mb-7">
               <div className="w-8 h-[2px] bg-[#4d74d6]" />
-              <span className="text-xs font-bold uppercase tracking-[0.3em]">Delta Oto Aksamı</span>
+              <span className="text-xs font-bold uppercase tracking-[0.3em]">{tr ? "HABERLER" : "NEWS"}</span>
             </div>
-            <h1><span>{tr ? "HABERLER VE" : "NEWS AND"}</span><br />
-              <span>{tr ? "DUYURULAR" : "ANNOUNCEMENTS"}</span></h1>
-            <p className="mt-4 text-slate-200">{description}</p>
+            <h1><span>{tr ? "DELTA’DAN" : "DELTA"}</span><br />
+              <span>{tr ? "GELİŞMELER" : "UPDATES"}</span></h1>
           </div>
         </header>
         <div className="mx-auto max-w-6xl px-6 py-12">
