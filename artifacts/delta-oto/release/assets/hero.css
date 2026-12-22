@@ -57,8 +57,17 @@
 .cover-media img,.partnership-profile[data-partner] .profile-cover[data-brand] figure img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;aspect-ratio:auto;border-radius:0}
 .cover-media:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07142cf7 0%,#081a33df 26%,#0a1c38a3 46%,#091d3414 78%,transparent)}
 .cover-about img{object-position:50% 24%}
+.cover-news .cover-media{background:#07142c}
+.cover-news .cover-media img{object-position:50% 58%;filter:brightness(.74) saturate(.77)}
+@media(min-width:1100px){
+ .cover-news .cover-media img{left:auto;width:73%;mask-image:linear-gradient(90deg,transparent,#000 19%)}
+ .cover-news .cover-copy>p{max-width:36vw}
+}
+@media(max-width:1099px){
+ .cover-news .cover-media:after{display:block;background:linear-gradient(0deg,#0b1830ad,transparent 56%),#07142c30}
+}
 .cover-career img{object-position:50% 42%}
-.cover-career .cover-copy>p{text-wrap:balance}
+.cover-news .cover-copy>p,.cover-career .cover-copy>p{text-wrap:balance}
 .cover-operations img{object-position:50% 55%}
 .cover-contact img{object-position:50% 49%}
 .cover-article img{object-position:50% 36%}
@@ -77,13 +86,10 @@
 .cover-about h1{font-size:clamp(30px,3.25vw,56px)}
 .cover-about .cover-copy>p{font-size:clamp(14px,1.09vw,18px);max-width:min(51vw,70ch)}
 .cover-operations h1{font-size:clamp(32px,3.52vw,60px)}
-.cover-career h1{font-size:clamp(32px,3.8vw,64px)}
+.cover-career h1,.cover-news h1{font-size:clamp(32px,3.8vw,64px)}
 .cover-stats{padding:5px var(--hero-gutter);background:#0c1b32;color:white}
 .cover-stats>div{border:0}
 .cover-stats>div>div>div:last-child{color:#c2cfe0}
-.cover-news .cover-media img{object-position:50% 56%}
-.cover-news .cover-copy>p{max-width:42ch;text-wrap:balance}
-.cover-news h1{font-size:clamp(42px,5vw,84px)}
 .cover-article .cover-copy>div,.cover-article .cover-copy>div>span,.cover-article .cover-copy>a{color:#dae6ff}
 .cover-article .cover-copy>div{flex-wrap:wrap;row-gap:6px;letter-spacing:.08em}
 .cover-article .cover-copy>a{margin-bottom:clamp(16px,1.8vw,32px)}
@@ -114,7 +120,7 @@
  .cover-copy h1{font-size:clamp(28px,5.45vw,44px);max-width:28ch;overflow-wrap:anywhere}
  .cover-about h1,.cover-operations h1{font-size:clamp(19px,6.15vw,40px)}
  .cover-about:lang(en) h1{font-size:clamp(17px,5.15vw,38px)}
- .cover-career h1{font-size:clamp(22px,7.2vw,42px)}
+ .cover-career h1,.cover-news h1{font-size:clamp(22px,7.2vw,42px)}
  .cover-contact h1 br{display:none}
  .cover-contact h1 span+br+span{margin-left:.2em}
  .cover-contact .cover-copy .do-d3{gap:8px}
@@ -125,11 +131,6 @@
 }
 @media(min-width:1100px){
  .cover-about:lang(en) h1{font-size:clamp(29px,2.76vw,47px)}
- .cover-news .cover-media img{object-position:50% 40%}
- .cover-news .cover-media:after{background:linear-gradient(180deg,#051531eb 0%,#091b35b8 19%,transparent 45%)}
- .cover-news .cover-copy{align-self:start;text-align:center;padding-top:2.1vw}
- .cover-news .cover-copy h1{max-width:none;font-size:min(4vw,80px)}
- .cover-news .cover-copy>p{max-width:none;margin-top:.65vw;color:white}
  .cover-about .cover-media:after,.cover-article .cover-media:after{background:linear-gradient(90deg,#07142cf7 0%,#081a33dc 32%,#0a1c3899 55%,#091d340a 80%)}
  .cover-article h1{max-width:min(54vw,26ch);text-shadow:0 1px 8px #0713244a}
  .cover-contact img{object-position:50% 42%}

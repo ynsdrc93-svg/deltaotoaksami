@@ -12,8 +12,8 @@ export function MedyaPage() {
   const tr = lang === "tr";
   const title = tr ? "Haberler" : "News";
   const description = tr
-    ? "Delta Oto Aksamı’ndan duyurular, yeni iş birlikleri ve sektör buluşmaları."
-    : "Company announcements, new partnerships and industry events at Delta Oto Aksamı.";
+    ? "Yeni iş birliklerimiz, yatırımlarımız ve katıldığımız sektör buluşmaları."
+    : "Updates on our partnerships, investments and industry events.";
   useDocumentMeta(`${title} | Delta Oto Aksamı`, description);
 
   return (
@@ -28,7 +28,12 @@ export function MedyaPage() {
           }} />
         </div>
         <div className="cover-copy">
-            <h1 className="text-4xl font-black tracking-tight md:text-6xl">{title}</h1>
+            <div className="flex items-center gap-3 mb-5 lg:mb-7">
+              <div className="w-8 h-[2px] bg-[#4d74d6]" />
+              <span className="text-xs font-bold uppercase tracking-[0.3em]">Delta Oto Aksamı</span>
+            </div>
+            <h1><span>{tr ? "HABERLER VE" : "NEWS AND"}</span><br />
+              <span>{tr ? "DUYURULAR" : "ANNOUNCEMENTS"}</span></h1>
             <p className="mt-4 text-slate-200">{description}</p>
           </div>
         </header>
