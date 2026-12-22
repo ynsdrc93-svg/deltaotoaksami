@@ -27,7 +27,7 @@ for (const file of Object.keys(shared)) {
 // Version the complete module graph to keep older browser caches out of this release.
 // Preserve the original asset URLs for other routes and already open tabs.
 for (const dir of ['assets', 'delta-50']) {
-  cpSync(resolve(root,'release',dir), resolve(out,'v41',dir), {recursive:true});
+  cpSync(resolve(root,'release',dir), resolve(out,'v42',dir), {recursive:true});
 }
 // Fail the build if a page, stylesheet or key visual has drifted from the reviewed package.
 const report = readFileSync(resolve(out,'surum.html'),'utf8');
@@ -36,4 +36,4 @@ for (const [file, expected] of Object.entries(checks)) {
   const sha = createHash('sha256').update(readFileSync(resolve(out,file))).digest('hex');
   if (sha !== expected) throw new Error('Release file mismatch: ' + file);
 }
-console.log('Delta v41 built with '+Object.keys(shared).length+' verified shared files.');
+console.log('Delta v42 built with '+Object.keys(shared).length+' verified shared files.');
