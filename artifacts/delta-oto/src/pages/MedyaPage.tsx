@@ -22,7 +22,7 @@ export function MedyaPage() {
       <main>
         <header className="inner-cover cover-news">
         <div className="cover-media">
-          <img src="/images/v23/dubai-kongre.webp" alt="" fetchPriority="high" onError={event => {
+          <img src="/images/delta-satis-toplantisi.webp" alt="" fetchPriority="high" onError={event => {
             const el = event.currentTarget;
             if (!el.src.endsWith("/images/delta-oto-hero-facility.webp")) el.src = "/images/delta-oto-hero-facility.webp";
           }} />
