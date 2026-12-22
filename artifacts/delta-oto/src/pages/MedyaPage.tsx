@@ -12,8 +12,8 @@ export function MedyaPage() {
   const tr = lang === "tr";
   const title = tr ? "Haberler" : "News";
   const description = tr
-    ? "Delta Oto Aksamı’ndan şirket haberleri ve operasyonel gelişmeler."
-    : "Company news and operational updates from Delta Oto Aksamı.";
+    ? "Delta Oto Aksamı’ndan duyurular, yeni iş birlikleri ve sektör buluşmaları."
+    : "Company announcements, new partnerships and industry events at Delta Oto Aksamı.";
   useDocumentMeta(`${title} | Delta Oto Aksamı`, description);
 
   return (
@@ -22,7 +22,7 @@ export function MedyaPage() {
       <main>
         <header className="inner-cover cover-news">
         <div className="cover-media">
-          <img src="/images/operations-gebze-interior.webp" alt="" onError={event => {
+          <img src="/images/v23/dubai-kongre.webp" alt="" fetchPriority="high" onError={event => {
             const el = event.currentTarget;
             if (!el.src.endsWith("/images/delta-oto-hero-facility.webp")) el.src = "/images/delta-oto-hero-facility.webp";
           }} />
