@@ -93,7 +93,7 @@ function AnniversaryFilm({lang}) {
     h("video",{key:lang,ref:film,autoPlay:true,muted:true,loop:true,playsInline:true,preload:"auto",
       controls:false,disablePictureInPicture:true,disableRemotePlayback:true,
       width:1920,height:640,"aria-label":title,"aria-describedby":"partners-film-caption"},
-      h("source",{media:"(max-width: 760px)",src:tr?"/media/v35/partners-mobile.mp4":"/media/v35/partners-en-mobile.mp4",type:"video/mp4"}),
+      h("source",{media:"(max-width: 760px)",src:tr?"/media/v36/partners-mobile.mp4":"/media/v36/partners-en-mobile.mp4",type:"video/mp4"}),
       h("source",{src:tr?"/media/v33/partners.mp4":"/media/v35/partners-en.mp4",type:"video/mp4"})),
     h("figcaption",{className:"sr-only",id:"partners-film-caption"},tr?
       "1976’dan 2026’ya değişen otomobil farları ve araçlar, Delta Oto Aksamı’nın yedek parça sektöründeki 50 yılını anlatıyor. 1976’da yanan ışık, bugün hâlâ yolunuzu aydınlatıyor. 50+ Yıldır Dünyanın Parçası Aynı Çatı Altında." :
