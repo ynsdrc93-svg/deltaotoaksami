@@ -57,18 +57,10 @@
 .cover-media img,.partnership-profile[data-partner] .profile-cover[data-brand] figure img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;aspect-ratio:auto;border-radius:0}
 .cover-media:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07142cf7 0%,#081a33df 26%,#0a1c38a3 46%,#091d3414 78%,transparent)}
 .cover-about img{object-position:50% 24%}
-.cover-news .cover-media img{object-position:50% 58%;filter:brightness(.90) saturate(.88)}
- .cover-news .cover-media img:first-of-type{object-position:50% 77%;filter:url(#news-detail) brightness(.94) contrast(1.05) saturate(.9)}
-.cover-news .cover-media img+img{opacity:0}
+ .cover-news .cover-media img{object-position:50% 77%;filter:url(#news-detail) brightness(.94) contrast(1.05) saturate(.9)}
 .cover-news .cover-media img[hidden]{display:none}
-.cover-news .cover-media img[hidden]+img{opacity:1}
-@keyframes news-photo{0%,43%,100%{opacity:0}50%,93%{opacity:1}}
-@media(prefers-reduced-motion:no-preference){
- .cover-news .cover-media img:not([hidden])+img{animation:news-photo 12s ease-in-out infinite}
-}
 @media(min-width:1100px){
- .cover-news .cover-media img{object-position:50% 26.5%}
- .cover-news .cover-media img:first-of-type{object-position:50% 29%}
+ .cover-news .cover-media img{object-position:50% 29%}
 }
 .cover-career img{object-position:50% 42%}
 .cover-career .cover-copy>p{text-wrap:balance}

@@ -24,7 +24,6 @@ export function MedyaPage() {
         <div className="cover-media">
           <svg width="0" height="0" aria-hidden="true"><defs><filter id="news-detail" colorInterpolationFilters="sRGB"><feConvolveMatrix order="3" kernelMatrix="0 -1 0 -1 12 -1 0 -1 0" divisor="8" preserveAlpha="true" /></filter></defs></svg>
           <img src="/images/delta-ekip-0398.webp" alt="" fetchPriority="high" onError={event => {event.currentTarget.hidden=true}} />
-          <img src="/images/delta-satis-toplantisi.webp" alt="" onError={event => {event.currentTarget.hidden=true}} />
         </div>
         <div className="cover-copy">
             <div className="flex items-center gap-3 mb-5 lg:mb-7">
