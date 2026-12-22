@@ -57,7 +57,8 @@
 .cover-media img,.partnership-profile[data-partner] .profile-cover[data-brand] figure img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;aspect-ratio:auto;border-radius:0}
 .cover-media:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07142cf7 0%,#081a33df 26%,#0a1c38a3 46%,#091d3414 78%,transparent)}
 .cover-about img{object-position:50% 24%}
-.cover-career img{width:75%;left:auto;object-position:50% 49%}
+.cover-career img{object-position:50% 42%}
+.cover-career .cover-copy>p{text-wrap:balance}
 .cover-operations img{object-position:50% 55%}
 .cover-contact img{object-position:50% 49%}
 .cover-article img{object-position:50% 36%}
@@ -102,7 +103,7 @@
  :root{--hero-gutter:clamp(20px,5vw,44px)}
  .cover-copy,.partnership-profile .profile-cover[data-brand]>div{grid-area:2/1;padding:clamp(23px,4vw,36px) var(--hero-gutter)}
  .cover-media:after,.partnership-profile .profile-cover[data-brand] figure:after{display:none}
- .cover-career img,.partnership-profile[data-partner] .profile-cover[data-brand] figure img{width:100%}
+ .partnership-profile[data-partner] .profile-cover[data-brand] figure img{width:100%}
  .partnership-profile .profile-cover[data-brand] figcaption{width:auto;font-size:10px;padding:6px 14px 6px 15%;background:linear-gradient(90deg,transparent,#08152ecc 34%)}
  .partnership-profile .profile-cover[data-brand] h1{max-width:30ch}
  .partnership-profile .profile-cover[data-brand] p{margin-top:12px;font-size:15px}

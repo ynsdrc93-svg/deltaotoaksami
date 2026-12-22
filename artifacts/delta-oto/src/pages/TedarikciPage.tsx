@@ -874,10 +874,10 @@ export function TedarikciPage() {
 
       <h1 className="sr-only">{lang === "tr" ? "İş Ortaklarımız" : "Our Partners"}</h1>
       <figure className="partners-film">
-        <video width={1920} height={640} muted playsInline loop autoPlay preload="auto" disablePictureInPicture
+        <video key={lang} width={1920} height={640} muted playsInline loop autoPlay preload="auto" disablePictureInPicture
           aria-label={lang === "tr" ? "Delta Oto Aksamı 50. yıl filmi" : "Delta Oto Aksamı 50th anniversary film"}>
-          <source media="(max-width: 760px)" src="/media/v33/partners-mobile.mp4" type="video/mp4" />
-          <source src="/media/v33/partners.mp4" type="video/mp4" />
+          <source media="(max-width: 760px)" src={lang === "tr" ? "/media/v35/partners-mobile.mp4" : "/media/v35/partners-en-mobile.mp4"} type="video/mp4" />
+          <source src={lang === "tr" ? "/media/v33/partners.mp4" : "/media/v35/partners-en.mp4"} type="video/mp4" />
         </video>
       </figure>
 
