@@ -94,7 +94,7 @@
 .cover-about h1{font-size:clamp(30px,3.25vw,56px)}
 .cover-about .cover-copy>p{font-size:clamp(14px,1.09vw,18px);max-width:min(51vw,70ch)}
 .cover-operations h1{font-size:clamp(32px,3.52vw,60px)}
-.cover-career h1,.cover-news h1{font-size:clamp(32px,3.8vw,64px)}
+.cover-career h1{font-size:clamp(32px,3.8vw,64px)}
 .cover-stats{padding:5px var(--hero-gutter);background:#0c1b32;color:white}
 .cover-stats>div{border:0}
 .cover-stats>div>div>div:last-child{color:#c2cfe0}
@@ -128,7 +128,7 @@
  .cover-copy h1{font-size:clamp(28px,5.45vw,44px);max-width:28ch;overflow-wrap:anywhere}
  .cover-about h1,.cover-operations h1{font-size:clamp(19px,6.15vw,40px)}
  .cover-about:lang(en) h1{font-size:clamp(17px,5.15vw,38px)}
- .cover-career h1,.cover-news h1{font-size:clamp(22px,7.2vw,42px)}
+ .cover-career h1{font-size:clamp(22px,7.2vw,42px)}
  .cover-contact h1 br{display:none}
  .cover-contact h1 span+br+span{margin-left:.2em}
  .cover-contact .cover-copy .do-d3{gap:8px}
@@ -149,3 +149,9 @@
  .cover-operations:lang(en) h1{font-size:5.85vw}
 }
 .partners-film video{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:contain;background:#030406}
+
+.cover-news .cover-copy h1{font-size:min(7.25vw,42px);max-width:none;white-space:nowrap;text-wrap:nowrap}
+@media(min-width:1100px){
+ .cover-news .cover-copy{padding-left:min(var(--hero-gutter),8vw)}
+ .cover-news .cover-copy h1{font-size:min(2.52vw,48px)}
+}

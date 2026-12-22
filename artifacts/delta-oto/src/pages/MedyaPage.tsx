@@ -31,8 +31,7 @@ export function MedyaPage() {
               <div className="w-8 h-[2px] bg-[#4d74d6]" />
               <span className="text-xs font-bold uppercase tracking-[0.3em]">{tr ? "HABERLER" : "NEWS"}</span>
             </div>
-            <h1><span>{tr ? "DELTA’DAN" : "DELTA"}</span><br />
-              <span>{tr ? "GELİŞMELER" : "UPDATES"}</span></h1>
+            <h1><span>{tr ? "DELTA’DAN" : "DELTA"}</span>{" "}<span>{tr ? "GELİŞMELER" : "UPDATES"}</span></h1>
           </div>
         </header>
         <div className="mx-auto max-w-6xl px-6 py-12">
