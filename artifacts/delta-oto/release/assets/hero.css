@@ -150,3 +150,10 @@
 @media(max-width:1099px){
  .cover-news .cover-copy h1{font-size:min(7.25vw,42px)}
 }
+
+@media(min-width:1100px){
+ .cover-news .cover-copy{
+  padding-left:max(4vw,calc(var(--hero-gutter) - 4vw));
+  transform:translateY(max(-4.4838vw,-78.44px));
+ }
+}
