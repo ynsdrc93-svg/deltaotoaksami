@@ -1,7 +1,7 @@
 import { PARTS_PARTNERSHIPS } from "@/lib/parts-partnerships";
 import { CompanyLogo } from "@/components/shared/CompanyLogo";
 import { PortalLogo } from "@/components/shared/PortalLogo";
-import { HeroCarousel } from "./HeroCarousel";
+import { createHomeFilm } from "../../release/assets/home-film.js";
 import { ContactMenuLink } from "@/components/shared/ContactMenuLink";
 import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
@@ -374,60 +374,10 @@ export function LandingPage() {
         </div>
       </header>
 
-      <HeroCarousel lang={lang}>
-        {(controls) => (<>
-        <div className="do-hero-stripe"></div>
-        <div className="absolute inset-0 do-grid-bg opacity-60"></div>
-        <div className="absolute left-0 top-0 w-[3px] h-full bg-gradient-to-b from-transparent via-[#1B3A8F] to-transparent opacity-60"></div>
-        <div className="do-beam"></div>
-
-        <div className="w-full max-w-7xl mx-auto px-4 min-[360px]:px-6 lg:px-8 relative z-10 py-6 sm:py-10 lg:py-[clamp(24px,5vh,64px)]">
-          <div className="max-w-4xl">
-            <div ref={ref} className="do-reveal flex items-center gap-3 mb-3 sm:mb-5 lg:mb-6">
-              <div className="w-8 h-[2px] bg-[#4d74d6]"></div>
-              <span className="text-[#7d9bea] text-xs font-bold uppercase tracking-[0.3em]">{t.hero.eyebrow}</span>
-            </div>
-
-            {/* Hero Görsel Turu: titleLine1 artık do-hero-line (beyaz→%55
-                saydam gradyan) DEĞİL, düz beyaz. Mobil kırılımda (dar
-                genişlik, object-[88%_50%] kırpımı) uzun ifade 3 satıra
-                sarınca box-decoration-break:clone HER satıra kendi gradyan
-                kuyruğunu uyguluyor — "OTOMOTİV" ve "AFTERMARKET'İN" kelime
-                sonları, görselin açık gri bina duvarıyla çakışıp neredeyse
-                okunamaz hale geliyordu (canlı mobil QA'da tespit edildi,
-                bkz. Operasyon hero'sundaki birebir aynı kök neden). */}
-            <h1
-              ref={ref}
-              className="do-reveal do-d1 text-[clamp(26px,8vw,34px)] sm:text-5xl md:text-6xl lg:text-[clamp(48px,8.4vh,80px)] font-black leading-[1.05] sm:leading-[1.0] mb-4 lg:mb-6 tracking-[-0.02em] break-words"
-            >
-              <span className="text-white">{t.hero.titleLine1}</span>
-              <br />
-              <span className="text-[#7d9bea]">{t.hero.titleLine2}</span>
-            </h1>
-
-            <p
-              ref={ref}
-              className="do-reveal do-d2 text-[15px] sm:text-[17px] text-gray-300 leading-[1.55] sm:leading-[1.7] max-w-2xl mb-5 lg:mb-8 font-light"
-            >
-              {t.hero.body}
-            </p>
-
-            <div className="flex items-center gap-1.5 sm:gap-4 whitespace-nowrap">
-              <Link to={routeFor("contact", lang)}>
-                <button className="do-tap-target bg-[#1B3A8F] hover:bg-[#2547B5] active:scale-[0.98] text-white font-semibold px-2.5 sm:px-6 py-2.5 rounded-md text-[12px] sm:text-[13.5px] transition-all duration-200 flex items-center gap-1 sm:gap-2.5 group shadow-[0_0_32px_rgba(27,58,143,0.3)] hover:shadow-[0_0_48px_rgba(27,58,143,0.45)]">
-                  {t.hero.ctaContact}
-                  <ChevronRight className="hidden min-[360px]:block w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </button>
-              </Link>
-              <a href="https://b2b.parcabul.com.tr/login.aspx" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white px-3 py-1.5 transition-colors hover:border-[#1B3A8F]/50 focus-visible:outline-offset-2">
-                <PortalLogo />
-              </a>
-              {controls}
-            </div>
-          </div>
-        </div>
-        </>)}
-      </HeroCarousel>
+      <HomeFilm lang={lang}>
+        <a href="https://b2b.parcabul.com.tr/login.aspx" target="_blank" rel="noopener noreferrer"><PortalLogo /></a>
+        <Link href={routeFor("contact",lang)}>{t.hero.ctaContact}<ChevronRight aria-hidden="true" /></Link>
+      </HomeFilm>
 
       <section className="home-metrics relative bg-[#f4f6f9] border-y border-slate-200 overflow-hidden">
         <div className="absolute inset-0 do-grid-bg-light"></div>
@@ -755,3 +705,5 @@ export function LandingPage() {
     </div>
   );
 }
+
+const HomeFilm = createHomeFilm(React);

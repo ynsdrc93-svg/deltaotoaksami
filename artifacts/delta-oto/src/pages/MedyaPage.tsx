@@ -20,8 +20,14 @@ export function MedyaPage() {
     <div className="do-site min-h-screen bg-white">
       <SiteHeader />
       <main>
-        <header className="bg-[#111e39] text-white">
-          <div className="mx-auto max-w-6xl px-6 py-14 md:py-20">
+        <header className="inner-cover cover-news">
+        <div className="cover-media">
+          <img src="/images/operations-gebze-interior.webp" alt="" onError={event => {
+            const el = event.currentTarget;
+            if (!el.src.endsWith("/images/delta-oto-hero-facility.webp")) el.src = "/images/delta-oto-hero-facility.webp";
+          }} />
+        </div>
+        <div className="cover-copy">
             <h1 className="text-4xl font-black tracking-tight md:text-6xl">{title}</h1>
             <p className="mt-4 text-slate-200">{description}</p>
           </div>

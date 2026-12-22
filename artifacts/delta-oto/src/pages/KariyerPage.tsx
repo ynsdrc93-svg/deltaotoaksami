@@ -633,20 +633,14 @@ export function KariyerPage() {
           gibi keskin bir breakpoint ayrımı gerekmedi. İletişim hero'sundaki
           gibi opacity-20 soluk yerine tam görünürlük — kurumsal fotoğraf
           artık gerçek hero görseli, dekoratif placeholder değil. */}
-      <section className="relative min-h-[560px] flex items-center text-white overflow-hidden bg-[#0e1016]">
-        <div className="absolute inset-0">
-          <img
-            src="/images/kariyer-hero-team.webp"
-            alt=""
-            className="w-full h-full object-cover object-[center_50%] sm:object-[center_52%]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0e1016] via-[#0e1016]/80 to-[#0e1016]/30" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0e1016] via-transparent to-transparent" />
+      <section className="inner-cover cover-career">
+        <div className="cover-media">
+          <img src="/images/kariyer-hero-team.webp" alt="" onError={event => {
+            const el = event.currentTarget;
+            if (!el.src.endsWith("/images/delta-oto-hero-facility.webp")) el.src = "/images/delta-oto-hero-facility.webp";
+          }} />
         </div>
-        <div className="absolute inset-0 do-grid-bg opacity-40" />
-        <div className="absolute left-0 top-0 w-[3px] h-full bg-gradient-to-b from-transparent via-[#1B3A8F] to-transparent opacity-60" />
-
-        <div className="w-full max-w-7xl mx-auto px-6 lg:px-8 relative z-10 py-16 lg:py-28">
+        <div className="cover-copy">
           <div ref={reveal} className="do-reveal flex items-center gap-3 mb-5 lg:mb-7">
             <div className="w-8 h-[2px] bg-[#4d74d6]" />
             <span className="text-[#7d9bea] text-xs font-bold uppercase tracking-[0.3em]">{t.hero.eyebrow}</span>

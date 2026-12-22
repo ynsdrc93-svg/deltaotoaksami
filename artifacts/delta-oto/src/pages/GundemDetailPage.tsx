@@ -41,8 +41,14 @@ export function GundemDetailPage() {
     return (
       <div className="do-site bg-white min-h-screen flex flex-col">
         <SiteHeader />
-        <section className="flex-1 flex items-center justify-center bg-[#0e1016] text-white py-24">
-          <div className="max-w-lg mx-auto px-6 text-center">
+        <section className="inner-cover cover-error">
+        <div className="cover-media">
+          <img src="/images/hero-aftermarket-application.webp" alt="" onError={event => {
+            const el = event.currentTarget;
+            if (!el.src.endsWith("/images/delta-oto-hero-facility.webp")) el.src = "/images/delta-oto-hero-facility.webp";
+          }} />
+        </div>
+        <div className="cover-copy">
             <h1 className="text-2xl font-black mb-3">{T.notFoundTitle[lang]}</h1>
             <p className="text-gray-400 text-[14px] mb-8">{T.notFoundBody[lang]}</p>
             <Link href={backHref} className="inline-flex items-center gap-2 text-[#7d9bea] font-semibold text-sm hover:text-white transition-colors">
@@ -59,8 +65,14 @@ export function GundemDetailPage() {
     <div className="do-site bg-white min-h-screen">
       <SiteHeader />
 
-      <section className="bg-[#f8fafc] border-b border-slate-200 py-16 md:py-20">
-        <div className="max-w-3xl mx-auto px-6 lg:px-8">
+      <section className="inner-cover cover-article">
+        <div className="cover-media">
+          <img src={item.media?.[0]?.poster || (item.media?.[0]?.kind === "image" && item.media[0].src) || "/images/operations-gebze-interior.webp"} alt="" onError={event => {
+            const el = event.currentTarget;
+            if (!el.src.endsWith("/images/delta-oto-hero-facility.webp")) el.src = "/images/delta-oto-hero-facility.webp";
+          }} />
+        </div>
+        <div className="cover-copy">
           <Link ref={reveal} href={backHref} className="do-reveal inline-flex items-center gap-2 text-[13px] font-semibold text-slate-500 hover:text-[#1B3A8F] transition-colors mb-8">
             <ArrowLeft className="w-3.5 h-3.5" /> {T.back[lang]}
           </Link>

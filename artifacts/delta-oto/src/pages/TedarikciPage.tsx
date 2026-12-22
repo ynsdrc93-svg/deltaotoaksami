@@ -872,45 +872,14 @@ export function TedarikciPage() {
     <div className="do-site bg-white min-h-screen">
       <SiteHeader />
 
-      {/* HERO — mobilde min-h + py kısaltıldı (kategori bölümüne erişim
-          gecikmesin diye); lg+'da (masaüstü) birebir korunuyor. */}
-      <section className="relative min-h-[400px] lg:min-h-[560px] flex items-center text-white overflow-hidden bg-[#0e1016]">
-        <div className="absolute inset-0">
-          <img
-            src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1920&q=80"
-            alt=""
-            className="w-full h-full object-cover opacity-25"
-            style={{ objectPosition: "center 50%" }}
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0e1016] via-[#0e1016]/80 to-[#0e1016]/30" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0e1016] via-transparent to-transparent" />
-        </div>
-        <div className="absolute inset-0 do-grid-bg opacity-40" />
-        <div className="absolute left-0 top-0 w-[3px] h-full bg-gradient-to-b from-transparent via-[#1B3A8F] to-transparent opacity-60" />
-
-        <div className="w-full max-w-7xl mx-auto px-6 lg:px-8 relative z-10 py-10 lg:py-28">
-          <div ref={reveal} className="do-reveal flex items-center gap-3 mb-5 lg:mb-7">
-            <div className="w-8 h-[2px] bg-[#4d74d6]" />
-            <span className="text-[#7d9bea] text-xs font-bold uppercase tracking-[0.3em]">{t.hero.eyebrow}</span>
-          </div>
-          <h1 ref={reveal} className="do-reveal do-d1 text-4xl sm:text-5xl md:text-6xl lg:text-[72px] font-black leading-[1.05] tracking-[-0.02em] mb-4 lg:mb-6">
-            <span className="do-hero-line">{t.hero.title[0]}</span><br />
-            <span className="text-[#7d9bea]">{t.hero.title[1]}</span>
-          </h1>
-          <p ref={reveal} className="do-reveal do-d2 text-[17px] text-gray-300 leading-[1.8] max-w-2xl mb-6 lg:mb-10 font-light">
-            {t.hero.body}
-          </p>
-          <a
-            ref={reveal}
-            href="https://b2b.parcabul.com.tr/login.aspx"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="do-reveal do-d3 inline-flex min-h-11 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white px-3 py-1.5 transition-colors hover:border-[#1B3A8F]/50 focus-visible:outline-offset-2"
-          >
-            <PortalLogo />
-          </a>
-        </div>
-      </section>
+      <h1 className="sr-only">{lang === "tr" ? "İş Ortaklarımız" : "Our Partners"}</h1>
+      <figure className="partners-film">
+        <video width={1920} height={640} muted playsInline loop autoPlay preload="auto" disablePictureInPicture
+          aria-label={lang === "tr" ? "Delta Oto Aksamı 50. yıl filmi" : "Delta Oto Aksamı 50th anniversary film"}>
+          <source media="(max-width: 760px)" src="/media/v33/partners-mobile.mp4" type="video/mp4" />
+          <source src="/media/v33/partners.mp4" type="video/mp4" />
+        </video>
+      </figure>
 
       <nav aria-label={lang === "tr" ? "İş Ortaklarımız bölümleri" : "Partner sections"} className="border-b border-slate-200">
         <div className="mx-auto flex max-w-7xl flex-wrap gap-x-8 gap-y-3 px-6 py-4 text-sm font-semibold text-[#1B3A8F] lg:px-8">

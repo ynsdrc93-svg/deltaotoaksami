@@ -351,31 +351,14 @@ export function OperasyonPage() {
           tam görünmesinden daha öncelikli (marka kimliği). Dikey (%28)
           mobilde hiç kırpma yapmadığından etkisizdir ama masaüstüyle
           tutarlılık için korundu. */}
-      <section className="relative min-h-[560px] flex items-center text-white overflow-hidden bg-[#0e1016]">
-        <div className="absolute inset-0">
-          <img
-            src="/images/delta-oto-hero-facility.webp"
-            alt=""
-            width={1920}
-            height={1081}
-            className="w-full h-full object-cover object-[83%_28%] lg:object-[50%_28%] opacity-70"
-          />
-          {/* Hero Görsel Turu bulgusu: eski via-50/50% durağı, kısa
-              "ÜÇ MERKEZDEN" başlığının gradyan-metin kuyruğunun (do-hero-line,
-              beyaz→%55 saydam) tam üstüne denk geldiği noktada görselin
-              parlak/açık gri bina duvarıyla çakışıp metni neredeyse görünmez
-              kılıyordu (canlı QA'da ölçüldü/görüldü). Via durağı %65'e
-              çıkarıldı — başlık bölgesi artık tutarlı şekilde korunuyor,
-              delta50 tabelası/kamyon filosu (durağın sağında, %50'den sonra)
-              görünürlüğü DEĞİŞMEDİ. */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0e1016]/90 via-[#0e1016]/65 to-[#0e1016]/12" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0e1016] via-transparent to-transparent" />
+      <section className="inner-cover cover-operations">
+        <div className="cover-media">
+          <img src="/images/v22/delta-yolda.webp" alt="" onError={event => {
+            const el = event.currentTarget;
+            if (!el.src.endsWith("/images/delta-oto-hero-facility.webp")) el.src = "/images/delta-oto-hero-facility.webp";
+          }} />
         </div>
-        <div className="absolute inset-0 do-grid-bg opacity-40" />
-        <div className="absolute left-0 top-0 w-[3px] h-full bg-gradient-to-b from-transparent via-[#1B3A8F] to-transparent opacity-60" />
-        <div className="do-beam" />
-
-        <div className="w-full max-w-7xl mx-auto px-6 lg:px-8 relative z-10 py-10 lg:py-28">
+        <div className="cover-copy">
           <div ref={ref} className="do-reveal flex items-center gap-3 mb-3 lg:mb-7">
             <div className="w-8 h-[2px] bg-[#4d74d6]" />
             <span className="text-[#7d9bea] text-xs font-bold uppercase tracking-[0.3em]">{t.hero.eyebrow}</span>
@@ -395,17 +378,9 @@ export function OperasyonPage() {
           <p ref={ref} className="do-reveal do-d2 text-[17px] text-gray-300 leading-[1.6] sm:leading-[1.8] max-w-2xl mb-4 lg:mb-10 font-light">
             {t.hero.body}
           </p>
-          {/* 2x2 (mobil) / 1x4 (sm+) grid — eşit sütun genişliği garantili; eski
-              flex-wrap + min-w yaklaşımı içerik-bağımlı genişlik ürettiği için
-              (ör. "geniş değerler" diğer değerlerden çok daha geniş) mobilde dengesiz
-              satır kırılmasına yol açıyordu. divide-x yalnızca sm+'da (tek satır)
-              devrede — 2 satırlı mobil grid'de divide-x/y birleşimi yanlış
-              kenarlıklara yol açacağından mobilde ayrım salt boşlukla sağlanır.
-              text-center yalnızca mobilde: kısa değerler ("3", "81") solda
-              sıkışık, uzun değerler ("geniş değerler") sütunu dolduruyor gibi
-              görünüp dengesiz hizalanmış hissi veriyordu — ortalamak her
-              kartı içerik uzunluğundan bağımsız eşit görünür kılar. sm+'da
-              (tek satır, divide-x) orijinal sola yaslı düzen korunur. */}
+        </div>
+      </section>
+      <div className="cover-stats">
           <div ref={ref} className="do-reveal do-d3 grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-3 sm:gap-0 sm:divide-x sm:divide-white/10 border-t border-b border-white/15">
             {t.hero.stats.map(({ target, suffix, value, label, sub }) => (
               <div key={label} className="py-3 sm:px-6 sm:py-5 text-center sm:text-left sm:first:pl-0">
@@ -417,8 +392,7 @@ export function OperasyonPage() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
+      </div>
 
       {/* "Altyapı Rakamları" bölümü kaldırıldı (fact-ownership denetimi,
           §20-22): SKU rakamı yukarıdaki hero stat şeridiyle, WMS aşağıdaki

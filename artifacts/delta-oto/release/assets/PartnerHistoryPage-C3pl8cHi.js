@@ -146,8 +146,7 @@ export default function PartnerHistoryPage() {
   const mark=h("img",{className:"profile-mark","data-brand":id,src:dealer?.logo??"/images/groupauto-turkiye-logo-color.webp",alt:name});
   return h(React.Fragment,null,h(Header),
     h("main",{className:"partnership-profile","data-partner":id},
-      h("div",{className:"profile-container"},
-        h("section",{className:"profile-cover","data-brand":id},
+      h("section",{className:"profile-cover","data-brand":id},
           h("div",null,
             id==="groupauto"?h("a",{className:"brand-site-link",href:data.links.Website,...external},mark):mark,
             h("h1",null,title),h("p",null,lead),
@@ -156,6 +155,7 @@ export default function PartnerHistoryPage() {
             dealer&&h("a",{className:"profile-contact",href:route("contact",lang)+"#izmir-satis-ekibi"},
               tr?"İzmir ekibine ulaşın":"Contact the İzmir team",h(Arrow,{size:17,"aria-hidden":true}))),
           h("figure",null,h("img",{src:"/images/"+data.image,alt:data.alt[lang],fetchPriority:"high"}),h("figcaption",null,data.caption[lang]))),
+        h("div",{className:"profile-container"},
         h("section",{className:"profile-information"},
           h("div",{className:"profile-editorial"},
             h("div",null,

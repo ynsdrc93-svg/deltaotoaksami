@@ -34,10 +34,14 @@ export default function NotFound() {
   return (
     <div className="do-site bg-white min-h-screen flex flex-col">
       <SiteHeader />
-      <section className="relative flex-1 flex items-center text-white overflow-hidden bg-[#0e1016] py-24">
-        <div className="absolute inset-0 do-grid-bg opacity-40" />
-        <div className="absolute left-0 top-0 w-[3px] h-full bg-gradient-to-b from-transparent via-[#1B3A8F] to-transparent opacity-60" />
-        <div className="w-full max-w-3xl mx-auto px-6 lg:px-8 relative z-10 text-center">
+      <section className="inner-cover cover-error">
+        <div className="cover-media">
+          <img src="/images/hero-aftermarket-application.webp" alt="" onError={event => {
+            const el = event.currentTarget;
+            if (!el.src.endsWith("/images/delta-oto-hero-facility.webp")) el.src = "/images/delta-oto-hero-facility.webp";
+          }} />
+        </div>
+        <div className="cover-copy">
           <span className="text-[#7d9bea] text-xs font-bold uppercase tracking-[0.3em]">{t.eyebrow}</span>
           <h1 className="text-6xl md:text-8xl font-black tracking-[-0.02em] mt-4 mb-6">
             <span className="do-hero-line">404</span>

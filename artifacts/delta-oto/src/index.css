@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "../release/assets/hero.css";
 
 /* Performans denetimi (Pass 02): Inter artık Google Fonts'tan değil, yerel
  * (self-hosted) iki dosyadan yükleniyor — üçüncü taraf fonts.googleapis.com

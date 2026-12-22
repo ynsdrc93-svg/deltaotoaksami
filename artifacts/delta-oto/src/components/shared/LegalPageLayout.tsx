@@ -24,8 +24,14 @@ export function LegalPageLayout({
     <div className="do-site bg-white min-h-screen">
       <SiteHeader />
 
-      <section className="relative bg-[#f8fafc] border-b border-slate-200 py-14 md:py-20">
-        <div className="max-w-3xl mx-auto px-6 lg:px-8">
+      <section className="inner-cover cover-legal">
+        <div className="cover-media">
+          <img src={location.pathname.includes("cookie") || location.pathname.includes("cerez") ? "/images/hero-aftermarket-selection.webp" : "/images/reasons/dijital-kolaylik.webp"} alt="" onError={event => {
+            const el = event.currentTarget;
+            if (!el.src.endsWith("/images/delta-oto-hero-facility.webp")) el.src = "/images/delta-oto-hero-facility.webp";
+          }} />
+        </div>
+        <div className="cover-copy">
           <div ref={reveal} className="do-reveal flex items-center gap-3 mb-5">
             <div className="w-8 h-[2px] bg-[#1B3A8F]" />
             <span className="text-[#1B3A8F] text-xs font-bold uppercase tracking-[0.3em]">{eyebrow}</span>

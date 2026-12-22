@@ -267,20 +267,14 @@ export function IletisimPage() {
           tam okunur kalıyor (üç viewport'ta da doğrulandı) ama uzak kule ve
           şehir silüeti artık seçilebiliyor; "tek kule" hissi yerini
           köprünün bütününe bırakıyor. */}
-      <section className="relative min-h-[440px] sm:min-h-[650px] flex items-center text-white overflow-hidden bg-[#0e1016]">
-        <div className="absolute inset-0">
-          <img
-            src="/images/iletisim-hero-bosphorus.webp"
-            alt=""
-            className="w-full h-full object-cover object-[50%_42%] sm:object-[center_48%]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0e1016]/90 via-[#0e1016]/50 to-[#0e1016]/10" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0e1016] via-transparent to-transparent" />
+      <section className="inner-cover cover-contact">
+        <div className="cover-media">
+          <img src="/images/iletisim-hero-bosphorus.webp" alt="" onError={event => {
+            const el = event.currentTarget;
+            if (!el.src.endsWith("/images/delta-oto-hero-facility.webp")) el.src = "/images/delta-oto-hero-facility.webp";
+          }} />
         </div>
-        <div className="absolute inset-0 do-grid-bg opacity-20" />
-        <div className="absolute left-0 top-0 w-[3px] h-full bg-gradient-to-b from-transparent via-[#1B3A8F] to-transparent opacity-60" />
-
-        <div className="w-full max-w-7xl mx-auto px-6 lg:px-8 relative z-10 py-16 lg:py-24">
+        <div className="cover-copy">
           <div ref={reveal} className="do-reveal flex items-center gap-3 mb-5 lg:mb-7">
             <div className="w-8 h-[2px] bg-[#4d74d6]" />
             <span className="text-[#7d9bea] text-xs font-bold uppercase tracking-[0.3em]">{t.hero.eyebrow}</span>
